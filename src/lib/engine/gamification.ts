@@ -170,8 +170,12 @@ export function itemAvailability(item: Item, state: AppState, date = new Date())
   switch (u.type) {
     case "default":
       return { owned: true, available: true, reason: "Offert" };
-    case "coins":
-      return { owned, available: !owned && state.coins >= u.cost, reason: `${u.cost} pièces` };
+    case "coins": {
+      if (owned) return { owned, available: false, reason: "" };
+      if (!inTodayShop(item.id, state, date)) return { owned, available: false, reason: "Pas en boutique aujourd'hui" };
+      const price = shopPrice(item, state, date);
+      return { owned, available: state.coins >= price, reason: `${price} pièces` };
+    }
     case "achievement": {
       const ach = ACHIEVEMENT_BY_ID[u.id];
       return { owned, available: false, reason: `Succès : ${ach?.title ?? u.id}` };
@@ -181,6 +185,52 @@ export function itemAvailability(item: Item, state: AppState, date = new Date())
     case "seasonal":
       return { owned, available: !owned && isSeasonActive(u, date), reason: `Saison : ${u.label}` };
   }
+}
+
+/* ------------------------------------------------------------------ */
+/* Daily shop                                                          */
+/* ------------------------------------------------------------------ */
+
+export const SHOP_SIZE = 6;
+export const DEAL_DISCOUNT = 0.3;
+
+function shopToday(state: AppState, date: Date) {
+  const shop = state.inventory.shop;
+  return shop && shop.day === todayKey(date) ? shop : null;
+}
+
+export function inTodayShop(id: string, state: AppState, date = new Date()): boolean {
+  return !!shopToday(state, date)?.ids.includes(id);
+}
+
+/** Price in today's shop: the deal of the day is 30 % off, rounded to 5 coins. */
+export function shopPrice(item: Item, state: AppState, date = new Date()): number {
+  if (item.unlock.type !== "coins") return 0;
+  const cost = item.unlock.cost;
+  return shopToday(state, date)?.deal === item.id ? Math.round((cost * (1 - DEAL_DISCOUNT)) / 5) * 5 : cost;
+}
+
+/**
+ * Picks today's shop once per day, among coin items not owned yet: same result all day (seeded by the
+ * date), at least two outfits and two hats when possible, and nothing from yesterday unless the shop
+ * would run short. Bought items stay listed until tomorrow.
+ */
+export function ensureDailyShop(s: AppState, date = new Date()): boolean {
+  const day = todayKey(date);
+  const prev = s.inventory.shop;
+  if (prev?.day === day) return false;
+  const rand = rng(hashString("shop-" + day));
+  const unowned = ITEMS.filter((i) => i.unlock.type === "coins" && !s.inventory.owned.includes(i.id));
+  const fresh = unowned.filter((i) => !prev?.ids.includes(i.id));
+  const pool = shuffle(fresh.length >= SHOP_SIZE ? fresh : unowned, rand);
+  const picked: Item[] = [];
+  for (const [slot, n] of [["outfit", 2], ["hat", 2]] as const)
+    picked.push(...pool.filter((i) => i.slot === slot).slice(0, n));
+  for (const i of pool) if (picked.length < SHOP_SIZE && !picked.includes(i)) picked.push(i);
+  const ids = shuffle(picked, rand).map((i) => i.id);
+  const deal = ids.length ? ids[Math.floor(rand() * ids.length)] : null;
+  s.inventory.shop = { day, ids, deal };
+  return true;
 }
 
 /* ------------------------------------------------------------------ */

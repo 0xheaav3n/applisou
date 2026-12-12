@@ -162,6 +162,7 @@ Astuces :
 - **Révision espacée** : un mot n'est « maîtrisé » qu'après au moins 21 jours d'intervalle et au moins 3 rappels réussis (production, pas seulement reconnaissance). Il ne peut donc jamais être maîtrisé après une seule bonne réponse.
 - **Écriture** : l'analyse se fait par règles (erreurs fréquentes des francophones, longueur, structure cible). C'est une aide, pas une correction humaine.
 - **Statistiques** : toutes viennent de l'activité réelle. Rien n'est inventé.
+- **Récompenses** : les pièces se gagnent seulement en apprenant (leçons, examens, succès, niveaux) ; aucun achat réel n'existe. La collection compte 84 objets pour Come Back. Les objets à pièces se vendent dans la **boutique du jour** (onglet Boutique de la Collection, ou en touchant les pièces sur l'accueil) : six objets non encore achetés, tirés au sort chaque jour à minuit (au moins deux tenues et deux chapeaux, rien de la veille quand c'est possible), dont une affaire à −30 %. Les autres objets se débloquent par niveau, par succès, par examen réussi ou selon la saison.
 
 ---
 

@@ -87,7 +87,7 @@ export default function HomePage() {
             <Icon name="flame" size={18} className={s.streak.current ? "text-orange" : "text-faint"} fill={s.streak.current ? "currentColor" : "none"} />
             <CountUp value={s.streak.current} />
           </Link>
-          <Link href="/collection" className="tabular flex h-10 items-center gap-1.5 rounded-full bg-paper/85 px-3.5 text-[15px] font-bold shadow-[var(--shadow-soft)] backdrop-blur-md transition-transform active:scale-95" aria-label={`${s.coins} pièces, ouvrir la collection`}>
+          <Link href="/collection?tab=shop" className="tabular flex h-10 items-center gap-1.5 rounded-full bg-paper/85 px-3.5 text-[15px] font-bold shadow-[var(--shadow-soft)] backdrop-blur-md transition-transform active:scale-95" aria-label={`${s.coins} pièces, ouvrir la boutique du jour`}>
             <Icon name="coin" size={18} className="text-sun" />
             <CountUp value={s.coins} />
           </Link>

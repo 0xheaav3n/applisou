@@ -38,7 +38,7 @@ export default function ProfilePage() {
               <p className="mt-1.5 text-[14px] font-semibold text-forest">Niveau estimé : {est.label}</p>
             </div>
           </div>
-          <ListRow href="/collection" icon="trophy" tone="sun" title="Collection et passeport" detail="Garde-robe, succès et tampons d'examen" className="border-t border-line-soft" />
+          <ListRow href="/collection" icon="trophy" tone="sun" title="Collection et passeport" detail="Garde-robe, boutique du jour, succès et tampons" className="border-t border-line-soft" />
         </Card>
         <p className="mt-2.5 px-1 text-[13px] leading-snug text-muted">{est.detail}</p>
         <Stats />

@@ -118,6 +118,8 @@ export const appStateSchema = z.object({
   inventory: z.object({
     owned: z.array(z.string()),
     equipped: z.record(z.string(), z.string()),
+    /** Today's shop: which coin items are on sale, and the one at a reduced price. */
+    shop: z.object({ day: z.string(), ids: z.array(z.string()), deal: z.string().nullable() }).optional(),
   }),
   streak: z.object({ current: z.number(), best: z.number(), lastDate: z.string().optional(), shields: z.number() }),
   runs: z.record(z.string(), runSchema),

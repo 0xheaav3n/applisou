@@ -1,6 +1,6 @@
 import { LESSON_BY_ID, WORLD_BY_ID } from "@/content";
 import type { Skill } from "@/content/schema";
-import { ACHIEVEMENTS, ITEM_BY_ID, itemAvailability, levelInfo, type QuestDef, questKey, questProgress } from "@/lib/engine/gamification";
+import { ACHIEVEMENTS, ITEM_BY_ID, itemAvailability, levelInfo, type QuestDef, questKey, questProgress, shopPrice } from "@/lib/engine/gamification";
 import { BOSS_EARLY_PASS, BOSS_PASS, BOSS_SKILL_MIN, LESSON_PASS, starsFor, worldProgress } from "@/lib/engine/progression";
 import { daysBetween, todayKey } from "@/lib/engine/random";
 import { isGraded, runScore, type Step } from "@/lib/engine/runs";
@@ -295,7 +295,7 @@ export function acquireItem(s: AppState, itemId: string): boolean {
   if (!item) return false;
   const av = itemAvailability(item, s);
   if (av.owned || !av.available) return false;
-  if (item.unlock.type === "coins") s.coins -= item.unlock.cost;
+  if (item.unlock.type === "coins") s.coins -= shopPrice(item, s);
   s.inventory.owned.push(itemId);
   return true;
 }

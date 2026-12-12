@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { Suspense, useEffect, useState } from "react";
+import { useSearchParams } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
 import { WORLDS } from "@/content";
 import { Companion, ItemThumb } from "@/components/Companion";
@@ -8,12 +9,13 @@ import { WorldScene } from "@/components/WorldScene";
 import { Icon, type IconName } from "@/components/ui/Icon";
 import { Button, Card, PageHeader, ProgressBar, Stamp, cx } from "@/components/ui/primitives";
 import { currentWorld, isWorldUnlocked } from "@/lib/engine/progression";
-import { ACHIEVEMENTS, companionStage, ITEMS, itemAvailability, levelInfo, nextStageLevel, SLOT_LABELS, STAGE_NAMES, type Item, type Slot } from "@/lib/engine/gamification";
+import { ACHIEVEMENTS, companionStage, DEAL_DISCOUNT, ensureDailyShop, ITEM_BY_ID, ITEMS, itemAvailability, levelInfo, nextStageLevel, shopPrice, SLOT_LABELS, STAGE_NAMES, type Item, type Slot } from "@/lib/engine/gamification";
+import { todayKey } from "@/lib/engine/random";
 import { sfx } from "@/lib/audio/sfx";
 import { acquireItem, equipItem } from "@/lib/state/actions";
 import { update, useAppState } from "@/lib/state/store";
 
-type Tab = "wardrobe" | "achievements" | "trophies";
+type Tab = "wardrobe" | "shop" | "achievements" | "trophies";
 const SLOTS: Slot[] = ["hat", "outfit", "accessory", "backpack", "held"];
 const SLOT_ICONS: Record<Slot, IconName> = { hat: "hat", outfit: "heart", accessory: "sparkle", backpack: "gift", held: "star" };
 
@@ -29,12 +31,27 @@ function sourceOf(item: Item): Source {
   return { label: "Succès", icon: "trophy", glow: "#E4E6D2", chip: "bg-forest/10 text-forest" };
 }
 
-export default function CollectionPage() {
+export default function CollectionPageRoute() {
+  return (
+    <Suspense>
+      <CollectionPage />
+    </Suspense>
+  );
+}
+
+function CollectionPage() {
   const s = useAppState();
-  const [tab, setTab] = useState<Tab>("wardrobe");
+  const params = useSearchParams();
+  // "/collection?tab=shop" opens the shop directly (link from the home screen)
+  const [tab, setTab] = useState<Tab>(params.get("tab") === "shop" ? "shop" : "wardrobe");
   const [slot, setSlot] = useState<Slot>("hat");
   const [preview, setPreview] = useState<Item | null>(null);
   const [revealed, setRevealed] = useState<Item | null>(null);
+  const shopDay = s?.inventory.shop?.day;
+  // a new selection the first time the collection opens each day
+  useEffect(() => {
+    if (s && shopDay !== todayKey()) update((st) => void ensureDailyShop(st), { skipAchievements: true });
+  }, [s, shopDay]);
   if (!s) return null;
   const lvl = levelInfo(s.xp);
   const stage = companionStage(lvl.level);
@@ -44,6 +61,14 @@ export default function CollectionPage() {
   const world = currentWorld(s);
   const ownedCount = ITEMS.filter((i) => itemAvailability(i, s).owned).length;
   const lookKey = Object.values(equipped).join("|");
+  const buy = (item: Item) => {
+    update((st) => {
+      if (acquireItem(st, item.id)) equipItem(st, item.id, item.slot);
+    });
+    sfx("complete");
+    setPreview(null);
+    setRevealed(item);
+  };
 
   return (
     <div>
@@ -102,15 +127,16 @@ export default function CollectionPage() {
           </div>
         </section>
 
-        <div className="relative mt-5 grid grid-cols-3 gap-1 rounded-full border border-line/80 bg-paper p-1" role="tablist">
+        <div className="relative mt-5 grid grid-cols-4 gap-0.5 rounded-full border border-line/80 bg-paper p-1" role="tablist">
           {(
             [
               ["wardrobe", "Garde-robe"],
-              ["achievements", `Succès ${earned}/${ACHIEVEMENTS.length}`],
+              ["shop", "Boutique"],
+              ["achievements", "Succès"],
               ["trophies", "Passeport"],
             ] as const
           ).map(([id, label]) => (
-            <button key={id} role="tab" aria-selected={tab === id} onClick={() => setTab(id)} className={cx("relative h-10 rounded-full text-[13.5px] font-semibold transition-colors", tab === id ? "text-paper" : "text-muted hover:text-ink")}>
+            <button key={id} role="tab" aria-selected={tab === id} onClick={() => setTab(id)} className={cx("relative h-10 rounded-full text-[13px] font-semibold tracking-tight transition-colors", tab === id ? "text-paper" : "text-muted hover:text-ink")}>
               {tab === id && <motion.span layoutId="coll-tab" className="absolute inset-0 rounded-full bg-forest" transition={{ type: "spring", stiffness: 420, damping: 34 }} />}
               <span className="relative">{label}</span>
             </button>
@@ -191,22 +217,10 @@ export default function CollectionPage() {
                               {isEquipped ? "Porté" : "Porter"}
                             </Button>
                           ) : av.available ? (
-                            <Button
-                              size="sm"
-                              full
-                              variant="sun"
-                              onClick={() => {
-                                update((st) => {
-                                  if (acquireItem(st, item.id)) equipItem(st, item.id, slot);
-                                });
-                                sfx("complete");
-                                setPreview(null);
-                                setRevealed(item);
-                              }}
-                            >
+                            <Button size="sm" full variant="sun" onClick={() => buy(item)}>
                               {item.unlock.type === "coins" ? (
                                 <>
-                                  <Icon name="coin" size={16} /> {item.unlock.cost}
+                                  <Icon name="coin" size={16} /> {shopPrice(item, s)}
                                 </>
                               ) : (
                                 "Obtenir"
@@ -227,8 +241,14 @@ export default function CollectionPage() {
           </>
         )}
 
+        {tab === "shop" && <Shop s={s} preview={preview} onTry={setPreview} onBuy={buy} onWear={(item) => update((st) => equipItem(st, item.id, item.slot), { skipAchievements: true })} />}
+
         {tab === "achievements" && (
-          <motion.div className="mt-4 grid grid-cols-2 gap-3" initial="hidden" animate="show" variants={{ show: { transition: { staggerChildren: 0.03 } } }}>
+          <>
+          <p className="mt-4 text-[13px] text-muted">
+            <span className="font-semibold text-ink">{earned}</span> succès sur {ACHIEVEMENTS.length}
+          </p>
+          <motion.div className="mt-3 grid grid-cols-2 gap-3" initial="hidden" animate="show" variants={{ show: { transition: { staggerChildren: 0.03 } } }}>
             {ACHIEVEMENTS.map((a) => {
               const got = s.achievements[a.id];
               return (
@@ -248,6 +268,7 @@ export default function CollectionPage() {
               );
             })}
           </motion.div>
+          </>
         )}
 
         {tab === "trophies" && (
@@ -284,6 +305,133 @@ export default function CollectionPage() {
       </div>
 
       <AnimatePresence>{revealed && <Reveal item={revealed} name={s.profile.companionName} stage={stage} equipped={s.inventory.equipped} onClose={() => setRevealed(null)} />}</AnimatePresence>
+    </div>
+  );
+}
+
+/** Time left before midnight, refreshed every half-minute. */
+function useUntilMidnight() {
+  const [now, setNow] = useState(() => Date.now());
+  useEffect(() => {
+    const t = setInterval(() => setNow(Date.now()), 30_000);
+    return () => clearInterval(t);
+  }, []);
+  const end = new Date(now);
+  end.setHours(24, 0, 0, 0);
+  const min = Math.max(1, Math.ceil((end.getTime() - now) / 60_000));
+  return min >= 60 ? `${Math.floor(min / 60)} h ${String(min % 60).padStart(2, "0")}` : `${min} min`;
+}
+
+type ShopProps = { s: NonNullable<ReturnType<typeof useAppState>>; preview: Item | null; onTry: (i: Item | null) => void; onBuy: (i: Item) => void; onWear: (i: Item) => void };
+
+/** Today's shop: six coin items picked for the day, one of them at a reduced price. */
+function Shop({ s, preview, onTry, onBuy, onWear }: ShopProps) {
+  const left = useUntilMidnight();
+  const shop = s.inventory.shop?.day === todayKey() ? s.inventory.shop : null;
+  const items = (shop?.ids ?? []).map((id) => ITEM_BY_ID[id]).filter(Boolean);
+  const deal = items.find((i) => i.id === shop?.deal);
+  const others = items.filter((i) => i !== deal);
+  const allOwned = ITEMS.filter((i) => i.unlock.type === "coins").every((i) => s.inventory.owned.includes(i.id));
+
+  const action = (item: Item, big = false) => {
+    const owned = s.inventory.owned.includes(item.id);
+    const worn = s.inventory.equipped[item.slot] === item.id;
+    const price = shopPrice(item, s);
+    if (owned)
+      return (
+        <Button size={big ? "md" : "sm"} full variant={worn ? "secondary" : "primary"} onClick={() => onWear(item)} disabled={worn}>
+          {worn ? "Porté" : "Porter"}
+        </Button>
+      );
+    if (s.coins < price)
+      return (
+        <p className="rounded-xl bg-cream-2 px-2 py-1.5 text-center leading-tight text-muted" aria-label={`${price} pièces, il te manque ${price - s.coins} pièces`}>
+          <span className="tabular flex items-center justify-center gap-1 text-[13px] font-bold">
+            <Icon name="coin" size={14} /> {price}
+          </span>
+          <span className="tabular block text-[11px]">encore {price - s.coins} à gagner</span>
+        </p>
+      );
+    return (
+      <Button size={big ? "md" : "sm"} full variant="sun" onClick={() => onBuy(item)} aria-label={`Acheter ${item.name} pour ${price} pièces`}>
+        <Icon name="coin" size={16} /> {price}
+      </Button>
+    );
+  };
+
+  return (
+    <div className="mt-4">
+      <div className="flex items-end justify-between gap-3">
+        <div>
+          <p className="font-display text-[22px] font-semibold leading-tight">Boutique du jour</p>
+          <p className="text-[12.5px] text-muted">Une nouvelle sélection chaque jour à minuit.</p>
+        </div>
+        <span className="tabular flex shrink-0 items-center gap-1 rounded-full bg-cream-2 px-2.5 py-1 text-[12px] font-semibold text-muted" aria-label={`Nouvelle sélection dans ${left}`}>
+          <Icon name="clock" size={13} /> {left}
+        </span>
+      </div>
+
+      {allOwned ? (
+        <Card className="mt-4 p-5 text-center">
+          <p className="font-display text-[20px] font-semibold">Tu as tout acheté !</p>
+          <p className="mt-1 text-[13px] text-muted">Toute la boutique est dans ta garde-robe. Bravo.</p>
+        </Card>
+      ) : !shop ? null : (
+        <>
+          {deal && (
+            <Card className="relative mt-4 overflow-hidden p-0">
+              <div className="flex items-center gap-3 p-3.5">
+                <button
+                  type="button"
+                  onClick={() => onTry(preview?.id === deal.id ? null : deal)}
+                  className={cx("relative grid h-[118px] w-[118px] shrink-0 place-items-center rounded-2xl", preview?.id === deal.id && "ring-2 ring-sun")}
+                  style={{ background: "radial-gradient(circle at 50% 58%, #FBE3A0 0%, #F8E6B466 50%, transparent 78%)" }}
+                  aria-label={`Essayer : ${deal.name}`}
+                >
+                  <ItemThumb slot={deal.slot} id={deal.id} size={104} />
+                </button>
+                <div className="min-w-0 flex-1">
+                  <span className="inline-flex items-center gap-1 rounded-full bg-orange px-2 py-0.5 text-[11px] font-bold text-paper">
+                    <Icon name="bolt" size={11} /> Affaire du jour · −{Math.round(DEAL_DISCOUNT * 100)} %
+                  </span>
+                  <p className="mt-1.5 text-[15px] font-semibold leading-tight">{deal.name}</p>
+                  <p className="mt-0.5 text-[11.5px] leading-tight text-muted">{deal.description}</p>
+                  {deal.unlock.type === "coins" && !s.inventory.owned.includes(deal.id) && (
+                    <p className="tabular mt-1 text-[12px] text-faint line-through" aria-label={`Prix normal : ${deal.unlock.cost} pièces`}>
+                      {deal.unlock.cost} pièces
+                    </p>
+                  )}
+                  <div className="mt-2">{action(deal)}</div>
+                </div>
+              </div>
+            </Card>
+          )}
+          <div className="mt-3 grid grid-cols-2 gap-3">
+            {others.map((item) => {
+              const trying = preview?.id === item.id;
+              return (
+                <Card key={item.id} className={cx("flex h-full flex-col overflow-hidden p-0", trying && "ring-2 ring-sun")}>
+                  <button
+                    type="button"
+                    onClick={() => onTry(trying ? null : item)}
+                    className="relative grid h-[104px] place-items-center"
+                    style={{ background: "radial-gradient(circle at 50% 58%, #F8E6B4 0%, #F8E6B466 45%, transparent 75%)" }}
+                    aria-label={`Essayer : ${item.name}`}
+                  >
+                    <ItemThumb slot={item.slot} id={item.id} size={86} />
+                    <span className="absolute left-2 top-2 rounded-full bg-paper/90 px-2 py-0.5 text-[10.5px] font-semibold text-muted">{SLOT_LABELS[item.slot]}</span>
+                  </button>
+                  <div className="flex flex-1 flex-col px-3 pb-3 pt-1 text-center">
+                    <span className="text-sm font-semibold leading-tight">{item.name}</span>
+                    <div className="mt-auto pt-2.5">{action(item)}</div>
+                  </div>
+                </Card>
+              );
+            })}
+          </div>
+          <p className="mt-3 text-center text-[12px] text-muted">Touche un objet pour l&apos;essayer. Ce qui n&apos;est pas en boutique aujourd&apos;hui reviendra un autre jour.</p>
+        </>
+      )}
     </div>
   );
 }

@@ -328,3 +328,12 @@ input, textarea {
 /* Confetti pieces for celebrations. */
 @keyframes confetti-fall { 0% { transform: translate3d(0, -20px, 0) rotate(0); opacity: 1; } 100% { transform: translate3d(var(--cx, 0), 105vh, 0) rotate(var(--cr, 540deg)); opacity: 0.9; } }
 .confetti { position: absolute; top: 0; width: 9px; height: 14px; border-radius: 2px; animation: confetti-fall var(--cd, 2.6s) cubic-bezier(0.25, 0.6, 0.4, 1) var(--cdl, 0s) forwards; }
+
+/* Path scenery: props sway gently in the wind, lamps glow, boats bob. */
+.sway { transform-box: fill-box; transform-origin: 50% 100%; animation: sway 5s ease-in-out infinite; }
+.bobbing { animation: bobbing 3.2s ease-in-out infinite; }
+.glow { animation: glow 2.8s ease-in-out infinite; }
+@keyframes sway { 0%, 100% { transform: rotate(-1.6deg); } 50% { transform: rotate(1.6deg); } }
+@keyframes bobbing { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-2px); } }
+@keyframes glow { 0%, 100% { opacity: 0.18; } 50% { opacity: 0.4; } }
+@media (prefers-reduced-motion: reduce) { .sway, .bobbing, .glow { animation: none; } }

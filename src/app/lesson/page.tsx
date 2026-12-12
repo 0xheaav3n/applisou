@@ -1,6 +1,7 @@
 "use client";
 
 import { useSearchParams } from "next/navigation";
+import { lessonSheetId } from "@/lib/state/sheets";
 import { Suspense, useCallback } from "react";
 import { LESSON_BY_ID } from "@/content";
 import { RunHost } from "@/components/run/RunHost";
@@ -92,7 +93,10 @@ function Lesson() {
                     Recommencer la leçon
                   </Button>
                 )}
-                <LinkButton href={`/world?id=${ref.world.id}`} variant="secondary" full>
+                <LinkButton href={`/sheets/view?id=${encodeURIComponent(lessonSheetId(id))}`} variant="secondary" full icon="book">
+                  Voir la fiche de la leçon
+                </LinkButton>
+                <LinkButton href={`/world?id=${ref.world.id}`} variant="ghost" full>
                   Retour au monde
                 </LinkButton>
               </>

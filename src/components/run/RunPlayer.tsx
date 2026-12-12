@@ -16,6 +16,7 @@ import { Icon } from "@/components/ui/Icon";
 import { Button, cx, ProgressBar, Spinner } from "@/components/ui/primitives";
 import { Sheet } from "@/components/ui/Sheet";
 import { SpeakInline } from "./audio";
+import { recordMistake, resolveByExercise } from "@/lib/state/sheets";
 import { ActionBar, ExerciseView, setQuietFeedback, type Outcome } from "./exercises";
 import { SpeakStep } from "./SpeakStep";
 import { GrammarCard, GrammarStep, IntroStep, Rich, SectionStep, TextView, WordCard } from "./steps";
@@ -124,6 +125,8 @@ export function RunPlayer({ runKey, exitHref, exam, level, onComplete }: RunPlay
           isReview: run.kind === "review",
           xp: isRetry ? 1 : 2,
         });
+        if (!o.correct && !o.skipped) recordMistake(st, step.exercise, o.given, o.expected);
+        else if (o.correct && !isRetry) resolveByExercise(st, step.exercise.id);
         if (!o.correct && !exam && !isRetry && run.kind !== "boss") {
           r.steps.push({ ...step, id: `${step.id}~retry`, retry: true });
         }

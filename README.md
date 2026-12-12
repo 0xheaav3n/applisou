@@ -155,7 +155,20 @@ Astuces :
 
 ---
 
-## 8. Pédagogie et honnêteté
+## 8. Fiches de révision
+
+Onglet Mots, puis « Fiches de révision » (aussi depuis Entraînement et la fin de chaque leçon).
+
+- **Une fiche par leçon commencée** : la règle, les exemples, le piège, les mots de la leçon et le taux de réussite réel sur ce point.
+- **Lignes personnelles** sur n'importe quelle fiche : un exemple, une phrase entendue (au travail, dans la rue) ou une note, avec sa traduction.
+- **Fiches libres** créées par l'apprenante (par exemple « Phrases de l'écurie »), renommables et supprimables.
+- **Mes erreurs** : chaque réponse ratée y est gardée avec la bonne réponse et l'explication. Elle se ferme d'elle-même quand le même exercice est réussi plus tard, ou à la main (« Compris »). « Dans ma fiche » la copie, sous forme de phrase complète corrigée, dans la fiche de la leçon.
+- **Réviser mes phrases** : les lignes personnelles reviennent par paliers (1, 3, 7, 16 puis 35 jours ; dix minutes si elle ne savait pas). On voit la traduction ou la note, on retrouve la phrase en anglais, à l'écrit ou à voix haute, puis on s'auto-évalue.
+- **Impression ou PDF** depuis chaque fiche.
+
+Tout est stocké localement avec le reste de la progression (et inclus dans la sauvegarde et la synchronisation).
+
+## 9. Pédagogie et honnêteté
 
 - **Débloquer les mondes** : seul l'examen final du monde précédent ouvre le monde suivant, jamais l'XP. Les leçons s'ouvrent dans l'ordre, et une leçon est validée à partir de 70 %.
 - **Examens** : il faut 70 % au total et au moins 50 % dans chaque compétence évaluée. Si on tente l'examen avant d'avoir fini toutes les leçons, il faut 80 %. Aucune correction n'est donnée pendant l'examen ; le résultat détaille ensuite les compétences, les points forts et faibles, la grammaire et les mots manqués (ces mots reviennent en révision). Le niveau CECRL affiché est une **estimation provisoire**, **pas une certification**.
@@ -165,7 +178,7 @@ Astuces :
 
 ---
 
-## 9. Architecture
+## 10. Architecture
 
 ```
 src/

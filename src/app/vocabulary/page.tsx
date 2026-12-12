@@ -13,6 +13,8 @@ import { vocabCounts } from "@/lib/engine/gamification";
 import { discoverableWords } from "@/lib/engine/runs";
 import { dueCards, forecast, masteryOf, MASTERY_LABELS, type MasteryState } from "@/lib/engine/srs";
 import { introduceWords } from "@/lib/state/actions";
+import { dueEntries, openMistakes } from "@/lib/state/sheets";
+import Link from "next/link";
 import { useNow } from "@/lib/hooks";
 import { update, useAppState } from "@/lib/state/store";
 
@@ -61,6 +63,8 @@ export default function VocabularyPage() {
   const due = dueCards(s.srs, now, s.wordFlags, 500).length;
   const fc = forecast(s.srs, now, 7);
   const remaining = discoverableWords(s).length;
+  const sheetDue = dueEntries(s, now).length;
+  const openErr = openMistakes(s).length;
   const openFlags = open ? s.wordFlags[open] : undefined;
 
   return (
@@ -89,6 +93,20 @@ export default function VocabularyPage() {
             </LinkButton>
           </Card>
         </div>
+
+        <Link href="/sheets" className="press mt-3 flex items-center gap-3.5 rounded-[var(--radius-card)] border border-line/80 bg-paper p-4">
+          <span className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-forest/10 text-forest">
+            <Icon name="book" size={21} />
+          </span>
+          <span className="min-w-0 flex-1">
+            <span className="block text-[15px] font-semibold">Fiches de révision</span>
+            <span className="block text-[13px] leading-snug text-muted">
+              {sheetDue ? `${sheetDue} ${sheetDue > 1 ? "phrases" : "phrase"} à revoir, ` : ""}
+              {openErr ? `${openErr} ${openErr > 1 ? "erreurs" : "erreur"} à reprendre` : "règles, exemples perso et erreurs"}
+            </span>
+          </span>
+          <Icon name="right" size={18} className="text-faint" />
+        </Link>
 
         <Card className="mt-4 p-4">
           <h2 className="mb-3 text-[17px] font-semibold">Ta maîtrise</h2>

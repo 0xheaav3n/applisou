@@ -71,6 +71,51 @@ export const bossResultSchema = z.object({
 });
 export type BossResult = z.infer<typeof bossResultSchema>;
 
+/** A line the learner keeps on a revision sheet: her own example, a phrase heard at work, or a note. */
+export const sheetEntrySchema = z.object({
+  id: z.string(),
+  en: z.string(),
+  fr: z.string().default(""),
+  note: z.string().default(""),
+  kind: z.enum(["example", "heard", "note"]).default("example"),
+  createdAt: z.number(),
+  /** included in "Réviser mes phrases" (Leitner boxes 0–5, due timestamp) */
+  train: z.boolean().default(true),
+  box: z.number().int().default(0),
+  due: z.number().default(0),
+});
+export type SheetEntry = z.infer<typeof sheetEntrySchema>;
+
+/** A revision sheet. Lesson sheets ("lesson:<id>") only store what the learner adds; the lesson part comes from the content. */
+export const sheetSchema = z.object({
+  id: z.string(),
+  title: z.string(),
+  lessonId: z.string().optional(),
+  starred: z.boolean().default(false),
+  entries: z.array(sheetEntrySchema).default([]),
+  createdAt: z.number(),
+  updatedAt: z.number(),
+});
+export type Sheet = z.infer<typeof sheetSchema>;
+
+/** A wrong answer kept for the "Mes erreurs" sheet; resolved once the same exercise is answered correctly (or by hand). */
+export const mistakeSchema = z.object({
+  id: z.string(),
+  exerciseId: z.string(),
+  at: z.number(),
+  tag: z.string().optional(),
+  prompt: z.string(),
+  given: z.string().default(""),
+  expected: z.string().default(""),
+  explanation: z.string().optional(),
+  /** the whole correct sentence and its French meaning, when the exercise gives them */
+  sentence: z.string().default(""),
+  fr: z.string().default(""),
+  count: z.number().int().default(1),
+  resolved: z.boolean().default(false),
+});
+export type Mistake = z.infer<typeof mistakeSchema>;
+
 export const chatMessageSchema = z.object({ role: z.enum(["user", "assistant"]), content: z.string(), at: z.number() });
 
 export const appStateSchema = z.object({
@@ -134,6 +179,8 @@ export const appStateSchema = z.object({
     aiCalls: z.object({ date: z.string(), count: z.number() }).optional(),
   }),
   celebrations: z.array(z.object({ id: z.string(), kind: z.string(), title: z.string(), detail: z.string().optional() })).default([]),
+  sheets: z.record(z.string(), sheetSchema).default({}),
+  mistakes: z.array(mistakeSchema).default([]),
 });
 
 export type AppState = z.infer<typeof appStateSchema>;
@@ -171,6 +218,8 @@ export function initialState(now = Date.now()): AppState {
     runs: {},
     professor: { difficulties: {}, history: [] },
     celebrations: [],
+    sheets: {},
+    mistakes: [],
   };
 }
 

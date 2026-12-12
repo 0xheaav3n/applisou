@@ -106,7 +106,7 @@ function useActiveTime(enabled: boolean) {
 
 function BottomNav({ pathname }: { pathname: string }) {
   return (
-    <nav aria-label="Navigation principale" className="fixed inset-x-0 bottom-0 z-30 mx-auto max-w-[560px] border-t border-line/70 bg-paper/90 pb-safe backdrop-blur-xl backdrop-saturate-150">
+    <nav aria-label="Navigation principale" className="print:hidden fixed inset-x-0 bottom-0 z-30 mx-auto max-w-[560px] border-t border-line/70 bg-paper/90 pb-safe backdrop-blur-xl backdrop-saturate-150">
       <ul className="grid h-[var(--nav-h)] grid-cols-5 px-1">
         {NAV.map((item) => {
           const active = item.href === "/" ? pathname === "/" : [item.href, ...(item.also ?? [])].some((h) => pathname.startsWith(h));

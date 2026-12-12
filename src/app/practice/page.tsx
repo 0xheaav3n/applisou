@@ -65,6 +65,7 @@ function Hub() {
         <HubCard href="/practice?mode=mixed" icon="bolt" title="Entraînement adaptatif" detail="Tes points faibles en priorité, puis tes dernières leçons et ton vocabulaire." />
         <HubCard href="/practice?mode=listening" icon="ear" title="Écoute & oral" detail="Dialogues, dictées, mots entendus et phrases à prononcer." disabled={!doneLessons.length} />
         <HubCard href="/vocabulary/review" icon="repeat" title="Révision espacée" detail="Les mots qui arrivent à échéance." />
+        <HubCard href="/sheets" icon="book" title="Fiches de révision" detail="Les règles de tes leçons, tes propres phrases et tes erreurs à reprendre." />
         {weak.length > 0 && (
           <>
             <h2 className="pt-4 text-lg font-semibold">Tes points faibles</h2>

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { COUNTRIES, LESSONS, WORLDS } from "@/content";
+import { COUNTRIES, LESSONS, TAG_LABELS, WORLDS } from "@/content";
 import { SCENARIOS } from "@/content/scenarios";
 import { ITEM_BY_ID } from "@/lib/engine/gamification";
 import { worldSchema } from "@/content/schema";
@@ -94,5 +94,11 @@ describe("journey coherence", () => {
 
   it("every scenario takes place at a stop of the journey", () => {
     for (const sc of SCENARIOS) expect(WORLDS.some((w) => w.id === sc.world)).toBe(true);
+  });
+
+  it("every exercise tag has a French label (shown in weak points and revision sheets)", () => {
+    const missing = new Set<string>();
+    for (const { lesson } of LESSONS) for (const e of lesson.exercises) if (e.tag && !TAG_LABELS[e.tag]) missing.add(e.tag);
+    expect([...missing]).toEqual([]);
   });
 });

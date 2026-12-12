@@ -80,6 +80,20 @@ Object.assign(TAG_LABELS, {
   idioms: "Expressions idiomatiques",
   hedging: "Nuance (hedging)",
   "dangling-participle": "Participe flottant",
+  contractions: "Contractions (I'm, don't…)",
+  "ing-spelling": "Orthographe en -ing",
+  "short-answers": "Réponses courtes (Yes, I do)",
+  "whose-whos": "Whose ou who's",
+  "subject-questions": "Questions sur le sujet (Who called?)",
+  "prepositions-place": "Prépositions de lieu",
+  "a-an": "A ou an",
+  "hard-hardly": "Hard ou hardly",
+  sequencing: "Enchaîner un récit (first, then…)",
+  "too-very": "Too ou very",
+  "so-that": "So… that",
+  "maybe-may-be": "Maybe ou may be",
+  "make-let": "Make ou let",
+  "synonyms-antonyms": "Synonymes et contraires",
 });
 
 export function wordIdsForWorld(worldId: string): string[] {

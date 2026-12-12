@@ -51,6 +51,10 @@ const MATS = {
   denim: ["#7E9DCB", "#4A6FA5", "#2B4672"],
   scarlet: ["#EE6A5C", "#C9352B", "#86201B"],
   tan: ["#F0D48E", "#D2A84E", "#93712A"],
+  lime: ["#C9EC9A", "#8CC152", "#557F2A"],
+  rust: ["#E9B07A", "#C27A3E", "#7E4A1E"],
+  sea: ["#8FE0D2", "#3FB2A0", "#1F7568"],
+  ice: ["#F4FBFF", "#CBE8F6", "#8FC3DD"],
 } as const;
 type Mat = keyof typeof MATS;
 const IdCtx = createContext("it");
@@ -131,6 +135,7 @@ export function Companion({
         {base && <ellipse cx="100" cy="186" rx="50" ry="7" fill={INK} opacity="0.1" />}
 
         {equipped.backpack && <ItemShape slot="backpack" id={equipped.backpack} />}
+        {base && equipped.outfit && <OutfitBack id={equipped.outfit} />}
         {base && <Body c={c} mood={mood} stage={stage} wear={wear} />}
         {equipped.outfit && <ItemShape slot="outfit" id={equipped.outfit} legs={!base} />}
         {base && <Head c={c} />}
@@ -173,6 +178,7 @@ function ItemShape({ slot, id, legs = true }: { slot: Slot; id: string; legs?: b
       if (NATIVE_OUTFITS.has(id))
         return (
           <g>
+            {legs && <OutfitBack id={id} />}
             {legs && <LegWearStatic id={id} />}
             <NativeOutfit id={id} />
           </g>
@@ -240,9 +246,9 @@ export function ItemThumb({ slot, id, size = 96, className, animated = true, lab
 
 /** Where each hat sits on the pony's head (items were drawn for a brim at y≈84). */
 /** Hoods and helmets that cover the ears; hats that let the forelock show; hats drawn over everything (a glass helmet). */
-const HIDE_EARS = new Set(["hat-ranger", "hat-dino", "hat-astro"]);
-const SHOW_FORELOCK = new Set(["hat-flower", "hat-crown", "hat-astro"]);
-const HAT_ON_TOP = new Set(["hat-astro"]);
+const HIDE_EARS = new Set(["hat-ranger", "hat-dino", "hat-astro", "hat-hood", "hat-darkhelm"]);
+const SHOW_FORELOCK = new Set(["hat-flower", "hat-crown", "hat-astro", "hat-tiara", "hat-heromask", "hat-antenna", "hat-shells"]);
+const HAT_ON_TOP = new Set(["hat-astro", "hat-tiara", "hat-shells"]);
 
 const HAT_AT: Record<string, string> = {
   "hat-jockey": "",
@@ -254,6 +260,14 @@ const HAT_AT: Record<string, string> = {
   "hat-dino": "",
   "hat-nightcap": "",
   "hat-deerstalker": "",
+  "hat-hood": "",
+  "hat-darkhelm": "",
+  "hat-tiara": "",
+  "hat-cowboy": "",
+  "hat-heromask": "",
+  "hat-bandana": "",
+  "hat-antenna": "",
+  "hat-shells": "",
   "hat-beanie": "translate(0 -18)",
   "hat-snow": "translate(0 -18)",
   "hat-explorer": "translate(0 -22)",
@@ -1021,6 +1035,34 @@ function Held({ id }: { id: string }) {
           <Sparkle x={-15} y={8} r={2.6} delay={1.1} />
         </g>
       );
+    case "held-saber":
+    case "held-redsaber": {
+      const col = id === "held-saber" ? "#6FC3FF" : "#FF5A4E";
+      return (
+        <g transform="translate(150 146) rotate(18)">
+          <path d="M6 -6V-56" stroke={col} strokeWidth="11" strokeLinecap="round" opacity="0.28" className="it-glow" />
+          <path d="M6 -6V-56" stroke={col} strokeWidth="6" strokeLinecap="round" />
+          <path d="M6 -8V-54" stroke="#FFFFFF" strokeWidth="2.6" strokeLinecap="round" />
+          <rect x="2" y="-8" width="8" height="22" rx="2" fill={m("steel")} />
+          {[-2, 2, 6, 10].map((y) => (
+            <rect key={y} x="1.5" y={y} width="9" height="2" rx="1" fill="#2A2925" />
+          ))}
+          <rect x="1" y="-9" width="10" height="3" rx="1" fill="#767C87" />
+        </g>
+      );
+    }
+    case "held-wand":
+      return (
+        <g transform="translate(152 142) rotate(26)">
+          <path d="M4 16L4 -32" stroke="#6B4426" strokeWidth="5" strokeLinecap="round" />
+          <path d="M3 -28V12" stroke={HI} strokeWidth="1.4" opacity="0.35" strokeLinecap="round" />
+          <path d="M4 16L4 2" stroke="#3A2414" strokeWidth="6.5" strokeLinecap="round" />
+          <circle cx="4" cy="4" r="3" fill="#3A2414" />
+          <Sparkle x={4} y={-36} r={4.5} />
+          <Sparkle x={-6} y={-28} r={2.6} delay={0.6} />
+          <Sparkle x={13} y={-44} r={2.2} delay={1.3} />
+        </g>
+      );
     case "held-mic":
       return (
         <g transform={at}>
@@ -1065,6 +1107,16 @@ export const LEG_WEAR: Record<string, LegWear> = {
   "outfit-dino": { fill: "green", to: 178, claws: true },
   "outfit-pyjama": { fill: "navy", to: 176, dots: "#FBEBB6" },
   "outfit-rugby": { fill: "cream", to: 160 },
+  "outfit-spaceknight": { fill: "khaki", to: 172, boots: "leather", bootsFrom: 170 },
+  "outfit-darkknight": { fill: "ink", to: 176, boots: "ink", bootsFrom: 168 },
+  "outfit-icequeen": { fill: "ice", to: 182 },
+  "outfit-spaceranger": { fill: "cream", to: 172, boots: "lime", bootsFrom: 169 },
+  "outfit-sheriff": { fill: "denim", to: 168, boots: "leather", bootsFrom: 166 },
+  "outfit-hero": { fill: "denim", to: 170, boots: "scarlet", bootsFrom: 166 },
+  "outfit-corsair": { fill: "khaki", to: 166, boots: "leather", bootsFrom: 164 },
+  "outfit-wizard": { fill: "ink", to: 176 },
+  "outfit-robot": { fill: "steel", to: 172, boots: "ink", bootsFrom: 172, stripe: "#767C87" },
+  "outfit-mermaid": { fill: "sea", to: 182 },
 };
 /** Costumes drawn at the pony's scale (the six first outfits use the older, scaled bib). */
 export const NATIVE_OUTFITS = new Set([...Object.keys(LEG_WEAR), "outfit-detective", "outfit-pumpkin", "outfit-aran"]);
@@ -1146,6 +1198,61 @@ function Buttons({ x, ys, fill = "gold", r = 2.4 }: { x: number; ys: number[]; f
       ))}
     </g>
   );
+}
+
+/** Capes, wings and cloaks, drawn behind the pony. */
+const OUTFIT_BACK = new Set(["outfit-spaceknight", "outfit-darkknight", "outfit-icequeen", "outfit-spaceranger", "outfit-hero"]);
+function OutfitBack({ id }: { id: string }) {
+  const m = useMat();
+  if (!OUTFIT_BACK.has(id)) return null;
+  const cape = "M68 124C50 138 42 162 42 184h116c0-22-8-46-26-60Z";
+  switch (id) {
+    case "outfit-spaceknight":
+      return <path d={cape} fill={m("leather")} />;
+    case "outfit-darkknight":
+      return (
+        <g className="it-sway" style={{ transformOrigin: "100px 124px" }}>
+          <path d={cape} fill={m("ink")} />
+          <path d="M58 150c-4 10-6 22-6 32M142 150c4 10 6 22 6 32" stroke="#57534B" strokeWidth="2" fill="none" />
+        </g>
+      );
+    case "outfit-icequeen":
+      return (
+        <g className="it-sway" style={{ transformOrigin: "100px 124px" }}>
+          <path d="M68 124C46 140 36 166 34 190h132c-2-24-12-50-34-66Z" fill={m("ice")} opacity="0.75" />
+          {[
+            [46, 176],
+            [154, 170],
+            [56, 150],
+            [146, 186],
+          ].map(([x, y]) => (
+            <path key={`${x}${y}`} d="M0 -4v8M-3.5 -2l7 4M-3.5 2l7 -4" transform={`translate(${x} ${y})`} stroke="#8FC3DD" strokeWidth="1.3" strokeLinecap="round" />
+          ))}
+        </g>
+      );
+    case "outfit-spaceranger":
+      return (
+        <g>
+          {[1, -1].map((s) => (
+            <g key={s} transform={s < 0 ? "translate(200 0) scale(-1 1)" : undefined}>
+              <path d="M74 150L34 112c-6-4-14 0-14 8l2 22c1 8 6 12 14 12l38-2Z" fill={m("cream")} stroke="#B9BFC9" strokeWidth="1.2" />
+              <path d="M34 112c-6-4-14 0-14 8l1 10 18-14Z" fill={m("violet")} />
+              <path d="M32 136l38 10" stroke="#8CC152" strokeWidth="4" strokeLinecap="round" />
+              <path d="M28 146l40 4" stroke="#C4574A" strokeWidth="2.4" strokeLinecap="round" opacity="0.8" />
+            </g>
+          ))}
+        </g>
+      );
+    case "outfit-hero":
+      return (
+        <g className="it-sway" style={{ transformOrigin: "100px 124px" }}>
+          <path d={cape} fill={m("scarlet")} />
+          <path d="M60 140c-6 12-10 28-10 42M140 140c6 12 10 28 10 42" stroke="#86201B" strokeWidth="2" fill="none" opacity="0.5" />
+        </g>
+      );
+    default:
+      return null;
+  }
 }
 
 function NativeOutfit({ id }: { id: string }) {
@@ -1453,6 +1560,200 @@ function NativeOutfit({ id }: { id: string }) {
           <Buttons x={110} ys={[150, 156]} fill="leather" r={2} />
         </g>
       );
+    case "outfit-spaceknight":
+      return (
+        <g>
+          <Garment fill="khaki">
+            <path d="M74 126l26 34 26-34" stroke="#93693E" strokeWidth="2" fill="none" />
+            <path d="M80 126l20 26 20-26" stroke={MATS.cream[1]} strokeWidth="5" fill="none" opacity="0.6" />
+            <path d="M54 128c12 2 18 10 20 22l-2 28H50ZM146 128c-12 2-18 10-20 22l2 28h22Z" fill={m("leather")} />
+            <path d="M56 152q44 10 88 0v8q-44 10-88 0Z" fill={m("leather")} />
+          </Garment>
+          <path d="M70 136c-2 6-2 12 0 18" stroke="#5A3920" strokeWidth="1.5" fill="none" opacity="0.6" />
+          <rect x="80" y="154" width="8" height="9" rx="2" fill={m("leather")} stroke="#5A3920" strokeWidth="0.8" />
+          <rect x="112" y="154" width="8" height="9" rx="2" fill={m("leather")} stroke="#5A3920" strokeWidth="0.8" />
+          <rect x="95" y="155" width="10" height="7" rx="1.5" fill={m("steel")} />
+        </g>
+      );
+    case "outfit-darkknight":
+      return (
+        <g>
+          <Garment fill="ink">
+            <path d="M74 128q26 10 52 0" stroke="#57534B" strokeWidth="2" fill="none" />
+            <path d="M100 150v24" stroke="#57534B" strokeWidth="1.5" />
+          </Garment>
+          <path d="M56 140c2-10 10-16 22-16l2 14c-8 0-16 2-24 2ZM144 140c-2-10-10-16-22-16l-2 14c8 0 16 2 24 2Z" fill={m("ink")} stroke="#57534B" strokeWidth="1" />
+          <rect x="86" y="144" width="28" height="13" rx="2.5" fill={m("steel")} />
+          <rect x="89" y="146.5" width="22" height="8" rx="1.5" fill="#121110" />
+          {[
+            [93, "#E8574A"],
+            [99, "#6CCB7E"],
+            [105, "#6FA8E8"],
+          ].map(([x, f], i) => (
+            <rect key={x} x={x as number} y="148" width="4" height="5" rx="1" fill={f as string} className="it-twinkle" style={{ animationDelay: `${i * 0.5}s` }} />
+          ))}
+          <path d="M60 160q40 8 80 0v6q-40 8-80 0Z" fill={m("ink")} />
+          {[78, 90, 110, 122].map((x) => (
+            <rect key={x} x={x - 3.5} y="161" width="7" height="7" rx="1" fill={m("steel")} />
+          ))}
+        </g>
+      );
+    case "outfit-icequeen":
+      return (
+        <g>
+          <Garment fill="ice" shape="M60 150c0-18 16-28 40-28s40 10 40 28l12 34H48Z">
+            <path d="M58 152q42 -10 84 0" stroke="#8FC3DD" strokeWidth="1.5" fill="none" />
+            <path d="M80 152l-10 32M100 152v32M120 152l10 32" stroke="#FFFFFF" strokeWidth="1.2" opacity="0.6" />
+          </Garment>
+          <path d="M70 128c8 6 20 8 30 8s22-2 30-8l8 22q-38 8-76 0Z" fill={m("ice")} stroke="#8FC3DD" strokeWidth="1" />
+          {[
+            [84, 140],
+            [116, 140],
+            [72, 168],
+            [128, 172],
+            [100, 176],
+            [88, 160],
+            [114, 162],
+          ].map(([x, y], i) => (
+            <path key={i} d="M0 -4v8M-3.5 -2l7 4M-3.5 2l7 -4" transform={`translate(${x} ${y})`} stroke="#FFFFFF" strokeWidth="1.3" strokeLinecap="round" className="it-twinkle" style={{ animationDelay: `${i * 0.35}s` }} />
+          ))}
+          <Sparkle x={60} y={176} r={3} />
+          <Sparkle x={140} y={150} r={2.6} delay={1.2} />
+        </g>
+      );
+    case "outfit-spaceranger":
+      return (
+        <g>
+          <Garment fill="cream">
+            <path d="M58 161q42 9 84 0v6q-42 9-84 0Z" fill={m("violet")} />
+          </Garment>
+          <path d="M66 136c6-8 16-12 28-12v22c-12 0-22-2-28-10ZM134 136c-6-8-16-12-28-12v22c12 0 22-2 28-10Z" fill={m("lime")} stroke="#557F2A" strokeWidth="1" />
+          <rect x="104" y="144" width="20" height="12" rx="3" fill={m("steel")} />
+          {[
+            [109, "#E8574A"],
+            [115, "#6FA8E8"],
+            [121, "#6CCB7E"],
+          ].map(([x, f]) => (
+            <circle key={x} cx={x as number} cy="150" r="2.2" fill={f as string} />
+          ))}
+          <ellipse cx="100" cy="126" rx="24" ry="5" fill={m("violet")} />
+          <circle cx="82" cy="150" r="4" fill={m("violet")} />
+        </g>
+      );
+    case "outfit-sheriff":
+      return (
+        <g>
+          <Garment fill="yellow">
+            {[66, 76, 86, 96, 106, 116, 126, 136].map((x) => (
+              <path key={x} d={`M${x} 120v56`} stroke="#C4574A" strokeWidth="1.6" opacity="0.5" />
+            ))}
+            {[130, 140, 150, 160, 170].map((y) => (
+              <path key={y} d={`M56 ${y}h88`} stroke="#C4574A" strokeWidth="1.6" opacity="0.5" />
+            ))}
+            <path d="M56 128c12 2 22 8 26 18l-4 30H54ZM144 128c-12 2-22 8-26 18l4 30h22Z" fill={m("leather")} />
+          </Garment>
+          <path d="M84 140h32l-16 14Z" fill={m("red")} />
+          <path d="M97 150l-4 10 6-3ZM103 150l4 10-6-3Z" fill={m("red")} />
+          <g transform="translate(72 150)">
+            <path d="M0 -7l2 4.6 5 .6-3.7 3.3 1 5L0 4 -4.3 6.5l1-5L-7 -1.8l5-.6Z" fill={m("gold")} stroke="#A97C22" strokeWidth="0.8" strokeLinejoin="round" />
+            <circle r="1.6" fill="#A97C22" />
+          </g>
+          <Sparkle x={76} y={144} r={2.4} />
+        </g>
+      );
+    case "outfit-hero":
+      return (
+        <g>
+          <Garment fill="denim">
+            <path d="M58 163q42 8 84 0v6q-42 8-84 0Z" fill={m("yellow")} />
+          </Garment>
+          <path d="M84 144h32l-4 10-12 9-12-9Z" fill={m("yellow")} stroke="#BC8A1E" strokeWidth="1" strokeLinejoin="round" />
+          <text x="100" y="154" textAnchor="middle" fontFamily="var(--font-display), Georgia, serif" fontWeight="800" fontSize="10" fill="#C9352B">
+            CB
+          </text>
+          <rect x="95" y="163" width="10" height="7" rx="2" fill={m("gold")} />
+        </g>
+      );
+    case "outfit-corsair":
+      return (
+        <g>
+          <Garment fill="cream">
+            {[130, 138, 146].map((y) => (
+              <path key={y} d={`M86 ${y}q14 3 28 0`} stroke="#DCCDB2" strokeWidth="1.2" fill="none" />
+            ))}
+          </Garment>
+          <path d="M60 128c12 0 20 8 24 20l-2 34H56c-4-18-2-38 4-54ZM140 128c-12 0-20 8-24 20l2 34h26c4-18 2-38-4-54Z" fill={m("leather")} />
+          <path d="M62 132c-4 14-4 30-2 46M138 132c4 14 4 30 2 46" stroke="#5A3920" strokeWidth="1.5" fill="none" opacity="0.6" />
+          <path d="M64 130l10 2-2 10ZM136 130l-10 2 2 10Z" fill={m("gold")} opacity="0.85" />
+          <path d="M76 154q24 7 48 0v8q-24 7-48 0Z" fill={m("scarlet")} />
+          <path d="M120 160l4 16-5 1-3-15ZM124 158l8 12-4 3-7-13Z" fill={m("scarlet")} />
+          <Buttons x={80} ys={[146, 168]} r={1.8} />
+          <Buttons x={120} ys={[146]} r={1.8} />
+          <circle cx="84" cy="126" r="2" fill={m("teal")} />
+          <circle cx="88" cy="129" r="2" fill={m("red")} />
+        </g>
+      );
+    case "outfit-wizard":
+      return (
+        <g>
+          <Garment fill="ink">
+            <path d="M100 150v30" stroke="#57534B" strokeWidth="1.5" />
+          </Garment>
+          <path d="M86 138l14 22 14-22Z" fill={m("cream")} />
+          <path d="M96 141h8l2 4-2 13-4 5-4-5-2-13Z" fill={m("gold")} />
+          {[147, 153, 159].map((y) => (
+            <path key={y} d={`M95 ${y}l10 -3`} stroke="#2F5E5A" strokeWidth="2.4" />
+          ))}
+          <path d="M70 148h14v8q0 6-7 8-7-2-7-8Z" fill={m("teal")} stroke={MATS.gold[1]} strokeWidth="1.2" />
+          <path d="M77 151v8M74 155h6" stroke={MATS.gold[1]} strokeWidth="1.2" />
+          <path d="M58 168q8-6 16 0M126 168q8-6 16 0" stroke="#57534B" strokeWidth="1.5" fill="none" />
+        </g>
+      );
+    case "outfit-robot":
+      return (
+        <g>
+          <rect x="62" y="125" width="76" height="48" rx="7" fill={m("rust")} stroke="#7E4A1E" strokeWidth="1.2" />
+          <path d="M66 129h68" stroke="#F4D2AE" strokeWidth="2" opacity="0.5" strokeLinecap="round" />
+          <rect x="80" y="134" width="40" height="30" rx="3" fill={m("steel")} stroke="#767C87" strokeWidth="1" />
+          <circle cx="92" cy="149" r="6" fill="#121110" />
+          <circle className="it-glow" cx="92" cy="149" r="4" fill="#F2C66D" />
+          <rect x="102" y="140" width="13" height="4" rx="1" fill="#6CCB7E" className="it-twinkle" />
+          <rect x="102" y="147" width="13" height="4" rx="1" fill="#E8574A" />
+          <rect x="102" y="154" width="13" height="4" rx="1" fill="#767C87" />
+          {[
+            [66, 129],
+            [134, 129],
+            [66, 169],
+            [134, 169],
+          ].map(([x, y]) => (
+            <circle key={`${x}${y}`} cx={x} cy={y} r="1.8" fill="#7E4A1E" />
+          ))}
+          <path d="M66 140l6 4-3 6M132 158l-5-3 2-6" stroke="#7E4A1E" strokeWidth="1.4" fill="none" opacity="0.6" />
+        </g>
+      );
+    case "outfit-mermaid":
+      return (
+        <g>
+          <g className="it-sway" style={{ transformOrigin: "100px 180px" }}>
+            <path d="M88 176c-12 6-24 14-30 20 14 2 30-2 42-12 12 10 28 14 42 12-6-6-18-14-30-20Z" fill={m("sea")} stroke="#1F7568" strokeWidth="1" />
+            <path d="M68 192q10-4 22-10M132 192q-10-4-22-10" stroke="#8FE0D2" strokeWidth="1.2" fill="none" />
+          </g>
+          <Garment fill="sea" shape="M62 150c0-14 16-22 38-22s38 8 38 22l-6 30c-12 4-52 4-64 0Z">
+            {[138, 147, 156, 165, 174].map((y, r) =>
+              [0, 1, 2, 3, 4, 5, 6, 7].map((k) => <path key={`${y}${k}`} d={`M${60 + k * 11 + (r % 2) * 5.5} ${y}q5.5 6 11 0`} stroke="#1F7568" strokeWidth="1.1" fill="none" opacity="0.55" />),
+            )}
+          </Garment>
+          <path d="M66 136q34 -10 68 0" stroke="#8FE0D2" strokeWidth="2" fill="none" />
+          {[86, 114].map((x) => (
+            <g key={x} transform={`translate(${x} 132)`}>
+              <path d="M-8 4a8 8 0 0 1 16 0Z" fill={m("violet")} />
+              <path d="M0 4l-5-7M0 4v-8M0 4l5-7" stroke="#2B2E5E" strokeWidth="1" />
+            </g>
+          ))}
+          <circle cx="100" cy="128" r="2.4" fill={m("cream")} />
+          <Sparkle x={70} y={160} r={2.6} />
+        </g>
+      );
     case "outfit-pumpkin":
       return (
         <g>
@@ -1582,6 +1883,136 @@ function NativeHat({ id }: { id: string }) {
             <circle cx="152" cy="66" r="7" fill={m("cream")} />
           </g>
           <rect x="62" y="58" width="76" height="11" rx="5.5" fill={m("cream")} />
+        </g>
+      );
+    case "hat-hood":
+      return (
+        <g>
+          <path d="M50 132C44 82 64 42 100 42s56 40 50 90c-4-20-10-34-18-42-8-10-20-14-32-14s-24 4-32 14c-8 8-14 22-18 42Z" fill={m("leather")} />
+          <path d="M60 116c2-14 8-24 16-30 8-6 16-9 24-9s16 3 24 9c8 6 14 16 16 30" stroke="#5A3920" strokeWidth="3" fill="none" opacity="0.6" />
+          <path d="M70 56q14-12 30-12" stroke={HI} strokeWidth="3" fill="none" opacity="0.25" strokeLinecap="round" />
+        </g>
+      );
+    case "hat-darkhelm":
+      return (
+        <g>
+          <path d="M46 142C42 96 56 48 100 44c44 4 58 52 54 98l-12-4c0-26-6-44-18-54-8-6-16-8-24-8s-16 2-24 8c-12 10-18 28-18 54Z" fill={m("ink")} />
+          <path d="M68 86q32-18 64 0" stroke="#57534B" strokeWidth="4" fill="none" strokeLinecap="round" />
+          <path d="M100 46v30" stroke="#57534B" strokeWidth="2" />
+          <path d="M66 58q14-12 28-12" stroke={HI} strokeWidth="4" fill="none" opacity="0.35" strokeLinecap="round" />
+          <path d="M140 74q6 10 8 22" stroke={HI} strokeWidth="2.5" fill="none" opacity="0.2" strokeLinecap="round" />
+          <circle cx="54" cy="128" r="2.6" fill="#E8574A" className="it-twinkle" />
+          <circle cx="146" cy="128" r="2.6" fill="#E8574A" className="it-twinkle" style={{ animationDelay: "1.2s" }} />
+        </g>
+      );
+    case "hat-tiara":
+      return (
+        <g>
+          <path d="M74 64q26-8 52 0l-1 4q-25-7-50 0Z" fill={m("ice")} stroke="#8FC3DD" strokeWidth="0.8" />
+          {[
+            [82, 50, 0.7],
+            [91, 44, 0.85],
+            [100, 36, 1.1],
+            [109, 44, 0.85],
+            [118, 50, 0.7],
+          ].map(([x, y, s]) => (
+            <path key={x} d="M0 -14l4 12-4 6-4-6Z" transform={`translate(${x} ${(y as number) + 14}) scale(${s})`} fill={m("ice")} stroke="#8FC3DD" strokeWidth="1" strokeLinejoin="round" />
+          ))}
+          <circle cx="100" cy="58" r="2.6" fill="#6FA8E8" />
+          <Sparkle x={100} y={34} r={3.2} />
+          <Sparkle x={84} y={44} r={2.2} delay={0.9} />
+        </g>
+      );
+    case "hat-cowboy":
+      return (
+        <g>
+          <path d="M72 64c-2-14 0-26 6-32 6-4 12 2 22 2s16-6 22-2c6 6 8 18 6 32Z" fill={m("khaki")} />
+          <path d="M100 34c-4 8-4 16-2 24" stroke="#93693E" strokeWidth="2" fill="none" opacity="0.6" />
+          <path d="M42 58c10 10 30 14 58 14s48-4 58-14c2 8-6 16-18 18-12 2-26 2-40 2s-28 0-40-2c-12-2-20-10-18-18Z" fill={m("khaki")} />
+          <path d="M73 56q27 6 54 0v6q-27 6-54 0Z" fill={m("leather")} />
+          <path d="M100 52l1.6 3.4 3.7.5-2.7 2.5.7 3.7-3.3-1.8-3.3 1.8.7-3.7-2.7-2.5 3.7-.5Z" fill={m("gold")} />
+          <path d="M80 40q6-6 14-6" stroke={HI} strokeWidth="3" fill="none" opacity="0.3" strokeLinecap="round" />
+        </g>
+      );
+    case "hat-heromask":
+      return (
+        <g>
+          <g className="it-sway" style={{ transformOrigin: "140px 98px" }}>
+            <path d="M138 96c8 0 14 4 20 10l-4 4c-4-4-10-8-16-8ZM138 100c6 4 10 10 12 18l-5 1c-2-6-4-10-8-14Z" fill={m("scarlet")} />
+          </g>
+          <path
+            fillRule="evenodd"
+            d="M58 96c6-12 24-14 42-7 18-7 36-5 42 7 3 10-4 18-16 18-12 0-20-6-26-10-6 4-14 10-26 10-12 0-19-8-16-18ZM71 100a9 10.5 0 1 0 18 0a9 10.5 0 1 0 -18 0ZM111 100a9 10.5 0 1 0 18 0a9 10.5 0 1 0 -18 0Z"
+            fill={m("scarlet")}
+          />
+          <path d="M64 92q8-6 18-6" stroke={HI} strokeWidth="2" fill="none" opacity="0.35" strokeLinecap="round" />
+        </g>
+      );
+    case "hat-bandana":
+      return (
+        <g>
+          <path d="M56 82C56 58 76 44 100 44s44 14 44 38c-14-8-28-11-44-11s-30 3-44 11Z" fill={m("scarlet")} />
+          {[
+            [74, 60],
+            [92, 52],
+            [112, 54],
+            [128, 64],
+            [84, 68],
+            [104, 64],
+          ].map(([x, y]) => (
+            <circle key={`${x}${y}`} cx={x} cy={y} r="2" fill="#FFF8EA" opacity="0.9" />
+          ))}
+          <g className="it-sway" style={{ transformOrigin: "144px 80px" }}>
+            <circle cx="144" cy="80" r="5" fill={m("scarlet")} />
+            <path d="M146 82l10 18-6 2-7-18ZM146 80l14 10-4 5-11-12Z" fill={m("scarlet")} />
+          </g>
+          <path d="M60 84v24M66 82v18" stroke="#5A3920" strokeWidth="1.2" />
+          {[
+            [60, 98, "#4E8C88"],
+            [60, 106, "#E8BC52"],
+            [66, 92, "#C4574A"],
+            [66, 100, "#FFF8EA"],
+          ].map(([x, y, f]) => (
+            <circle key={`${x}${y}`} cx={x as number} cy={y as number} r="2.4" fill={f as string} />
+          ))}
+        </g>
+      );
+    case "hat-antenna":
+      return (
+        <g>
+          <path d="M60 80c2-22 20-34 40-34s38 12 40 34" stroke={m("steel")} strokeWidth="5" fill="none" strokeLinecap="round" />
+          {[
+            [84, 48, 76, 22],
+            [116, 48, 124, 22],
+          ].map(([x1, y1, x2, y2], i) => (
+            <g key={x1}>
+              <path d={`M${x1} ${y1}L${x2} ${y2}`} stroke="#767C87" strokeWidth="2.4" strokeLinecap="round" />
+              <circle className="it-glow" cx={x2} cy={y2} r="8" fill={m("glow")} />
+              <circle className="it-twinkle" style={{ animationDelay: `${i * 0.8}s` }} cx={x2} cy={y2} r="4.5" fill={i ? "#6CCB7E" : "#E8574A"} />
+            </g>
+          ))}
+          <rect x="56" y="76" width="9" height="12" rx="3" fill={m("steel")} />
+          <rect x="135" y="76" width="9" height="12" rx="3" fill={m("steel")} />
+        </g>
+      );
+    case "hat-shells":
+      return (
+        <g>
+          <path d="M72 66q28-10 56 0" stroke={m("cream")} strokeWidth="3" fill="none" />
+          {[76, 88, 112, 124].map((x, i) => (
+            <circle key={x} cx={x} cy={i === 0 || i === 3 ? 64 : 60} r="2.4" fill={m("cream")} />
+          ))}
+          {[
+            [100, 52, 1.2, "violet"],
+            [86, 58, 0.8, "orange"],
+            [114, 58, 0.8, "sea"],
+          ].map(([x, y, s, f]) => (
+            <g key={x as number} transform={`translate(${x} ${y}) scale(${s})`}>
+              <path d="M-9 6a9 11 0 0 1 18 0l-3 3h-12Z" fill={m(f as Mat)} stroke="#2B2E5E" strokeOpacity="0.4" strokeWidth="0.8" />
+              <path d="M0 8V-4M0 8l-5-9M0 8l5-9" stroke="#000" strokeOpacity="0.25" strokeWidth="1" />
+            </g>
+          ))}
+          <Sparkle x={120} y={44} r={2.6} />
         </g>
       );
     case "hat-deerstalker":

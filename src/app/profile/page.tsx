@@ -1,0 +1,400 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+import { SKILLS, SKILL_LABELS } from "@/content/schema";
+import { LESSONS } from "@/content";
+import { Companion } from "@/components/Companion";
+import { Icon } from "@/components/ui/Icon";
+import { Button, Card, ListRow, PageHeader, ProgressBar, SectionTitle, Spinner, Stat, Toggle, cx } from "@/components/ui/primitives";
+import { englishVoices, isStandalonePwa, onVoicesChanged, speak, ttsSupported } from "@/lib/audio/speech";
+import { companionStage, levelInfo, sumDays, vocabCounts } from "@/lib/engine/gamification";
+import { provisionalLevel, skillAccuracy } from "@/lib/engine/progression";
+import { todayKey } from "@/lib/engine/random";
+import { useClientValue } from "@/lib/hooks";
+import { getBackup, listBackups } from "@/lib/state/db";
+import { getState, replaceState, update, useAppState } from "@/lib/state/store";
+import { migrate } from "@/lib/state/types";
+import { signIn, signOut, syncConfigured, syncNow, useSyncStatus } from "@/lib/sync";
+
+export default function ProfilePage() {
+  const s = useAppState();
+  if (!s) return null;
+  const lvl = levelInfo(s.xp);
+  const est = provisionalLevel(s);
+  return (
+    <div>
+      <PageHeader title="Profil" />
+      <div className="px-5">
+        <Card className="overflow-hidden">
+          <div className="flex items-center gap-4 p-4">
+            <span className="grid h-[84px] w-[84px] shrink-0 place-items-center rounded-2xl bg-teal-soft/60">
+              <Companion size={76} stage={companionStage(lvl.level)} equipped={s.inventory.equipped} float={false} />
+            </span>
+            <div className="min-w-0 flex-1">
+              <NameField />
+              <p className="tabular mt-0.5 text-[13px] text-muted">
+                Niveau {lvl.level}, {s.xp} XP
+              </p>
+              <p className="mt-1.5 text-[14px] font-semibold text-forest">Niveau estimé : {est.label}</p>
+            </div>
+          </div>
+          <ListRow href="/collection" icon="trophy" tone="sun" title="Collection et passeport" detail="Garde-robe, succès et tampons d'examen" className="border-t border-line-soft" />
+        </Card>
+        <p className="mt-2.5 px-1 text-[13px] leading-snug text-muted">{est.detail}</p>
+        <Stats />
+        <Settings />
+        <Sync />
+        <Data />
+        <Install />
+        <SectionTitle>Confidentialité</SectionTitle>
+        <Card className="p-4 text-sm text-muted">
+          Ta progression est enregistrée sur cet appareil (IndexedDB). Aucune publicité, aucun traceur, aucun profil public. Si la synchronisation est activée, une copie est stockée dans ta base Supabase privée, protégée par des règles d&apos;accès (RLS).
+        </Card>
+        <p className="py-8 text-center text-xs text-muted">The English Odyssey, version 1.0</p>
+      </div>
+    </div>
+  );
+}
+
+function NameField() {
+  const s = useAppState()!;
+  const [edit, setEdit] = useState(false);
+  const [v, setV] = useState(s.profile.name);
+  if (!edit)
+    return (
+      <button type="button" onClick={() => setEdit(true)} className="-my-1 flex min-h-10 items-center gap-1.5 text-left font-display text-[22px] font-semibold" aria-label="Modifier le prénom">
+        {s.profile.name || "Sans nom"} <Icon name="pen" size={15} className="text-muted" />
+      </button>
+    );
+  return (
+    <form
+      onSubmit={(e) => {
+        e.preventDefault();
+        update((st) => void (st.profile.name = v.trim()), { skipAchievements: true });
+        setEdit(false);
+      }}
+      className="flex gap-2"
+    >
+      <input autoFocus value={v} onChange={(e) => setV(e.target.value)} maxLength={40} aria-label="Prénom" className="h-10 min-w-0 flex-1 rounded-xl border border-line bg-paper px-3" />
+      <Button size="sm" type="submit">
+        OK
+      </Button>
+    </form>
+  );
+}
+
+function Stats() {
+  const s = useAppState()!;
+  const all = sumDays(s);
+  const counts = vocabCounts(s);
+  const lessonsDone = Object.values(s.lessons).filter((l) => l.completed).length;
+  const hours = Math.floor(all.seconds / 3600);
+  const mins = Math.floor((all.seconds % 3600) / 60);
+  const days = Array.from({ length: 14 }, (_, i) => {
+    const d = new Date();
+    d.setDate(d.getDate() - (13 - i));
+    const k = todayKey(d);
+    return { k, label: d.toLocaleDateString("fr-FR", { weekday: "narrow" }), min: Math.round((s.stats.days[k]?.seconds ?? 0) / 60) };
+  });
+  const max = Math.max(s.profile.dailyGoalMin, ...days.map((d) => d.min));
+  return (
+    <>
+      <SectionTitle>Statistiques</SectionTitle>
+      <div className="grid grid-cols-2 gap-2.5">
+        <Stat label="Temps d'étude" value={`${hours} h ${mins.toString().padStart(2, "0")}`} icon="clock" />
+        <Stat label="Série" value={`${s.streak.current} j (record ${s.streak.best})`} icon="flame" tone="text-orange-ink" />
+        <Stat label="Mots rencontrés" value={counts.total} icon="book" tone="text-teal-ink" />
+        <Stat label="Mots maîtrisés" value={counts.mastered} icon="star" tone="text-sun" />
+        <Stat label="Leçons" value={`${lessonsDone}/${LESSONS.length}`} icon="map" />
+        <Stat label="Réussite globale" value={all.exercises ? `${Math.round((all.correct / all.exercises) * 100)} %` : "—"} icon="target" />
+        <Stat label="Révisions" value={all.reviews} icon="repeat" tone="text-teal-ink" />
+        <Stat label="Boucliers de série" value={s.streak.shields} icon="shield" />
+      </div>
+      <Card className="mt-3 p-4">
+        <p className="text-sm font-semibold">14 derniers jours (minutes)</p>
+        <div className="mt-3 flex h-28 items-end gap-1.5" role="img" aria-label="Minutes d'étude par jour sur 14 jours">
+          {days.map((d) => (
+            <div key={d.k} className="flex flex-1 flex-col items-center gap-1">
+              <div className="relative flex w-full flex-1 items-end">
+                <div className={cx("w-full rounded-md", d.min >= s.profile.dailyGoalMin ? "bg-forest" : d.min ? "bg-teal/60" : "bg-cream-2")} style={{ height: `${Math.max(4, (d.min / max) * 100)}%` }} title={`${d.min} min`} />
+              </div>
+              <span className="text-[11px] text-muted">{d.label}</span>
+            </div>
+          ))}
+        </div>
+        <p className="mt-2 text-xs text-muted">Vert foncé : objectif de {s.profile.dailyGoalMin} min atteint.</p>
+      </Card>
+      <Card className="mt-3 p-4">
+        <p className="text-sm font-semibold">Réussite par compétence</p>
+        <div className="mt-3 space-y-2.5">
+          {SKILLS.map((k) => {
+            const acc = skillAccuracy(s, k);
+            const n = s.stats.skills[k]?.n ?? 0;
+            return (
+              <div key={k}>
+                <div className="flex justify-between text-sm">
+                  <span>{SKILL_LABELS[k]}</span>
+                  <span className="text-muted">{acc === null ? "pas assez de données" : `${Math.round(acc * 100)} %, ${n} essais`}</span>
+                </div>
+                <ProgressBar value={acc ?? 0} className="mt-1 h-2" color={acc !== null && acc < 0.6 ? "bg-orange" : "bg-forest"} />
+              </div>
+            );
+          })}
+        </div>
+        <p className="mt-3 text-xs text-muted">L&apos;oral compte les phrases reconnues par la reconnaissance vocale ; ce n&apos;est pas une mesure de la prononciation.</p>
+      </Card>
+    </>
+  );
+}
+
+function Settings() {
+  const s = useAppState()!;
+  const set = (fn: (st: typeof s) => void) => update(fn, { skipAchievements: true });
+  const [voices, setVoices] = useState<SpeechSynthesisVoice[]>(() => (typeof window === "undefined" ? [] : englishVoices()));
+  const tts = useClientValue(ttsSupported, true);
+  useEffect(() => {
+    const off = onVoicesChanged(() => setVoices(englishVoices()));
+    return off;
+  }, []);
+  return (
+    <>
+      <SectionTitle>Réglages</SectionTitle>
+      <Card className="divide-y divide-line-soft px-4">
+        <div className="py-3">
+          <p className="text-[15px] font-medium">Objectif quotidien</p>
+          <div className="mt-2 grid grid-cols-4 gap-2">
+            {[15, 20, 30, 45].map((m) => (
+              <button key={m} type="button" onClick={() => set((st) => void (st.profile.dailyGoalMin = m))} className={cx("h-11 rounded-xl border text-sm font-semibold transition-colors", s.profile.dailyGoalMin === m ? "border-forest/40 bg-forest/10 text-forest" : "border-line bg-paper text-ink")}>
+                {m} min
+              </button>
+            ))}
+          </div>
+        </div>
+        <div className="py-3">
+          <p className="text-[15px] font-medium">Accent</p>
+          <div className="mt-2 grid grid-cols-3 gap-2">
+            {(
+              [
+                ["en-GB", "Britannique"],
+                ["en-US", "Américain"],
+                ["any", "Peu importe"],
+              ] as const
+            ).map(([v, l]) => (
+              <button key={v} type="button" onClick={() => set((st) => void ((st.settings.accent = v), (st.settings.voiceURI = undefined)))} className={cx("h-11 rounded-xl border text-sm font-semibold transition-colors", s.settings.accent === v ? "border-forest/40 bg-forest/10 text-forest" : "border-line bg-paper text-ink")}>
+                {l}
+              </button>
+            ))}
+          </div>
+        </div>
+        <div className="py-3">
+          <p className="text-[15px] font-medium">Voix</p>
+          {!tts ? (
+            <p className="mt-1 text-sm text-muted">La synthèse vocale n&apos;est pas disponible dans ce navigateur.</p>
+          ) : (
+            <div className="mt-2 flex gap-2">
+              <select
+                value={s.settings.voiceURI ?? ""}
+                onChange={(e) => set((st) => void (st.settings.voiceURI = e.target.value || undefined))}
+                aria-label="Voix"
+                className="h-11 min-w-0 flex-1 rounded-xl border border-line bg-paper px-3 text-sm"
+              >
+                <option value="">Automatique (meilleure voix disponible)</option>
+                {voices.map((v) => (
+                  <option key={v.voiceURI} value={v.voiceURI}>
+                    {v.name} ({v.lang})
+                  </option>
+                ))}
+              </select>
+              <Button variant="secondary" icon="volume" aria-label="Tester la voix" onClick={() => void speak("Hello! Welcome to your English Odyssey.", { rate: s.settings.rate, voiceURI: s.settings.voiceURI, accent: s.settings.accent })} />
+            </div>
+          )}
+          {tts && <p className="mt-1.5 text-xs text-muted">Sur iPhone, tu peux télécharger des voix « améliorées » dans Réglages › Accessibilité › Contenu énoncé › Voix.</p>}
+        </div>
+        <div className="py-3">
+          <div className="flex justify-between text-[15px] font-medium">
+            <span>Vitesse de lecture</span>
+            <span className="text-muted">{s.settings.rate.toFixed(2)}×</span>
+          </div>
+          <input type="range" min={0.6} max={1.2} step={0.05} value={s.settings.rate} onChange={(e) => set((st) => void (st.settings.rate = Number(e.target.value)))} className="mt-2 w-full accent-[var(--color-forest)]" aria-label="Vitesse de lecture" />
+        </div>
+        <Toggle label="Lecture audio automatique" description="Les mots et dictées sont lus à l'affichage" checked={s.settings.autoplayAudio} onChange={(v) => set((st) => void (st.settings.autoplayAudio = v))} />
+        <Toggle label="Afficher les traductions" description="Aides en français dans les exercices" checked={s.settings.showTranslations} onChange={(v) => set((st) => void (st.settings.showTranslations = v))} />
+        <Toggle label="Effets sonores" checked={s.settings.sound} onChange={(v) => set((st) => void (st.settings.sound = v))} />
+        <Toggle label="Vibrations" description="Sur les appareils compatibles (pas sur iPhone)" checked={s.settings.haptics} onChange={(v) => set((st) => void (st.settings.haptics = v))} />
+        <div className="py-3">
+          <p className="text-[15px] font-medium">Animations</p>
+          <div className="mt-2 grid grid-cols-3 gap-2">
+            {(
+              [
+                ["system", "Système"],
+                ["off", "Activées"],
+                ["on", "Réduites"],
+              ] as const
+            ).map(([v, l]) => (
+              <button key={v} type="button" onClick={() => set((st) => void (st.settings.reducedMotion = v))} className={cx("h-11 rounded-xl border text-sm font-semibold transition-colors", s.settings.reducedMotion === v ? "border-forest/40 bg-forest/10 text-forest" : "border-line bg-paper text-ink")}>
+                {l}
+              </button>
+            ))}
+          </div>
+        </div>
+      </Card>
+    </>
+  );
+}
+
+function Sync() {
+  const st = useSyncStatus();
+  const [email, setEmail] = useState("");
+  const [pw, setPw] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [err, setErr] = useState<string | null>(null);
+  return (
+    <>
+      <SectionTitle>Synchronisation cloud</SectionTitle>
+      <Card className="p-4">
+        {!syncConfigured ? (
+          <p className="text-sm text-muted">
+            Non configurée : ta progression reste sur cet appareil (pense aux sauvegardes ci-dessous). Pour synchroniser plusieurs appareils, configure Supabase (voir le README).
+          </p>
+        ) : st.email ? (
+          <>
+            <p className="flex items-center gap-2 text-sm">
+              <Icon name="cloud" size={18} className="text-teal-ink" /> Connectée : <strong>{st.email}</strong>
+            </p>
+            <p className="mt-1 text-xs text-muted">
+              {st.state === "syncing" ? "Synchronisation…" : st.state === "error" ? st.message : st.state === "offline" ? "Hors ligne : reprise automatique au retour du réseau." : st.lastSync ? `Dernière synchro : ${new Date(st.lastSync).toLocaleTimeString("fr-FR")}` : "Prête."}
+              {st.state === "ok" && st.message ? ` ${st.message}` : ""}
+            </p>
+            <div className="mt-3 flex gap-2">
+              <Button size="sm" icon="refresh" onClick={() => void syncNow()} disabled={st.state === "syncing"}>
+                Synchroniser
+              </Button>
+              <Button size="sm" variant="secondary" onClick={() => void signOut()}>
+                Se déconnecter
+              </Button>
+            </div>
+          </>
+        ) : (
+          <form
+            onSubmit={async (e) => {
+              e.preventDefault();
+              setBusy(true);
+              setErr(await signIn(email.trim(), pw));
+              setBusy(false);
+              setPw("");
+            }}
+            className="space-y-2.5"
+          >
+            <p className="text-sm text-muted">Connecte-toi avec le compte créé par l&apos;administrateur (pas d&apos;inscription publique).</p>
+            <input type="email" required autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="E-mail" aria-label="E-mail" className="h-12 w-full rounded-xl border border-line bg-paper px-3" />
+            <input type="password" required autoComplete="current-password" value={pw} onChange={(e) => setPw(e.target.value)} placeholder="Mot de passe" aria-label="Mot de passe" className="h-12 w-full rounded-xl border border-line bg-paper px-3" />
+            {err && <p className="text-sm text-bad">{err}</p>}
+            <Button type="submit" full disabled={busy}>
+              {busy && <Spinner className="h-4 w-4" />} Se connecter
+            </Button>
+          </form>
+        )}
+      </Card>
+    </>
+  );
+}
+
+function Data() {
+  const fileRef = useRef<HTMLInputElement>(null);
+  const [backups, setBackups] = useState<{ key: string; at: number; xp: number; words: number }[] | null>(null);
+  const [msg, setMsg] = useState<string | null>(null);
+
+  const exportJson = () => {
+    const st = getState();
+    if (!st) return;
+    const blob = new Blob([JSON.stringify(st, null, 2)], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `english-odyssey-${todayKey()}.json`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 2000);
+    setMsg("Sauvegarde exportée. Garde ce fichier en lieu sûr (Fichiers, iCloud Drive…).");
+  };
+
+  const importJson = async (f: File) => {
+    try {
+      const parsed = migrate(JSON.parse(await f.text()));
+      if (!confirm(`Importer cette sauvegarde (${parsed.xp} XP, ${Object.keys(parsed.srs).length} mots) ? Ta progression actuelle sera remplacée.`)) return;
+      await replaceState(parsed);
+      setMsg("Sauvegarde importée avec succès.");
+    } catch {
+      setMsg("Ce fichier n'est pas une sauvegarde valide de The English Odyssey.");
+    }
+  };
+
+  return (
+    <>
+      <SectionTitle>Sauvegarde</SectionTitle>
+      <Card className="space-y-3 p-4">
+        <p className="text-sm text-muted">Une copie automatique est faite chaque jour sur l&apos;appareil (14 jours conservés). Exporte régulièrement un fichier pour ne jamais rien perdre.</p>
+        <div className="flex flex-wrap gap-2">
+          <Button size="sm" icon="download" onClick={exportJson}>
+            Exporter
+          </Button>
+          <Button size="sm" variant="secondary" icon="upload" onClick={() => fileRef.current?.click()}>
+            Importer
+          </Button>
+          <Button size="sm" variant="secondary" icon="clock" onClick={async () => setBackups(await listBackups())}>
+            Copies automatiques
+          </Button>
+          <input ref={fileRef} type="file" accept="application/json,.json" className="hidden" onChange={(e) => e.target.files?.[0] && void importJson(e.target.files[0])} />
+        </div>
+        {msg && <p className="text-sm text-forest">{msg}</p>}
+        {backups && (
+          <ul className="divide-y divide-line-soft rounded-xl border border-line/80">
+            {backups.length === 0 && <li className="p-3 text-sm text-muted">Aucune copie pour l&apos;instant.</li>}
+            {backups.map((b) => (
+              <li key={b.key} className="flex items-center gap-3 p-3 text-sm">
+                <span className="flex-1">
+                  {new Date(b.at).toLocaleString("fr-FR", { dateStyle: "medium", timeStyle: "short" })}
+                  <span className="block text-xs text-muted">
+                    {b.xp} XP, {b.words} mots
+                  </span>
+                </span>
+                <Button
+                  size="sm"
+                  variant="secondary"
+                  onClick={async () => {
+                    const st = await getBackup(b.key);
+                    if (st && confirm("Restaurer cette copie ? Ta progression actuelle sera remplacée.")) {
+                      await replaceState(st);
+                      setMsg("Copie restaurée.");
+                    }
+                  }}
+                >
+                  Restaurer
+                </Button>
+              </li>
+            ))}
+          </ul>
+        )}
+      </Card>
+    </>
+  );
+}
+
+function Install() {
+  const standalone = useClientValue(isStandalonePwa, true);
+  if (standalone) return null;
+  return (
+    <>
+      <SectionTitle>Installer sur iPhone</SectionTitle>
+      <Card className="p-4 text-sm">
+        <ol className="list-decimal space-y-1.5 pl-5">
+          <li>Ouvre ce site dans Safari.</li>
+          <li>Touche le bouton Partager (carré avec une flèche).</li>
+          <li>Choisis « Sur l&apos;écran d&apos;accueil », puis « Ajouter ».</li>
+        </ol>
+        <p className="mt-2 text-muted">L&apos;application s&apos;ouvrira alors en plein écran et fonctionnera hors ligne.</p>
+      </Card>
+    </>
+  );
+}

@@ -1,0 +1,373 @@
+"use client";
+
+import { AnimatePresence, motion } from "framer-motion";
+import Link from "next/link";
+import { useEffect, useRef, useState } from "react";
+import { LESSONS } from "@/content";
+import type { Exercise, Skill } from "@/content/schema";
+import { stopSpeaking } from "@/lib/audio/speech";
+import { getText, isGraded, type Step } from "@/lib/engine/runs";
+import type { ReviewKind } from "@/lib/engine/srs";
+import { askAi, useAiStatus } from "@/lib/professor";
+import { introduceWords, recordAnswer, recordSpeaking, recordWriting, saveRun } from "@/lib/state/actions";
+import { update, useAppState } from "@/lib/state/store";
+import type { Run } from "@/lib/state/types";
+import { Icon } from "@/components/ui/Icon";
+import { Button, cx, ProgressBar, Spinner } from "@/components/ui/primitives";
+import { Sheet } from "@/components/ui/Sheet";
+import { SpeakInline } from "./audio";
+import { ActionBar, ExerciseView, setQuietFeedback, type Outcome } from "./exercises";
+import { SpeakStep } from "./SpeakStep";
+import { GrammarCard, GrammarStep, IntroStep, Rich, SectionStep, TextView, WordCard } from "./steps";
+import { AiAnswer, WriteStep } from "./WriteStep";
+
+const REVIEW_KINDS: ReviewKind[] = ["recognition", "recall", "listening", "cloze"];
+
+function reviewKindOf(e: Exercise): ReviewKind | undefined {
+  if (!e.wordId) return undefined;
+  const k = e.id.split(":")[2];
+  if (REVIEW_KINDS.includes(k as ReviewKind)) return k as ReviewKind;
+  if (k === "syn" || k === "ant") return "recognition";
+  // authored exercises linked to a word: production counts as recall
+  return e.type === "mcq" ? "recognition" : "recall";
+}
+
+function defaultSkill(step: Step): Skill {
+  if (step.kind === "speak") return "speaking";
+  if (step.kind === "write") return "writing";
+  if (step.kind === "exercise") return step.exercise.skill ?? (step.exercise.type === "dictation" ? "listening" : "grammar");
+  return "grammar";
+}
+
+export interface RunPlayerProps {
+  runKey: string;
+  exitHref: string;
+  /** exam mode: no immediate feedback, no retries */
+  exam?: boolean;
+  level?: string;
+  onComplete: (run: Run) => void;
+}
+
+export function RunPlayer({ runKey, exitHref, exam, level, onComplete }: RunPlayerProps) {
+  const s = useAppState();
+  const run = s?.runs[runKey];
+  const [pending, setPending] = useState<{ step: Step; outcome: Outcome; index: number } | null>(null);
+  const [explain, setExplain] = useState<Step | null>(null);
+  const [textOpenFor, setTextOpenFor] = useState<string | null>(null);
+  const completed = useRef(false);
+  const scroller = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    setQuietFeedback(!!exam);
+    return () => {
+      setQuietFeedback(false);
+      stopSpeaking();
+    };
+  }, [exam]);
+
+  const finished = !!run && run.index >= run.steps.length && !pending;
+  useEffect(() => {
+    if (finished && run && !completed.current) {
+      completed.current = true;
+      onComplete(run);
+    }
+  }, [finished, run, onComplete]);
+
+  const currentId = pending ? pending.step.id : run?.steps[run.index]?.id;
+  useEffect(() => {
+    scroller.current?.scrollTo({ top: 0 });
+    window.scrollTo({ top: 0 });
+    stopSpeaking();
+  }, [currentId]);
+
+  if (!run) return null;
+  if (finished) {
+    return (
+      <div className="grid min-h-dvh place-items-center">
+        <Spinner className="text-forest" />
+      </div>
+    );
+  }
+
+  const index = pending ? pending.index : run.index;
+  const step = pending ? pending.step : run.steps[run.index];
+  const total = run.steps.length;
+
+  const advance = () => {
+    update((st) => {
+      const r = st.runs[runKey];
+      if (!r) return;
+      if (step.kind === "word") introduceWords(st, [step.wordId]);
+      r.index = Math.min(r.index + 1, r.steps.length);
+      saveRun(st, r);
+    });
+  };
+
+  const answer = (o: Outcome) => {
+    const isRetry = step.id.endsWith("~retry");
+    const skill = defaultSkill(step);
+    const ex = step.kind === "exercise" || step.kind === "speak" || step.kind === "write" ? step.exercise : null;
+    update((st) => {
+      const r = st.runs[runKey];
+      if (!r) return;
+      if (!o.skipped || step.kind === "speak") {
+        r.results.push({ stepId: step.id, correct: o.correct, skill, tag: ex?.tag, wordId: ex?.wordId, score: o.score, skipped: o.skipped || undefined });
+      }
+      if (step.kind === "exercise") {
+        recordAnswer(st, {
+          correct: o.correct,
+          skill,
+          tag: ex?.tag,
+          wordId: isRetry ? undefined : ex?.wordId,
+          reviewKind: isRetry ? undefined : reviewKindOf(step.exercise),
+          typo: o.typo,
+          isReview: run.kind === "review",
+          xp: isRetry ? 1 : 2,
+        });
+        if (!o.correct && !exam && !isRetry && run.kind !== "boss") {
+          r.steps.push({ ...step, id: `${step.id}~retry`, retry: true });
+        }
+      } else if (step.kind === "speak") {
+        if (!o.skipped) recordAnswer(st, { correct: o.correct, skill: "speaking", xp: 3 });
+        if (o.given) recordSpeaking(st);
+      } else if (step.kind === "write") {
+        recordAnswer(st, { correct: o.correct, skill: "writing", tag: ex?.tag, xp: Math.round((o.score ?? 0) * 15) });
+        recordWriting(st, (o.score ?? 0) >= 1);
+      }
+      r.index = Math.min(r.index + 1, r.steps.length);
+      saveRun(st, r);
+    });
+    // exams and speaking/writing move on directly; other exercises show feedback first
+    if (exam || step.kind === "speak") return;
+    setPending({ step, outcome: o, index: run.index });
+  };
+
+  // a reading/listening question can reopen its text
+  const textStep = (() => {
+    if (step.kind !== "exercise" || step.exercise.type !== "mcq" || step.exercise.audio) return null;
+    if (step.exercise.skill !== "reading" && step.exercise.skill !== "listening" && !step.exercise.id.includes("-t-q")) return null;
+    const pos = run.steps.findIndex((x) => x.id === step.id.replace("~retry", ""));
+    for (let i = pos - 1; i >= Math.max(0, pos - 8); i--) {
+      const st = run.steps[i];
+      if (st.kind === "text") return st;
+    }
+    return null;
+  })();
+
+  return (
+    <div className="relative z-10 mx-auto flex min-h-dvh max-w-[560px] flex-col">
+      <header className="pt-safe sticky top-0 z-30 bg-cream/90 px-3 pb-2 backdrop-blur-xl">
+        <div className="flex items-center gap-2 pt-1">
+          <Link href={exitHref} aria-label="Quitter (la progression est enregistrée)" className="grid h-11 w-11 shrink-0 place-items-center rounded-full text-muted transition-colors hover:bg-ink/5 active:bg-ink/10" onClick={() => stopSpeaking()}>
+            <Icon name="x" />
+          </Link>
+          <ProgressBar value={index / total} className="h-2.5 flex-1" label="Progression" color={exam ? "bg-night" : "bg-forest"} />
+          <span className="w-14 pr-2 text-right text-[13px] font-semibold tabular-nums text-muted">
+            {Math.min(index + 1, total)}/{total}
+          </span>
+        </div>
+        {step.kind === "exercise" && step.retry && !pending && (
+          <p className="mx-auto mt-2 flex w-fit items-center gap-1.5 rounded-full bg-orange-soft px-3 py-1 text-[12px] font-semibold text-orange-ink">
+            <Icon name="repeat" size={13} /> On y revient : deuxième chance
+          </p>
+        )}
+      </header>
+
+      <div ref={scroller} className="flex-1 px-5 pb-48 pt-4">
+        <AnimatePresence mode="wait">
+          <motion.div key={step.id} initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -20 }} transition={{ duration: 0.2, ease: [0.2, 0.8, 0.2, 1] }}>
+            <StepBody step={step} pending={pending?.outcome ?? null} onAnswer={answer} exam={exam} level={level} />
+            {textStep && (
+              <button type="button" onClick={() => setTextOpenFor(step.id)} className="mt-5 inline-flex h-11 items-center gap-1.5 rounded-full border border-line/80 bg-paper px-4 text-sm font-semibold text-teal-ink transition-colors active:bg-cream-2">
+                <Icon name={textStep.kind === "text" && getText(textStep.ref)?.kind === "listening" ? "ear" : "book"} size={17} />
+                {textStep.kind === "text" && getText(textStep.ref)?.kind === "listening" ? "Réécouter le dialogue" : "Revoir le texte"}
+              </button>
+            )}
+          </motion.div>
+        </AnimatePresence>
+      </div>
+
+      {!isGraded(step) && !pending && (
+        <ActionBar>
+          <Button full size="lg" onClick={advance}>
+            {step.kind === "intro" ? "Commencer" : step.kind === "section" ? "C'est parti" : step.kind === "text" ? "Aux questions" : "Continuer"}
+          </Button>
+        </ActionBar>
+      )}
+
+      {pending && <FeedbackBar outcome={pending.outcome} step={pending.step} onExplain={() => setExplain(pending.step)} onContinue={() => setPending(null)} />}
+
+      <Sheet open={!!explain} onClose={() => setExplain(null)} title="Explication">
+        {explain && <Explain step={explain} outcome={pending?.outcome ?? null} level={level} />}
+      </Sheet>
+      <Sheet open={textOpenFor === step.id} onClose={() => setTextOpenFor(null)} title="Le texte">
+        {textStep?.kind === "text" && getText(textStep.ref) && <TextView text={getText(textStep.ref)!} compact />}
+      </Sheet>
+    </div>
+  );
+}
+
+function StepBody({ step, pending, onAnswer, exam, level }: { step: Step; pending: Outcome | null; onAnswer: (o: Outcome) => void; exam?: boolean; level?: string }) {
+  switch (step.kind) {
+    case "intro":
+      return <IntroStep lessonId={step.lessonId} />;
+    case "section":
+      return <SectionStep title={step.title} subtitle={step.subtitle} />;
+    case "word":
+      return <WordCard wordId={step.wordId} />;
+    case "grammar":
+      return <GrammarStep lessonId={step.lessonId} />;
+    case "text": {
+      const t = getText(step.ref);
+      return t ? <TextView text={t} /> : null;
+    }
+    case "exercise":
+      return <ExerciseView key={step.id} e={step.exercise} tiles={step.order} answered={pending} onAnswer={onAnswer} stepId={step.id} />;
+    case "speak":
+      return <SpeakStep key={step.id} e={step.exercise} onAnswer={onAnswer} exam={exam} />;
+    case "write":
+      return pending ? <WriteDone outcome={pending} model={step.exercise.model} /> : <WriteStep key={step.id} e={step.exercise} onAnswer={onAnswer} exam={exam} level={level} />;
+  }
+}
+
+function WriteDone({ outcome, model }: { outcome: Outcome; model: string }) {
+  return (
+    <div className="animate-pop">
+      <p className="mb-2 text-[13px] font-semibold text-orange-ink">Écriture</p>
+      <h2 className="text-[24px] font-semibold">Ton texte</h2>
+      <p className="mt-3 whitespace-pre-wrap rounded-[var(--radius-card)] border border-line/80 bg-paper p-4 text-[15px] leading-relaxed">{outcome.given}</p>
+      <h3 className="mt-6 text-[17px] font-semibold">Exemple de réponse</h3>
+      <p className="mt-2 rounded-[var(--radius-card)] bg-teal-soft/60 p-4 font-display text-[15px] italic leading-relaxed">{model}</p>
+    </div>
+  );
+}
+
+function FeedbackBar({ outcome, step, onExplain, onContinue }: { outcome: Outcome; step: Step; onExplain: () => void; onContinue: () => void }) {
+  const ex = step.kind === "exercise" || step.kind === "write" ? step.exercise : null;
+  const good = outcome.correct;
+  const title = step.kind === "write" ? `Score indicatif : ${Math.round((outcome.score ?? 0) * 100)}/100` : good ? (outcome.typo ? "Correct — attention à l'orthographe" : pickPraise(step.id)) : "Pas tout à fait";
+  const showExpected = step.kind === "exercise" && (!good || outcome.typo) && outcome.expected && step.exercise.type !== "match";
+  const englishExpected = step.kind === "exercise" && step.exercise.type !== "mcq" && !(step.exercise.type === "translate" && step.exercise.direction === "en-fr");
+  return (
+    <motion.div
+      initial={{ y: 80, opacity: 0 }}
+      animate={{ y: 0, opacity: 1 }}
+      transition={{ type: "spring", stiffness: 420, damping: 34 }}
+      className={cx("fixed inset-x-0 bottom-0 z-30 mx-auto max-w-[560px] rounded-t-[var(--radius-sheet)] border-t px-5 pt-5 pb-safe shadow-[var(--shadow-float)]", good ? "border-good/15 bg-good-soft" : "border-bad/15 bg-bad-soft")}
+      role="status"
+      aria-live="polite"
+    >
+      <div className="flex items-center gap-3">
+        <span className={cx("grid h-10 w-10 shrink-0 place-items-center rounded-full text-paper", good ? "bg-good" : "bg-bad")}>
+          <Icon name={good ? "check" : "x"} size={21} strokeWidth={2.6} />
+        </span>
+        <p className={cx("font-display text-[21px] font-semibold leading-tight", good ? "text-good" : "text-bad")}>{title}</p>
+      </div>
+      {showExpected && (
+        <p className="mt-3 flex items-start gap-1 rounded-xl bg-paper/70 px-3 py-2.5 text-[15px]">
+          <span className="flex-1">
+            <span className="text-muted">Réponse : </span>
+            <span className="font-semibold">{outcome.expected}</span>
+          </span>
+          {englishExpected && <SpeakInline text={outcome.expected!} className="-mt-1" />}
+        </p>
+      )}
+      {ex?.explanation && (!good || step.kind === "write") && (
+        <p className="mt-2.5 line-clamp-3 text-[14px] leading-snug text-ink/85">
+          <Rich text={ex.explanation} />
+        </p>
+      )}
+      <div className="flex gap-3 pb-3 pt-4">
+        {(ex?.explanation || ex?.tag) && step.kind === "exercise" && (
+          <Button variant="secondary" size="lg" icon="bulb" onClick={onExplain} className="shrink-0 whitespace-nowrap">
+            Pourquoi ?
+          </Button>
+        )}
+        <Button full size="lg" variant={good ? "primary" : "danger"} onClick={onContinue} autoFocus>
+          Continuer
+        </Button>
+      </div>
+    </motion.div>
+  );
+}
+
+const PRAISE = ["Bravo !", "Excellent !", "Parfait !", "Bien joué !", "Exactement !", "Super !"];
+function pickPraise(id: string) {
+  let h = 0;
+  for (const c of id) h = (h * 31 + c.charCodeAt(0)) | 0;
+  return PRAISE[Math.abs(h) % PRAISE.length];
+}
+
+function Explain({ step, outcome, level }: { step: Step; outcome: Outcome | null; level?: string }) {
+  const ai = useAiStatus();
+  const [busy, setBusy] = useState(false);
+  const [res, setRes] = useState<{ reply?: string; error?: string } | null>(null);
+  if (step.kind !== "exercise") return null;
+  const ex = step.exercise;
+  const lesson = ex.tag ? LESSONS.find((l) => l.lesson.tag === ex.tag) : undefined;
+  return (
+    <div>
+      {ex.explanation && (
+        <p className="rounded-[var(--radius-card)] border border-line/80 bg-paper p-4 text-[15px] leading-relaxed">
+          <Rich text={ex.explanation} />
+        </p>
+      )}
+      {outcome && !outcome.correct && outcome.given && (
+        <p className="mt-3 text-sm text-muted">
+          Ta réponse : <span className="font-medium text-bad">{outcome.given}</span>
+        </p>
+      )}
+      {lesson && (
+        <div className="mt-5">
+          <p className="mb-1 text-[13px] font-semibold text-muted">Rappel de la leçon « {lesson.lesson.titleFr} »</p>
+          <GrammarCard lessonId={lesson.lesson.id} />
+        </div>
+      )}
+      {ai?.enabled && (
+        <div className="mt-5">
+          <Button
+            variant="secondary"
+            icon="sparkle"
+            disabled={busy}
+            onClick={async () => {
+              setBusy(true);
+              const q = describeExercise(ex);
+              setRes(
+                await askAi({
+                  mode: "explain",
+                  text: `${q}\nRéponse de l'élève : ${outcome?.given ?? "—"}\nRéponse attendue : ${outcome?.expected ?? "—"}`,
+                  level,
+                }),
+              );
+              setBusy(false);
+            }}
+          >
+            {busy && <Spinner className="h-4 w-4" />}
+            Demander au professeur IA
+          </Button>
+          {res?.reply && <AiAnswer text={res.reply} />}
+          {res?.error && <p className="mt-2 text-sm text-bad">{res.error}</p>}
+        </div>
+      )}
+    </div>
+  );
+}
+
+function describeExercise(e: Exercise): string {
+  switch (e.type) {
+    case "mcq":
+      return `QCM : ${e.prompt} Options : ${e.options.join(" / ")}`;
+    case "fill":
+      return `Phrase à compléter : ${e.sentence}`;
+    case "order":
+      return `Remettre dans l'ordre (sens : ${e.translation})`;
+    case "translate":
+      return `Traduire : ${e.source}`;
+    case "correct":
+      return `Corriger la phrase : ${e.incorrect}`;
+    case "dictation":
+      return `Dictée`;
+    default:
+      return e.type;
+  }
+}

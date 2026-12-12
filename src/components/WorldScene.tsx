@@ -1,0 +1,891 @@
+import { useId, type ReactNode } from "react";
+
+/**
+ * Original illustrations for each stop of the journey, drawn as vintage travel posters:
+ * gradient skies, layered landscapes fading into haze, low sun and soft paper grain.
+ * Pure SVG (scalable, no external assets). Motion lives in globals.css under `.scene-live`,
+ * and the layered entrance under `.scene-enter`; both are switched off by reduced motion.
+ */
+export function WorldScene({
+  worldId,
+  className,
+  locked,
+  animated = true,
+  enter = false,
+}: {
+  worldId: string;
+  className?: string;
+  locked?: boolean;
+  animated?: boolean;
+  /** play the layered "poster assembles itself" entrance */
+  enter?: boolean;
+}) {
+  const raw = useId().replace(/[^a-zA-Z0-9]/g, "");
+  const g = (k: string) => `${k}-${raw}`;
+  const Scene = SCENES[worldId];
+  const cls = [className, animated && !locked ? "scene-live" : "", enter && !locked ? "scene-enter" : ""].filter(Boolean).join(" ");
+  return (
+    <svg
+      viewBox="0 0 320 160"
+      className={cls}
+      preserveAspectRatio="xMidYMid slice"
+      role="img"
+      aria-hidden="true"
+      style={locked ? { filter: "grayscale(0.9) contrast(0.9) brightness(1.08)", opacity: 0.7 } : undefined}
+    >
+      {Scene && <Scene g={g} />}
+      <Grain g={g} />
+    </svg>
+  );
+}
+
+type SceneProps = { g: (k: string) => string };
+
+/* ------------------------------------------------------------------ */
+/* Toolkit                                                             */
+/* ------------------------------------------------------------------ */
+
+/** Vertical linear gradient. */
+function LG({ id, stops, x2 = "0", y2 = "1" }: { id: string; stops: [string, string, number?][]; x2?: string; y2?: string }) {
+  return (
+    <linearGradient id={id} x1="0" y1="0" x2={x2} y2={y2}>
+      {stops.map(([o, c, op], i) => (
+        <stop key={i} offset={o} stopColor={c} stopOpacity={op ?? 1} />
+      ))}
+    </linearGradient>
+  );
+}
+
+function RG({ id, stops }: { id: string; stops: [string, string, number?][] }) {
+  return (
+    <radialGradient id={id}>
+      {stops.map(([o, c, op], i) => (
+        <stop key={i} offset={o} stopColor={c} stopOpacity={op ?? 1} />
+      ))}
+    </radialGradient>
+  );
+}
+
+/** One depth layer: used for the staggered entrance. */
+function L({ d, children }: { d: 1 | 2 | 3 | 4 | 5; children: ReactNode }) {
+  return <g className={`ly ly-${d}`}>{children}</g>;
+}
+
+/** Paper grain over the whole poster. */
+function Grain({ g }: SceneProps) {
+  return (
+    <>
+      <filter id={g("grain")} x="0" y="0" width="100%" height="100%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" stitchTiles="stitch" />
+        <feColorMatrix values="0 0 0 0 0.35  0 0 0 0 0.28  0 0 0 0 0.2  0 0 0 0.55 0" />
+      </filter>
+      <rect width="320" height="160" filter={`url(#${g("grain")})`} opacity="0.22" style={{ mixBlendMode: "multiply" }} />
+      {/* soft vignette */}
+      <RG id={g("vig")} stops={[["0.55", "#000", 0], ["1", "#2a1d10", 0.22]]} />
+      <rect width="320" height="160" fill={`url(#${g("vig")})`} />
+    </>
+  );
+}
+
+function Sun({ g, cx, cy, r, core, glow, rays }: SceneProps & { cx: number; cy: number; r: number; core: string; glow: string; rays?: boolean }) {
+  return (
+    <g>
+      <RG id={g("sunglow")} stops={[["0", glow, 0.75], ["0.35", glow, 0.28], ["1", glow, 0]]} />
+      <circle className="sc-glow" cx={cx} cy={cy} r={r * 5} fill={`url(#${g("sunglow")})`} />
+      {rays && (
+        <g className="sc-rays" style={{ transformOrigin: `${cx}px ${cy}px` }} opacity="0.16">
+          {Array.from({ length: 12 }, (_, i) => (
+            <path key={i} d={`M${cx} ${cy} L${cx + 260 * Math.cos((i * Math.PI) / 6 - 0.06)} ${cy + 260 * Math.sin((i * Math.PI) / 6 - 0.06)} L${cx + 260 * Math.cos((i * Math.PI) / 6 + 0.06)} ${cy + 260 * Math.sin((i * Math.PI) / 6 + 0.06)}Z`} fill={glow} />
+          ))}
+        </g>
+      )}
+      <circle cx={cx} cy={cy} r={r} fill={core} />
+    </g>
+  );
+}
+
+function Cloud({ x, y, s = 1, tint = "#FFFDF8", shade = "#E9E2D6", delay = 0 }: { x: number; y: number; s?: number; tint?: string; shade?: string; delay?: number }) {
+  return (
+    <g className="sc-cloud" style={{ animationDelay: `${delay}s` }}>
+      <g transform={`translate(${x} ${y}) scale(${s})`}>
+        <path d="M-26 6c0-6 6-10 12-8 2-8 12-12 20-7 4-6 15-6 18 2 7-1 12 4 11 10Z" fill={tint} opacity="0.92" />
+        <path d="M-26 6h61c0 3-2 4-5 4h-52c-3 0-4-2-4-4Z" fill={shade} opacity="0.85" />
+      </g>
+    </g>
+  );
+}
+
+function Birds({ y, delay = 0, color = "#2A2925", s = 1 }: { y: number; delay?: number; color?: string; s?: number }) {
+  return (
+    <g className="sc-fly" style={{ animationDelay: `${delay}s` }}>
+      <g transform={`translate(0 ${y}) scale(${s})`} stroke={color} strokeWidth="1.3" fill="none" strokeLinecap="round">
+        <path className="sc-flap" d="M0 0q3-3 6 0q3-3 6 0" />
+        <path className="sc-flap" style={{ animationDelay: "-0.3s" }} d="M14 -6q2.5-2.5 5 0q2.5-2.5 5 0" />
+      </g>
+    </g>
+  );
+}
+
+/** Water: gradient body, a few slow shimmering highlights. */
+function Water({ g, y, top, bottom, glint = "#FFFFFF", lines }: SceneProps & { y: number; top: string; bottom: string; glint?: string; lines: [number, number, number][] }) {
+  return (
+    <g>
+      <LG id={g("water")} stops={[["0", top], ["1", bottom]]} />
+      <rect y={y} width="320" height={160 - y} fill={`url(#${g("water")})`} />
+      <g stroke={glint} strokeLinecap="round" fill="none">
+        {lines.map(([x, ly, w], i) => (
+          <path key={i} className="sc-shimmer" style={{ animationDelay: `${-i * 0.9}s` }} d={`M${x} ${ly}h${w}`} strokeWidth={ly > y + 25 ? 1.6 : 1.1} opacity="0.55" />
+        ))}
+      </g>
+    </g>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/* 1. Gilford: a spring morning at the stable by the River Bann        */
+/* ------------------------------------------------------------------ */
+function Gilford({ g }: SceneProps) {
+  return (
+    <g>
+      <LG id={g("sky")} stops={[["0", "#B9D7D2"], ["0.55", "#E8EBD5"], ["1", "#F7DDB3"]]} />
+      <LG id={g("far")} stops={[["0", "#A3C2B2"], ["1", "#CFDDC8"]]} />
+      <LG id={g("mid")} stops={[["0", "#86B57C"], ["1", "#A9CB94"]]} />
+      <LG id={g("near")} stops={[["0", "#6E9F60"], ["1", "#4C7C45"]]} />
+      <LG id={g("river")} stops={[["0", "#A8D1D8"], ["1", "#78AFBF"]]} />
+      <LG id={g("roof")} stops={[["0", "#5E6C78"], ["1", "#434F5A"]]} />
+      <rect width="320" height="160" fill={`url(#${g("sky")})`} />
+      <L d={1}>
+        <Sun g={g} cx={74} cy={62} r={12} core="#FFEFC4" glow="#FFD98A" rays />
+        <Cloud x={170} y={30} s={0.9} delay={-3} />
+        <Cloud x={290} y={20} s={0.6} delay={-9} />
+        <path d="M0 88C40 72 72 74 102 82 134 68 172 66 206 78 242 68 282 70 320 80V112H0Z" fill={`url(#${g("far")})`} />
+        {/* old linen mill on the far bank */}
+        <g fill="#9DB4A7">
+          <rect x="232" y="72" width="34" height="14" />
+          <rect x="250" y="54" width="5" height="20" />
+          <path d="M232 72l8-5h26v5Z" />
+        </g>
+      </L>
+      <L d={2}>
+        <path d="M0 102C50 86 110 88 150 98 200 86 262 88 320 98V132H0Z" fill={`url(#${g("mid")})`} />
+        {/* hedgerows of the patchwork fields */}
+        <g stroke="#5D8F58" strokeWidth="2.6" strokeLinecap="round" strokeDasharray="0.1 3.6" fill="none">
+          <path d="M14 100C54 93 96 95 138 101" />
+          <path d="M168 95C210 90 254 92 306 99" />
+          <path d="M106 94C110 102 113 110 117 120" />
+          <path d="M236 92C238 100 242 108 246 116" />
+        </g>
+        <path d="M0 130C60 119 122 133 182 125S282 115 320 121V133C282 127 232 135 182 137S62 133 0 142Z" fill={`url(#${g("river")})`} />
+        <path className="sc-shimmer" d="M40 133q20-4 40 0M196 128q18-4 36 0" stroke="#E6F4F4" strokeWidth="1.2" fill="none" strokeLinecap="round" />
+      </L>
+      <L d={3}>
+        {/* whitewashed stone stable with slate roof and half-doors */}
+        <g>
+          <path d="M186 95 199 79H275L288 95Z" fill={`url(#${g("roof")})`} />
+          <path d="M199 79H275" stroke="#7B8893" strokeWidth="1" />
+          <rect x="190" y="94" width="94" height="27" fill="#F5EFE2" />
+          <rect x="190" y="94" width="94" height="3.5" fill="#000" opacity="0.1" />
+          <rect x="266" y="72" width="7" height="10" fill="#E9E1D0" />
+          {[200, 226, 252].map((x) => (
+            <g key={x}>
+              <rect x={x} y="101" width="15" height="20" fill="#3E6B4E" />
+              <rect x={x} y="101" width="15" height="9" fill="#26302E" />
+              <path d={`M${x} 110.5h15`} stroke="#2F5340" strokeWidth="1.2" />
+            </g>
+          ))}
+          {/* a horse looking over the middle door */}
+          <g className="sc-peek">
+            <path d="M229 110c0-6 3-10 7-10 3 0 5 2 5 5l1 6Z" fill="#7A4326" />
+            <path d="M234 101l1.5 5" stroke="#FFF8EC" strokeWidth="1.4" strokeLinecap="round" />
+            <path d="M231 101q2-3 6-2" stroke="#1E1410" strokeWidth="2" fill="none" />
+          </g>
+        </g>
+        <path d="M0 120C80 113 200 115 320 117V160H0Z" fill={`url(#${g("near")})`} />
+        {/* round hay bales */}
+        <g>
+          <circle cx="296" cy="118" r="9" fill="#E6C77E" />
+          <circle cx="296" cy="118" r="5" fill="none" stroke="#C9A65C" strokeWidth="1.2" />
+          <circle cx="281" cy="122" r="6.5" fill="#DDBB6E" />
+        </g>
+      </L>
+      <L d={4}>
+        {/* white paddock fence */}
+        <g>
+          <path d="M0 126h162M0 135h162" stroke="#F8F3EA" strokeWidth="2.6" />
+          <path d="M0 127.5h162M0 136.5h162" stroke="#000" strokeWidth="0.8" opacity="0.08" />
+          {[6, 32, 58, 84, 110, 136, 160].map((x) => (
+            <rect key={x} x={x} y="121" width="3.5" height="22" rx="0.8" fill="#F8F3EA" />
+          ))}
+        </g>
+        {/* Come Back's cousin, a bay pony grazing */}
+        <g transform="translate(102 141)">
+          <ellipse cx="0" cy="12" rx="20" ry="2.6" fill="#2A3A20" opacity="0.18" />
+          <path d="M-16-4c-7 2-9 9-6 16" stroke="#1C130E" strokeWidth="3.4" fill="none" strokeLinecap="round" />
+          {[-12, -7, 7, 12].map((x) => (
+            <path key={x} d={`M${x} 3v9`} stroke={Math.abs(x) === 7 ? "#5E321C" : "#6E3A20"} strokeWidth="3.2" strokeLinecap="round" />
+          ))}
+          {[-12, -7, 7, 12].map((x) => (
+            <path key={`h${x}`} d={`M${x} 8.5v3.5`} stroke="#1C130E" strokeWidth="3.2" strokeLinecap="round" />
+          ))}
+          <ellipse cx="0" cy="0" rx="17" ry="8.5" fill="#86492A" />
+          <path d="M-12-4c6-4 16-4 22-1" stroke="#A35F38" strokeWidth="2" fill="none" opacity="0.7" strokeLinecap="round" />
+          <g className="sc-graze">
+            <path d="M10-6C17-8 22-3 24 4L27 12C27.5 14 25 15 23.5 13.5L19 6C17 3 13 1 9 0Z" fill="#86492A" />
+            <path d="M9-7.5C15-9.5 20-6 22-1" stroke="#1C130E" strokeWidth="2.6" fill="none" strokeLinecap="round" />
+            <circle cx="25.4" cy="12.6" r="2.1" fill="#3A2218" />
+            <path d="M21.8 3.5l1 3" stroke="#FFF8EC" strokeWidth="1.3" strokeLinecap="round" />
+          </g>
+        </g>
+      </L>
+      <L d={5}>
+        {/* foreground meadow flowers */}
+        <g>
+          {[[176, 150], [192, 156], [214, 148], [238, 154], [262, 150], [286, 156], [306, 149], [14, 154], [40, 150], [62, 157]].map(([x, y], i) => (
+            <g key={i}>
+              <path d={`M${x} ${y + 6}q1-4 0-7`} stroke="#4C7C45" strokeWidth="1" fill="none" />
+              <circle cx={x} cy={y - 1} r={i % 3 ? 1.6 : 2} fill={i % 3 ? "#FFF7E6" : "#F2C94C"} />
+            </g>
+          ))}
+        </g>
+        <Birds y={40} delay={-4} />
+      </L>
+    </g>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/* 2. Belfast: dusk over the shipyard, Samson & Goliath, Cave Hill     */
+/* ------------------------------------------------------------------ */
+function Belfast({ g }: SceneProps) {
+  const lit: [number, number][] = [[14, 100], [22, 96], [34, 104], [46, 98], [58, 102], [80, 100], [90, 106], [286, 98], [298, 104], [306, 96], [270, 102]];
+  return (
+    <g>
+      <LG id={g("sky")} stops={[["0", "#2F4C66"], ["0.45", "#8C7C8E"], ["0.75", "#E2A47C"], ["1", "#F6C98F"]]} />
+      <LG id={g("hill")} stops={[["0", "#5F5E74"], ["1", "#8B7E8E"]]} />
+      <LG id={g("city")} stops={[["0", "#3E4058"], ["1", "#4E4D62"]]} />
+      <LG id={g("glass")} stops={[["0", "#E7EBF0"], ["1", "#9AA6B6"]]} x2="1" y2="1" />
+      <LG id={g("crane")} stops={[["0", "#F7CF45"], ["1", "#D9A51F"]]} x2="1" y2="0" />
+      <rect width="320" height="160" fill={`url(#${g("sky")})`} />
+      <L d={1}>
+        <Sun g={g} cx={52} cy={104} r={11} core="#FFE2A6" glow="#FFC27A" />
+        <Cloud x={150} y={26} s={1} tint="#F1C6A8" shade="#C99A8E" delay={-5} />
+        <Cloud x={258} y={40} s={0.7} tint="#E9B79C" shade="#B98B85" delay={-11} />
+        {/* Cave Hill, with the profile people call Napoleon's Nose */}
+        <path d="M0 96C16 86 34 76 52 70L60 62 66 64C76 66 92 72 112 78 152 86 224 88 320 84V114H0Z" fill={`url(#${g("hill")})`} />
+      </L>
+      <L d={2}>
+        <path d="M0 114V98h10V92h12v6h8V88h10v10h8V94h14v8h10V90l6-6 6 6v24ZM262 114V94h12V86h10v8h10V90h14v10h12v14Z" fill={`url(#${g("city")})`} />
+        <path d="M70 90l6-14 6 14Z" fill="#3E4058" />
+        {lit.map(([x, y], i) => (
+          <rect key={i} className={i % 3 ? undefined : "sc-flicker"} style={{ animationDelay: `${-i * 0.7}s` }} x={x} y={y} width="2.2" height="2.6" fill="#FFD9A0" />
+        ))}
+        {/* Titanic Belfast: four silvery prows, the height of the ship's hull */}
+        <g>
+          <path d="M116 114l8-28 14 6-2 22Z" fill={`url(#${g("glass")})`} />
+          <path d="M134 114l9-32 16 6-4 26Z" fill={`url(#${g("glass")})`} />
+          <path d="M151 114l11-30 15 10-6 20Z" fill={`url(#${g("glass")})`} />
+          <path d="M124 86l14 6M143 82l16 6M162 84l15 10" stroke="#FFFFFF" strokeWidth="0.9" opacity="0.7" />
+        </g>
+      </L>
+      <L d={3}>
+        {/* Samson & Goliath */}
+        <RG id={g("craneglow")} stops={[["0", "#FFD45E", 0.35], ["1", "#FFD45E", 0]]} />
+        <ellipse cx="240" cy="70" rx="70" ry="44" fill={`url(#${g("craneglow")})`} />
+        {[206, 258].map((x, i) => (
+          <g key={x} transform={`translate(${x} 34)`}>
+            <path d="M-3 14h7l-1 86h-6ZM33 14h7l1 86h-7Z" fill={`url(#${g("crane")})`} />
+            <path d="M0 26l36 22M36 26 0 48M0 54l36 22M36 54 0 76" stroke="#C4921B" strokeWidth="1.3" />
+            <rect x="-8" y="6" width="54" height="10" rx="1" fill="#F5C93A" />
+            <rect x="-8" y="13" width="54" height="3" fill="#C4921B" />
+            <text x="19" y="13.5" textAnchor="middle" fontSize="6.5" fontFamily="system-ui, sans-serif" fontWeight="800" fill="#2A2925">
+              H&amp;W
+            </text>
+            <g className="sc-swing" style={{ animationDelay: `${-i * 1.7}s` }}>
+              <path d={`M${i ? 10 : 26} 16v${i ? 30 : 22}`} stroke="#2A2925" strokeWidth="0.8" />
+              <path d={`M${i ? 10 : 26} ${i ? 46 : 38}a2.4 2.4 0 1 0 2.4 2.4`} stroke="#2A2925" strokeWidth="1.3" fill="none" />
+            </g>
+          </g>
+        ))}
+        <rect y="112" width="320" height="4" fill="#3A3C4E" />
+      </L>
+      <L d={4}>
+        <Water g={g} y={116} top="#4B6A82" bottom="#253B4F" glint="#FFD9A0" lines={[[34, 124, 30], [44, 134, 22], [50, 146, 34], [200, 126, 14], [214, 138, 10], [256, 128, 16], [264, 142, 12]]} />
+        {/* crane reflections */}
+        <g opacity="0.28" fill="#F5C93A">
+          <path className="sc-shimmer" d="M203 118h6l-1 22h-4ZM239 118h6l-1 18h-4ZM255 118h6l-1 22h-4ZM291 118h6l-1 18h-4Z" />
+        </g>
+        {/* a little tug with its mast light */}
+        <g transform="translate(118 130)">
+          <g className="sc-bob">
+            <path d="M0 6h34l-5 7H5Z" fill="#1E2A36" />
+            <rect x="8" y="-1" width="13" height="7" fill="#E9E2D3" />
+            <rect x="11" y="1" width="3" height="2.5" fill="#FFD9A0" />
+            <rect x="16" y="1" width="3" height="2.5" fill="#FFD9A0" />
+            <path d="M23 6V-6" stroke="#1E2A36" strokeWidth="1" />
+            <circle className="sc-flicker" cx="23" cy="-6.5" r="1.4" fill="#FF8C6B" />
+          </g>
+        </g>
+      </L>
+      <L d={5}>
+        <Birds y={52} delay={-2} color="#3A3448" />
+      </L>
+    </g>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/* 3. The west of Ireland: Doolin and the Cliffs of Moher              */
+/* ------------------------------------------------------------------ */
+function Ireland({ g }: SceneProps) {
+  const cottages: [number, string][] = [
+    [20, "#D9573B"],
+    [46, "#F0BC45"],
+    [72, "#3E7FA8"],
+    [98, "#4E8C5A"],
+  ];
+  return (
+    <g>
+      <LG id={g("sky")} stops={[["0", "#9FCCE0"], ["0.6", "#DDE9E2"], ["1", "#F4E5C4"]]} />
+      <LG id={g("cl1")} stops={[["0", "#B9B4A6"], ["1", "#CFCABC"]]} />
+      <LG id={g("cl2")} stops={[["0", "#9C907D"], ["1", "#B2A58F"]]} />
+      <LG id={g("cl3")} stops={[["0", "#7E705D"], ["1", "#5E5346"]]} />
+      <LG id={g("field")} stops={[["0", "#8DBE77"], ["1", "#5F9752"]]} />
+      <rect width="320" height="160" fill={`url(#${g("sky")})`} />
+      <L d={1}>
+        <Sun g={g} cx={238} cy={44} r={11} core="#FFF1C9" glow="#FFE19A" rays />
+        <Cloud x={120} y={28} delay={-2} />
+        <Cloud x={60} y={44} s={0.6} delay={-8} />
+        <path d="M176 100 206 74 236 70 266 62 320 58V104Z" fill={`url(#${g("cl1")})`} />
+        <path d="M206 74 236 70 266 62 320 58v3l-54 4-30 8-30 4Z" fill="#B7C9A3" />
+      </L>
+      <L d={2}>
+        <Water g={g} y={100} top="#5B9DB4" bottom="#2E6880" lines={[[120, 110, 18], [150, 120, 26], [96, 132, 20], [170, 140, 30], [130, 152, 24]]} />
+        <path d="M206 116 236 80 276 72 320 68V120Z" fill={`url(#${g("cl2")})`} />
+        <path d="M236 80 276 72 320 68v4l-44 4-38 8Z" fill="#8FB27A" />
+        <path d="M244 88v24M258 82v32M276 78v38M298 74v42" stroke="#857965" strokeWidth="0.8" opacity="0.6" />
+        {/* a sea stack */}
+        <path d="M222 118l3-22h7l2 22Z" fill="#8A7E6A" />
+        <path d="M225 96h7l-1 2h-5Z" fill="#8FB27A" />
+        <path className="sc-foam" d="M206 118q8-3 16 0t16 0" stroke="#F4F8F6" strokeWidth="1.6" fill="none" strokeLinecap="round" />
+      </L>
+      <L d={3}>
+        <path d="M250 160 262 98 296 88 320 84V160Z" fill={`url(#${g("cl3")})`} />
+        <path d="M262 98 296 88 320 84v5l-24 3-32 9Z" fill="#7FA66A" />
+        <path d="M270 110v40M286 100v54M304 96v58" stroke="#4E4438" strokeWidth="1" opacity="0.5" />
+        <path className="sc-foam" d="M244 156q6-3 12 0" stroke="#F4F8F6" strokeWidth="1.6" fill="none" strokeLinecap="round" />
+        <path d="M0 104C40 94 110 94 168 104S220 122 236 160H0Z" fill={`url(#${g("field")})`} />
+        {/* dry-stone walls */}
+        <g stroke="#E6E1D4" strokeWidth="1.8" strokeDasharray="2 1.4" fill="none" opacity="0.9">
+          <path d="M6 128C46 120 100 120 150 128" />
+          <path d="M70 120C74 132 80 144 86 160" />
+          <path d="M150 128C170 136 186 146 196 160" />
+        </g>
+      </L>
+      <L d={4}>
+        {cottages.map(([x, door]) => (
+          <g key={x} transform={`translate(${x} 92)`}>
+            <rect x="0" y="9" width="24" height="15" fill="#FBF6EA" />
+            <path d="M-2 10 4 1h16l6 9Z" fill="#C6A15E" />
+            <path d="M-2 10 4 1h16l6 9" stroke="#A88545" strokeWidth="0.8" fill="none" />
+            <rect x="3" y="13" width="5" height="5" fill="#6FA5B8" />
+            <rect x="16" y="13" width="5" height="5" fill="#6FA5B8" />
+            <rect x="10" y="14" width="4.5" height="10" fill={door} />
+            <rect x="17" y="-3" width="3" height="5" fill="#8C7A66" />
+            <circle className="sc-smoke" cx="18.5" cy="-5" r="2" fill="#F1ECE3" style={{ animationDelay: `${-x / 30}s` }} />
+          </g>
+        ))}
+        {[[26, 140], [50, 146], [112, 136], [138, 148]].map(([x, y], i) => (
+          <g key={x} transform={`translate(${x} ${y})`}>
+            <g className="sc-nod" style={{ animationDelay: `${-i}s` }}>
+              <ellipse cx="0" cy="0" rx="5.5" ry="3.8" fill="#FBF8F1" />
+              <circle cx="5.6" cy="-1.4" r="2" fill="#2A2925" />
+            </g>
+            <path d="M-3 3v3M3 3v3" stroke="#2A2925" strokeWidth="1.1" />
+          </g>
+        ))}
+      </L>
+      <L d={5}>
+        <Birds y={58} delay={-6} color="#4A4A48" />
+        <Birds y={76} delay={-13} color="#4A4A48" s={0.8} />
+      </L>
+    </g>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/* 4. Pembrokeshire: coast path, sea pinks, St Davids and a puffin     */
+/* ------------------------------------------------------------------ */
+function Wales({ g }: SceneProps) {
+  return (
+    <g>
+      <LG id={g("sky")} stops={[["0", "#BFDCE8"], ["0.6", "#E4EDE8"], ["1", "#F6EAD3"]]} />
+      <LG id={g("cliff")} stops={[["0", "#8D8270"], ["1", "#6C6252"]]} />
+      <LG id={g("top")} stops={[["0", "#7DAA67"], ["1", "#5E8E4F"]]} />
+      <LG id={g("stone")} stops={[["0", "#B49A9E"], ["1", "#977C82"]]} />
+      <rect width="320" height="160" fill={`url(#${g("sky")})`} />
+      <L d={1}>
+        <Sun g={g} cx={64} cy={42} r={11} core="#FFF6DA" glow="#FFE8B0" rays />
+        <Cloud x={160} y={30} delay={-4} />
+        <Cloud x={270} y={22} s={0.7} delay={-10} />
+        {/* Ramsey Island in the haze */}
+        <path d="M14 102c10-12 28-16 44-10 8 3 14 6 22 10Z" fill="#A9BDB6" />
+      </L>
+      <L d={2}>
+        <Water g={g} y={100} top="#5FA3B8" bottom="#2F7087" lines={[[30, 110, 20], [70, 120, 26], [20, 132, 22], [100, 140, 30], [60, 152, 24]]} />
+        {/* the valley and the cathedral of St Davids */}
+        <path d="M150 104C170 86 200 78 232 80S292 84 320 80V112H150Z" fill="#9DBB86" />
+        <g transform="translate(226 62)">
+          <rect x="-34" y="20" width="34" height="18" fill={`url(#${g("stone")})`} />
+          <path d="M-36 21 -17 10 2 21Z" fill="#6E5A5E" />
+          <rect x="0" y="4" width="16" height="34" fill={`url(#${g("stone")})`} />
+          {[0, 4.5, 9, 13.5].map((x) => (
+            <rect key={x} x={x} y="0" width="2.5" height="5" fill="#977C82" />
+          ))}
+          <path d="M5 16a3 3 0 0 1 6 0v6H5Z" fill="#4E4044" />
+          <path d="M-28 26h4v6h-4ZM-18 26h4v6h-4ZM-8 26h4v6h-4Z" fill="#4E4044" opacity="0.7" />
+        </g>
+      </L>
+      <L d={3}>
+        <path d="M128 160V112C140 96 166 88 196 88 236 88 280 94 320 92V160Z" fill={`url(#${g("cliff")})`} />
+        <path d="M124 114C138 96 166 86 196 86 236 86 280 92 320 90V100C280 102 236 96 196 96 170 96 148 104 134 118Z" fill={`url(#${g("top")})`} />
+        <path d="M148 122v34M170 110v48M194 104v56M222 104v56" stroke="#5A5144" strokeWidth="0.9" opacity="0.55" />
+        {/* coast path */}
+        <path d="M150 104C178 94 214 92 250 94S300 96 320 94" stroke="#EADFC2" strokeWidth="1.6" fill="none" strokeDasharray="4 3" />
+        <path className="sc-foam" d="M118 120q5-3 10 0t10 0" stroke="#F4F8F6" strokeWidth="1.6" fill="none" strokeLinecap="round" />
+      </L>
+      <L d={4}>
+        {/* sea pinks (thrift) along the cliff top */}
+        {[[244, 100], [256, 98], [270, 101], [284, 97], [298, 100], [310, 98], [232, 103], [190, 98], [204, 96]].map(([x, y], i) => (
+          <g key={i} className="sc-sway" style={{ animationDelay: `${-i * 0.4}s` }}>
+            <path d={`M${x} ${y + 4}v-4`} stroke="#4E7C42" strokeWidth="0.8" />
+            <circle cx={x} cy={y} r="2" fill={i % 2 ? "#E58FB0" : "#F2A9C2"} />
+          </g>
+        ))}
+        {/* puffin on a rock */}
+        <path d="M24 160c2-14 12-22 26-22s22 10 24 22Z" fill="#6E6556" />
+        <g transform="translate(48 134)">
+          <g className="sc-hop" style={{ animationDuration: "3.4s" }}>
+            <ellipse cx="0" cy="0" rx="6.5" ry="9" fill="#1F1E1C" />
+            <ellipse cx="2" cy="2.5" rx="4" ry="6" fill="#FBF8F1" />
+            <circle cx="1.5" cy="-9" r="5.6" fill="#1F1E1C" />
+            <ellipse cx="3" cy="-8.6" rx="3.4" ry="3" fill="#F1EEE6" />
+            <circle cx="3.6" cy="-9" r="1" fill="#1F1E1C" />
+            <path d="M6.2-10.6l6 1.8-6 3.2Z" fill="#E8742F" />
+            <path d="M6.2-8.2l4.6 0.6" stroke="#F4C64A" strokeWidth="1" />
+          </g>
+          <path d="M-2 8.5v3M2.5 8.5v3" stroke="#E8742F" strokeWidth="1.6" strokeLinecap="round" />
+        </g>
+      </L>
+      <L d={5}>
+        <Birds y={50} delay={-3} color="#3F4A4E" />
+      </L>
+    </g>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/* 5. St Ives, Cornwall: turquoise bay, harbour town, Godrevy light    */
+/* ------------------------------------------------------------------ */
+function Cornwall({ g }: SceneProps) {
+  const houses: [number, number, string][] = [
+    [6, 88, "#FBF7EE"], [24, 82, "#F3EBDD"], [42, 86, "#FBF7EE"], [60, 92, "#EFE6D6"], [14, 100, "#F3EBDD"], [34, 98, "#FBF7EE"], [54, 104, "#F7F0E3"], [76, 102, "#FBF7EE"],
+  ];
+  return (
+    <g>
+      <LG id={g("sky")} stops={[["0", "#8FCBE0"], ["0.7", "#D9EFEE"], ["1", "#F2F1E2"]]} />
+      <LG id={g("hill")} stops={[["0", "#9CC18F"], ["1", "#7FA875"]]} />
+      <LG id={g("sand")} stops={[["0", "#F6E7C3"], ["1", "#E9D3A3"]]} />
+      <rect width="320" height="160" fill={`url(#${g("sky")})`} />
+      <L d={1}>
+        <Sun g={g} cx={150} cy={30} r={11} core="#FFFBEA" glow="#FFF1BF" rays />
+        <Cloud x={70} y={30} delay={-6} />
+        <Cloud x={250} y={22} s={0.8} delay={-1} />
+      </L>
+      <L d={2}>
+        <Water g={g} y={98} top="#3FB1B0" bottom="#1C7489" lines={[[120, 110, 22], [160, 118, 30], [210, 128, 24], [140, 136, 34], [230, 146, 26]]} />
+        {/* Godrevy lighthouse on its island */}
+        <path d="M232 100c8-12 26-16 44-14 18 2 30 8 44 6V104H232Z" fill="#8A7E68" />
+        <path d="M236 98c10-8 24-11 40-10 16 1 30 6 44 4v4c-14 2-28-3-44-4-16-1-30 2-40 9Z" fill="#8DB57F" />
+        <g transform="translate(270 54)">
+          <path d="M1 38 4 4h10l3 34Z" fill="#FBF8F1" />
+          <path d="M1 38 4 4h3l-2 34Z" fill="#E3DED2" />
+          <rect x="2.5" y="-4" width="13" height="9" fill="#2F3A40" />
+          <rect x="4" y="-2.5" width="10" height="5" fill="#FFE8A3" />
+          <path d="M2-4h14l-7-5Z" fill="#2F3A40" />
+          <path className="sc-beam" d="M14 0 86-18v34Z" fill="#FFE8A3" />
+          <rect x="-12" y="26" width="13" height="12" fill="#FBF8F1" />
+          <path d="M-13 27l7.5-6 7.5 6Z" fill="#596770" />
+        </g>
+      </L>
+      <L d={3}>
+        <path d="M0 108C14 80 50 70 92 84L110 108Z" fill={`url(#${g("hill")})`} />
+        {houses.map(([x, y, c], i) => (
+          <g key={i} transform={`translate(${x} ${y})`}>
+            <rect x="0" y="5" width="15" height="11" fill={c} />
+            <path d="M-1 6 7.5 0 16 6Z" fill={i % 2 ? "#5F6B74" : "#4D5861"} />
+            <rect x="3" y="9" width="3" height="3" fill="#6FB4C4" />
+            <rect x="9" y="9" width="3" height="3" fill="#6FB4C4" />
+          </g>
+        ))}
+        {/* the church tower by the harbour */}
+        <g transform="translate(92 76)">
+          <rect x="0" y="0" width="9" height="30" fill="#C9BFAE" />
+          {[0, 3.3, 6.6].map((x) => (
+            <rect key={x} x={x} y="-3" width="2.4" height="4" fill="#C9BFAE" />
+          ))}
+          <rect x="3" y="6" width="3" height="5" fill="#6A6258" />
+        </g>
+        <path d="M0 110C40 106 80 110 112 122 92 134 50 138 0 136Z" fill={`url(#${g("sand")})`} />
+        <path className="sc-foam" d="M40 112q20 1 40 6t28 8" stroke="#FFFFFF" strokeWidth="1.5" fill="none" strokeLinecap="round" opacity="0.8" />
+      </L>
+      <L d={4}>
+        {/* harbour boats */}
+        {[[132, 112, "#2F6FA7"], [176, 124, "#C44B3C"]].map(([x, y, c], i) => (
+          <g key={i} transform={`translate(${x} ${y})`}>
+            <g className="sc-bob" style={{ animationDelay: `${-i * 1.3}s` }}>
+              <path d="M0 10h30l-6 7H5Z" fill={c as string} />
+              <path d="M15 10V-12" stroke="#2A2925" strokeWidth="1" />
+              <path d="M15.5-11 27 8H15.5Z" fill="#FBF8F1" />
+              <path d="M14.5-8 6 8h8.5Z" fill="#F2C9A8" />
+            </g>
+          </g>
+        ))}
+      </L>
+      <L d={5}>
+        <Birds y={46} delay={-1} />
+        <Birds y={64} delay={-10} s={0.8} />
+      </L>
+    </g>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/* 6. London at blue hour: Westminster, the Eye and a red bus          */
+/* ------------------------------------------------------------------ */
+function London({ g }: SceneProps) {
+  return (
+    <g>
+      <LG id={g("sky")} stops={[["0", "#2C3763"], ["0.55", "#7B6B9C"], ["0.85", "#E2A383"], ["1", "#F4C796"]]} />
+      <LG id={g("far")} stops={[["0", "#5A5A86"], ["1", "#7A6F98"]]} />
+      <LG id={g("stone")} stops={[["0", "#E8C783"], ["1", "#B9935A"]]} />
+      <rect width="320" height="160" fill={`url(#${g("sky")})`} />
+      <L d={1}>
+        {[[30, 20], [90, 12], [140, 28], [200, 16], [300, 30], [250, 10]].map(([x, y], i) => (
+          <circle key={i} className="sc-twinkle" style={{ animationDelay: `${-i * 0.8}s` }} cx={x} cy={y} r="0.9" fill="#FFF6E0" />
+        ))}
+        <Cloud x={120} y={40} s={0.8} tint="#C7A3B8" shade="#9E819F" delay={-7} />
+        {/* the City far behind: the Shard and St Paul's */}
+        <path d="M150 112V96h8v-8h10v8h6V90h8v22ZM186 112 196 58 206 112Z M214 112V92h4a9 9 0 0 1 18 0h4v20Z" fill={`url(#${g("far")})`} />
+        <path d="M224 82v-6" stroke="#5A5A86" strokeWidth="1.5" />
+      </L>
+      <L d={2}>
+        {/* the Eye, turning very slowly */}
+        <g transform="translate(270 70)">
+          <g className="sc-spin">
+            <circle r="34" fill="none" stroke="#E7D9EE" strokeWidth="1.6" opacity="0.85" />
+            <circle r="31" fill="none" stroke="#E7D9EE" strokeWidth="0.6" opacity="0.6" />
+            {Array.from({ length: 16 }, (_, i) => {
+              const a = (i * Math.PI) / 8;
+              return <path key={i} d={`M0 0L${(31 * Math.cos(a)).toFixed(1)} ${(31 * Math.sin(a)).toFixed(1)}`} stroke="#E7D9EE" strokeWidth="0.4" opacity="0.6" />;
+            })}
+            {Array.from({ length: 16 }, (_, i) => {
+              const a = (i * Math.PI) / 8;
+              return <circle key={`c${i}`} className="sc-twinkle" style={{ animationDelay: `${-i * 0.35}s` }} cx={(34 * Math.cos(a)).toFixed(1)} cy={(34 * Math.sin(a)).toFixed(1)} r="1.6" fill="#BFE4F0" />;
+            })}
+          </g>
+          <circle r="3" fill="#E7D9EE" />
+          <path d="M-16 42 0 0 16 42" stroke="#E7D9EE" strokeWidth="2" fill="none" />
+        </g>
+        {/* Palace of Westminster and the Elizabeth Tower */}
+        <g>
+          <rect x="62" y="84" width="92" height="30" fill={`url(#${g("stone")})`} />
+          {[66, 80, 94, 108, 122, 136, 148].map((x, i) => (
+            <path key={x} d={`M${x} 84v-${i % 2 ? 8 : 5}h3v${i % 2 ? 8 : 5}`} fill="#D9B470" />
+          ))}
+          <path d="M66 92h86M66 100h86" stroke="#9E7B45" strokeWidth="0.6" opacity="0.7" />
+          {Array.from({ length: 12 }, (_, i) => (
+            <rect key={i} className={i % 4 ? undefined : "sc-flicker"} style={{ animationDelay: `${-i * 0.5}s` }} x={68 + i * 7} y="104" width="2.2" height="4" fill="#FFE6A8" />
+          ))}
+          <g transform="translate(40 18)">
+            <rect x="0" y="26" width="20" height="96" fill={`url(#${g("stone")})`} />
+            <path d="M0 26 10 2l10 24Z" fill="#3C4A60" />
+            <path d="M10 2V-6" stroke="#3C4A60" strokeWidth="1.4" />
+            <rect x="-1" y="26" width="22" height="20" fill="#D9B470" />
+            <circle cx="10" cy="36" r="7" fill="#FFF2C9" />
+            <circle className="sc-glow" cx="10" cy="36" r="11" fill="#FFE6A8" opacity="0.35" />
+            <path d="M10 36v-4.5M10 36l3.4 1.8" stroke="#2A2925" strokeWidth="1" strokeLinecap="round" />
+            <path d="M4 56v60M10 56v60M16 56v60" stroke="#9E7B45" strokeWidth="0.7" />
+          </g>
+        </g>
+      </L>
+      <L d={3}>
+        {/* Westminster Bridge */}
+        <rect y="112" width="320" height="6" fill="#3F5B4E" />
+        <path d="M0 118h320v3H0Z" fill="#2F463B" />
+        {[20, 70, 120, 170, 220, 270].map((x) => (
+          <g key={x}>
+            <path d={`M${x} 112v-9`} stroke="#2F463B" strokeWidth="1" />
+            <circle className="sc-flicker" style={{ animationDelay: `${-x / 50}s` }} cx={x} cy="102" r="1.8" fill="#FFE6A8" />
+          </g>
+        ))}
+        <g className="sc-drive">
+          <g transform="translate(150 94)">
+            <rect x="0" y="0" width="34" height="18" rx="2.5" fill="#C8382F" />
+            <rect x="3" y="3" width="28" height="4.5" rx="1" fill="#FFE9C2" />
+            <rect x="3" y="10" width="22" height="4" rx="1" fill="#FFE9C2" />
+            <circle cx="8" cy="18" r="2.6" fill="#1E1E1E" />
+            <circle cx="27" cy="18" r="2.6" fill="#1E1E1E" />
+          </g>
+        </g>
+      </L>
+      <L d={4}>
+        <Water g={g} y={121} top="#3F4E7A" bottom="#1F2747" glint="#FFD98E" lines={[[44, 128, 14], [48, 138, 10], [52, 150, 16], [100, 130, 30], [120, 144, 24], [262, 130, 10], [270, 142, 14], [190, 136, 20]]} />
+      </L>
+    </g>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/* 7. The Highlands: misty loch, ruined castle, heather and Nessie     */
+/* ------------------------------------------------------------------ */
+function Scotland({ g }: SceneProps) {
+  return (
+    <g>
+      <LG id={g("sky")} stops={[["0", "#C9D3E2"], ["0.6", "#E7E6E6"], ["1", "#F4E8D8"]]} />
+      <LG id={g("m1")} stops={[["0", "#A4AEC4"], ["1", "#C6CBD8"]]} />
+      <LG id={g("m2")} stops={[["0", "#7D879F"], ["1", "#A0A6B8"]]} />
+      <LG id={g("m3")} stops={[["0", "#5E6B5E"], ["1", "#7A856E"]]} />
+      <LG id={g("heather")} stops={[["0", "#8A6A9E"], ["1", "#5E4A6E"]]} />
+      <LG id={g("mist")} stops={[["0", "#FFFFFF", 0], ["0.5", "#FFFFFF", 0.7], ["1", "#FFFFFF", 0]]} />
+      <rect width="320" height="160" fill={`url(#${g("sky")})`} />
+      <L d={1}>
+        <Sun g={g} cx={236} cy={40} r={10} core="#FFF6E2" glow="#FFE9C4" />
+        <path d="M0 92 34 60 58 72 92 44 124 70 150 58 184 80 214 54 252 74 286 58 320 72V100H0Z" fill={`url(#${g("m1")})`} />
+        <path d="M92 44l9 8-5-1-4 4-4-4-6 2ZM214 54l8 7-5-1-3 3-4-3-5 1Z" fill="#F4F4F6" opacity="0.9" />
+      </L>
+      <L d={2}>
+        <path d="M0 104 40 78 74 92 110 70 150 94 190 76 228 96 262 80 320 98V112H0Z" fill={`url(#${g("m2")})`} />
+        <rect className="sc-mist" x="-40" y="88" width="400" height="16" fill={`url(#${g("mist")})`} />
+      </L>
+      <L d={3}>
+        <Water g={g} y={108} top="#7F98AE" bottom="#56708A" lines={[[40, 116, 20], [120, 122, 30], [230, 118, 24], [180, 130, 26]]} />
+        {/* Nessie, now and then */}
+        <svg x="150" y="104" width="56" height="16" overflow="hidden">
+          <g className="sc-nessie sc-nessie-rest" fill="#3A5444">
+            <path d="M4 16c0-8 4-12 8-12s6 4 6 12Z" />
+            <path d="M22 16c0-6 3-9 6-9s5 3 5 9Z" />
+            <path d="M37 16c0-9 2-14 6-14 3 0 5 2 5 5h-3c0-1-1-2-2-2-2 0-2 4-2 11Z" />
+            <circle cx="44" cy="4.5" r="0.8" fill="#E7E6E6" />
+          </g>
+        </svg>
+        <g transform="translate(96 114)">
+          <g className="sc-bob">
+            <path d="M0 4h22l-4 5H3Z" fill="#FBF8F1" />
+            <rect x="7" y="-3" width="7" height="7" fill="#B8463C" />
+          </g>
+        </g>
+        {/* Urquhart Castle on its headland */}
+        <path d="M196 132c10-14 30-20 54-18 24 2 48 8 70 6V136H196Z" fill={`url(#${g("m3")})`} />
+        <g transform="translate(224 82)">
+          <path d="M0 40V6l3-4 2 3 3-5 3 4 3-2 2 4v34Z" fill="#8F897A" />
+          <path d="M0 40V6l3-4 2 3 3-5 3 4" fill="none" stroke="#6F6A5E" strokeWidth="0.8" />
+          <rect x="5" y="14" width="4" height="7" fill="#3C3A36" />
+          <rect x="5" y="27" width="4" height="5" fill="#3C3A36" />
+          <path d="M16 40V24h28l4 6v10Z" fill="#9C9686" />
+          <path d="M16 24l3-3 3 3 3-3 3 3 3-3 3 3 3-3 3 3" fill="none" stroke="#9C9686" strokeWidth="2" />
+        </g>
+      </L>
+      <L d={4}>
+        <path d="M0 132C50 124 110 124 170 132S280 140 320 134V160H0Z" fill={`url(#${g("heather")})`} />
+        {Array.from({ length: 26 }, (_, i) => {
+          const x = 6 + i * 12.3 + (i % 3) * 2;
+          const y = 140 + (i % 4) * 4.5;
+          return (
+            <g key={i} className="sc-sway" style={{ animationDelay: `${-i * 0.3}s` }}>
+              <path d={`M${x} ${y + 8}q1-5 0-9`} stroke="#4F5E3F" strokeWidth="1" fill="none" />
+              <circle cx={x} cy={y - 1} r={2.2} fill={i % 3 ? "#B48ACB" : "#D3A8E2"} />
+              <circle cx={x + 1.5} cy={y + 2.5} r={1.5} fill="#9C74B4" />
+            </g>
+          );
+        })}
+      </L>
+      <L d={5}>
+        <Birds y={46} delay={-8} color="#4A4E5A" />
+      </L>
+    </g>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/* 8. Louisiana: sunset on the Mississippi, steamboat and cypresses    */
+/* ------------------------------------------------------------------ */
+function Louisiana({ g }: SceneProps) {
+  const balcony = (x: number, y: number, w: number) => (
+    <g>
+      <rect x={x} y={y} width={w} height="1.6" fill="#2E3A33" />
+      {Array.from({ length: Math.floor(w / 4) + 1 }, (_, i) => (
+        <path key={i} d={`M${x + i * 4} ${y}v-7`} stroke="#2E3A33" strokeWidth="0.7" />
+      ))}
+      <rect x={x} y={y - 8} width={w} height="1.2" fill="#2E3A33" />
+    </g>
+  );
+  return (
+    <g>
+      <LG id={g("sky")} stops={[["0", "#6E5B8E"], ["0.4", "#D9837B"], ["0.75", "#F2B27A"], ["1", "#FAD39A"]]} />
+      <LG id={g("river")} stops={[["0", "#C58A73"], ["1", "#5B4A62"]]} />
+      <rect width="320" height="160" fill={`url(#${g("sky")})`} />
+      <L d={1}>
+        <Sun g={g} cx={212} cy={96} r={22} core="#FFD995" glow="#FFB66E" rays />
+        <Cloud x={110} y={36} tint="#F2B4A0" shade="#C98A8C" delay={-3} />
+        <Cloud x={280} y={48} s={0.7} tint="#F2B4A0" shade="#C98A8C" delay={-12} />
+        <path d="M0 108h320v6H0Z" fill="#6F5D78" opacity="0.6" />
+      </L>
+      <L d={2}>
+        <rect y="112" width="320" height="48" fill={`url(#${g("river")})`} />
+        <g stroke="#FFD995" strokeLinecap="round">
+          {[[196, 118, 32], [200, 126, 24], [204, 134, 18], [206, 144, 14], [208, 154, 10]].map(([x, y, w], i) => (
+            <path key={i} className="sc-shimmer" style={{ animationDelay: `${-i * 0.6}s` }} d={`M${x} ${y}h${w}`} strokeWidth="1.6" opacity="0.7" />
+          ))}
+        </g>
+      </L>
+      <L d={3}>
+        {/* French Quarter townhouses with galleries and gas lamps */}
+        <g>
+          <rect x="0" y="50" width="44" height="64" fill="#D98C86" />
+          <rect x="44" y="60" width="42" height="54" fill="#E9C36E" />
+          <rect x="86" y="68" width="30" height="46" fill="#8FB59E" />
+          <path d="M0 50h44M44 60h42M86 68h30" stroke="#7C5A52" strokeWidth="2.6" />
+          {[6, 20, 34].map((x) => (
+            <g key={x}>
+              <rect x={x} y="58" width="6" height="12" fill="#FFE7B8" opacity="0.85" />
+              <rect x={x} y="88" width="6" height="16" fill="#FFE7B8" opacity="0.85" />
+            </g>
+          ))}
+          {[52, 66, 76].map((x) => (
+            <g key={x}>
+              <rect x={x} y="68" width="5" height="10" fill="#FFE7B8" opacity="0.85" />
+              <rect x={x} y="92" width="5" height="14" fill="#FFE7B8" opacity="0.85" />
+            </g>
+          ))}
+          <rect x="94" y="78" width="5" height="10" fill="#FFE7B8" opacity="0.85" />
+          <rect x="104" y="78" width="5" height="10" fill="#FFE7B8" opacity="0.85" />
+          {balcony(0, 82, 44)}
+          {balcony(44, 86, 42)}
+          {[22, 64].map((x) => (
+            <circle key={x} className="sc-flicker" cx={x} cy="96" r="2.2" fill="#FFE29A" />
+          ))}
+          <rect y="112" width="120" height="3" fill="#4A3F4E" />
+        </g>
+        {/* paddle steamer with its stern wheel */}
+        <g transform="translate(148 88)">
+          {[0, 1.2, 2.4].map((d) => (
+            <circle key={d} className="sc-smoke" cx="22" cy="-16" r="3.5" fill="#F3DCCB" style={{ animationDelay: `${-d}s` }} />
+          ))}
+          <g className="sc-bob" style={{ animationDuration: "5s" }}>
+            <path d="M0 22h70l-6 8H6Z" fill="#FBF6EC" />
+            <rect x="6" y="12" width="56" height="10" fill="#FBF6EC" />
+            <rect x="14" y="4" width="38" height="8" fill="#FBF6EC" />
+            <path d="M6 12h56M14 4h38M4 22h66" stroke="#B8463C" strokeWidth="1.6" />
+            <path d="M10 17h48M18 8h30" stroke="#5B4A62" strokeWidth="0.8" strokeDasharray="2 2" />
+            <rect x="19" y="-14" width="4" height="18" fill="#2A2925" />
+            <rect x="29" y="-14" width="4" height="18" fill="#2A2925" />
+            <path d="M18-14h6M28-14h6" stroke="#E0A93B" strokeWidth="1.6" />
+            <g transform="translate(72 20)">
+              <g className="sc-spin-fast">
+                <circle r="9" fill="#B8463C" />
+                <path d="M0-9v18M-9 0h18M-6.4-6.4l12.8 12.8M6.4-6.4-6.4 6.4" stroke="#FBF6EC" strokeWidth="1" />
+              </g>
+            </g>
+          </g>
+        </g>
+      </L>
+      <L d={4}>
+        {/* bald cypresses with Spanish moss */}
+        <g fill="#3A3138">
+          <path d="M282 160 288 72h6l6 88Z" />
+          <path d="M260 160c6-6 14-8 22-6l18 0c8-2 16 0 20 6Z" />
+          <ellipse cx="292" cy="76" rx="30" ry="12" />
+          <ellipse cx="276" cy="92" rx="18" ry="8" />
+          <ellipse cx="308" cy="96" rx="16" ry="7" />
+        </g>
+        <g stroke="#7C7480" strokeWidth="1.6" strokeLinecap="round" opacity="0.9">
+          {[[268, 84, 12], [278, 86, 16], [292, 86, 10], [304, 84, 14], [266, 98, 10], [300, 102, 12], [314, 100, 8]].map(([x, y, h], i) => (
+            <path key={i} className="sc-sway" style={{ animationDelay: `${-i * 0.5}s` }} d={`M${x} ${y}v${h}`} />
+          ))}
+        </g>
+        {[[230, 60], [250, 74], [180, 52], [300, 40], [126, 64], [210, 44]].map(([x, y], i) => (
+          <circle key={i} className="sc-firefly" style={{ animationDelay: `${-i * 0.9}s` }} cx={x} cy={y} r="1.3" fill="#FFF4B0" />
+        ))}
+      </L>
+    </g>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/* 9. California: golden hour, fog under the Golden Gate, Big Sur     */
+/* ------------------------------------------------------------------ */
+function California({ g }: SceneProps) {
+  return (
+    <g>
+      <LG id={g("sky")} stops={[["0", "#9C88B0"], ["0.45", "#F0A07C"], ["0.8", "#F9CD92"], ["1", "#FBE2B0"]]} />
+      <LG id={g("sea")} stops={[["0", "#5C8C9C"], ["1", "#284C5E"]]} />
+      <LG id={g("cliff")} stops={[["0", "#7A5C4A"], ["1", "#4A3A32"]]} />
+      <LG id={g("fog")} stops={[["0", "#FFFFFF", 0], ["0.4", "#FFF4EA", 0.85], ["1", "#FFF4EA", 0]]} />
+      <rect width="320" height="160" fill={`url(#${g("sky")})`} />
+      <L d={1}>
+        <Sun g={g} cx={250} cy={104} r={18} core="#FFE3A6" glow="#FFB874" rays />
+        <path d="M0 104c30-10 56-14 82-8 20-10 44-12 66-6V112H0Z" fill="#B58C8E" opacity="0.7" />
+        <rect y="104" width="320" height="56" fill={`url(#${g("sea")})`} />
+        <g stroke="#FFE3A6" strokeLinecap="round">
+          {[[232, 110, 36], [238, 118, 26], [242, 128, 20], [244, 140, 16], [246, 152, 12]].map(([x, y, w], i) => (
+            <path key={i} className="sc-shimmer" style={{ animationDelay: `${-i * 0.5}s` }} d={`M${x} ${y}h${w}`} strokeWidth="1.6" opacity="0.75" />
+          ))}
+        </g>
+      </L>
+      <L d={2}>
+        {/* the Golden Gate Bridge, its far tower in the haze */}
+        <g fill="none" stroke="#C0452F">
+          <path d="M214 112V60" strokeWidth="3" opacity="0.7" />
+          <path d="M120 112V30" strokeWidth="5" />
+          <path d="M116 44h8M116 62h8M116 80h8M210 70h8M210 84h8" strokeWidth="1.6" />
+          <path d="M40 106C80 104 108 70 120 32c14 44 60 68 94 30 8 20 30 40 70 46" strokeWidth="1.4" />
+          <path d="M30 108h290" strokeWidth="3" />
+          {Array.from({ length: 22 }, (_, i) => {
+            const x = 44 + i * 12;
+            if (Math.abs(x - 120) < 4 || Math.abs(x - 214) < 4) return null;
+            return <path key={i} d={`M${x} 107v-${Math.max(2, 26 - Math.abs(((x - 120) % 94) - 47) * 0.5)}`} strokeWidth="0.5" opacity="0.8" />;
+          })}
+        </g>
+        <rect className="sc-fog" x="-60" y="94" width="300" height="24" rx="12" fill={`url(#${g("fog")})`} />
+        <rect className="sc-fog" style={{ animationDelay: "-9s" }} x="120" y="100" width="260" height="18" rx="9" fill={`url(#${g("fog")})`} />
+      </L>
+      <L d={3}>
+        {/* Big Sur headland with a windswept Monterey cypress */}
+        <path d="M0 160V96c14-4 30-2 42 6 12 8 20 22 30 34 8 10 20 18 28 24Z" fill={`url(#${g("cliff")})`} />
+        <path d="M0 96c14-4 30-2 42 6l-4 3c-12-6-26-8-38-5Z" fill="#7C8A5A" />
+        <g fill="#2F3A2C">
+          <path d="M22 98 24 72h3l2 26Z" />
+          <path d="M4 70c6-6 18-8 28-4 10-4 22-2 28 4-6 4-16 4-24 2-8 3-22 4-32-2Z" />
+          <path d="M14 62c6-4 14-4 20-1 6-2 12-1 16 2-6 3-14 3-20 1-6 2-12 1-16-2Z" />
+        </g>
+        <path className="sc-foam" d="M60 150q6-3 12 0t12 0" stroke="#FFF4EA" strokeWidth="1.6" fill="none" strokeLinecap="round" />
+      </L>
+      <L d={4}>
+        <Birds y={44} delay={-5} color="#5A3E40" s={1.2} />
+        <Birds y={60} delay={-13} color="#5A3E40" />
+      </L>
+    </g>
+  );
+}
+
+const SCENES: Record<string, (p: SceneProps) => React.ReactElement> = {
+  gilford: Gilford,
+  belfast: Belfast,
+  w1: Ireland,
+  wales: Wales,
+  w2: Cornwall,
+  w3: London,
+  scotland: Scotland,
+  w4: Louisiana,
+  w5: California,
+};

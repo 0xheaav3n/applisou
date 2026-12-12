@@ -1,0 +1,95 @@
+import { expect, test } from "@playwright/test";
+import { collectErrors, onboard, unlock, walkRun } from "./helpers";
+
+test("main journey: onboarding, navigation, lesson with resume, review, scenario, backup", async ({ page }) => {
+  test.setTimeout(400_000);
+  const errors = collectErrors(page);
+  await unlock(page);
+  await onboard(page);
+
+  // every section opens from the bottom navigation
+  for (const [label, heading] of [
+    ["Aventure", "Aventure"],
+    ["Mots", "Vocabulaire"],
+    ["Professeur", "Professeur"],
+    ["Profil", "Profil"],
+    ["Accueil", "Camille"],
+  ]) {
+    await page.getByRole("navigation", { name: "Navigation principale" }).getByRole("link", { name: label }).click();
+    await expect(page.getByRole("heading", { name: heading }).first()).toBeVisible();
+  }
+  // the collection opens from the home screen (companion card)
+  await page.getByRole("link", { name: /Ouvrir la collection/ }).first().click();
+  await expect(page.getByRole("heading", { name: "Collection" }).first()).toBeVisible();
+
+  // locked content stays locked
+  await page.goto("/lesson?id=gi-l2");
+  await expect(page.getByText("Leçon verrouillée")).toBeVisible();
+  await page.goto("/world?id=belfast");
+  await expect(page.getByText(/Réussis l'examen final/).first()).toBeVisible();
+
+  // start the first lesson, answer a few steps, reload: the lesson resumes
+  await page.goto("/lesson?id=gi-l1");
+  await page.getByRole("button", { name: "Commencer" }).click();
+  await page.getByRole("button", { name: "Continuer" }).click();
+  await page.getByRole("button", { name: "Continuer" }).click();
+  await page.waitForTimeout(600);
+  await page.reload();
+  await expect(page.getByText("On reprend là où tu en étais ?")).toBeVisible();
+  await expect(page.getByText(/Étape 4 sur/)).toBeVisible();
+  await page.getByRole("button", { name: "Reprendre" }).click();
+  await walkRun(page);
+  await expect(page.getByRole("heading", { name: /Leçon réussie|Presque/ })).toBeVisible();
+  await expect(page.getByText("Score")).toBeVisible();
+
+  // the lesson's words entered spaced repetition: they come back 10 minutes later
+  await page.goto("/vocabulary/review");
+  await expect(page.getByText("Rien à réviser pour l'instant")).toBeVisible();
+  await page.clock.setFixedTime(Date.now() + 16 * 60_000);
+  await page.goto("/vocabulary/review");
+  await walkRun(page, 120);
+  await expect(page.getByRole("heading", { name: "Révision terminée" })).toBeVisible();
+
+  // progress survives a full reload (IndexedDB)
+  await page.goto("/profile");
+  await expect(page.getByText("Mots rencontrés")).toBeVisible();
+  const words = await page.locator("text=Mots rencontrés").locator("xpath=../..").innerText();
+  expect(words).toMatch(/\b1[0-9]\b|\b[2-9][0-9]\b/);
+
+  // scripted scenario is clearly labelled and completes
+  await page.goto("/professor/scenario?id=meeting");
+  await expect(page.getByText("Scénario scripté (pas une IA)")).toBeVisible();
+  for (let t = 0; t < 5; t++) {
+    await page.getByRole("group", { name: "Réponses proposées" }).getByRole("button").first().click();
+    await page.getByRole("button", { name: "Continuer" }).click();
+  }
+  await expect(page.getByText("Conversation terminée")).toBeVisible();
+
+  // first conversation unlocks an achievement, celebrated in a modal
+  await expect(page.getByRole("dialog").getByText("Brise-glace")).toBeVisible();
+  while (await page.getByRole("button", { name: "Merci !" }).isVisible().catch(() => false)) {
+    await page.getByRole("button", { name: "Merci !" }).click();
+    await page.waitForTimeout(400);
+  }
+
+  // backup export downloads a JSON file
+  await page.goto("/profile");
+  const [download] = await Promise.all([page.waitForEvent("download"), page.getByRole("button", { name: "Exporter" }).click()]);
+  expect(download.suggestedFilename()).toMatch(/^english-odyssey-\d{4}-\d{2}-\d{2}\.json$/);
+
+  expect(errors).toEqual([]);
+});
+
+test("boss exam: no feedback during the exam, detailed results at the end", async ({ page }) => {
+  test.setTimeout(300_000);
+  const errors = collectErrors(page);
+  await unlock(page);
+  await onboard(page);
+  await page.goto("/boss?world=gilford");
+  await expect(page.getByText("Ce n'est pas une certification officielle du CECRL.")).toBeVisible();
+  await page.getByRole("button", { name: "Commencer l'examen" }).click();
+  await walkRun(page);
+  await expect(page.getByRole("heading", { name: /Examen réussi|Pas encore/ })).toBeVisible();
+  await expect(page.getByText("Détail par compétence")).toBeVisible();
+  expect(errors).toEqual([]);
+});

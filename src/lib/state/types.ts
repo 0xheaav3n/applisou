@@ -136,6 +136,8 @@ export const appStateSchema = z.object({
     aiCalls: z.object({ date: z.string(), count: z.number() }).optional(),
   }),
   celebrations: z.array(z.object({ id: z.string(), kind: z.string(), title: z.string(), detail: z.string().optional() })).default([]),
+  /** Chapter chests already opened (chapter id → time), each worth a few coins once. */
+  chests: z.record(z.string(), z.number()).default({}),
 });
 
 export type AppState = z.infer<typeof appStateSchema>;
@@ -173,6 +175,7 @@ export function initialState(now = Date.now()): AppState {
     runs: {},
     professor: { difficulties: {}, history: [] },
     celebrations: [],
+    chests: {},
   };
 }
 

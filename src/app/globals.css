@@ -2,33 +2,46 @@
 
 @theme {
   --color-cream: #fbf5ea;
-  --color-cream-2: #f5ecdb;
+  --color-cream-2: #f3e9d6;
   --color-paper: #fffdf8;
-  --color-line: #e8dcc6;
-  --color-forest: #2f5d46;
-  --color-forest-2: #3d7559;
-  --color-forest-dark: #1f3f30;
-  --color-teal: #4e8c88;
-  --color-teal-soft: #dcebe8;
-  --color-teal-ink: #3b6f6b;
-  --color-orange: #e08a52;
-  --color-orange-soft: #fbe3d2;
-  --color-orange-ink: #9c4f24;
-  --color-sun: #e3b54a;
-  --color-sun-soft: #f8ecc8;
-  --color-sun-ink: #81621a;
+  --color-line: #e6d8bf;
+  --color-line-edge: #d9c7a6;
+  --color-forest: #2b7a4b;
+  --color-forest-2: #33905a;
+  --color-forest-dark: #1d5434;
+  --color-forest-edge: #1e5c37;
+  --color-forest-soft: #dcebe1;
+  --color-teal: #2f9a92;
+  --color-teal-soft: #d8efec;
+  --color-teal-ink: #1f6e68;
+  --color-teal-edge: #21716b;
+  --color-orange: #ee7e3f;
+  --color-orange-soft: #fde1cf;
+  --color-orange-ink: #a24a1c;
+  --color-orange-edge: #b8572a;
+  --color-sun: #f4b73c;
+  --color-sun-soft: #fcedc6;
+  --color-sun-ink: #7a5512;
+  --color-sun-edge: #c98a16;
+  --color-violet: #6b63c9;
+  --color-violet-soft: #e5e3f8;
+  --color-violet-edge: #4c45a0;
   --color-ink: #2a2925;
-  --color-muted: #6f6a5f;
+  --color-muted: #6a655a;
   --color-faint: #8d8779;
-  --color-line-soft: #f0e7d6;
-  --color-good: #367347;
-  --color-good-soft: #e1f0df;
-  --color-bad: #ac463b;
-  --color-bad-soft: #f8e0db;
+  --color-line-soft: #efe5d2;
+  --color-good: #2e8a4c;
+  --color-good-soft: #dcf1de;
+  --color-good-edge: #226b3a;
+  --color-bad: #b8413a;
+  --color-bad-soft: #fbe0dc;
+  --color-bad-edge: #8e2f29;
+  --color-locked: #e4dccd;
+  --color-locked-edge: #c9bea9;
   --color-night: #263048;
 
   --font-display: "Fraunces Variable", ui-serif, Georgia, serif;
-  --font-sans: "Plus Jakarta Sans Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-sans: "Nunito Variable", ui-rounded, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
 
   --radius-card: 1.25rem;
   --radius-sheet: 1.75rem;
@@ -109,6 +122,7 @@ body::before {
 h1, h2, h3, .font-display {
   font-family: var(--font-display);
   font-optical-sizing: auto;
+  font-variation-settings: "SOFT" 100;
   letter-spacing: -0.015em;
   text-wrap: balance;
 }
@@ -275,3 +289,42 @@ input, textarea {
 .it-live .it-spin-slow { transform-box: fill-box; transform-origin: center; animation: it-spin 14s linear infinite; }
 /* Light rays behind a newly obtained item. */
 .reveal-rays { background: repeating-conic-gradient(from 0deg, rgba(246, 207, 106, 0.32) 0deg 9deg, transparent 9deg 24deg); mask-image: radial-gradient(circle, #000 30%, transparent 70%); animation: sc-rays 24s linear infinite; }
+
+/* ------------------------------------------------------------------ */
+/* Tactile, game-like surfaces: a coloured bottom edge that the press  */
+/* sinks into. The edge is a box-shadow, so nothing around moves.      */
+/* ------------------------------------------------------------------ */
+.edge { --edge-c: var(--color-line-edge); --edge-h: 4px; box-shadow: 0 var(--edge-h) 0 var(--edge-c); transition: transform 0.1s ease-out, box-shadow 0.1s ease-out, filter 0.15s; }
+.edge:active:not(:disabled), .edge[data-pressed="true"] { transform: translateY(var(--edge-h)); box-shadow: 0 0 0 var(--edge-c); }
+.edge-forest { --edge-c: var(--color-forest-edge); }
+.edge-sun { --edge-c: var(--color-sun-edge); }
+.edge-orange { --edge-c: var(--color-orange-edge); }
+.edge-teal { --edge-c: var(--color-teal-edge); }
+.edge-violet { --edge-c: var(--color-violet-edge); }
+.edge-good { --edge-c: var(--color-good-edge); }
+.edge-bad { --edge-c: var(--color-bad-edge); }
+.edge-locked { --edge-c: var(--color-locked-edge); }
+.edge-line { --edge-c: var(--color-line-edge); }
+.edge-night { --edge-c: #141a2c; }
+.edge-lg { --edge-h: 6px; }
+.edge-sm { --edge-h: 3px; }
+
+/* Glossy highlight on progress fills and big nodes. */
+.gloss { position: relative; overflow: hidden; }
+.gloss::before { content: ""; position: absolute; left: 6px; right: 6px; top: 3px; height: 30%; border-radius: 999px; background: rgba(255, 255, 255, 0.32); pointer-events: none; }
+
+/* Slow bounce for "start here" bubbles. */
+@keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+.bob { animation: bob 1.8s ease-in-out infinite; }
+
+/* Number that grows when it changes (streak, coins). */
+@keyframes bump { 0% { transform: scale(1); } 40% { transform: scale(1.25); } 100% { transform: scale(1); } }
+.bump { animation: bump 0.45s cubic-bezier(0.2, 0.9, 0.3, 1.4); }
+
+/* Streak flame flicker. */
+@keyframes flame { 0%, 100% { transform: scale(1) rotate(-2deg); } 50% { transform: scale(1.08, 0.96) rotate(2deg); } }
+.flame { transform-origin: 50% 90%; animation: flame 1.6s ease-in-out infinite; }
+
+/* Confetti pieces for celebrations. */
+@keyframes confetti-fall { 0% { transform: translate3d(0, -20px, 0) rotate(0); opacity: 1; } 100% { transform: translate3d(var(--cx, 0), 105vh, 0) rotate(var(--cr, 540deg)); opacity: 0.9; } }
+.confetti { position: absolute; top: 0; width: 9px; height: 14px; border-radius: 2px; animation: confetti-fall var(--cd, 2.6s) cubic-bezier(0.25, 0.6, 0.4, 1) var(--cdl, 0s) forwards; }

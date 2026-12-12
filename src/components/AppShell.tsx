@@ -106,7 +106,7 @@ function useActiveTime(enabled: boolean) {
 
 function BottomNav({ pathname }: { pathname: string }) {
   return (
-    <nav aria-label="Navigation principale" className="fixed inset-x-0 bottom-0 z-30 mx-auto max-w-[560px] border-t border-line/70 bg-paper/90 pb-safe backdrop-blur-xl backdrop-saturate-150">
+    <nav aria-label="Navigation principale" className="fixed inset-x-0 bottom-0 z-30 mx-auto max-w-[560px] border-t-2 border-line bg-paper/95 pb-safe backdrop-blur-xl backdrop-saturate-150">
       <ul className="grid h-[var(--nav-h)] grid-cols-5 px-1">
         {NAV.map((item) => {
           const active = item.href === "/" ? pathname === "/" : [item.href, ...(item.also ?? [])].some((h) => pathname.startsWith(h));
@@ -115,11 +115,13 @@ function BottomNav({ pathname }: { pathname: string }) {
               <Link
                 href={item.href}
                 aria-current={active ? "page" : undefined}
-                className={cx("relative flex h-full flex-col items-center justify-center gap-1 text-[11px] transition-colors", active ? "font-bold text-forest" : "font-medium text-muted hover:text-ink")}
+                className={cx("relative flex h-full flex-col items-center justify-center gap-0.5 text-[11.5px] transition-colors", active ? "font-extrabold text-forest" : "font-bold text-muted hover:text-ink")}
               >
-                <span className="relative grid h-8 w-14 place-items-center">
-                  {active && <motion.span layoutId="nav-pill" className="absolute inset-0 rounded-full bg-forest/10" transition={{ type: "spring", stiffness: 520, damping: 38 }} />}
-                  <Icon name={item.icon} size={22} strokeWidth={active ? 2.2 : 1.8} className="relative" />
+                <span className="relative grid h-9 w-14 place-items-center">
+                  {active && <motion.span layoutId="nav-pill" className="absolute inset-0 rounded-2xl border-2 border-forest/35 bg-forest/10" transition={{ type: "spring", stiffness: 520, damping: 38 }} />}
+                  <motion.span className="relative" animate={active ? { scale: [1, 1.18, 1], rotate: [0, -6, 0] } : { scale: 1 }} transition={{ duration: 0.4 }}>
+                    <Icon name={item.icon} size={24} strokeWidth={active ? 2.4 : 2} />
+                  </motion.span>
                 </span>
                 <span className="relative leading-none">{item.label}</span>
               </Link>

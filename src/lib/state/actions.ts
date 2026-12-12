@@ -329,3 +329,23 @@ export function markSessionBlock(s: AppState, block: string, how: "done" | "skip
   if (!list.includes(block)) list.push(block);
   if (how === "done") ses.skipped = ses.skipped.filter((b) => b !== block);
 }
+
+/* ------------------------------------------------------------------ */
+/* Chapter chests                                                      */
+/* ------------------------------------------------------------------ */
+
+export const CHEST_COINS = 30;
+
+/** A chest waits at the end of every chapter: it opens once, when all its lessons are passed. */
+export function chestState(s: AppState, chapter: { id: string; lessons: { id: string }[] }): "locked" | "ready" | "opened" {
+  if (s.chests[chapter.id]) return "opened";
+  return chapter.lessons.every((l) => s.lessons[l.id]?.completed) ? "ready" : "locked";
+}
+
+export function openChest(s: AppState, chapter: { id: string; lessons: { id: string }[] }): boolean {
+  if (chestState(s, chapter) !== "ready") return false;
+  s.chests[chapter.id] = Date.now();
+  s.coins += CHEST_COINS;
+  celebrate(s, "chest", `Coffre ouvert : +${CHEST_COINS} pièces`);
+  return true;
+}

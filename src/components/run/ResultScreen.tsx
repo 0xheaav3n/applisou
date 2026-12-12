@@ -9,6 +9,8 @@ import type { Run } from "@/lib/state/types";
 import { Companion } from "@/components/Companion";
 import { Icon } from "@/components/ui/Icon";
 import { Card, cx } from "@/components/ui/primitives";
+import { Confetti } from "@/components/ui/Confetti";
+import { CountUp } from "@/components/ui/CountUp";
 import { expectedAnswer } from "./exercises";
 
 export function Stars({ n, size = 34 }: { n: number; size?: number }) {
@@ -70,19 +72,23 @@ export function ResultScreen({ title, subtitle, score, stars, xp, coins, good = 
   const stage = s ? companionStage(levelInfo(s.xp).level) : 1;
   return (
     <div className="relative z-10 mx-auto min-h-dvh max-w-md px-5 pt-safe pb-safe">
+      {good && <Confetti />}
       <div className="animate-rise pt-10 text-center">
-        <Companion size={140} mood={good ? "cheer" : "think"} stage={stage} equipped={s?.inventory.equipped} className="mx-auto" />
+        <div className="relative mx-auto w-fit">
+          {good && <div className="reveal-rays absolute inset-[-50px] rounded-full" aria-hidden />}
+          <Companion size={150} mood={good ? "cheer" : "think"} stage={stage} equipped={s?.inventory.equipped} className="relative mx-auto" />
+        </div>
         {stars !== undefined && (
           <div className="mt-2">
             <Stars n={stars} />
           </div>
         )}
-        <h1 className="mt-4 text-[34px] font-semibold leading-tight">{title}</h1>
+        <h1 className="mt-4 text-[36px] font-bold leading-tight">{title}</h1>
         {subtitle && <p className="mx-auto mt-2 max-w-sm text-[15px] text-muted">{subtitle}</p>}
-        <div className="mt-7 flex justify-center overflow-hidden rounded-[var(--radius-card)] border border-line/80 bg-paper [&>*+*]:border-l [&>*+*]:border-line-soft">
-          {score !== undefined && <Box label="Score" value={`${score} %`} tone={score >= 70 ? "text-good" : "text-orange-ink"} />}
-          {xp !== undefined && <Box label="XP" value={`+${xp}`} tone="text-forest" />}
-          {coins !== undefined && <Box label="Pièces" value={`+${coins}`} tone="text-sun-ink" />}
+        <div className="mt-7 grid auto-cols-fr grid-flow-col gap-2.5">
+          {score !== undefined && <Box i={0} label="Score" value={score} suffix=" %" icon="target" tone={score >= 70 ? "good" : "orange"} />}
+          {xp !== undefined && <Box i={1} label="XP gagnée" value={xp} prefix="+" icon="bolt" tone="forest" />}
+          {coins !== undefined && <Box i={2} label="Pièces" value={coins} prefix="+" icon="coin" tone="sun" />}
         </div>
       </div>
       {children}
@@ -91,11 +97,30 @@ export function ResultScreen({ title, subtitle, score, stars, xp, coins, good = 
   );
 }
 
-function Box({ label, value, tone }: { label: string; value: string; tone: string }) {
+const BOX = {
+  good: { head: "bg-good", body: "text-good", edge: "border-good shadow-[0_4px_0_var(--color-good-edge)]" },
+  orange: { head: "bg-orange", body: "text-orange-ink", edge: "border-orange shadow-[0_4px_0_var(--color-orange-edge)]" },
+  forest: { head: "bg-forest", body: "text-forest", edge: "border-forest shadow-[0_4px_0_var(--color-forest-edge)]" },
+  sun: { head: "bg-sun", body: "text-sun-ink", edge: "border-sun shadow-[0_4px_0_var(--color-sun-edge)]" },
+} as const;
+
+/** A reward card: coloured header with its label, the number counting up underneath. */
+function Box({ i, label, value, prefix = "", suffix = "", icon, tone }: { i: number; label: string; value: number; prefix?: string; suffix?: string; icon: "target" | "bolt" | "coin"; tone: keyof typeof BOX }) {
+  const c = BOX[tone];
   return (
-    <div className="flex-1 basis-0 px-2 py-4">
-      <p className={cx("tabular font-display text-[26px] font-semibold leading-none", tone)}>{value}</p>
-      <p className="mt-1.5 text-[12px] text-muted">{label}</p>
-    </div>
+    <motion.div
+      className={cx("overflow-hidden rounded-2xl border-2 bg-paper", c.edge)}
+      initial={{ y: 24, opacity: 0, scale: 0.9 }}
+      animate={{ y: 0, opacity: 1, scale: 1 }}
+      transition={{ type: "spring", stiffness: 360, damping: 20, delay: 0.5 + i * 0.15 }}
+    >
+      <p className={cx("py-1 text-[12px] font-extrabold text-paper", c.head)}>{label}</p>
+      <p className={cx("tabular flex items-center justify-center gap-1 py-3 text-[24px] font-black leading-none", c.body)}>
+        <Icon name={icon} size={20} strokeWidth={2.6} />
+        {prefix}
+        <CountUp value={value} />
+        {suffix}
+      </p>
+    </motion.div>
   );
 }

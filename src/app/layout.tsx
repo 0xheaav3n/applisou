@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import "@fontsource-variable/fraunces";
-import "@fontsource-variable/plus-jakarta-sans";
+import "@fontsource-variable/nunito";
 import "./globals.css";
 import { AppShell } from "@/components/AppShell";
 

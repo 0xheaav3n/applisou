@@ -26,7 +26,7 @@ export interface Outcome {
 /** Fixed bottom action area (above the safe area). */
 export function ActionBar({ children, className }: { children: ReactNode; className?: string }) {
   return (
-    <div className={cx("fixed inset-x-0 bottom-0 z-20 mx-auto max-w-[560px] border-t border-line/60 bg-cream/90 px-5 pt-3 backdrop-blur-xl pb-safe", className)}>
+    <div className={cx("fixed inset-x-0 bottom-0 z-20 mx-auto max-w-[560px] border-t-2 border-line bg-cream/95 px-5 pt-3.5 backdrop-blur-xl pb-safe", className)}>
       <div className="flex gap-3 pb-3">{children}</div>
     </div>
   );
@@ -61,7 +61,7 @@ export function expectedAnswer(e: Exercise): string {
 function Prompt({ children, sub }: { children: ReactNode; sub?: ReactNode }) {
   return (
     <div className="mb-5">
-      <h2 className="text-[24px] font-semibold leading-[1.25]">{children}</h2>
+      <h2 className="text-[25px] font-bold leading-[1.22]">{children}</h2>
       {sub && <p className="mt-1.5 text-[14px] text-muted">{sub}</p>}
     </div>
   );
@@ -139,13 +139,17 @@ function Mcq({ e, locked, answered, onAnswer }: { e: Extract<Exercise, { type: "
                 sfx("tap");
               }}
               className={cx(
-                "flex min-h-[58px] w-full items-center gap-3 rounded-[var(--radius-control)] border-2 bg-paper px-4 py-3 text-left text-[16px] leading-snug transition-[border-color,background-color,transform] duration-150 active:scale-[0.99]",
-                !locked && sel === i ? "border-forest bg-[#f1f5ef]" : "border-line/90",
-                isAnswer && "border-good bg-good-soft",
-                isWrongPick && "border-bad bg-bad-soft animate-shake",
+                "edge flex min-h-[60px] w-full items-center gap-3 rounded-2xl border-2 px-4 py-3 text-left text-[16.5px] font-semibold leading-snug transition-[border-color,background-color] duration-150",
+                isAnswer
+                  ? "border-good bg-good-soft text-good-edge [--edge-c:var(--color-good)]"
+                  : isWrongPick
+                    ? "animate-shake border-bad bg-bad-soft text-bad-edge [--edge-c:var(--color-bad)]"
+                    : !locked && sel === i
+                      ? "border-forest bg-forest/10 [--edge-c:var(--color-forest)]"
+                      : "border-line bg-paper [--edge-c:var(--color-line)]",
               )}
             >
-              <span className={cx("grid h-7 w-7 shrink-0 place-items-center rounded-full border-[1.5px] text-[12px] font-bold transition-colors", sel === i && !locked ? "border-forest bg-forest text-paper" : "border-line text-muted", isAnswer && "border-good bg-paper", isWrongPick && "border-bad bg-paper")}>
+              <span className={cx("grid h-8 w-8 shrink-0 place-items-center rounded-lg border-2 text-[13px] font-extrabold transition-colors", isAnswer ? "border-good bg-paper" : isWrongPick ? "border-bad bg-paper" : sel === i && !locked ? "border-forest bg-forest text-paper" : "border-line text-muted")}>
                 {isAnswer ? <Icon name="check" size={16} className="text-good" /> : isWrongPick ? <Icon name="x" size={16} className="text-bad" /> : String.fromCharCode(65 + i)}
               </span>
               <span className="flex-1">{o}</span>
@@ -210,7 +214,7 @@ function Fill({ e, locked, answered, onAnswer }: { e: Extract<Exercise, { type: 
                 setVal(val === w ? "" : w);
                 sfx("tap");
               }}
-              className={cx("min-h-11 rounded-xl border-2 px-4 py-2 text-[15px] font-medium transition-[border-color,background-color,transform] active:scale-[0.97]", val === w ? "border-forest bg-[#f1f5ef] text-forest" : "border-line/90 bg-paper")}
+              className={cx("edge edge-sm min-h-12 rounded-xl border-2 px-4 py-2 text-[16px] font-bold transition-[border-color,background-color]", val === w ? "border-forest bg-forest/10 text-forest [--edge-c:var(--color-forest)]" : "border-line bg-paper [--edge-c:var(--color-line)]")}
             >
               {w}
             </button>
@@ -250,7 +254,7 @@ function Order({ e, tiles, locked, onAnswer }: { e: Extract<Exercise, { type: "o
             type="button"
             disabled={locked}
             onClick={() => setPicked(picked.filter((_, j) => j !== k))}
-            className="min-h-11 rounded-xl border-2 border-forest/40 bg-paper px-3.5 py-2 text-[15px] font-medium text-forest active:scale-[0.97]"
+            className="edge edge-sm min-h-12 rounded-xl border-2 border-forest/40 bg-paper px-3.5 py-2 text-[16px] font-bold text-forest [--edge-c:rgba(43,122,75,0.4)]"
           >
             {tiles[ti]}
           </motion.button>
@@ -269,7 +273,7 @@ function Order({ e, tiles, locked, onAnswer }: { e: Extract<Exercise, { type: "o
                 setPicked([...picked, i]);
                 sfx("tap");
               }}
-              className={cx("min-h-11 rounded-xl border-2 px-3.5 py-2 text-[15px] font-medium transition-[background-color,border-color,transform] active:scale-[0.97]", used ? "border-transparent bg-cream-2 text-transparent" : "border-line/90 bg-paper")}
+              className={cx("min-h-12 rounded-xl border-2 px-3.5 py-2 text-[16px] font-bold transition-[background-color,border-color]", used ? "border-transparent bg-cream-2 text-transparent" : "edge edge-sm border-line bg-paper [--edge-c:var(--color-line)]")}
             >
               {t}
             </motion.button>
@@ -410,9 +414,14 @@ function Match({ e, locked, onAnswer, seed }: { e: Extract<Exercise, { type: "ma
           }
         }}
         className={cx(
-          "min-h-14 w-full rounded-[var(--radius-control)] border-2 px-3 py-2 text-[15px] font-medium leading-tight transition-[border-color,background-color,opacity,transform] duration-150 active:scale-[0.98]",
-          matched ? "border-good/25 bg-good-soft text-good opacity-70" : selected ? "border-forest bg-[#f1f5ef]" : "border-line/90 bg-paper",
-          isWrong && "border-bad bg-bad-soft animate-shake",
+          "min-h-14 w-full rounded-2xl border-2 px-3 py-2 text-[15.5px] font-bold leading-tight transition-[border-color,background-color,opacity] duration-150",
+          matched
+            ? "border-good/25 bg-good-soft text-good opacity-70"
+            : isWrong
+              ? "edge edge-sm animate-shake border-bad bg-bad-soft [--edge-c:var(--color-bad)]"
+              : selected
+                ? "edge edge-sm border-forest bg-forest/10 [--edge-c:var(--color-forest)]"
+                : "edge edge-sm border-line bg-paper [--edge-c:var(--color-line)]",
         )}
       >
         {item.t}

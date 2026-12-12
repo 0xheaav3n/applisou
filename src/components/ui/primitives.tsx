@@ -13,23 +13,23 @@ export function cx(...c: (string | false | null | undefined)[]) {
 type Variant = "primary" | "secondary" | "ghost" | "danger" | "sun" | "quiet";
 type Size = "sm" | "md" | "lg";
 
-/** Flat fills, no fake 3D. Press = slight scale + darker tone, so nothing around moves. */
+/** Chunky, tactile buttons: a darker bottom edge that the button sinks into when pressed. */
 const VARIANTS: Record<Variant, string> = {
-  primary: "bg-forest text-paper hover:bg-forest-2 active:bg-forest-dark shadow-[0_1px_2px_rgba(31,63,48,0.25)]",
-  secondary: "bg-paper text-ink border border-line hover:bg-cream-2/60 active:bg-cream-2",
-  quiet: "bg-forest/8 text-forest hover:bg-forest/12 active:bg-forest/16",
+  primary: "edge edge-forest bg-forest text-paper hover:bg-forest-2",
+  secondary: "edge edge-line bg-paper text-ink border-2 border-line hover:bg-cream",
+  quiet: "edge edge-sm edge-line bg-forest/10 text-forest hover:bg-forest/15 [--edge-c:rgba(43,122,75,0.25)]",
   ghost: "bg-transparent text-forest hover:bg-forest/6 active:bg-forest/10",
-  danger: "bg-bad text-paper hover:brightness-105 active:brightness-95",
-  sun: "bg-sun text-ink hover:brightness-[1.03] active:brightness-95 shadow-[0_1px_2px_rgba(129,98,26,0.3)]",
+  danger: "edge edge-bad bg-bad text-paper hover:brightness-105",
+  sun: "edge edge-sun bg-sun text-ink hover:brightness-[1.04]",
 };
 
 const SIZES: Record<Size, string> = {
-  sm: "h-10 px-4 text-sm rounded-xl gap-1.5",
-  md: "h-12 px-5 text-[15px] rounded-[var(--radius-control)] gap-2",
-  lg: "h-14 px-6 text-base rounded-2xl gap-2.5",
+  sm: "h-10 px-4 text-[14.5px] rounded-xl gap-1.5",
+  md: "h-12 px-5 text-[16px] rounded-2xl gap-2",
+  lg: "h-14 px-6 text-[17px] rounded-2xl gap-2.5",
 };
 
-const BASE = "inline-flex items-center justify-center whitespace-nowrap font-semibold tracking-[-0.005em] transition-[background-color,transform,filter,color] duration-150 ease-out active:scale-[0.98] disabled:opacity-45 disabled:pointer-events-none select-none";
+const BASE = "inline-flex items-center justify-center whitespace-nowrap font-extrabold tracking-[0.005em] transition-[background-color,filter,color] duration-150 ease-out disabled:opacity-45 disabled:pointer-events-none select-none";
 
 export function Button({
   variant = "primary",
@@ -71,7 +71,7 @@ export function LinkButton({ href, variant = "primary", size = "md", icon, iconR
 /** "Posé" surface: paper + hairline. Pass `lifted` for the one element that should float. */
 export function Card({ children, className, lifted, as: As = "div", ...rest }: { children: ReactNode; className?: string; lifted?: boolean; as?: "div" | "section" | "article" } & React.HTMLAttributes<HTMLDivElement>) {
   return (
-    <As className={cx("relative rounded-[var(--radius-card)]", !/(^|\s)border-/.test(className ?? "") && "border border-line/80", !/(^|\s)bg-/.test(className ?? "") && "bg-paper", lifted && "shadow-[var(--shadow-soft)]", className)} {...rest}>
+    <As className={cx("relative rounded-[var(--radius-card)]", !/(^|\s)border-/.test(className ?? "") && "border-2 border-line", !/(^|\s)bg-/.test(className ?? "") && "bg-paper", lifted ? "shadow-[var(--shadow-soft)]" : !/(^|\s)shadow-/.test(className ?? "") && "shadow-[0_3px_0_var(--color-line)]", className)} {...rest}>
       {children}
     </As>
   );
@@ -80,8 +80,8 @@ export function Card({ children, className, lifted, as: As = "div", ...rest }: {
 export function ProgressBar({ value, className, color = "bg-forest", track = "bg-cream-2", label }: { value: number; className?: string; color?: string; track?: string; label?: string }) {
   const v = Math.max(0, Math.min(1, value));
   return (
-    <div className={cx("h-2 w-full overflow-hidden rounded-full", track, className)} role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(v * 100)} aria-label={label}>
-      <motion.div className={cx("h-full rounded-full", color)} initial={{ width: 0 }} animate={{ width: `${v * 100}%` }} transition={{ duration: 0.9, ease: [0.22, 0.9, 0.3, 1], delay: 0.15 }} />
+    <div className={cx("h-3 w-full overflow-hidden rounded-full", track, className)} role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(v * 100)} aria-label={label}>
+      <motion.div className={cx("gloss h-full rounded-full", color)} initial={{ width: 0 }} animate={{ width: `${v * 100}%` }} transition={{ duration: 0.9, ease: [0.22, 0.9, 0.3, 1], delay: 0.15 }} />
     </div>
   );
 }
@@ -109,7 +109,7 @@ export function PageHeader({ title, subtitle, back, right }: { title: string; su
       )}
       <div className={cx("flex items-end gap-3", back ? "mt-1" : "pt-4")}>
         <div className="min-w-0 flex-1">
-          <h1 className="text-[32px] font-semibold leading-[1.1] text-ink">{title}</h1>
+          <h1 className="text-[34px] font-bold leading-[1.08] text-ink">{title}</h1>
           {subtitle && <p className="mt-1.5 text-[15px] text-muted">{subtitle}</p>}
         </div>
         {right}
@@ -121,7 +121,7 @@ export function PageHeader({ title, subtitle, back, right }: { title: string; su
 export function SectionTitle({ children, action }: { children: ReactNode; action?: ReactNode }) {
   return (
     <div className="mb-3 mt-8 flex items-end justify-between gap-3">
-      <h2 className="text-[20px] font-semibold leading-tight text-ink">{children}</h2>
+      <h2 className="text-[22px] font-bold leading-tight text-ink">{children}</h2>
       {action}
     </div>
   );
@@ -142,12 +142,12 @@ export function EmptyState({ icon = "leaf", title, children, action }: { icon?: 
 
 export function Stat({ label, value, icon, tone = "text-forest" }: { label: string; value: ReactNode; icon?: IconName; tone?: string }) {
   return (
-    <div className="flex flex-col gap-1 rounded-2xl border border-line/70 bg-paper px-3.5 py-3">
+    <div className="flex flex-col gap-1 rounded-2xl border-2 border-line bg-paper px-3.5 py-3 shadow-[0_3px_0_var(--color-line)]">
       <div className="flex items-center gap-1.5 text-xs font-medium text-muted">
         {icon && <Icon name={icon} size={15} className={tone} />}
         {label}
       </div>
-      <div className="tabular font-display text-[22px] font-semibold leading-tight text-ink">{value}</div>
+      <div className="tabular text-[22px] font-extrabold leading-tight text-ink">{value}</div>
     </div>
   );
 }
@@ -202,7 +202,7 @@ export function IconBadge({ icon, tone = "forest", size = 40, className }: { ico
 
 /** Grouped list (iOS-style): one paper surface, hairline separators between rows. */
 export function ListGroup({ children, className }: { children: ReactNode; className?: string }) {
-  return <div className={cx("overflow-hidden rounded-[var(--radius-card)] border border-line/80 bg-paper [&>*+*]:border-t [&>*+*]:border-line-soft", className)}>{children}</div>;
+  return <div className={cx("overflow-hidden rounded-[var(--radius-card)] border-2 border-line bg-paper shadow-[0_3px_0_var(--color-line)] [&>*+*]:border-t-2 [&>*+*]:border-line-soft", className)}>{children}</div>;
 }
 
 /** A tappable row inside a ListGroup. */

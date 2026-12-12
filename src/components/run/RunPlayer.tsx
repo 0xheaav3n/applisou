@@ -12,7 +12,9 @@ import { askAi, useAiStatus } from "@/lib/professor";
 import { introduceWords, recordAnswer, recordSpeaking, recordWriting, saveRun } from "@/lib/state/actions";
 import { update, useAppState } from "@/lib/state/store";
 import type { Run } from "@/lib/state/types";
+import { Companion } from "@/components/Companion";
 import { Icon } from "@/components/ui/Icon";
+import { companionStage, levelInfo } from "@/lib/engine/gamification";
 import { Button, cx, ProgressBar, Spinner } from "@/components/ui/primitives";
 import { Sheet } from "@/components/ui/Sheet";
 import { SpeakInline } from "./audio";
@@ -90,6 +92,10 @@ export function RunPlayer({ runKey, exitHref, exam, level, onComplete }: RunPlay
   }
 
   const index = pending ? pending.index : run.index;
+  // consecutive right answers, shown as a little streak while practising (never during exams)
+  let combo = 0;
+  for (let i = run.results.length - 1; i >= 0 && run.results[i].correct && !run.results[i].skipped; i--) combo++;
+  const hot = !exam && combo >= 3;
   const step = pending ? pending.step : run.steps[run.index];
   const total = run.steps.length;
 
@@ -158,13 +164,30 @@ export function RunPlayer({ runKey, exitHref, exam, level, onComplete }: RunPlay
     <div className="relative z-10 mx-auto flex min-h-dvh max-w-[560px] flex-col">
       <header className="pt-safe sticky top-0 z-30 bg-cream/90 px-3 pb-2 backdrop-blur-xl">
         <div className="flex items-center gap-2 pt-1">
-          <Link href={exitHref} aria-label="Quitter (la progression est enregistrée)" className="grid h-11 w-11 shrink-0 place-items-center rounded-full text-muted transition-colors hover:bg-ink/5 active:bg-ink/10" onClick={() => stopSpeaking()}>
-            <Icon name="x" />
+          <Link href={exitHref} aria-label="Quitter (la progression est enregistrée)" className="grid h-11 w-11 shrink-0 place-items-center rounded-full text-faint transition-colors hover:bg-ink/5 active:bg-ink/10" onClick={() => stopSpeaking()}>
+            <Icon name="x" size={26} strokeWidth={2.6} />
           </Link>
-          <ProgressBar value={index / total} className="h-2.5 flex-1" label="Progression" color={exam ? "bg-night" : "bg-forest"} />
-          <span className="w-14 pr-2 text-right text-[13px] font-semibold tabular-nums text-muted">
-            {Math.min(index + 1, total)}/{total}
-          </span>
+          <ProgressBar value={index / total} className="h-4 flex-1" label="Progression" color={exam ? "bg-night" : hot ? "bg-orange" : "bg-forest"} />
+          <AnimatePresence mode="popLayout">
+            {hot ? (
+              <motion.span
+                key={`combo-${combo}`}
+                initial={{ scale: 0.4, opacity: 0 }}
+                animate={{ scale: 1, opacity: 1 }}
+                exit={{ scale: 0.6, opacity: 0 }}
+                transition={{ type: "spring", stiffness: 500, damping: 16 }}
+                className="flex w-14 items-center justify-end gap-0.5 pr-1 text-[16px] font-black tabular-nums text-orange"
+                aria-label={`${combo} bonnes réponses d'affilée`}
+              >
+                <Icon name="flame" size={20} fill="currentColor" className="flame" />
+                {combo}
+              </motion.span>
+            ) : (
+              <span key="count" className="w-14 pr-2 text-right text-[13.5px] font-extrabold tabular-nums text-muted">
+                {Math.min(index + 1, total)}/{total}
+              </span>
+            )}
+          </AnimatePresence>
         </div>
         {step.kind === "exercise" && step.retry && !pending && (
           <p className="mx-auto mt-2 flex w-fit items-center gap-1.5 rounded-full bg-orange-soft px-3 py-1 text-[12px] font-semibold text-orange-ink">
@@ -195,7 +218,7 @@ export function RunPlayer({ runKey, exitHref, exam, level, onComplete }: RunPlay
         </ActionBar>
       )}
 
-      {pending && <FeedbackBar outcome={pending.outcome} step={pending.step} onExplain={() => setExplain(pending.step)} onContinue={() => setPending(null)} />}
+      {pending && <FeedbackBar outcome={pending.outcome} step={pending.step} combo={combo} onExplain={() => setExplain(pending.step)} onContinue={() => setPending(null)} />}
 
       <Sheet open={!!explain} onClose={() => setExplain(null)} title="Explication">
         {explain && <Explain step={explain} outcome={pending?.outcome ?? null} level={level} />}
@@ -242,10 +265,11 @@ function WriteDone({ outcome, model }: { outcome: Outcome; model: string }) {
   );
 }
 
-function FeedbackBar({ outcome, step, onExplain, onContinue }: { outcome: Outcome; step: Step; onExplain: () => void; onContinue: () => void }) {
+function FeedbackBar({ outcome, step, combo, onExplain, onContinue }: { outcome: Outcome; step: Step; combo: number; onExplain: () => void; onContinue: () => void }) {
+  const s = useAppState();
   const ex = step.kind === "exercise" || step.kind === "write" ? step.exercise : null;
   const good = outcome.correct;
-  const title = step.kind === "write" ? `Score indicatif : ${Math.round((outcome.score ?? 0) * 100)}/100` : good ? (outcome.typo ? "Correct — attention à l'orthographe" : pickPraise(step.id)) : "Pas tout à fait";
+  const title = step.kind === "write" ? `Score indicatif : ${Math.round((outcome.score ?? 0) * 100)}/100` : good ? (outcome.typo ? "Correct — attention à l'orthographe" : combo >= 3 ? `${combo} d'affilée !` : pickPraise(step.id)) : "Pas tout à fait";
   const showExpected = step.kind === "exercise" && (!good || outcome.typo) && outcome.expected && step.exercise.type !== "match";
   const englishExpected = step.kind === "exercise" && step.exercise.type !== "mcq" && !(step.exercise.type === "translate" && step.exercise.direction === "en-fr");
   return (
@@ -253,15 +277,16 @@ function FeedbackBar({ outcome, step, onExplain, onContinue }: { outcome: Outcom
       initial={{ y: 80, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
       transition={{ type: "spring", stiffness: 420, damping: 34 }}
-      className={cx("fixed inset-x-0 bottom-0 z-30 mx-auto max-w-[560px] rounded-t-[var(--radius-sheet)] border-t px-5 pt-5 pb-safe shadow-[var(--shadow-float)]", good ? "border-good/15 bg-good-soft" : "border-bad/15 bg-bad-soft")}
+      className={cx("fixed inset-x-0 bottom-0 z-30 mx-auto max-w-[560px] rounded-t-[var(--radius-sheet)] border-t-2 px-5 pt-4 pb-safe shadow-[var(--shadow-float)]", good ? "border-good/25 bg-good-soft" : "border-bad/25 bg-bad-soft")}
       role="status"
       aria-live="polite"
     >
       <div className="flex items-center gap-3">
-        <span className={cx("grid h-10 w-10 shrink-0 place-items-center rounded-full text-paper", good ? "bg-good" : "bg-bad")}>
-          <Icon name={good ? "check" : "x"} size={21} strokeWidth={2.6} />
-        </span>
-        <p className={cx("font-display text-[21px] font-semibold leading-tight", good ? "text-good" : "text-bad")}>{title}</p>
+        <motion.span initial={{ scale: 0.3, rotate: -20 }} animate={{ scale: 1, rotate: 0 }} transition={{ type: "spring", stiffness: 500, damping: 14 }} className={cx("grid h-11 w-11 shrink-0 place-items-center rounded-full text-paper", good ? "bg-good shadow-[0_3px_0_var(--color-good-edge)]" : "bg-bad shadow-[0_3px_0_var(--color-bad-edge)]")}>
+          <Icon name={good ? "check" : "x"} size={24} strokeWidth={3} />
+        </motion.span>
+        <p className={cx("min-w-0 flex-1 text-[22px] font-black leading-tight", good ? "text-good" : "text-bad")}>{title}</p>
+        {s && <Companion size={64} stage={companionStage(levelInfo(s.xp).level)} equipped={s.inventory.equipped} mood={good ? "cheer" : "sad"} float={false} className="-my-3 shrink-0" label={good ? "Come Back est content" : "Come Back t'encourage"} />}
       </div>
       {showExpected && (
         <p className="mt-3 flex items-start gap-1 rounded-xl bg-paper/70 px-3 py-2.5 text-[15px]">

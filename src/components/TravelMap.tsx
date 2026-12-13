@@ -1,0 +1,190 @@
+"use client";
+
+import { motion, useReducedMotion } from "framer-motion";
+import { WORLDS } from "@/content";
+import type { CompanionStage } from "@/lib/engine/gamification";
+import { Companion } from "./Companion";
+import { Icon } from "./ui/Icon";
+
+/**
+ * The journey as a hand-drawn travel map: Ireland and Great Britain (simplified coastlines),
+ * the United States in an inset, the nine stops joined by the route. The part already travelled
+ * is drawn in gold, the vehicle of the latest leg rides along it, Come Back stands where you are.
+ */
+
+const VB = { w: 360, h: 344 };
+/** lon/lat → map units (an equirectangular sketch, stretched for latitude ~54°N). */
+const P = (lon: number, lat: number): [number, number] => [30 + (lon + 11) * 20, 12 + (59 - lat) * 34];
+
+const GB: [number, number][] = [
+  [-5, 58.6], [-3, 58.65], [-1.8, 57.5], [-2.1, 56.9], [-2.6, 56.3], [-3.1, 56.05], [-2, 55.85], [-1.6, 55.6], [-1.4, 54.9], [-0.6, 54.5], [0.1, 53.6], [0.3, 53.1], [1.7, 52.7], [1.6, 52.1], [0.9, 51.6], [1.4, 51.2], [0.3, 50.8], [-1.1, 50.8], [-2, 50.6], [-3.4, 50.6], [-4.2, 50.35], [-5.7, 50.05], [-5, 50.6], [-4.2, 51.15], [-3, 51.25], [-3.2, 51.5], [-4.3, 51.6], [-5.3, 51.75], [-4.4, 52.2], [-4.1, 52.9], [-4.7, 52.8], [-4.4, 53.4], [-3.1, 53.4], [-3, 53.9], [-3.4, 54.5], [-3.6, 54.9], [-4.4, 54.7], [-5, 54.7], [-5.1, 55.4], [-4.9, 55.9], [-5.6, 56.1], [-5.7, 56.7], [-6.2, 57.4], [-5.6, 57.9],
+];
+const IE: [number, number][] = [
+  [-6.2, 55.2], [-5.5, 54.6], [-6.1, 54], [-6.1, 53.3], [-6, 52.4], [-6.4, 52.2], [-7.5, 52], [-8.5, 51.6], [-9.8, 51.5], [-10.4, 52.1], [-9.5, 52.6], [-9.5, 53.1], [-10.1, 53.5], [-9.9, 54.2], [-8.6, 54.3], [-8.6, 54.7], [-8.4, 55.2], [-7.3, 55.4],
+];
+
+/** A smooth closed outline through the points (Catmull-Rom → Bézier), for a hand-drawn look. */
+function blob(points: [number, number][]) {
+  const p = points.map(([lon, lat]) => P(lon, lat));
+  const n = p.length;
+  let d = `M${p[0][0]} ${p[0][1]}`;
+  for (let i = 0; i < n; i++) {
+    const p0 = p[(i - 1 + n) % n], p1 = p[i], p2 = p[(i + 1) % n], p3 = p[(i + 2) % n];
+    const c1 = [p1[0] + (p2[0] - p0[0]) / 6, p1[1] + (p2[1] - p0[1]) / 6];
+    const c2 = [p2[0] - (p3[0] - p1[0]) / 6, p2[1] - (p3[1] - p1[1]) / 6];
+    d += ` C${c1[0].toFixed(1)} ${c1[1].toFixed(1)} ${c2[0].toFixed(1)} ${c2[1].toFixed(1)} ${p2[0].toFixed(1)} ${p2[1].toFixed(1)}`;
+  }
+  return d + "Z";
+}
+
+/** Map position of each stop, by world id. The two American stops sit in the inset. */
+const STOP: Record<string, [number, number]> = {
+  gilford: P(-7.0, 54.15), // drawn a little south-west of its real place, so Belfast stays readable
+  belfast: P(-5.93, 54.6),
+  w1: P(-9.38, 53.02),
+  wales: P(-4.98, 52.0),
+  w2: P(-5.48, 50.25),
+  w3: P(-0.12, 51.5),
+  scotland: P(-4.22, 57.48),
+  w4: [112, 318],
+  w5: [36, 306],
+};
+
+/** A gentle curve between two stops (bulging to one side), and its midpoint. */
+function leg(a: [number, number], b: [number, number], bend = 0.22) {
+  const mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2;
+  const dx = b[0] - a[0], dy = b[1] - a[1];
+  const cx = mx - dy * bend, cy = my + dx * bend;
+  return { d: `M${a[0]} ${a[1]} Q${cx} ${cy} ${b[0]} ${b[1]}`, mid: [0.25 * a[0] + 0.5 * cx + 0.25 * b[0], 0.25 * a[1] + 0.5 * cy + 0.25 * b[1]] as [number, number] };
+}
+
+export type StopState = "done" | "current" | "locked";
+
+export function TravelMap({ states, stage, equipped, onStop }: { states: Record<string, StopState>; stage: CompanionStage; equipped: Record<string, string>; onStop: (worldId: string) => void }) {
+  const reduce = useReducedMotion();
+  const legs = WORLDS.slice(1).map((w, i) => {
+    const from = WORLDS[i];
+    const l = leg(STOP[from.id], STOP[w.id], w.arrival.mode === "plane" ? 0.55 : i % 2 ? 0.2 : -0.2);
+    return { ...l, to: w, travelled: states[w.id] !== "locked" };
+  });
+  const latest = [...legs].reverse().find((l) => l.travelled);
+  const here = WORLDS.find((w) => states[w.id] === "current") ?? WORLDS[WORLDS.length - 1];
+  const [hx, hy] = STOP[here.id];
+
+  return (
+    <div className="relative">
+      <svg viewBox={`0 0 ${VB.w} ${VB.h}`} className="block w-full" role="img" aria-label="Carte du voyage">
+        <defs>
+          <pattern id="tm-waves" width="22" height="12" patternUnits="userSpaceOnUse">
+            <path d="M1 8 q5 -5 10 0 t10 0" fill="none" stroke="#9fcfd8" strokeWidth="1.3" strokeLinecap="round" />
+          </pattern>
+          <filter id="tm-paper" x="0" y="0" width="1" height="1">
+            <feTurbulence baseFrequency="0.9" numOctaves="2" seed="4" />
+            <feColorMatrix values="0 0 0 0 0.45  0 0 0 0 0.35  0 0 0 0 0.2  0 0 0 0.06 0" />
+            <feComposite in2="SourceGraphic" operator="in" />
+          </filter>
+        </defs>
+        {/* sea */}
+        <rect width={VB.w} height={VB.h} fill="#cfe9ee" />
+        <rect width={VB.w} height={VB.h} fill="url(#tm-waves)" opacity="0.55" />
+        {/* land, with a pale shore line */}
+        {[IE, GB].map((pts, i) => (
+          <g key={i}>
+            <path d={blob(pts)} fill="#bfe0c6" stroke="#f6f1e2" strokeWidth="7" strokeLinejoin="round" />
+            <path d={blob(pts)} fill={i === 0 ? "#9fcf8d" : "#b4d68f"} stroke="#7a9d6a" strokeWidth="1.4" />
+          </g>
+        ))}
+        {/* hills and a few trees for texture */}
+        {[
+          [-4.5, 57.1], [-3.6, 56.8], [-5.1, 56.4], [-3.8, 52.6], [-3.4, 54.4], [-8.2, 53.6], [-9.4, 52.1], [-2.1, 54.2],
+        ].map(([lon, lat], i) => {
+          const [x, y] = P(lon, lat);
+          return <path key={i} d={`M${x - 9} ${y + 4} q9 -14 18 0 Z`} fill="#86b673" opacity="0.8" />;
+        })}
+        {/* the United States, as a separate inset across the Atlantic */}
+        <g>
+          <rect x="8" y="276" width="128" height="60" rx="12" fill="#f6efdc" stroke="#d9c7a6" strokeWidth="2" />
+          <path d="M18 292 Q30 284 58 286 L96 284 Q118 286 124 292 L126 312 Q118 316 112 324 L100 318 Q84 322 70 318 Q50 326 36 318 Q20 312 18 300 Z" fill="#e8c98d" stroke="#c49a5a" strokeWidth="1.4" />
+          <text x="72" y="332" textAnchor="middle" fontSize="8.5" fontWeight="800" fill="#7a5512" letterSpacing="1.2">
+            ÉTATS-UNIS
+          </text>
+        </g>
+        <text x="300" y="300" textAnchor="middle" fontSize="9" fontStyle="italic" fill="#5c97a3" fontFamily="var(--font-display)">
+          Océan Atlantique
+        </text>
+        <text x="96" y="58" textAnchor="middle" fontSize="8" fontStyle="italic" fill="#5c97a3" fontFamily="var(--font-display)">
+          Atlantique Nord
+        </text>
+        <rect width={VB.w} height={VB.h} filter="url(#tm-paper)" />
+
+        {/* the route */}
+        {legs.map((l, i) => (
+          <g key={i}>
+            <path d={l.d} fill="none" stroke="#fffaf0" strokeWidth="5" strokeLinecap="round" opacity="0.8" />
+            <path d={l.d} fill="none" stroke={l.travelled ? "#e9a72b" : "#8f8a7d"} strokeWidth={l.travelled ? 3 : 2} strokeDasharray={l.travelled ? "6 5" : "3 6"} strokeLinecap="round" />
+          </g>
+        ))}
+        {/* vehicle badges at the middle of each leg */}
+        {legs.map((l, i) => (
+          <g key={`v${i}`} transform={`translate(${l.mid[0]} ${l.mid[1]})`} opacity={l.travelled ? 1 : 0.55}>
+            <circle r="8.5" fill={l.travelled ? "#fffdf8" : "#efe8d8"} stroke={l.travelled ? "#e9a72b" : "#b9b2a2"} strokeWidth="1.6" />
+            <Icon name={l.to.arrival.mode} size={11} x={-5.5} y={-5.5} className={l.travelled ? "text-teal-ink" : "text-faint"} strokeWidth={2.2} />
+          </g>
+        ))}
+        {/* the latest leg's vehicle rides along the route */}
+        {latest && !reduce && (
+          <g>
+            <circle r="7" fill="#2f9a92" stroke="#fff" strokeWidth="2">
+              <animateMotion dur="5s" repeatCount="indefinite" path={latest.d} keyPoints="0;1" keyTimes="0;1" calcMode="linear" />
+            </circle>
+            <g>
+              <animateMotion dur="5s" repeatCount="indefinite" path={latest.d} keyPoints="0;1" keyTimes="0;1" calcMode="linear" />
+              <Icon name={latest.to.arrival.mode} size={9} x={-4.5} y={-4.5} className="text-paper" strokeWidth={2.4} />
+            </g>
+          </g>
+        )}
+      </svg>
+
+      {/* stops: real buttons over the drawing */}
+      {WORLDS.map((w) => {
+        const [x, y] = STOP[w.id];
+        const st = states[w.id];
+        return (
+          <motion.button
+            key={w.id}
+            type="button"
+            onClick={() => onStop(w.id)}
+            aria-label={`Étape ${w.index} : ${w.region}${st === "done" ? ", réussie" : st === "current" ? ", tu es ici" : ", verrouillée"}`}
+            className={
+              "absolute grid -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border-2 text-[11px] font-black " +
+              (st === "done"
+                ? "h-7 w-7 border-paper bg-forest text-paper shadow-[0_2px_0_var(--color-forest-edge)]"
+                : st === "current"
+                  ? "h-8 w-8 border-paper bg-orange text-paper shadow-[0_3px_0_var(--color-orange-edge)]"
+                  : "h-6 w-6 border-paper bg-locked text-faint shadow-[0_2px_0_var(--color-locked-edge)]")
+            }
+            style={{ left: `${(x / VB.w) * 100}%`, top: `${(y / VB.h) * 100}%` }}
+            initial={{ scale: 0 }}
+            animate={{ scale: 1 }}
+            transition={{ type: "spring", stiffness: 380, damping: 16, delay: 0.1 + w.index * 0.05 }}
+            whileTap={{ scale: 0.88 }}
+          >
+            {st === "current" && <span className="ping-soft absolute inset-0 rounded-full bg-orange/50" aria-hidden />}
+            {st === "done" ? <Icon name="check" size={14} strokeWidth={3} /> : <span className="relative">{w.index}</span>}
+          </motion.button>
+        );
+      })}
+      {/* Come Back waits at the current stop */}
+      <motion.div
+        className="pointer-events-none absolute -translate-x-1/2"
+        style={{ left: `${(hx / VB.w) * 100}%`, top: `${(hy / VB.h) * 100}%`, marginTop: -78 }}
+        initial={{ y: -20, opacity: 0 }}
+        animate={{ y: 0, opacity: 1 }}
+        transition={{ type: "spring", stiffness: 260, damping: 14, delay: 0.7 }}
+        aria-hidden
+      >
+        <Companion size={62} stage={stage} equipped={equipped} mood="happy" />
+      </motion.div>
+    </div>
+  );
+}

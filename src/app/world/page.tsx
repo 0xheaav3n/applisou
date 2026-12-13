@@ -35,6 +35,7 @@ import { WorldScene } from "@/components/WorldScene";
 import { Meadow, ScenicPath } from "@/components/PathScenery";
 import { SkyTint } from "@/components/Ambience";
 import { TrotIn } from "@/components/TrotIn";
+import { ArrivalPostcard } from "@/components/ArrivalPostcard";
 import { useAmbience } from "@/lib/ambience";
 import {
   BOSS_EARLY_PASS,
@@ -245,6 +246,7 @@ function World() {
           </button>
         </motion.div>
 
+        {unlocked && <ArrivalPostcard world={w} />}
         <Meadow ground={w.palette.ground} worldId={w.id} className="mt-10 pb-10 pt-1">
           {w.chapters.map((c, ci) => {
             const tone = TONES[ci % TONES.length];

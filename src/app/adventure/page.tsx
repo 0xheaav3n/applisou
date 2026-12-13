@@ -2,11 +2,14 @@
 
 import { motion } from "framer-motion";
 import Link from "next/link";
-import type { ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 import { COUNTRIES, JOURNEY, TRANSPORT_LABELS, WORLDS } from "@/content";
 import { Companion } from "@/components/Companion";
 import { Icon } from "@/components/ui/Icon";
-import { IconBadge, PageHeader, ProgressBar, Stamp, cx } from "@/components/ui/primitives";
+import { IconBadge, LinkButton, PageHeader, ProgressBar, Stamp, cx } from "@/components/ui/primitives";
+import { Sheet } from "@/components/ui/Sheet";
+import { Postcard } from "@/components/Postcard";
+import { TravelMap, type StopState } from "@/components/TravelMap";
 import { WorldScene } from "@/components/WorldScene";
 import { companionStage, levelInfo } from "@/lib/engine/gamification";
 import { isWorldUnlocked, provisionalLevel, worldProgress, worldRequirement } from "@/lib/engine/progression";
@@ -35,26 +38,32 @@ function Leg({ marker, children, first, last, done }: { marker: ReactNode; child
 
 export default function AdventurePage() {
   const s = useAppState();
+  const [card, setCard] = useState<string | null>(null);
   if (!s) return null;
   const lvl = provisionalLevel(s);
   const stage = companionStage(levelInfo(s.xp).level);
   const allDone = WORLDS.every((w) => s.bosses[w.id]?.passed);
+  const states: Record<string, StopState> = Object.fromEntries(
+    WORLDS.map((w) => [w.id, s.bosses[w.id]?.passed ? "done" : isWorldUnlocked(s, w.id) ? "current" : "locked"]),
+  );
+  const cardWorld = card ? WORLDS.find((w) => w.id === card) : undefined;
   return (
     <div>
       <PageHeader title="Aventure" subtitle="Six pays, neuf régions, de A2 à C1" />
       <div className="px-5">
-        <section className="overflow-hidden rounded-[22px] bg-paper shadow-[var(--shadow-soft)] ring-1 ring-line/70" aria-label="Le voyage">
-          <div className="flex gap-3.5 p-4">
-            <Companion size={64} stage={stage} equipped={s.inventory.equipped} mood="happy" float={false} className="-ml-1 shrink-0" label={s.profile.companionName} />
+        <section className="edge overflow-hidden rounded-[var(--radius-sheet)] border-2 border-line bg-paper" aria-label="Le voyage">
+          <TravelMap states={states} stage={stage} equipped={s.inventory.equipped} onStop={setCard} />
+          <div className="flex gap-3 border-t-2 border-line-soft p-4">
             <div className="min-w-0">
-              <h2 className="text-[18px] font-semibold leading-tight">{JOURNEY.title}</h2>
+              <h2 className="text-[19px] font-bold leading-tight">{JOURNEY.title}</h2>
               <p className="mt-1 text-[13.5px] leading-snug text-ink/80">{JOURNEY.prologue}</p>
+              <p className="mt-2 text-[12.5px] font-bold text-muted">Touche une étape pour voir sa carte postale.</p>
             </div>
           </div>
           <JourneyStrip />
         </section>
 
-        <div className="mt-3 flex items-start gap-3 rounded-[var(--radius-card)] border border-line/80 bg-paper p-4">
+        <div className="edge mt-4 flex items-start gap-3 rounded-[var(--radius-card)] border-2 border-line bg-paper p-4">
           <IconBadge icon="target" tone="forest" size={36} />
           <div className="min-w-0">
             <p className="text-[15px] font-semibold">Niveau estimé : {lvl.label}</p>
@@ -114,7 +123,7 @@ export default function AdventurePage() {
                   >
                     <Link
                       href={`/world?id=${w.id}`}
-                      className={cx("press group block overflow-hidden rounded-[22px] bg-paper ring-1", current ? "shadow-[var(--shadow-poster)] ring-forest/20" : "shadow-[var(--shadow-soft)] ring-line/70")}
+                      className={cx("edge group block overflow-hidden rounded-[22px] border-2 bg-paper", current ? "border-forest/40 [--edge-c:var(--color-forest)]" : "border-line")}
                       aria-label={`Étape ${w.index} : ${w.region}, ${w.name}${unlocked ? "" : " (verrouillée)"}`}
                     >
                       <div className="relative">
@@ -178,6 +187,34 @@ export default function AdventurePage() {
         </ol>
         <p className="mt-1 px-2 text-center text-[13px] text-muted">L&apos;étape suivante s&apos;ouvre en réussissant l&apos;examen du monde, jamais avec l&apos;XP seule.</p>
       </div>
+
+      <Sheet open={!!cardWorld} onClose={() => setCard(null)} title={cardWorld ? `Étape ${cardWorld.index} : ${cardWorld.region}` : undefined}>
+        {cardWorld && (
+          <div className="pb-2">
+            {states[cardWorld.id] === "locked" ? (
+              <div className="flex flex-col items-center text-center">
+                <div className="grayscale-[0.85] opacity-70">
+                  <Postcard world={cardWorld} tilt={1.5} />
+                </div>
+                <p className="mt-4 flex items-start gap-2 text-left text-[14px] leading-snug text-muted">
+                  <Icon name="lock" size={18} className="mt-0.5 shrink-0" />
+                  {worldRequirement(s, cardWorld.id)}
+                </p>
+              </div>
+            ) : (
+              <>
+                <Postcard world={cardWorld} />
+                <p className="mt-4 text-[14px] leading-snug text-ink/80">
+                  <span className="font-extrabold">{TRANSPORT_LABELS[cardWorld.arrival.mode]}.</span> {cardWorld.arrival.text}
+                </p>
+                <LinkButton href={`/world?id=${cardWorld.id}`} full size="lg" className="mt-5" icon="map">
+                  Ouvrir l&apos;étape
+                </LinkButton>
+              </>
+            )}
+          </div>
+        )}
+      </Sheet>
     </div>
   );
 }

@@ -6,6 +6,7 @@ import { CountUp } from "@/components/ui/CountUp";
 import { WORLDS } from "@/content";
 import { Companion } from "@/components/Companion";
 import { PetCompanion } from "@/components/PetCompanion";
+import { StreakFlame } from "@/components/StreakFlame";
 import { SkyTint } from "@/components/Ambience";
 import { useAmbience } from "@/lib/ambience";
 import { QuestList } from "@/components/Quests";
@@ -90,10 +91,10 @@ export default function HomePage() {
             className="edge edge-sm tabular flex h-10 items-center gap-1.5 rounded-full bg-paper/95 px-3.5 text-[16px] font-extrabold text-orange-ink"
             aria-label={`Série : ${s.streak.current} jour${s.streak.current > 1 ? "s" : ""}`}
           >
-            <Icon name="flame" size={20} className={cx(s.streak.current ? "flame text-orange" : "text-faint")} fill={s.streak.current ? "currentColor" : "none"} />
+            <StreakFlame days={s.streak.current} size={22} />
             <CountUp value={s.streak.current} />
           </Link>
-          <Link href="/collection?tab=shop" className="edge edge-sm tabular flex h-10 items-center gap-1.5 rounded-full bg-paper/95 px-3.5 text-[16px] font-extrabold text-sun-ink" aria-label={`${s.coins} pièces, ouvrir la boutique du jour`}>
+          <Link data-coin-target href="/collection?tab=shop" className="edge edge-sm tabular flex h-10 items-center gap-1.5 rounded-full bg-paper/95 px-3.5 text-[16px] font-extrabold text-sun-ink" aria-label={`${s.coins} pièces, ouvrir la boutique du jour`}>
             <Icon name="coin" size={20} className="text-sun" />
             <CountUp value={s.coins} />
           </Link>

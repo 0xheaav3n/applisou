@@ -5,6 +5,7 @@ import Link from "next/link";
 import { todayKey } from "@/lib/engine/random";
 import { useAppState } from "@/lib/state/store";
 import { Icon } from "./ui/Icon";
+import { StreakFlame, flameTier } from "./StreakFlame";
 import { cx } from "./ui/primitives";
 
 const LETTERS = ["D", "L", "M", "M", "J", "V", "S"];
@@ -24,8 +25,8 @@ export function WeekStrip() {
   return (
     <Link href="/profile" className="edge mt-4 block rounded-[var(--radius-card)] border-2 border-line bg-paper p-4" aria-label={`Série de ${n} jour${n > 1 ? "s" : ""}. Ouvrir le profil`}>
       <div className="flex items-center gap-3">
-        <span className={cx("grid h-12 w-12 shrink-0 place-items-center rounded-2xl", n ? "bg-orange-soft text-orange" : "bg-cream-2 text-faint")}>
-          <Icon name="flame" size={28} className={n ? "flame" : undefined} fill={n ? "currentColor" : "none"} />
+        <span className={cx("grid h-12 w-12 shrink-0 place-items-center rounded-2xl", flameTier(n) === 4 ? "bg-[#dfeafc]" : n ? "bg-orange-soft" : "bg-cream-2")}>
+          <StreakFlame days={n} size={34} />
         </span>
         <span className="min-w-0 flex-1">
           <span className="block text-[18px] font-black leading-tight text-ink">

@@ -4,13 +4,14 @@ import { AnimatePresence, MotionConfig, motion } from "framer-motion";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState, type ReactNode } from "react";
+import { BigCelebration } from "./BigCelebration";
+import { CoinFlight } from "./CoinFlight";
 import { Companion } from "./Companion";
 import { Icon, type IconName } from "./ui/Icon";
 import { Button, IconBadge, Kicker, ListGroup, cx } from "./ui/primitives";
 import { WORLDS } from "@/content";
 import { setSound, sfx } from "@/lib/audio/sfx";
 import { setHaptics } from "@/lib/haptics";
-import { companionStage, levelInfo } from "@/lib/engine/gamification";
 import { addTime } from "@/lib/state/actions";
 import { getStatus, hydrate, resetToFresh, update, useAppState, useStoreStatus } from "@/lib/state/store";
 import { startSync } from "@/lib/sync";
@@ -81,6 +82,7 @@ export function AppShell({ children }: { children: ReactNode }) {
       </main>
       {!immersive && <BottomNav pathname={pathname} />}
       <Celebrations />
+      <CoinFlight />
     </div>
     </MotionConfig>
   );
@@ -284,7 +286,7 @@ function Onboarding() {
 function Celebrations() {
   const state = useAppState();
   const c = state?.celebrations[0];
-  const big = c && ["boss", "level", "achievement"].includes(c.kind);
+  const big = c && ["boss", "level", "achievement", "evolution", "streak"].includes(c.kind);
   useEffect(() => {
     if (!c) return;
     if (big) sfx(c.kind === "level" ? "level" : "complete");
@@ -294,22 +296,10 @@ function Celebrations() {
     }
   }, [c, big]);
   if (!state || !c) return null;
-  const stage = companionStage(levelInfo(state.xp).level);
   return (
     <AnimatePresence>
       {big ? (
-        <motion.div key={c.id} className="fixed inset-0 z-50 grid place-items-center bg-ink/40 p-6 backdrop-blur-[2px]" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
-          <motion.div initial={{ scale: 0.92, y: 16 }} animate={{ scale: 1, y: 0 }} transition={{ type: "spring", stiffness: 380, damping: 28 }} className="relative w-full max-w-sm overflow-hidden rounded-[var(--radius-sheet)] bg-paper px-6 pb-6 pt-8 text-center shadow-[var(--shadow-lift)]" role="dialog" aria-modal="true" aria-labelledby="celebration-title">
-            <div className="absolute inset-x-0 top-0 h-28 bg-sun-soft" aria-hidden />
-            <Companion size={124} mood="cheer" stage={stage} equipped={state.inventory.equipped} className="relative mx-auto" />
-            <Kicker tone="orange" className="mt-3">{c.kind === "level" ? "Niveau supérieur" : c.kind === "boss" ? "Examen réussi" : "Succès débloqué"}</Kicker>
-            <h2 id="celebration-title" className="mt-1 text-[26px] font-semibold leading-tight">{c.title}</h2>
-            {c.detail && <p className="mt-2 text-[15px] text-muted">{c.detail}</p>}
-            <Button className="mt-6" size="lg" full onClick={() => dismiss(c.id)}>
-              Merci !
-            </Button>
-          </motion.div>
-        </motion.div>
+        <BigCelebration key={c.id} c={c} state={state} onClose={() => dismiss(c.id)} />
       ) : (
         <motion.div
           key={c.id}

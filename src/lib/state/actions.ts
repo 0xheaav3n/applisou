@@ -1,6 +1,6 @@
 import { LESSON_BY_ID, WORLD_BY_ID } from "@/content";
 import type { Skill } from "@/content/schema";
-import { ACHIEVEMENTS, ITEM_BY_ID, itemAvailability, levelInfo, type QuestDef, questKey, questProgress, shopPrice } from "@/lib/engine/gamification";
+import { ACHIEVEMENTS, ITEM_BY_ID, STAGE_NAMES, companionStage, itemAvailability, levelInfo, type QuestDef, questKey, questProgress, shopPrice } from "@/lib/engine/gamification";
 import { BOSS_EARLY_PASS, BOSS_PASS, BOSS_SKILL_MIN, LESSON_PASS, starsFor, worldProgress } from "@/lib/engine/progression";
 import { daysBetween, todayKey } from "@/lib/engine/random";
 import { isGraded, runScore, type Step } from "@/lib/engine/runs";
@@ -31,6 +31,9 @@ export function addXp(s: AppState, amount: number) {
   if (after > before) {
     s.coins += 25;
     celebrate(s, "level", `Niveau ${after} atteint !`, "+25 pièces");
+    const from = companionStage(before);
+    const to = companionStage(after);
+    if (to > from) celebrate(s, "evolution", `${s.profile.companionName} évolue !`, `${STAGE_NAMES[from]} → ${STAGE_NAMES[to]}`);
   }
 }
 
@@ -55,7 +58,11 @@ export function touchStreak(s: AppState, now = new Date()) {
     celebrate(s, "shield", "Nouveau bouclier de série", "Il protégera ta série si tu manques un jour.");
   }
   st.best = Math.max(st.best, st.current);
+  if (STREAK_MILESTONES.includes(st.current)) celebrate(s, "streak", `${st.current} jours de série !`, "Chaque jour compte. Continue comme ça.");
 }
+
+/** Streak lengths worth a full-screen celebration. */
+export const STREAK_MILESTONES = [3, 7, 14, 30, 50, 100, 200, 365];
 
 export function introduceWords(s: AppState, ids: string[], now = Date.now()) {
   for (const id of ids) {

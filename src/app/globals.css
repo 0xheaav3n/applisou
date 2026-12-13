@@ -323,7 +323,7 @@ input, textarea {
 
 /* Streak flame flicker. */
 @keyframes flame { 0%, 100% { transform: scale(1) rotate(-2deg); } 50% { transform: scale(1.08, 0.96) rotate(2deg); } }
-.flame { transform-origin: 50% 90%; animation: flame 1.6s ease-in-out infinite; }
+.flame { transform-box: fill-box; transform-origin: 50% 90%; animation: flame 1.6s ease-in-out infinite; }
 
 /* Confetti pieces for celebrations. */
 @keyframes confetti-fall { 0% { transform: translate3d(0, -20px, 0) rotate(0); opacity: 1; } 100% { transform: translate3d(var(--cx, 0), 105vh, 0) rotate(var(--cr, 540deg)); opacity: 0.9; } }
@@ -355,3 +355,8 @@ input, textarea {
 @keyframes wx-fall { 0% { transform: translate(0, -20px); opacity: 0; } 15% { opacity: 0.95; } 50% { transform: translate(14px, 130px); } 85% { opacity: 0.9; } 100% { transform: translate(-6px, 260px); opacity: 0; } }
 @keyframes wx-flutter { 0% { transform: translate(0, -20px) rotate(0deg); opacity: 0; } 15% { opacity: 1; } 35% { transform: translate(24px, 70px) rotate(120deg); } 65% { transform: translate(-12px, 150px) rotate(220deg); } 85% { opacity: 1; } 100% { transform: translate(18px, 230px) rotate(340deg); opacity: 0; } }
 @keyframes wx-firefly { 0%, 100% { transform: translate(0, 0); opacity: 0.2; } 30% { opacity: 1; } 50% { transform: translate(22px, -16px); opacity: 0.4; } 75% { transform: translate(-10px, 12px); opacity: 1; } }
+.flame-glow { transform-box: fill-box; transform-origin: center; animation: flame-glow 1.8s ease-in-out infinite; }
+@keyframes flame-glow { 0%, 100% { transform: scale(0.9); opacity: 0.6; } 50% { transform: scale(1.12); opacity: 1; } }
+.chest-rays { background: repeating-conic-gradient(from 0deg, rgba(255, 214, 102, 0.55) 0deg 10deg, transparent 10deg 24deg); -webkit-mask: radial-gradient(circle, #000 20%, transparent 68%); mask: radial-gradient(circle, #000 20%, transparent 68%); animation: spin-slow 6s linear infinite; }
+@keyframes spin-slow { to { transform: rotate(360deg); } }
+.celebration-rays { animation: spin-slow 22s linear infinite; -webkit-mask: radial-gradient(circle, #000 10%, transparent 66%); mask: radial-gradient(circle, #000 10%, transparent 66%); }

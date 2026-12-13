@@ -4,6 +4,7 @@ import { dailyQuests, questKey, questProgress, weeklyQuests, type QuestDef } fro
 import { claimQuest } from "@/lib/state/actions";
 import { update, useAppState } from "@/lib/state/store";
 import { sfx } from "@/lib/audio/sfx";
+import { flyCoins } from "@/lib/fx";
 import { Icon, type IconName } from "./ui/Icon";
 import { Button, Card, cx, ProgressBar } from "./ui/primitives";
 
@@ -21,7 +22,7 @@ export function QuestList({ scope }: { scope: "daily" | "weekly" }) {
 }
 
 const METRIC_ICON: Record<string, IconName> = {
-  newWords: "sparkle", lessons: "map", listening: "ear", speaking: "mic", correct: "check", writing: "pen",
+  newWords: "sparkle", lessons: "map", listening: "ear", speaking: "mic", correct: "target", writing: "pen",
   conversations: "chat", reviews: "repeat", minutes: "clock", activeDays: "flame", mastered: "star",
 };
 const METRIC_TONE: Record<string, string> = {
@@ -54,7 +55,8 @@ function QuestRow({ q, scope }: { q: QuestDef; scope: "daily" | "weekly" }) {
         <Button
           size="sm"
           variant="sun"
-          onClick={() => {
+          onClick={(e) => {
+            flyCoins(e.currentTarget, q.coins);
             update((st) => void claimQuest(st, q, scope));
             sfx("complete");
           }}

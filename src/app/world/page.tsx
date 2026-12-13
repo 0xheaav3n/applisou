@@ -8,7 +8,7 @@ import {
 } from "framer-motion";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { Suspense, useState } from "react";
+import { Suspense, useRef, useState } from "react";
 import { TRANSPORT_LABELS, WORLD_BY_ID, WORLDS, worldLessons } from "@/content";
 import type { Chapter } from "@/content/schema";
 import { Companion } from "@/components/Companion";
@@ -46,6 +46,8 @@ import {
   worldRequirement,
 } from "@/lib/engine/progression";
 import { sfx } from "@/lib/audio/sfx";
+import { flyCoins } from "@/lib/fx";
+import { haptic } from "@/lib/haptics";
 import { CHEST_COINS, chestState, openChest } from "@/lib/state/actions";
 import { update, useAppState } from "@/lib/state/store";
 
@@ -792,52 +794,56 @@ function LessonPopover({
   );
 }
 
-function ChestNode({
-  state,
-  onOpen,
-}: {
-  state: "locked" | "ready" | "opened";
-  onOpen: () => void;
-}) {
+function ChestNode({ state, onOpen }: { state: "locked" | "ready" | "opened"; onOpen: () => void }) {
+  // opening plays in three beats: the chest shakes, the lid bursts open with light, coins fly out
+  const [phase, setPhase] = useState<"idle" | "shake" | "burst">("idle");
+  const ref = useRef<HTMLButtonElement>(null);
+  const open = () => {
+    if (phase !== "idle") return;
+    setPhase("shake");
+    haptic("light");
+    window.setTimeout(() => {
+      setPhase("burst");
+      haptic("success");
+      if (ref.current) flyCoins(ref.current, CHEST_COINS);
+      onOpen();
+    }, 650);
+    window.setTimeout(() => setPhase("idle"), 2200);
+  };
+  const shown = phase === "burst" ? "opened" : state;
   return (
     <div className="flex flex-col items-center">
       <motion.button
+        ref={ref}
         type="button"
-        disabled={state !== "ready"}
-        onClick={onOpen}
-        aria-label={
-          state === "ready"
-            ? `Ouvrir le coffre : ${CHEST_COINS} pièces`
-            : state === "opened"
-              ? "Coffre déjà ouvert"
-              : "Coffre : termine le chapitre pour l'ouvrir"
-        }
+        disabled={state !== "ready" || phase !== "idle"}
+        onClick={open}
+        aria-label={state === "ready" ? `Ouvrir le coffre : ${CHEST_COINS} pièces` : state === "opened" ? "Coffre déjà ouvert" : "Coffre : termine le chapitre pour l'ouvrir"}
         data-node
-        className={cx(
-          "relative grid h-[68px] w-[76px] place-items-center disabled:opacity-100",
-          state === "ready" && "bob",
-        )}
-        whileTap={{ scale: 0.92 }}
+        className={cx("relative grid h-[68px] w-[76px] place-items-center disabled:opacity-100", state === "ready" && phase === "idle" && "bob")}
+        animate={phase === "shake" ? { rotate: [0, -8, 8, -10, 10, -6, 0], scale: [1, 1.05, 1.05, 1.1, 1.1, 1.12, 1.15] } : phase === "burst" ? { scale: [1.15, 1.3, 1] } : { rotate: 0, scale: 1 }}
+        transition={{ duration: phase === "shake" ? 0.65 : 0.5 }}
+        whileTap={phase === "idle" ? { scale: 0.92 } : undefined}
       >
-        {state === "ready" && (
-          <span
-            className="absolute inset-0 rounded-full bg-sun/40 blur-xl"
-            aria-hidden
-          />
-        )}
-        <ChestArt state={state} />
+        {state === "ready" && <span className="absolute inset-0 rounded-full bg-sun/40 blur-xl" aria-hidden />}
+        <AnimatePresence>
+          {phase === "burst" && (
+            <motion.span
+              className="pointer-events-none absolute -inset-[76px]"
+              initial={{ opacity: 0, scale: 0.3 }}
+              animate={{ opacity: [0, 1, 0], scale: [0.3, 1.1, 1.3] }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 1.3 }}
+              aria-hidden
+            >
+              <span className="chest-rays absolute inset-0 rounded-full" />
+            </motion.span>
+          )}
+        </AnimatePresence>
+        <ChestArt state={shown} />
       </motion.button>
-      <span
-        className={cx(
-          "mt-1 rounded-full bg-paper/90 px-2 py-0.5 text-[12px] font-extrabold shadow-[0_1px_0_var(--color-line)]",
-          state === "ready" ? "text-sun-ink" : "text-muted",
-        )}
-      >
-        {state === "ready"
-          ? `+${CHEST_COINS} pièces`
-          : state === "opened"
-            ? "Ouvert"
-            : "Coffre"}
+      <span className={cx("mt-1 rounded-full bg-paper/90 px-2 py-0.5 text-[12px] font-extrabold shadow-[0_1px_0_var(--color-line)]", state === "ready" ? "text-sun-ink" : "text-muted")}>
+        {state === "ready" ? `+${CHEST_COINS} pièces` : state === "opened" ? "Ouvert" : "Coffre"}
       </span>
     </div>
   );

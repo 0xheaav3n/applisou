@@ -77,7 +77,7 @@ function CollectionPage() {
         subtitle={`${s.profile.companionName}, ${STAGE_NAMES[stage].toLowerCase()}`}
         back="/profile"
         right={
-          <span className="tabular mb-1 flex h-9 items-center gap-1.5 rounded-full border border-line/80 bg-paper px-3 text-sm font-bold" aria-label={`${s.coins} pièces`}>
+          <span data-coin-target className="tabular mb-1 flex h-9 items-center gap-1.5 rounded-full border border-line/80 bg-paper px-3 text-sm font-bold" aria-label={`${s.coins} pièces`}>
             <Icon name="coin" size={18} className="text-sun" /> {s.coins}
           </span>
         }

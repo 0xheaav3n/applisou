@@ -5,10 +5,12 @@ import { useRef, useState } from "react";
 import { LESSONS, TAG_LABELS, WORLDS } from "@/content";
 import { SCENARIOS } from "@/content/scenarios";
 import { Companion } from "@/components/Companion";
+import { GuidePortrait } from "@/components/GuidePortrait";
+import { WorldScene } from "@/components/WorldScene";
 import { GrammarCard } from "@/components/run/steps";
 import { AiAnswer, AiCorrectButton, countWords, WritingFeedback } from "@/components/run/WriteStep";
-import { Icon, type IconName } from "@/components/ui/Icon";
-import { Button, Card, ListGroup, ListRow, PageHeader, Pill, SectionTitle, Spinner, cx } from "@/components/ui/primitives";
+import { Icon } from "@/components/ui/Icon";
+import { Button, Card, PageHeader, Pill, SectionTitle, Spinner, cx } from "@/components/ui/primitives";
 import { Sheet } from "@/components/ui/Sheet";
 import { currentWorld } from "@/lib/engine/progression";
 import { analyzeWriting, type WritingReport } from "@/lib/engine/writing";
@@ -72,15 +74,36 @@ function Scenarios() {
         const list = SCENARIOS.filter((sc) => sc.world === w.id);
         if (!list.length) return null;
         return (
-          <section key={w.id}>
-            <SectionTitle>
-              Étape {w.index}, {w.region}
-            </SectionTitle>
-            <ListGroup>
-              {list.map((sc) => (
-                <ListRow key={sc.id} href={`/professor/scenario?id=${sc.id}`} icon={sc.icon as IconName} tone="teal" title={sc.titleFr} detail={sc.goal} trailing={<Pill tone={sc.level === lvl ? "forest" : "neutral"}>{sc.level}</Pill>} />
-              ))}
-            </ListGroup>
+          <section key={w.id} className="edge edge-line mt-5 overflow-hidden rounded-[var(--radius-card)] border-2 border-line/80 bg-paper">
+            <div className="relative h-[84px] overflow-hidden">
+              <WorldScene worldId={w.id} className="absolute inset-0 block h-full w-full" />
+              <div className="absolute inset-0 bg-gradient-to-r from-[rgba(20,22,30,0.62)] via-[rgba(20,22,30,0.25)] to-transparent" />
+              <p className="absolute bottom-2.5 left-4 right-4 text-paper">
+                <span className="block text-[11px] font-extrabold uppercase tracking-wider text-paper/80">Étape {w.index}</span>
+                <span className="block font-display text-[21px] font-bold leading-tight">{w.region}</span>
+              </p>
+            </div>
+            <ul className="divide-y divide-line-soft">
+              {list.map((sc) => {
+                const [who, role] = sc.character.split(", ");
+                return (
+                  <li key={sc.id}>
+                    <Link href={`/professor/scenario?id=${sc.id}`} className="flex min-h-[68px] items-center gap-3 px-4 py-2.5 transition-colors active:bg-cream-2/60">
+                      <GuidePortrait name={sc.character} accent={w.palette.accent} size={46} className="shrink-0 rounded-full ring-2 ring-paper" />
+                      <span className="min-w-0 flex-1">
+                        <span className="block text-[15px] font-extrabold leading-snug text-ink">{sc.titleFr}</span>
+                        <span className="mt-0.5 block truncate text-[13px] leading-snug text-muted">
+                          avec {who}
+                          {role ? `, ${role}` : ""}
+                        </span>
+                      </span>
+                      <Pill tone={sc.level === lvl ? "forest" : "neutral"}>{sc.level}</Pill>
+                      <Icon name="right" size={18} className="shrink-0 text-faint" />
+                    </Link>
+                  </li>
+                );
+              })}
+            </ul>
           </section>
         );
       })}

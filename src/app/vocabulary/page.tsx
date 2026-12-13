@@ -6,6 +6,7 @@ import { VOCAB } from "@/content/vocab";
 import { WordCard } from "@/components/run/steps";
 import { SpeakInline } from "@/components/run/audio";
 import { Icon } from "@/components/ui/Icon";
+import { MasteryPlant, PLANT_ORDER } from "@/components/MasteryPlant";
 import { Button, Card, LinkButton, PageHeader, cx } from "@/components/ui/primitives";
 import { Sheet } from "@/components/ui/Sheet";
 import { normalize } from "@/lib/engine/answer";
@@ -28,7 +29,7 @@ const STATUS: { id: StatusFilter; label: string }[] = [
   { id: "difficult", label: "Difficiles" },
 ];
 
-const DOT: Record<MasteryState, string> = { new: "bg-line", learning: "bg-orange", review: "bg-teal", almost: "bg-sun", mastered: "bg-good" };
+const GROWTH: Record<MasteryState, string> = { new: "Graines", learning: "Pousses", review: "Tiges", almost: "Boutons", mastered: "En fleurs" };
 
 export default function VocabularyPage() {
   const s = useAppState();
@@ -68,7 +69,7 @@ export default function VocabularyPage() {
       <PageHeader title="Vocabulaire" subtitle={`${counts.total} mots rencontrés sur ${VOCAB.length}`} />
       <div className="px-5">
         <div className="grid grid-cols-2 gap-3">
-          <Card className="p-4">
+          <Card className="edge edge-line border-2 p-4">
             <span className="flex items-center justify-between">
               <span className="tabular font-display text-[30px] font-semibold leading-none">{due}</span>
               <Icon name="repeat" size={22} className="text-teal-ink" />
@@ -78,7 +79,7 @@ export default function VocabularyPage() {
               Réviser
             </LinkButton>
           </Card>
-          <Card className="p-4">
+          <Card className="edge edge-line border-2 p-4">
             <span className="flex items-center justify-between">
               <span className="tabular font-display text-[30px] font-semibold leading-none">{remaining}</span>
               <Icon name="sparkle" size={22} className="text-orange-ink" />
@@ -90,22 +91,19 @@ export default function VocabularyPage() {
           </Card>
         </div>
 
-        <Card className="mt-4 p-4">
-          <h2 className="mb-3 text-[17px] font-semibold">Ta maîtrise</h2>
-          <div className="flex h-2.5 gap-0.5 overflow-hidden rounded-full bg-cream-2" aria-hidden="true">
-            {(["learning", "review", "almost", "mastered"] as const).map((k) => (
-              <div key={k} className={DOT[k]} style={{ width: `${counts.total ? (counts[k] / VOCAB.length) * 100 : 0}%` }} />
+        <Card className="edge edge-line mt-4 border-2 p-4">
+          <h2 className="text-[17px] font-extrabold">Ton jardin de mots</h2>
+          <p className="mt-0.5 text-[13px] text-muted">Chaque mot pousse à chaque révision réussie.</p>
+          <ol className="relative mt-3 grid grid-cols-5 gap-1 rounded-2xl bg-[linear-gradient(#eaf4e1,#dcebcf)] px-1 pb-2 pt-3">
+            <span aria-hidden="true" className="absolute inset-x-0 bottom-0 h-3 rounded-b-2xl bg-[#c9a57a]/45" />
+            {PLANT_ORDER.map((k) => (
+              <li key={k} className="relative flex flex-col items-center text-center">
+                <MasteryPlant state={k} size={46} />
+                <span className="tabular mt-0.5 text-[17px] font-black leading-none">{k === "new" ? VOCAB.length - counts.total : counts[k]}</span>
+                <span className="mt-1 text-[10.5px] font-bold leading-tight text-muted">{GROWTH[k]}</span>
+              </li>
             ))}
-          </div>
-          <div className="mt-3 grid grid-cols-2 gap-x-4 gap-y-2 text-[13px]">
-            {(["learning", "review", "almost", "mastered"] as const).map((k) => (
-              <span key={k} className="flex items-center gap-2">
-                <span className={cx("h-2.5 w-2.5 rounded-full", DOT[k])} />
-                <span className="min-w-0 flex-1 leading-tight text-muted">{MASTERY_LABELS[k]}</span>
-                <span className="font-semibold tabular-nums">{counts[k]}</span>
-              </span>
-            ))}
-          </div>
+          </ol>
           <div className="mt-4 border-t border-line-soft pt-4">
             <p className="text-[13px] font-semibold text-ink">Révisions prévues sur 7 jours</p>
             <ol className="mt-3 flex h-20 items-end gap-2" aria-label="Révisions prévues par jour">
@@ -162,13 +160,15 @@ export default function VocabularyPage() {
         <p className="mb-2 mt-1 text-[13px] font-medium text-muted">
           {list.length} mot{list.length > 1 ? "s" : ""}
         </p>
-        <ul className="divide-y divide-line-soft overflow-hidden rounded-[var(--radius-card)] border border-line/80 bg-paper">
+        <ul className="divide-y divide-line-soft overflow-hidden rounded-[var(--radius-card)] border-2 border-line/80 bg-paper">
           {list.slice(0, limit).map((v) => {
             const m = masteryOf(s.srs[v.id]);
             return (
               <li key={v.id} className="flex items-center">
                 <button type="button" onClick={() => setOpen(v.id)} className="flex min-h-[60px] min-w-0 flex-1 items-center gap-3 px-4 py-2.5 text-left transition-colors active:bg-cream-2/60">
-                  <span className={cx("h-2.5 w-2.5 shrink-0 rounded-full", DOT[m])} title={MASTERY_LABELS[m]} />
+                  <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-[#eef5e6]" title={MASTERY_LABELS[m]}>
+                    <MasteryPlant state={m} size={36} />
+                  </span>
                   <span className="min-w-0 flex-1">
                     <span className="block truncate text-[15px] font-semibold">{v.en}</span>
                     <span className="block truncate text-[13px] text-muted">{v.fr}</span>
@@ -193,6 +193,18 @@ export default function VocabularyPage() {
         {open && (
           <>
             <WordCard wordId={open} compact />
+            {(() => {
+              const m = masteryOf(s.srs[open]);
+              return (
+                <div className="mt-4 flex items-center gap-3 rounded-2xl bg-[#eef5e6] p-3">
+                  <MasteryPlant state={m} size={48} />
+                  <p className="min-w-0 text-[13px] leading-snug text-muted">
+                    <span className="block text-[15px] font-extrabold text-ink">{s.srs[open] ? MASTERY_LABELS[m] : "Pas encore semé"}</span>
+                    {m === "mastered" ? "Ce mot a fleuri : il est bien ancré." : "Il grandit à chaque bonne réponse en révision."}
+                  </p>
+                </div>
+              );
+            })()}
             <div className="mt-5 flex gap-3">
               <Button
                 variant={openFlags?.difficult ? "danger" : "secondary"}

@@ -4,6 +4,7 @@ import { useSearchParams } from "next/navigation";
 import { Suspense, useCallback } from "react";
 import { LESSON_BY_ID } from "@/content";
 import { RunHost } from "@/components/run/RunHost";
+import { LessonBackdrop } from "@/components/LessonBackdrop";
 import { Mistakes, ResultScreen } from "@/components/run/ResultScreen";
 import { Button, EmptyState, LinkButton } from "@/components/ui/primitives";
 import { isLessonUnlocked, LESSON_PASS, nextLesson } from "@/lib/engine/progression";
@@ -57,6 +58,8 @@ function Lesson() {
     );
 
   return (
+    <>
+    <LessonBackdrop worldId={ref.world.id} />
     <RunHost
       key={id}
       runKey={`lesson:${id}`}
@@ -103,5 +106,6 @@ function Lesson() {
         );
       }}
     />
+    </>
   );
 }

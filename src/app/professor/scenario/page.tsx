@@ -6,6 +6,9 @@ import { Suspense, useEffect, useMemo, useRef, useState } from "react";
 import { SCENARIO_BY_ID, type ScenarioReply } from "@/content/scenarios";
 import { SpeakInline } from "@/components/run/audio";
 import { Icon } from "@/components/ui/Icon";
+import { GuidePortrait } from "@/components/GuidePortrait";
+import { WorldScene } from "@/components/WorldScene";
+import { WORLD_BY_ID } from "@/content";
 import {
   Button,
   Card,
@@ -137,6 +140,8 @@ function ScenarioView() {
     }
   };
 
+  const world = WORLD_BY_ID[sc.world];
+  const accent = world?.palette.accent ?? "#2b7a4b";
   const stats = {
     best: said.filter((x) => x.grade === "best").length,
     wrong: said.filter((x) => x.grade === "wrong").length,
@@ -145,6 +150,12 @@ function ScenarioView() {
 
   return (
     <div className="relative z-10 mx-auto flex min-h-dvh max-w-[560px] flex-col">
+      {world && (
+        <div aria-hidden="true" className="pointer-events-none fixed inset-x-0 top-0 -z-10 mx-auto h-[300px] max-w-[560px] overflow-hidden opacity-30">
+          <WorldScene worldId={world.id} className="block h-full w-full" />
+          <div className="absolute inset-0 bg-gradient-to-b from-transparent via-cream/40 to-cream" />
+        </div>
+      )}
       <header className="pt-safe sticky top-0 z-20 border-b border-line/60 bg-cream/90 px-3 pb-2.5 backdrop-blur-xl">
         <div className="flex items-center gap-2 pt-1">
           <Link
@@ -154,8 +165,9 @@ function ScenarioView() {
           >
             <Icon name="left" />
           </Link>
+          <GuidePortrait name={sc.character} accent={accent} size={40} className="shrink-0 rounded-full ring-2 ring-paper" />
           <div className="min-w-0 flex-1">
-            <p className="truncate text-[15px] font-semibold">{sc.titleFr}</p>
+            <p className="truncate text-[15px] font-extrabold">{sc.titleFr}</p>
             <p className="truncate text-[12px] text-muted">
               {sc.character}. <span>Scénario scripté (pas une IA)</span>
             </p>
@@ -178,7 +190,7 @@ function ScenarioView() {
       </header>
 
       <div className="flex-1 space-y-3 px-4 pb-72 pt-4">
-        <Card className="p-4 text-sm">
+        <Card className="border-2 bg-paper/95 p-4 text-sm" style={{ borderColor: `color-mix(in srgb, ${accent} 30%, transparent)` }}>
           <p className="text-muted">{sc.setting}</p>
           <p className="mt-1.5">
             <strong>Objectif :</strong> {sc.goal}
@@ -194,7 +206,9 @@ function ScenarioView() {
 
         {sc.turns.slice(0, Math.min(turn + 1, sc.turns.length)).map((t, i) => (
           <div key={i} className="space-y-3">
-            <Bubble side="npc" text={t.npc} fr={showFr ? t.npcFr : undefined} />
+            <Bubble side="npc"
+            who={sc.character}
+            accent={accent} text={t.npc} fr={showFr ? t.npcFr : undefined} />
             {said[i] && (
               <Bubble
                 side="me"
@@ -208,6 +222,8 @@ function ScenarioView() {
         {done && (
           <Bubble
             side="npc"
+            who={sc.character}
+            accent={accent}
             text={sc.closing.split(" — ")[0]}
             fr={sc.closing.split(" — ")[1]}
           />
@@ -336,12 +352,16 @@ function ScenarioView() {
 }
 
 function Bubble({
+  who,
+  accent,
   side,
   text,
   fr,
   grade,
   notes,
 }: {
+  who?: string;
+  accent?: string;
   side: "npc" | "me";
   text: string;
   fr?: string;
@@ -352,14 +372,18 @@ function Bubble({
     <div
       className={cx("flex", side === "me" ? "justify-end" : "justify-start")}
     >
-      <div className={cx("max-w-[85%]", side === "me" && "text-right")}>
+      {side === "npc" && who && (
+        <GuidePortrait name={who} accent={accent ?? "#2b7a4b"} size={34} className="mr-2 mt-auto shrink-0 rounded-full ring-2 ring-paper" />
+      )}
+      <div className={cx("max-w-[80%]", side === "me" && "text-right")}>
         <div
           className={cx(
-            "inline-block rounded-3xl px-4 py-2.5 text-left text-[15px] leading-relaxed",
+            "inline-block rounded-3xl px-4 py-2.5 text-left text-[15px] leading-relaxed shadow-[0_2px_0_rgba(0,0,0,0.05)]",
             side === "npc"
-              ? "rounded-bl-md border border-line/70 bg-paper"
+              ? "rounded-bl-md border-2 bg-paper"
               : "rounded-br-md bg-forest text-paper",
           )}
+          style={side === "npc" && accent ? { background: `color-mix(in srgb, ${accent} 9%, #fffdf8)`, borderColor: `color-mix(in srgb, ${accent} 32%, transparent)` } : undefined}
         >
           <span className="flex items-start gap-1">
             <span className="flex-1">{text}</span>

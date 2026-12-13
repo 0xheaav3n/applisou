@@ -2,13 +2,13 @@
 
 import { useEffect, useRef, useState } from "react";
 import { SKILLS, SKILL_LABELS } from "@/content/schema";
-import { LESSONS } from "@/content";
+import { LESSONS, WORLDS } from "@/content";
 import { Companion } from "@/components/Companion";
 import { Icon } from "@/components/ui/Icon";
 import { Button, Card, ListRow, PageHeader, ProgressBar, SectionTitle, Spinner, Stat, Toggle, cx } from "@/components/ui/primitives";
 import { englishVoices, isStandalonePwa, onVoicesChanged, speak, ttsSupported } from "@/lib/audio/speech";
 import { companionStage, levelInfo, sumDays, vocabCounts } from "@/lib/engine/gamification";
-import { provisionalLevel, skillAccuracy } from "@/lib/engine/progression";
+import { currentWorld, provisionalLevel, skillAccuracy } from "@/lib/engine/progression";
 import { todayKey } from "@/lib/engine/random";
 import { useClientValue } from "@/lib/hooks";
 import { getBackup, listBackups } from "@/lib/state/db";
@@ -25,22 +25,32 @@ export default function ProfilePage() {
     <div>
       <PageHeader title="Profil" />
       <div className="px-5">
-        <Card className="overflow-hidden">
-          <div className="flex items-center gap-4 p-4">
-            <span className="grid h-[84px] w-[84px] shrink-0 place-items-center rounded-2xl bg-teal-soft/60">
-              <Companion size={76} stage={companionStage(lvl.level)} equipped={s.inventory.equipped} float={false} />
-            </span>
-            <div className="min-w-0 flex-1">
-              <NameField />
-              <p className="tabular mt-0.5 text-[13px] text-muted">
-                Niveau {lvl.level}, {s.xp} XP
-              </p>
-              <p className="mt-1.5 text-[14px] font-semibold text-forest">Niveau estimé : {est.label}</p>
+        {/* the traveller's notebook: a stitched leather cover around a ruled page */}
+        <div className="edge relative rounded-[24px] bg-[#7a4a2e] p-2.5 pr-6 [--edge-c:#55311c]">
+          <span aria-hidden="true" className="pointer-events-none absolute inset-[5px] rounded-[20px] border-2 border-dashed border-[#e8c9a0]/45" />
+          <span aria-hidden="true" className="absolute -top-0.5 bottom-[-6px] right-[7px] z-10 w-2.5 rounded-sm bg-[#2b2420]/80 shadow-[1px_0_0_rgba(255,255,255,0.12)]" />
+          <div className="relative overflow-hidden rounded-[16px] bg-[#fbf4e4] bg-[repeating-linear-gradient(transparent_0_27px,rgba(80,110,150,0.12)_27px_28px)] shadow-[inset_6px_0_10px_-6px_rgba(90,60,30,0.35)]">
+            <div className="flex items-center gap-4 p-4 pb-3">
+              <span className="relative shrink-0 -rotate-[4deg] bg-paper p-1.5 pb-4 shadow-[0_3px_8px_rgba(60,40,20,0.22)]">
+                <span aria-hidden="true" className="absolute -top-2 left-1/2 h-4 w-11 -translate-x-1/2 rotate-[3deg] bg-[#f4dfa6]/80" />
+                <span className="grid h-[78px] w-[78px] place-items-center bg-[linear-gradient(#d7ecf0,#e6f1dc)]">
+                  <Companion size={70} stage={companionStage(lvl.level)} equipped={s.inventory.equipped} float={false} />
+                </span>
+              </span>
+              <div className="min-w-0 flex-1">
+                <p className="text-[11px] font-extrabold uppercase tracking-[0.14em] text-[#9a6a44]">Carnet de voyage</p>
+                <NameField />
+                <p className="tabular mt-0.5 text-[13px] text-muted">
+                  Niveau {lvl.level}, {s.xp} XP
+                </p>
+                <p className="mt-1 text-[14px] font-bold text-forest">Niveau estimé : {est.label}</p>
+              </div>
             </div>
+            <Stamps />
+            <ListRow href="/collection" icon="trophy" tone="sun" title="Collection et passeport" detail="Garde-robe, boutique du jour, succès et tampons" className="border-t border-[#e9dcc2]" />
+            <ListRow href="/stable" icon="heart" tone="orange" title={`Le box de ${s.profile.companionName}`} detail="Ses souvenirs de voyage, rapportés étape par étape" className="border-t border-[#e9dcc2]" />
           </div>
-          <ListRow href="/collection" icon="trophy" tone="sun" title="Collection et passeport" detail="Garde-robe, boutique du jour, succès et tampons" className="border-t border-line-soft" />
-          <ListRow href="/stable" icon="heart" tone="orange" title={`Le box de ${s.profile.companionName}`} detail="Ses souvenirs de voyage, rapportés étape par étape" className="border-t border-line-soft" />
-        </Card>
+        </div>
         <p className="mt-2.5 px-1 text-[13px] leading-snug text-muted">{est.detail}</p>
         <Stats />
         <Settings />
@@ -53,6 +63,39 @@ export default function ProfilePage() {
         </Card>
         <p className="py-8 text-center text-xs text-muted">The English Odyssey, version 1.0</p>
       </div>
+    </div>
+  );
+}
+
+/** One inked stamp per stop reached so far; the current stop is still being drawn in pencil. */
+function Stamps() {
+  const s = useAppState()!;
+  const cur = currentWorld(s);
+  return (
+    <div className="scrollbar-none flex gap-2 overflow-x-auto px-4 pb-3.5 pt-1" aria-label="Étapes du voyage">
+      {WORLDS.map((w, i) => {
+        const passed = !!s.bosses[w.id]?.passed;
+        const here = w.id === cur.id && !passed;
+        const reached = passed || here;
+        return (
+          <span
+            key={w.id}
+            title={reached ? w.region : "Étape à venir"}
+            className={cx(
+              "grid h-[46px] w-[46px] shrink-0 place-items-center rounded-full border-2 text-center leading-none",
+              passed && "animate-stamp",
+              !reached && "border-dashed border-[#d9c9a8] text-[#cdbb98]",
+              here && "border-dashed",
+            )}
+            style={reached ? { borderColor: w.palette.accent, color: w.palette.accent, rotate: `${((i * 37) % 24) - 12}deg` } : undefined}
+          >
+            <span>
+              <span className="block text-[15px] font-black">{w.index}</span>
+              <span className="block max-w-[40px] truncate text-[7px] font-extrabold uppercase tracking-wide">{reached ? w.country : "?"}</span>
+            </span>
+          </span>
+        );
+      })}
     </div>
   );
 }

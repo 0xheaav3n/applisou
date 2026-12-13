@@ -8,6 +8,8 @@ import {
   type RefObject,
 } from "react";
 import { hashString, rng } from "@/lib/engine/random";
+import { NO_SNOW, useAmbience, type Ambience } from "@/lib/ambience";
+import { Weather } from "./Ambience";
 
 /**
  * The landscape behind a world's lesson path: a tinted meadow, a sandy trail drawn through the
@@ -99,7 +101,8 @@ export function Meadow({
   children: ReactNode;
   className?: string;
 }) {
-  const base = BASE[worldId] ?? "#e2edcf";
+  const ambience = useAmbience();
+  const base = groundFor(BASE[worldId] ?? "#e2edcf", worldId, ambience);
   const tint = `color-mix(in oklab, ${ground} 10%, ${base})`;
   const dot = `color-mix(in oklab, ${ground} 17%, ${base})`;
   return (
@@ -124,8 +127,20 @@ export function Meadow({
         />
       </svg>
       {children}
+      <Weather ambience={ambience} worldId={worldId} count={90} />
     </div>
   );
+}
+
+/** Snowy, autumnal or evening meadow. */
+function groundFor(base: string, worldId: string, a: Ambience): string {
+  let c = base;
+  if (a.season === "winter" && !NO_SNOW.has(worldId)) c = `color-mix(in oklab, ${c} 45%, #f3f6f9)`;
+  else if (a.season === "autumn") c = `color-mix(in oklab, ${c} 70%, #e6c993)`;
+  if (a.phase === "night") c = `color-mix(in oklab, ${c} 62%, #22304a)`;
+  else if (a.phase === "dusk") c = `color-mix(in oklab, ${c} 82%, #f1a77e)`;
+  else if (a.phase === "dawn") c = `color-mix(in oklab, ${c} 88%, #ffd3bd)`;
+  return c;
 }
 
 /** An <ol> of path nodes with its trail and props drawn behind. */
@@ -168,6 +183,12 @@ export function Trail({
   seed: string;
   accent: string;
 }) {
+  const ambience = useAmbience();
+  const look: Look = {
+    snow: ambience.season === "winter" && !NO_SNOW.has(worldId),
+    autumn: ambience.season === "autumn",
+    night: ambience.phase === "night" || ambience.phase === "dusk",
+  };
   const [pts, setPts] = useState<Pt[]>([]);
   const [size, setSize] = useState({ w: 0, h: 0 });
 
@@ -295,7 +316,8 @@ export function Trail({
           transform={`translate(${it.x} ${it.y}) scale(${it.flip ? -it.s : it.s} ${it.s})`}
         >
           <ellipse cx={0} cy={1} rx={14} ry={3.5} fill="rgba(40,50,30,0.13)" />
-          <PropArt p={it.p} accent={accent} />
+          <PropArt p={it.p} accent={accent} look={look} />
+          {look.snow && <SnowCap p={it.p} />}
         </g>
       ))}
     </svg>
@@ -303,16 +325,51 @@ export function Trail({
 }
 
 /** Each prop is drawn standing on (0,0), about 40–60 units tall. */
-function PropArt({ p, accent }: { p: Prop; accent: string }) {
+type Look = { snow: boolean; autumn: boolean; night: boolean };
+
+const LEAVES = { a: "#4e8f4a", b: "#5fa257", c: "#7cbb6b" };
+const LEAVES_AUTUMN = { a: "#c4612b", b: "#d9862e", c: "#e8b04a" };
+
+/** A little snow on top of the props that can hold it. */
+function SnowCap({ p }: { p: Prop }) {
+  const W = "#fbfdff";
+  switch (p) {
+    case "tree":
+      return <path d="M-13 -48 Q0 -60 13 -48 Q8 -52 0 -52 Q-7 -52 -13 -48 Z M-20 -32 Q-12 -42 -2 -36 Q-12 -38 -20 -32 Z M4 -36 Q14 -44 21 -34 Q12 -39 4 -36 Z" fill={W} />;
+    case "pine":
+      return <path d="M0 -58 L7 -44 Q2 -46 0 -43 Q-3 -46 -7 -44 Z M-12 -30 Q-8 -33 -6 -30 L-10 -26 Z M12 -30 Q8 -33 6 -30 L10 -26 Z M-17 -11 Q-11 -15 -6 -12 Z M17 -11 Q11 -15 6 -12 Z" fill={W} />;
+    case "bush":
+      return <path d="M-8 -22 Q0 -27 8 -21 Q0 -24 -8 -22 Z M-16 -12 Q-11 -18 -4 -15 Q-11 -15 -16 -12 Z" fill={W} />;
+    case "fence":
+      return <path d="M-20 -18 h40 v-1.6 q-20 -3 -40 0 Z M-18.5 -22 h5 v-2 h-5 Z M-2.5 -22 h5 v-2 h-5 Z M13.5 -22 h5 v-2 h-5 Z" fill={W} />;
+    case "hay":
+      return <path d="M-15 -19 Q0 -25 15 -19 Q15 -21 11 -22 Q0 -24 -11 -22 Q-15 -21 -15 -19 Z" fill={W} />;
+    case "wall":
+      return <path d="M-24 -12 Q-20 -17 -12 -16 Q-4 -19 4 -16 Q14 -18 24 -14 V-12 Q14 -15 4 -13 Q-4 -16 -12 -13 Q-20 -14 -24 -11 Z" fill={W} />;
+    case "cottage":
+      return <path d="M-22 -18 Q-20 -32 0 -34 Q20 -32 22 -18 Q18 -27 0 -29 Q-18 -27 -22 -18 Z" fill={W} />;
+    case "crate":
+      return <rect x={-12} y={-24} width={24} height={3.5} rx={1.7} fill={W} />;
+    case "cairn":
+      return <ellipse cx={0} cy={-33.5} rx={5} ry={2} fill={W} />;
+    case "rock":
+      return <path d="M-8 -12 Q2 -17 10 -10 Q2 -13 -8 -12 Z" fill={W} />;
+    default:
+      return null;
+  }
+}
+
+function PropArt({ p, accent, look }: { p: Prop; accent: string; look: Look }) {
+  const L = look.autumn ? LEAVES_AUTUMN : LEAVES;
   switch (p) {
     case "tree":
       return (
         <g className="sway">
           <rect x={-3} y={-22} width={6} height={22} rx={2} fill="#7a5134" />
-          <circle cx={-9} cy={-28} r={12} fill="#4e8f4a" />
-          <circle cx={9} cy={-30} r={12} fill="#4e8f4a" />
-          <circle cx={0} cy={-41} r={14} fill="#5fa257" />
-          <circle cx={-4} cy={-46} r={5} fill="#7cbb6b" />
+          <circle cx={-9} cy={-28} r={12} fill={L.a} />
+          <circle cx={9} cy={-30} r={12} fill={L.a} />
+          <circle cx={0} cy={-41} r={14} fill={L.b} />
+          <circle cx={-4} cy={-46} r={5} fill={L.c} />
         </g>
       );
     case "pine":
@@ -422,9 +479,9 @@ function PropArt({ p, accent }: { p: Prop; accent: string }) {
           <circle
             cx={0}
             cy={-50}
-            r={13}
+            r={look.night ? 22 : 13}
             fill="#f6c453"
-            opacity={0.25}
+            opacity={look.night ? 0.45 : 0.25}
             className="glow"
           />
           <rect x={-5} y={-3} width={10} height={3} rx={1} fill="#2f3640" />
@@ -542,8 +599,8 @@ function PropArt({ p, accent }: { p: Prop; accent: string }) {
           <rect x={-18} y={-20} width={36} height={20} fill="#fbf6ea" />
           <path d="M-22 -18 Q-20 -32 0 -34 Q20 -32 22 -18 Z" fill="#c9a25b" />
           <rect x={-4} y={-11} width={8} height={11} rx={1} fill={accent} />
-          <rect x={-14} y={-13} width={6} height={5} fill="#7fa7bf" />
-          <rect x={8} y={-13} width={6} height={5} fill="#7fa7bf" />
+          <rect x={-14} y={-13} width={6} height={5} fill={look.night ? "#ffd56b" : "#7fa7bf"} />
+          <rect x={8} y={-13} width={6} height={5} fill={look.night ? "#ffd56b" : "#7fa7bf"} />
         </g>
       );
     case "boat":

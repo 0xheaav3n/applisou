@@ -5,6 +5,9 @@ import Link from "next/link";
 import { CountUp } from "@/components/ui/CountUp";
 import { WORLDS } from "@/content";
 import { Companion } from "@/components/Companion";
+import { PetCompanion } from "@/components/PetCompanion";
+import { SkyTint } from "@/components/Ambience";
+import { useAmbience } from "@/lib/ambience";
 import { QuestList } from "@/components/Quests";
 import { Icon } from "@/components/ui/Icon";
 import { Kicker, LinkButton, ListGroup, ListRow, ProgressBar, SectionTitle, cx } from "@/components/ui/primitives";
@@ -30,6 +33,7 @@ function greeting() {
 
 export default function HomePage() {
   const s = useAppState();
+  const ambience = useAmbience();
   const now = useNow();
   if (!s) return null;
   const lvl = levelInfo(s.xp);
@@ -61,6 +65,7 @@ export default function HomePage() {
         <Link href={`/world?id=${world.id}`} className="block" aria-label={`Ouvrir l'étape ${world.region}`}>
           <div className="relative h-[330px] overflow-hidden">
             <WorldScene worldId={world.id} enter className="absolute inset-0 h-full w-full" />
+            <SkyTint ambience={ambience} worldId={world.id} />
             <div className="absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-[rgba(24,22,30,0.28)] to-transparent" />
             <div className="absolute inset-x-0 bottom-0 h-44 bg-gradient-to-t from-[rgba(22,24,30,0.72)] via-[rgba(22,24,30,0.32)] to-transparent" />
             <motion.div
@@ -76,26 +81,9 @@ export default function HomePage() {
               </p>
               <ProgressBar value={wp.done / wp.total} className="mt-2 h-2.5 max-w-[190px]" color="bg-sun" track="bg-paper/25" label={`Progression ${world.region}`} />
             </motion.div>
-            <motion.div
-              className="absolute bottom-6 right-1"
-              initial={{ opacity: 0, y: 26, scale: 0.9 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              transition={{ type: "spring", stiffness: 260, damping: 18, delay: 0.75 }}
-            >
-              <Companion size={138} stage={stage} mood={sessionDone ? "cheer" : "happy"} equipped={s.inventory.equipped} className="drop-shadow-[0_10px_12px_rgba(0,0,0,0.3)]" label={s.profile.companionName} />
-            </motion.div>
-            <motion.p
-              className="absolute right-4 top-[84px] max-w-[190px] rounded-2xl border-2 border-line bg-paper px-3.5 py-2.5 text-[14px] font-bold leading-snug text-ink shadow-[0_3px_0_var(--color-line)]"
-              initial={{ opacity: 0, scale: 0.6, y: 10 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              transition={{ type: "spring", stiffness: 380, damping: 20, delay: 1.1 }}
-              style={{ transformOrigin: "80% 100%" }}
-            >
-              {bubble}
-              <span className="absolute -bottom-[8px] right-12 h-3.5 w-3.5 rotate-45 border-b-2 border-r-2 border-line bg-paper" aria-hidden />
-            </motion.p>
           </div>
         </Link>
+        <PetCompanion stage={stage} equipped={s.inventory.equipped} name={s.profile.companionName} learner={s.profile.name} bubble={bubble} celebrate={sessionDone} />
         <div className="pt-safe absolute inset-x-3 top-0 flex items-center justify-end gap-2 pt-3">
           <Link
             href="/profile"

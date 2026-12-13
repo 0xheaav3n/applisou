@@ -337,3 +337,21 @@ input, textarea {
 @keyframes bobbing { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-2px); } }
 @keyframes glow { 0%, 100% { opacity: 0.18; } 50% { opacity: 0.4; } }
 @media (prefers-reduced-motion: reduce) { .sway, .bobbing, .glow { animation: none; } }
+
+/* Come Back at rest: the tail swishes, an ear twitches now and then. */
+.it-live .it-tail { transform-box: fill-box; transform-origin: 0% 0%; animation: tail-swish 3.6s ease-in-out infinite; }
+.it-live .it-ear { transform-box: fill-box; transform-origin: 50% 100%; animation: ear-twitch 7s ease-in-out infinite; }
+@keyframes tail-swish { 0%, 100% { transform: rotate(0deg); } 40% { transform: rotate(7deg); } 55% { transform: rotate(-3deg); } }
+@keyframes ear-twitch { 0%, 86%, 100% { transform: rotate(0deg); } 89% { transform: rotate(-14deg); } 92% { transform: rotate(4deg); } 95% { transform: rotate(-8deg); } }
+
+/* Ambience: stars, snow, leaves, petals, fireflies (see components/Ambience.tsx). */
+.star-dot { animation: star-twinkle 3.4s ease-in-out infinite; }
+.wx { position: absolute; border-radius: 999px; animation-iteration-count: infinite; animation-timing-function: linear; }
+.wx-snow { opacity: 0.9; box-shadow: 0 0 3px rgba(255, 255, 255, 0.8); animation-name: wx-fall; }
+.wx-leaves { border-radius: 70% 0 70% 0; animation-name: wx-flutter; }
+.wx-petals { border-radius: 80% 20% 80% 20%; animation-name: wx-flutter; }
+.wx-fireflies { box-shadow: 0 0 8px 3px rgba(255, 226, 110, 0.7); animation-name: wx-firefly; animation-timing-function: ease-in-out; }
+@keyframes star-twinkle { 0%, 100% { opacity: 0.35; } 50% { opacity: 1; } }
+@keyframes wx-fall { 0% { transform: translate(0, -20px); opacity: 0; } 15% { opacity: 0.95; } 50% { transform: translate(14px, 130px); } 85% { opacity: 0.9; } 100% { transform: translate(-6px, 260px); opacity: 0; } }
+@keyframes wx-flutter { 0% { transform: translate(0, -20px) rotate(0deg); opacity: 0; } 15% { opacity: 1; } 35% { transform: translate(24px, 70px) rotate(120deg); } 65% { transform: translate(-12px, 150px) rotate(220deg); } 85% { opacity: 1; } 100% { transform: translate(18px, 230px) rotate(340deg); opacity: 0; } }
+@keyframes wx-firefly { 0%, 100% { transform: translate(0, 0); opacity: 0.2; } 30% { opacity: 1; } 50% { transform: translate(22px, -16px); opacity: 0.4; } 75% { transform: translate(-10px, 12px); opacity: 1; } }

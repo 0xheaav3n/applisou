@@ -33,6 +33,9 @@ import {
 } from "@/lib/engine/gamification";
 import { WorldScene } from "@/components/WorldScene";
 import { Meadow, ScenicPath } from "@/components/PathScenery";
+import { SkyTint } from "@/components/Ambience";
+import { TrotIn } from "@/components/TrotIn";
+import { useAmbience } from "@/lib/ambience";
 import {
   BOSS_EARLY_PASS,
   BOSS_PASS,
@@ -104,6 +107,7 @@ function Hero({
   const y = useTransform(scrollY, [0, 320], [0, 110]);
   const scale = useTransform(scrollY, [-120, 0, 320], [1.18, 1, 1.08]);
   const fade = useTransform(scrollY, [0, 220], [1, 0]);
+  const ambience = useAmbience();
   return (
     <div className="relative h-[300px] overflow-hidden">
       <motion.div
@@ -116,6 +120,7 @@ function Hero({
           enter
           className="h-full w-full"
         />
+        {!locked && <SkyTint ambience={ambience} worldId={worldId} />}
       </motion.div>
       <div className="absolute inset-x-0 bottom-0 h-52 bg-gradient-to-t from-[rgba(22,24,30,0.8)] via-[rgba(22,24,30,0.3)] to-transparent" />
       <motion.div
@@ -283,6 +288,7 @@ function World() {
                         className="relative"
                         data-kind={kind}
                         data-dx={x}
+                        data-lesson={L.id}
                         style={{ transform: `translateX(${x}px)` }}
                       >
                         <PathNode
@@ -309,12 +315,14 @@ function World() {
                             )}
                             aria-hidden
                           >
-                            <Companion
-                              size={92}
-                              stage={stage}
-                              equipped={s.inventory.equipped}
-                              mood="happy"
-                            />
+                            <TrotIn worldId={w.id} lessonId={L.id}>
+                              <Companion
+                                size={92}
+                                stage={stage}
+                                equipped={s.inventory.equipped}
+                                mood="happy"
+                              />
+                            </TrotIn>
                           </div>
                         )}
                         <AnimatePresence>
@@ -821,8 +829,8 @@ function ChestNode({
       </motion.button>
       <span
         className={cx(
-          "mt-1 text-[12px] font-extrabold",
-          state === "ready" ? "text-sun-ink" : "text-faint",
+          "mt-1 rounded-full bg-paper/90 px-2 py-0.5 text-[12px] font-extrabold shadow-[0_1px_0_var(--color-line)]",
+          state === "ready" ? "text-sun-ink" : "text-muted",
         )}
       >
         {state === "ready"

@@ -296,8 +296,10 @@ function Body({ c, mood, stage, wear }: { c: Coat; mood: Mood; stage: CompanionS
   return (
     <g>
       {/* tail */}
-      <path d="M134 146c18-6 32 4 34 20 1 10-4 17-11 18 3-10-1-20-11-25-5-3-9-6-12-13Z" fill={c.mane} />
-      <path d="M150 156c6 4 9 10 8 18" stroke={c.maneDark} strokeWidth="3" fill="none" strokeLinecap="round" />
+      <g className="it-tail">
+        <path d="M134 146c18-6 32 4 34 20 1 10-4 17-11 18 3-10-1-20-11-25-5-3-9-6-12-13Z" fill={c.mane} />
+        <path d="M150 156c6 4 9 10 8 18" stroke={c.maneDark} strokeWidth="3" fill="none" strokeLinecap="round" />
+      </g>
       {/* rear legs */}
       {[66, 118].map((x) => (
         <g key={x}>
@@ -358,7 +360,9 @@ function Ears({ c, mood }: { c: Coat; mood: Mood }) {
   return (
     <g>
       {ear}
-      <g transform="translate(200 0) scale(-1 1)">{ear}</g>
+      <g transform="translate(200 0) scale(-1 1)">
+        <g className="it-ear">{ear}</g>
+      </g>
     </g>
   );
 }

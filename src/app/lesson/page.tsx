@@ -5,6 +5,7 @@ import { Suspense, useCallback } from "react";
 import { LESSON_BY_ID } from "@/content";
 import { RunHost } from "@/components/run/RunHost";
 import { LessonBackdrop } from "@/components/LessonBackdrop";
+import { PortalIn } from "@/components/PortalIn";
 import { Mistakes, ResultScreen } from "@/components/run/ResultScreen";
 import { Button, EmptyState, LinkButton } from "@/components/ui/primitives";
 import { isLessonUnlocked, LESSON_PASS, nextLesson } from "@/lib/engine/progression";
@@ -58,7 +59,7 @@ function Lesson() {
     );
 
   return (
-    <>
+    <PortalIn>
     <LessonBackdrop worldId={ref.world.id} />
     <RunHost
       key={id}
@@ -106,6 +107,6 @@ function Lesson() {
         );
       }}
     />
-    </>
+    </PortalIn>
   );
 }

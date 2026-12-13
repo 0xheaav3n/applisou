@@ -7,7 +7,10 @@ import { useEffect, useState, type ReactNode } from "react";
 import { BigCelebration } from "./BigCelebration";
 import { CoinFlight } from "./CoinFlight";
 import { Companion } from "./Companion";
-import { Icon, type IconName } from "./ui/Icon";
+import { Icon } from "./ui/Icon";
+import { NavGlyph, type NavGlyphName } from "./NavGlyph";
+import { usePortalTaps } from "./PortalIn";
+import { useEveningTheme } from "@/lib/evening";
 import { Button, IconBadge, Kicker, ListGroup, cx } from "./ui/primitives";
 import { WORLDS } from "@/content";
 import { setSound, sfx } from "@/lib/audio/sfx";
@@ -17,7 +20,7 @@ import { getStatus, hydrate, resetToFresh, update, useAppState, useStoreStatus }
 import { startSync } from "@/lib/sync";
 import { useOnline } from "@/lib/hooks";
 
-const NAV: { href: string; label: string; icon: IconName; also?: string[] }[] = [
+const NAV: { href: string; label: string; icon: NavGlyphName; also?: string[] }[] = [
   { href: "/", label: "Accueil", icon: "home" },
   { href: "/adventure", label: "Aventure", icon: "map", also: ["/world"] },
   { href: "/vocabulary", label: "Mots", icon: "book" },
@@ -30,6 +33,8 @@ const IMMERSIVE = ["/lesson", "/boss", "/vocabulary/review", "/vocabulary/discov
 export function AppShell({ children }: { children: ReactNode }) {
   const state = useAppState();
   const status = useStoreStatus();
+  usePortalTaps();
+  useEveningTheme();
   const pathname = usePathname();
   const immersive = IMMERSIVE.some((p) => pathname === p || pathname.startsWith(p + "/"));
   const online = useOnline();
@@ -122,7 +127,7 @@ function BottomNav({ pathname }: { pathname: string }) {
                 <span className="relative grid h-9 w-14 place-items-center">
                   {active && <motion.span layoutId="nav-pill" className="absolute inset-0 rounded-2xl border-2 border-forest/35 bg-forest/10" transition={{ type: "spring", stiffness: 520, damping: 38 }} />}
                   <motion.span className="relative" animate={active ? { scale: [1, 1.18, 1], rotate: [0, -6, 0] } : { scale: 1 }} transition={{ duration: 0.4 }}>
-                    <Icon name={item.icon} size={24} strokeWidth={active ? 2.4 : 2} />
+                    <NavGlyph name={item.icon} active={active} />
                   </motion.span>
                 </span>
                 <span className="relative leading-none">{item.label}</span>
@@ -135,12 +140,31 @@ function BottomNav({ pathname }: { pathname: string }) {
   );
 }
 
+/** Shown while the saved progress is read from the device: Come Back waiting on the meadow. */
 function Splash() {
   return (
-    <div className="relative z-10 grid min-h-dvh place-items-center">
-      <div className="flex flex-col items-center gap-4">
-        <Companion size={112} mood="sleepy" />
-        <p className="font-display text-xl font-semibold text-forest">The English Odyssey</p>
+    <div className="fixed inset-0 z-50 overflow-hidden bg-[linear-gradient(#cfe6ec,#eef3e2_62%)]" role="status" aria-label="Chargement">
+      <span aria-hidden="true" className="absolute left-[12%] top-[16%] h-6 w-20 rounded-full bg-paper/80 blur-[1px]" />
+      <span aria-hidden="true" className="absolute right-[14%] top-[24%] h-5 w-14 rounded-full bg-paper/70 blur-[1px]" />
+      <svg aria-hidden="true" viewBox="0 0 400 220" preserveAspectRatio="none" className="absolute inset-x-0 bottom-0 h-[42%] w-full">
+        <path d="M0 70 C80 30 150 40 220 64 S340 46 400 58 V220 H0z" fill="#9fcb8c" />
+        <path d="M0 110 C90 80 170 96 250 104 S360 90 400 100 V220 H0z" fill="#7fb872" />
+        <path d="M0 160 C110 140 230 150 400 142 V220 H0z" fill="#69a35f" />
+      </svg>
+      <div className="absolute inset-x-0 bottom-[30%] flex flex-col items-center">
+        <div className="bob">
+          <Companion size={132} mood="happy" float={false} />
+        </div>
+        <span aria-hidden="true" className="-mt-2 h-3 w-24 rounded-full bg-[#3f7a45]/30 blur-[2px]" />
+      </div>
+      <div className="absolute inset-x-0 top-[22%] text-center">
+        <p className="text-[12px] font-extrabold uppercase tracking-[0.22em] text-forest/70">The</p>
+        <p className="font-display text-[34px] font-bold leading-none text-forest-dark">English Odyssey</p>
+        <p className="mt-3 flex justify-center gap-1.5" aria-hidden="true">
+          {[0, 1, 2].map((i) => (
+            <span key={i} className="h-2 w-2 animate-pulse rounded-full bg-forest/60" style={{ animationDelay: `${i * 180}ms` }} />
+          ))}
+        </p>
       </div>
     </div>
   );

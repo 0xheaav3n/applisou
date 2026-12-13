@@ -19,7 +19,7 @@ test("main journey: onboarding, navigation, lesson with resume, review, scenario
     await expect(page.getByRole("heading", { name: heading }).first()).toBeVisible();
   }
   // the collection opens from the home screen (level pill in the header)
-  await page.getByRole("link", { name: /Ouvrir la collection/ }).first().click();
+  await page.getByRole("link", { name: /ouvrir la collection/i }).first().click();
   await expect(page.getByRole("heading", { name: "Collection" }).first()).toBeVisible();
 
   // locked content stays locked

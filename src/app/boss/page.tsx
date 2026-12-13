@@ -8,6 +8,7 @@ import { SKILL_LABELS, type Skill } from "@/content/schema";
 import { getWord } from "@/content/vocab";
 import { Companion } from "@/components/Companion";
 import { RunHost } from "@/components/run/RunHost";
+import { PortalIn } from "@/components/PortalIn";
 import { ResultScreen } from "@/components/run/ResultScreen";
 import { Icon } from "@/components/ui/Icon";
 import { Button, Card, EmptyState, LinkButton, ProgressBar, cx } from "@/components/ui/primitives";
@@ -50,6 +51,7 @@ function Boss() {
     );
 
   return (
+    <PortalIn>
     <RunHost
       key={id}
       runKey={`boss:${id}`}
@@ -61,6 +63,7 @@ function Boss() {
       preface={(start) => <Preface worldId={id} onStart={start} />}
       renderResult={(r) => <BossResultView worldId={id} result={r} />}
     />
+    </PortalIn>
   );
 }
 

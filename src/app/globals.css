@@ -107,6 +107,23 @@ body {
   min-height: 100dvh;
 }
 
+/* evening light: warmer, dimmer paper after dusk (see src/lib/evening.ts) */
+html[data-evening="on"] {
+  --color-cream: #f1e2c6;
+  --color-cream-2: #e8d4b0;
+  --color-paper: #faefd9;
+  --color-line: #dcc6a0;
+  --color-line-soft: #e8d6b6;
+  --color-line-edge: #cdb48a;
+}
+html[data-evening="on"] body {
+  background: linear-gradient(180deg, #ecd3ad 0, var(--color-cream) 260px);
+  background-attachment: fixed;
+}
+html, body {
+  transition: background-color 0.6s ease;
+}
+
 /* subtle paper grain */
 body::before {
   content: "";

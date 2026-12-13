@@ -11,6 +11,7 @@ import { companionStage, levelInfo, sumDays, vocabCounts } from "@/lib/engine/ga
 import { currentWorld, provisionalLevel, skillAccuracy } from "@/lib/engine/progression";
 import { todayKey } from "@/lib/engine/random";
 import { useClientValue } from "@/lib/hooks";
+import { useEveningPref } from "@/lib/evening";
 import { getBackup, listBackups } from "@/lib/state/db";
 import { getState, replaceState, update, useAppState } from "@/lib/state/store";
 import { migrate } from "@/lib/state/types";
@@ -192,6 +193,7 @@ function Stats() {
 }
 
 function Settings() {
+  const [evening, setEvening] = useEveningPref();
   const s = useAppState()!;
   const set = (fn: (st: typeof s) => void) => update(fn, { skipAchievements: true });
   const [voices, setVoices] = useState<SpeechSynthesisVoice[]>(() => (typeof window === "undefined" ? [] : englishVoices()));
@@ -265,6 +267,7 @@ function Settings() {
         <Toggle label="Afficher les traductions" description="Aides en français dans les exercices" checked={s.settings.showTranslations} onChange={(v) => set((st) => void (st.settings.showTranslations = v))} />
         <Toggle label="Effets sonores" checked={s.settings.sound} onChange={(v) => set((st) => void (st.settings.sound = v))} />
         <Toggle label="Vibrations" description="Sur les appareils compatibles (pas sur iPhone)" checked={s.settings.haptics} onChange={(v) => set((st) => void (st.settings.haptics = v))} />
+        <Toggle label="Lumière du soir" description="Couleurs plus chaudes et plus douces après le coucher du soleil (réglage de cet appareil)" checked={evening} onChange={setEvening} />
         <div className="py-3">
           <p className="text-[15px] font-medium">Animations</p>
           <div className="mt-2 grid grid-cols-3 gap-2">

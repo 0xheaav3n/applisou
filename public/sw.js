@@ -1,5 +1,5 @@
 /* The English Odyssey — service worker (offline-first shell). */
-const VERSION = "eo-v1";
+const VERSION = "eo-v2";
 const PAGES = `${VERSION}-pages`;
 const ASSETS = `${VERSION}-assets`;
 

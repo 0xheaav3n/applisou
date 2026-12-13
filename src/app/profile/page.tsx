@@ -39,6 +39,7 @@ export default function ProfilePage() {
             </div>
           </div>
           <ListRow href="/collection" icon="trophy" tone="sun" title="Collection et passeport" detail="Garde-robe, boutique du jour, succès et tampons" className="border-t border-line-soft" />
+          <ListRow href="/stable" icon="heart" tone="orange" title={`Le box de ${s.profile.companionName}`} detail="Ses souvenirs de voyage, rapportés étape par étape" className="border-t border-line-soft" />
         </Card>
         <p className="mt-2.5 px-1 text-[13px] leading-snug text-muted">{est.detail}</p>
         <Stats />

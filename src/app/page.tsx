@@ -200,7 +200,7 @@ export default function HomePage() {
       <WeekStrip />
 
       {/* Companion */}
-      <Link href="/collection" className="edge mt-4 flex items-center gap-4 rounded-[var(--radius-card)] border-2 border-line bg-paper p-3 pr-4" aria-label={`${s.profile.companionName}, niveau ${lvl.level}. Ouvrir la collection`}>
+      <Link href="/stable" className="edge mt-4 flex items-center gap-4 rounded-[var(--radius-card)] border-2 border-line bg-paper p-3 pr-4" aria-label={`${s.profile.companionName}, niveau ${lvl.level}. Ouvrir son box`}>
         <span className="grid h-[72px] w-[72px] shrink-0 place-items-center rounded-2xl bg-cream-2/70">
           <Companion size={64} stage={stage} mood={sessionDone ? "happy" : "idle"} equipped={s.inventory.equipped} float={false} />
         </span>

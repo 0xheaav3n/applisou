@@ -18,7 +18,7 @@ test("main journey: onboarding, navigation, lesson with resume, review, scenario
     await page.getByRole("navigation", { name: "Navigation principale" }).getByRole("link", { name: label }).click();
     await expect(page.getByRole("heading", { name: heading }).first()).toBeVisible();
   }
-  // the collection opens from the home screen (companion card)
+  // the collection opens from the home screen (level pill in the header)
   await page.getByRole("link", { name: /Ouvrir la collection/ }).first().click();
   await expect(page.getByRole("heading", { name: "Collection" }).first()).toBeVisible();
 

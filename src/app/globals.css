@@ -264,6 +264,19 @@ input, textarea {
 .scene-live .sc-firefly { animation: sc-firefly 3.2s ease-in-out infinite; }
 .sc-nessie-rest { transform: translateY(13px); }
 
+/* Paper diorama (WorldScene depth + parallax): each plane slides at its own speed.
+   Uses the `translate` property so it never fights the entrance or loop animations. */
+.scene-deep { filter: saturate(1.12) contrast(1.04); }
+.scene-deep .px { transition: translate 0.35s cubic-bezier(0.2, 0.7, 0.2, 1); }
+.scene-deep .px-1 { translate: calc(var(--px, 0) * -1.2px) calc(var(--sy, 0) * 26px); }
+.scene-deep .px-2 { translate: calc(var(--px, 0) * -2.4px) calc(var(--sy, 0) * 18px); }
+.scene-deep .px-3 { translate: calc(var(--px, 0) * -3.6px) calc(var(--sy, 0) * 11px); }
+.scene-deep .px-4 { translate: calc(var(--px, 0) * -5px) calc(var(--sy, 0) * 5px); }
+.scene-deep .px-5 { translate: calc(var(--px, 0) * -6.5px) 0; }
+.scene-deep .px-fg { translate: calc(var(--px, 0) * -9px) calc(var(--sy, 0) * -6px); }
+@keyframes sc-mote { 0% { transform: translate(0, 0); opacity: 0; } 20% { opacity: 0.85; } 80% { opacity: 0.6; } 100% { transform: translate(7px, -22px); opacity: 0; } }
+.scene-live .sc-mote { animation: sc-mote 9s ease-in-out infinite; }
+
 /* The poster assembles itself: back layers settle first, the foreground last. */
 @keyframes layer-in { from { transform: translateY(var(--ly-from)); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
 .scene-enter .ly { animation: layer-in 0.9s cubic-bezier(0.16, 0.84, 0.24, 1) both; }

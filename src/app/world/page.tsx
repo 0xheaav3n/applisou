@@ -121,6 +121,8 @@ function Hero({
           worldId={worldId}
           locked={locked}
           enter
+          depth
+          parallax
           className="h-full w-full"
         />
         {!locked && <SkyTint ambience={ambience} worldId={worldId} />}

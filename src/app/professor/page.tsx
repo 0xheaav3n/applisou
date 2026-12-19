@@ -7,6 +7,7 @@ import { SCENARIOS } from "@/content/scenarios";
 import { Companion } from "@/components/Companion";
 import { GuidePortrait } from "@/components/GuidePortrait";
 import { WorldScene } from "@/components/WorldScene";
+import { ParallaxMedia, ScrollCard } from "@/components/ScrollFx";
 import { GrammarCard } from "@/components/run/steps";
 import { AiAnswer, AiCorrectButton, countWords, WritingFeedback } from "@/components/run/WriteStep";
 import { Icon } from "@/components/ui/Icon";
@@ -74,9 +75,12 @@ function Scenarios() {
         const list = SCENARIOS.filter((sc) => sc.world === w.id);
         if (!list.length) return null;
         return (
-          <section key={w.id} className="edge edge-line mt-5 overflow-hidden rounded-[var(--radius-card)] border-2 border-line/80 bg-paper">
+          <ScrollCard key={w.id}>
+          <section className="edge edge-line mt-5 overflow-hidden rounded-[var(--radius-card)] border-2 border-line/80 bg-paper">
             <div className="relative h-[84px] overflow-hidden">
-              <WorldScene worldId={w.id} className="absolute inset-0 block h-full w-full" />
+              <ParallaxMedia className="absolute inset-0" amount={12}>
+                <WorldScene worldId={w.id} className="block h-full w-full" />
+              </ParallaxMedia>
               <div className="absolute inset-0 bg-gradient-to-r from-[rgba(20,22,30,0.62)] via-[rgba(20,22,30,0.25)] to-transparent" />
               <p className="absolute bottom-2.5 left-4 right-4 text-paper">
                 <span className="block text-[11px] font-extrabold uppercase tracking-wider text-paper/80">Étape {w.index}</span>
@@ -105,6 +109,7 @@ function Scenarios() {
               })}
             </ul>
           </section>
+          </ScrollCard>
         );
       })}
     </>
@@ -314,7 +319,7 @@ function AiChat() {
         {busy && <Spinner className="text-teal-ink" />}
         {err && <p className="text-sm text-bad">{err}</p>}
       </div>
-      <div className="sticky bottom-[calc(var(--nav-h)+var(--safe-bottom)+0.5rem)] mt-4 flex items-end gap-2 bg-cream/95 py-2">
+      <div className="sticky bottom-[calc(var(--nav-h)+max(var(--safe-bottom),10px)+0.75rem)] mt-4 flex items-end gap-2 bg-cream/95 py-2">
         <textarea
           value={input}
           onChange={(e) => setInput(e.target.value)}

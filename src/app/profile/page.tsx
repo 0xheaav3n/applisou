@@ -1,5 +1,6 @@
 "use client";
 
+import { motion } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
 import { SKILLS, SKILL_LABELS } from "@/content/schema";
 import { LESSONS, WORLDS } from "@/content";
@@ -27,7 +28,13 @@ export default function ProfilePage() {
       <PageHeader title="Profil" />
       <div className="px-5">
         {/* the traveller's notebook: a stitched leather cover around a ruled page */}
-        <div className="edge relative rounded-[24px] bg-[#7a4a2e] p-2.5 pr-6 [--edge-c:#55311c]">
+        <motion.div
+          className="edge relative rounded-[24px] bg-[#7a4a2e] p-2.5 pr-6 [--edge-c:#55311c]"
+          style={{ transformPerspective: 900, transformOrigin: "0% 50%" }}
+          initial={{ rotateY: -28, opacity: 0, x: -12 }}
+          animate={{ rotateY: 0, opacity: 1, x: 0 }}
+          transition={{ type: "spring", stiffness: 120, damping: 16, delay: 0.1 }}
+        >
           <span aria-hidden="true" className="pointer-events-none absolute inset-[5px] rounded-[20px] border-2 border-dashed border-[#e8c9a0]/45" />
           <span aria-hidden="true" className="absolute -top-0.5 bottom-[-6px] right-[7px] z-10 w-2.5 rounded-sm bg-[#2b2420]/80 shadow-[1px_0_0_rgba(255,255,255,0.12)]" />
           <div className="relative overflow-hidden rounded-[16px] bg-[#fbf4e4] bg-[repeating-linear-gradient(transparent_0_27px,rgba(80,110,150,0.12)_27px_28px)] shadow-[inset_6px_0_10px_-6px_rgba(90,60,30,0.35)]">
@@ -51,7 +58,7 @@ export default function ProfilePage() {
             <ListRow href="/collection" icon="trophy" tone="sun" title="Collection et passeport" detail="Garde-robe, boutique du jour, succès et tampons" className="border-t border-[#e9dcc2]" />
             <ListRow href="/stable" icon="heart" tone="orange" title={`Le box de ${s.profile.companionName}`} detail="Ses souvenirs de voyage, rapportés étape par étape" className="border-t border-[#e9dcc2]" />
           </div>
-        </div>
+        </motion.div>
         <p className="mt-2.5 px-1 text-[13px] leading-snug text-muted">{est.detail}</p>
         <Stats />
         <Settings />
@@ -79,12 +86,14 @@ function Stamps() {
         const here = w.id === cur.id && !passed;
         const reached = passed || here;
         return (
-          <span
+          <motion.span
             key={w.id}
+            initial={{ scale: 1.8, opacity: 0 }}
+            animate={{ scale: 1, opacity: 1 }}
+            transition={{ type: "spring", stiffness: 520, damping: 20, delay: 0.55 + i * 0.07 }}
             title={reached ? w.region : "Étape à venir"}
             className={cx(
               "grid h-[46px] w-[46px] shrink-0 place-items-center rounded-full border-2 text-center leading-none",
-              passed && "animate-stamp",
               !reached && "border-dashed border-[#d9c9a8] text-[#cdbb98]",
               here && "border-dashed",
             )}
@@ -94,7 +103,7 @@ function Stamps() {
               <span className="block text-[15px] font-black">{w.index}</span>
               <span className="block max-w-[40px] truncate text-[7px] font-extrabold uppercase tracking-wide">{reached ? w.country : "?"}</span>
             </span>
-          </span>
+          </motion.span>
         );
       })}
     </div>

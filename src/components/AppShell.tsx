@@ -81,7 +81,12 @@ export function AppShell({ children }: { children: ReactNode }) {
         </div>
       )}
       <main className={immersive ? "" : "pb-nav"}>
-        <motion.div key={pathname} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.32, ease: [0.2, 0.8, 0.2, 1] }}>
+        <motion.div
+          key={pathname}
+          initial={immersive ? { opacity: 0, y: 10 } : { opacity: 0, y: 16, filter: "blur(6px)" }}
+          animate={{ opacity: 1, y: 0, filter: "blur(0px)", transitionEnd: { filter: "none" } }}
+          transition={{ duration: immersive ? 0.32 : 0.5, ease: [0.16, 1, 0.3, 1] }}
+        >
           {children}
         </motion.div>
       </main>
@@ -113,8 +118,8 @@ function useActiveTime(enabled: boolean) {
 
 function BottomNav({ pathname }: { pathname: string }) {
   return (
-    <nav aria-label="Navigation principale" className="fixed inset-x-0 bottom-0 z-30 mx-auto max-w-[560px] border-t-2 border-line bg-paper/95 pb-safe backdrop-blur-xl backdrop-saturate-150">
-      <ul className="grid h-[var(--nav-h)] grid-cols-5 px-1">
+    <nav aria-label="Navigation principale" className="pointer-events-none fixed inset-x-0 bottom-0 z-30 mx-auto max-w-[560px] px-3 pb-[max(var(--safe-bottom),10px)]">
+      <ul className="glass glass-dock pointer-events-auto grid h-[var(--nav-h)] grid-cols-5 rounded-[26px] px-1">
         {NAV.map((item) => {
           const active = item.href === "/" ? pathname === "/" : [item.href, ...(item.also ?? [])].some((h) => pathname.startsWith(h));
           return (

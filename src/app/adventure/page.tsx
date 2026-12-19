@@ -11,6 +11,7 @@ import { Sheet } from "@/components/ui/Sheet";
 import { Postcard } from "@/components/Postcard";
 import { TravelMap, type StopState } from "@/components/TravelMap";
 import { WorldScene } from "@/components/WorldScene";
+import { ParallaxMedia, ScrollCard } from "@/components/ScrollFx";
 import { companionStage, levelInfo } from "@/lib/engine/gamification";
 import { isWorldUnlocked, provisionalLevel, worldProgress, worldRequirement } from "@/lib/engine/progression";
 import { useAppState } from "@/lib/state/store";
@@ -121,13 +122,16 @@ export default function AdventurePage() {
                       </span>
                     }
                   >
+                    <ScrollCard>
                     <Link
                       href={`/world?id=${w.id}`}
                       className={cx("edge group block overflow-hidden rounded-[22px] border-2 bg-paper", current ? "border-forest/40 [--edge-c:var(--color-forest)]" : "border-line")}
                       aria-label={`Étape ${w.index} : ${w.region}, ${w.name}${unlocked ? "" : " (verrouillée)"}`}
                     >
                       <div className="relative">
-                        <WorldScene worldId={w.id} locked={!unlocked} className={cx("block w-full", current ? "h-52" : unlocked ? "h-40" : "h-32")} />
+                        <ParallaxMedia className={cx("relative", current ? "h-52" : unlocked ? "h-40" : "h-32")}>
+                          <WorldScene worldId={w.id} locked={!unlocked} className="block h-full w-full" />
+                        </ParallaxMedia>
                         <div className={cx("absolute inset-x-0 bottom-0 bg-gradient-to-t to-transparent", unlocked ? "h-28 from-[rgba(22,24,30,0.7)]" : "h-24 from-[rgba(60,58,54,0.55)]")} />
                         <div className="absolute bottom-3 left-4 right-4 text-paper">
                           <p className="text-[12.5px] font-semibold text-paper/85">
@@ -167,6 +171,7 @@ export default function AdventurePage() {
                         )}
                       </div>
                     </Link>
+                    </ScrollCard>
                   </Leg>,
                 ];
               })}

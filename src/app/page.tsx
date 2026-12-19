@@ -174,7 +174,7 @@ export default function HomePage() {
           </div>
         </div>
         <div className="relative px-5 pb-5">
-          <LinkButton href="/session" variant="sun" full size="lg">
+          <LinkButton href="/session" variant="sun" full size="lg" className={sessionDone ? undefined : "ring-spin"}>
             {sessionDone ? "Voir le bilan" : blocksDone ? "Reprendre la séance" : "Commencer la séance"}
           </LinkButton>
         </div>

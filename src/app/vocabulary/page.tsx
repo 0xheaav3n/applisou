@@ -1,5 +1,6 @@
 "use client";
 
+import { motion } from "framer-motion";
 import { useDeferredValue, useMemo, useState } from "react";
 import { CEFR_LEVELS, TOPICS, TOPIC_LABELS, type Cefr, type Topic } from "@/content/schema";
 import { VOCAB } from "@/content/vocab";
@@ -98,7 +99,15 @@ export default function VocabularyPage() {
             <span aria-hidden="true" className="absolute inset-x-0 bottom-0 h-3 rounded-b-2xl bg-[#c9a57a]/45" />
             {PLANT_ORDER.map((k) => (
               <li key={k} className="relative flex flex-col items-center text-center">
-                <MasteryPlant state={k} size={46} />
+                <motion.span
+                  className="block origin-bottom"
+                  initial={{ scaleY: 0.2, scaleX: 0.6, opacity: 0 }}
+                  whileInView={{ scaleY: 1, scaleX: 1, opacity: 1 }}
+                  viewport={{ once: true }}
+                  transition={{ type: "spring", stiffness: 260, damping: 13, delay: 0.15 + PLANT_ORDER.indexOf(k) * 0.12 }}
+                >
+                  <MasteryPlant state={k} size={46} />
+                </motion.span>
                 <span className="tabular mt-0.5 text-[17px] font-black leading-none">{k === "new" ? VOCAB.length - counts.total : counts[k]}</span>
                 <span className="mt-1 text-[10.5px] font-bold leading-tight text-muted">{GROWTH[k]}</span>
               </li>

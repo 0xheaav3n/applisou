@@ -99,6 +99,28 @@ export function Pill({ children, tone = "neutral", className }: { children: Reac
   return <span className={cx("inline-flex h-6 items-center gap-1 whitespace-nowrap rounded-full px-2.5 text-xs font-semibold", tones[tone], className)}>{children}</span>;
 }
 
+/** Words arrive one after another, rising out of a blur and overshooting a hair before settling. */
+export function BlurWords({ text, delay = 0, stagger = 0.09 }: { text: string; delay?: number; stagger?: number }) {
+  const words = text.split(" ");
+  return (
+    <>
+      {words.map((w, i) => (
+        <motion.span
+          key={i}
+          aria-hidden
+          className="inline-block"
+          style={{ marginRight: i < words.length - 1 ? "0.26em" : 0 }}
+          initial={{ opacity: 0, y: 26, filter: "blur(10px)" }}
+          animate={{ opacity: [0, 0.6, 1], y: [26, -3, 0], filter: ["blur(10px)", "blur(4px)", "blur(0px)"], transitionEnd: { filter: "none" } }}
+          transition={{ duration: 0.7, times: [0, 0.55, 1], ease: "easeOut", delay: delay + i * stagger }}
+        >
+          {w}
+        </motion.span>
+      ))}
+    </>
+  );
+}
+
 export function PageHeader({ title, subtitle, back, right }: { title: string; subtitle?: string; back?: string; right?: ReactNode }) {
   return (
     <header className="pt-safe px-5 pb-4">
@@ -109,8 +131,14 @@ export function PageHeader({ title, subtitle, back, right }: { title: string; su
       )}
       <div className={cx("flex items-end gap-3", back ? "mt-1" : "pt-4")}>
         <div className="min-w-0 flex-1">
-          <h1 className="text-[34px] font-bold leading-[1.08] text-ink">{title}</h1>
-          {subtitle && <p className="mt-1.5 text-[15px] text-muted">{subtitle}</p>}
+          <h1 className="text-[34px] font-bold leading-[1.08] text-ink" aria-label={title}>
+            <BlurWords text={title} />
+          </h1>
+          {subtitle && (
+            <motion.p className="mt-1.5 text-[15px] text-muted" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.25, ease: [0.16, 1, 0.3, 1] }}>
+              {subtitle}
+            </motion.p>
+          )}
         </div>
         {right}
       </div>

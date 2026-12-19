@@ -83,7 +83,9 @@ export function ResultScreen({ title, subtitle, score, stars, xp, coins, good = 
             <Stars n={stars} />
           </div>
         )}
-        <h1 className="mt-4 text-[36px] font-bold leading-tight">{title}</h1>
+        <h1 className="mt-4 text-[36px] font-bold leading-tight">
+          <span className={good ? "text-shine-gold" : undefined}>{title}</span>
+        </h1>
         {subtitle && <p className="mx-auto mt-2 max-w-sm text-[15px] text-muted">{subtitle}</p>}
         <div className="mt-7 grid auto-cols-fr grid-flow-col gap-2.5">
           {score !== undefined && <Box i={0} label="Score" value={score} suffix=" %" icon="target" tone={score >= 70 ? "good" : "orange"} />}

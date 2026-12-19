@@ -45,7 +45,7 @@ export function HeroTitle({ greeting, name }: { greeting: string; name: string }
       <motion.p className="text-[15px] font-semibold text-paper/85" initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, delay: 0.55, ease: EASE }}>
         {greeting},
       </motion.p>
-      <h1 className="truncate text-[44px] font-bold leading-[1.02] text-paper drop-shadow-[0_2px_8px_rgba(0,0,0,0.25)]" aria-label={name}>
+      <h1 className="relative truncate text-[44px] font-bold leading-[1.02] text-paper drop-shadow-[0_2px_8px_rgba(0,0,0,0.25)]" aria-label={name}>
         {Array.from(name).map((ch, i) => (
           <motion.span
             key={i}
@@ -58,6 +58,10 @@ export function HeroTitle({ greeting, name }: { greeting: string; name: string }
             {ch === " " ? "\u00a0" : ch}
           </motion.span>
         ))}
+        {/* a warm highlight sweeping across the name, drawn on a still copy laid over the letters */}
+        <span aria-hidden className="text-sweep pointer-events-none absolute inset-0 truncate">
+          {name}
+        </span>
       </h1>
     </div>
   );
@@ -67,7 +71,7 @@ export function HeroTitle({ greeting, name }: { greeting: string; name: string }
 export function HudPill({ i, href, label, className, coin, children }: { i: number; href: string; label: string; className?: string; coin?: boolean; children: ReactNode }) {
   return (
     <motion.div initial={{ opacity: 0, y: -18 }} animate={{ opacity: 1, y: 0 }} transition={{ type: "spring", stiffness: 420, damping: 24, delay: 0.25 + i * 0.08 }}>
-      <Link data-coin-target={coin ? "" : undefined} href={href} aria-label={label} className={cx("edge edge-sm tabular flex h-10 items-center gap-1.5 rounded-full bg-paper/95 px-3.5 text-[16px] font-extrabold backdrop-blur", className)}>
+      <Link data-coin-target={coin ? "" : undefined} href={href} aria-label={label} className={cx("glass tabular flex h-10 items-center gap-1.5 rounded-full px-3.5 text-[16px] font-extrabold transition-transform active:scale-95", className)}>
         {children}
       </Link>
     </motion.div>

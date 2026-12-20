@@ -23,10 +23,10 @@ export function levelInfo(xp: number) {
 export type CompanionStage = 1 | 2 | 3 | 4 | 5;
 export const STAGE_NAMES: Record<CompanionStage, string> = {
   1: "Poulain",
-  2: "Jeune poney",
-  3: "Poney fleuri",
-  4: "Poney voyageur",
-  5: "Poney légendaire",
+  2: "Jeune cheval",
+  3: "Cheval fleuri",
+  4: "Cheval voyageur",
+  5: "Cheval légendaire",
 };
 export function companionStage(level: number): CompanionStage {
   if (level >= 25) return 5;
@@ -124,7 +124,7 @@ export const ITEMS: Item[] = [
   { id: "hat-heromask", slot: "hat", name: "Masque de héros", description: "Personne ne reconnaîtra Come Back. Enfin, presque.", unlock: { type: "level", level: 10 } },
   { id: "hat-bandana", slot: "hat", name: "Bandana de capitaine", description: "Avec des perles dans la crinière.", unlock: { type: "coins", cost: 110 } },
   { id: "hat-antenna", slot: "hat", name: "Antennes de robot", description: "Elles clignotent quand Come Back réfléchit.", unlock: { type: "coins", cost: 100 } },
-  { id: "hat-shells", slot: "hat", name: "Couronne de coquillages", description: "Ramassés sur une plage du comté de Down.", unlock: { type: "coins", cost: 120 } },
+  { id: "hat-shells", slot: "hat", name: "Couronne de coquillages", description: "Ramassés sur une plage du comté de Down, pas loin de Gilford.", unlock: { type: "achievement", id: "boss-gilford" } },
   { id: "hat-deerstalker", slot: "hat", name: "Casquette de détective", description: "Deux visières et des rabats noués sur le dessus.", unlock: { type: "coins", cost: 110 } },
   { id: "hat-chef", slot: "hat", name: "Toque de chef", description: "Bien gonflée, comme un soufflé réussi.", unlock: { type: "coins", cost: 90 } },
   { id: "hat-fire", slot: "hat", name: "Casque de pompier", description: "Avec son insigne doré.", unlock: { type: "coins", cost: 150 } },
@@ -133,7 +133,7 @@ export const ITEMS: Item[] = [
   { id: "hat-dino", slot: "hat", name: "Capuche de dinosaure", description: "Des piquants et deux gros yeux.", unlock: { type: "coins", cost: 160 } },
   { id: "hat-nightcap", slot: "hat", name: "Bonnet de nuit", description: "Assorti au pyjama, avec son pompon.", unlock: { type: "level", level: 4 } },
 
-  { id: "acc-bridle", slot: "accessory", name: "Filet de Come Back", description: "Le filet de cuir de l'écurie de Gilford, là où tout commence.", unlock: { type: "achievement", id: "boss-gilford" } },
+  { id: "acc-bridle", slot: "accessory", name: "Filet de Come Back", description: "Son filet de cuir, celui de son box en Bretagne, là où tout commence.", unlock: { type: "achievement", id: "boss-bretagne" } },
   { id: "acc-tartan", slot: "accessory", name: "Écharpe en tartan", description: "Rapportée des Highlands, pour les vents du Nord.", unlock: { type: "achievement", id: "boss-scotland" } },
   { id: "acc-scarf", slot: "accessory", name: "Écharpe rouge", description: "Pour les matins froids.", unlock: { type: "coins", cost: 80 } },
   { id: "acc-glasses", slot: "accessory", name: "Lunettes rondes", description: "Pour un regard d'expert sur les mots.", unlock: { type: "achievement", id: "words-100" } },
@@ -141,7 +141,7 @@ export const ITEMS: Item[] = [
   { id: "acc-bowtie", slot: "accessory", name: "Nœud papillon", description: "Distingué, en toutes circonstances.", unlock: { type: "coins", cost: 90 } },
   { id: "acc-medal", slot: "accessory", name: "Médaille du mérite", description: "Pour 100 mots maîtrisés.", unlock: { type: "achievement", id: "mastered-100" } },
 
-  { id: "bag-satchel", slot: "backpack", name: "Besace en cuir", description: "Contient au moins trois dictionnaires.", unlock: { type: "coins", cost: 100 } },
+  { id: "bag-satchel", slot: "backpack", name: "Besace en cuir", description: "Achetée à l'English Market de Cork. Contient au moins trois dictionnaires.", unlock: { type: "achievement", id: "boss-cork" } },
   { id: "bag-explorer", slot: "backpack", name: "Sac d'explorateur", description: "Pour les longues routes.", unlock: { type: "achievement", id: "lessons-10" } },
   { id: "bag-scroll", slot: "backpack", name: "Carquois à parchemins", description: "Pour les écrivains assidus.", unlock: { type: "achievement", id: "writing-10" } },
 
@@ -297,9 +297,11 @@ export const ACHIEVEMENTS: Achievement[] = [
   { id: "conversation-1", title: "Brise-glace", description: "Terminer une conversation avec le professeur.", icon: "chat", coins: 20, check: (s) => sumDays(s).conversations >= 1 },
   { id: "conversation-10", title: "Bavarde", description: "Terminer 10 conversations.", icon: "chat", coins: 80, check: (s) => sumDays(s).conversations >= 10 },
   { id: "time-5h", title: "Cinq heures d'aventure", description: "Cumuler 5 heures d'apprentissage.", icon: "hourglass", coins: 60, check: (s) => sumDays(s).seconds >= 5 * 3600 },
+  { id: "boss-bretagne", title: "Larguez les amarres", description: "Réussir l'examen de la capitaine du port de Cherbourg.", icon: "compass", coins: 70, check: (s) => !!s.bosses.bretagne?.passed },
   { id: "boss-gilford", title: "Le maréchal-ferrant est d'accord", description: "Réussir l'examen du vieux maréchal-ferrant de Gilford.", icon: "footprint", coins: 80, check: (s) => !!s.bosses.gilford?.passed },
   { id: "boss-belfast", title: "Prête à larguer les amarres", description: "Réussir l'examen du contremaître du chantier naval de Belfast.", icon: "compass", coins: 90, check: (s) => !!s.bosses.belfast?.passed },
   { id: "boss-w1", title: "Le conteur est conquis", description: "Réussir l'examen du conteur de Doolin.", icon: "gate", coins: 100, check: (s) => !!s.bosses.w1?.passed },
+  { id: "boss-cork", title: "Le don de la parole", description: "Réussir l'examen du pilote du port de Cork.", icon: "lighthouse", coins: 105, check: (s) => !!s.bosses.cork?.passed },
   { id: "boss-wales", title: "Le chant du barde", description: "Réussir l'examen du barde de St Davids.", icon: "scroll", coins: 110, check: (s) => !!s.bosses.wales?.passed },
   { id: "boss-w2", title: "Lumière du phare", description: "Réussir l'examen de la gardienne du phare de Godrevy.", icon: "lighthouse", coins: 120, check: (s) => !!s.bosses.w2?.passed },
   { id: "boss-w3", title: "Les clés de la Tour", description: "Réussir l'examen du Yeoman Warder de la Tour de Londres.", icon: "storm", coins: 150, check: (s) => !!s.bosses.w3?.passed },

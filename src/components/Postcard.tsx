@@ -2,6 +2,7 @@
 
 import { motion } from "framer-motion";
 import type { World } from "@/content/schema";
+import { shortPlace } from "@/content";
 import { WorldScene } from "./WorldScene";
 
 /** A postcard from a stop of the journey: its illustration, framed and stamped like the real thing. */
@@ -18,7 +19,7 @@ export function Postcard({ world, tilt = -2.5, className }: { world: World; tilt
         <div className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[rgba(20,22,30,0.65)] to-transparent" />
         <p className="absolute bottom-2 left-3 right-16 text-paper">
           <span className="block font-display text-[15px] italic leading-none text-paper/90">Greetings from</span>
-          <span className="block truncate font-display text-[27px] font-bold leading-tight text-paper">{world.region.replace(/^(L'|La |Les |Le )/, "")}</span>
+          <span className="block truncate font-display text-[27px] font-bold leading-tight text-paper">{shortPlace(world.region)}</span>
         </p>
       </div>
       {/* the stamp, with a perforated edge */}

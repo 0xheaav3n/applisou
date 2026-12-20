@@ -3,7 +3,7 @@ import type { World } from "../schema";
 
 export const world4: World = {
   id: "w4",
-  index: 8,
+  index: 10,
   name: "Jazz & Bayous",
   country: "États-Unis",
   region: "La Louisiane",

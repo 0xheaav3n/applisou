@@ -3,7 +3,7 @@ import type { World } from "../schema";
 
 export const belfast: World = {
   id: "belfast",
-  index: 2,
+  index: 3,
   name: "The Shipyard City",
   country: "Irlande du Nord",
   region: "Belfast",

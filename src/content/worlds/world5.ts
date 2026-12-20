@@ -3,7 +3,7 @@ import type { World } from "../schema";
 
 export const world5: World = {
   id: "w5",
-  index: 9,
+  index: 11,
   name: "The Golden State",
   country: "États-Unis",
   region: "La Californie",

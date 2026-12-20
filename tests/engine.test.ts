@@ -9,7 +9,7 @@ import { VOCAB } from "@/content/vocab";
 import { LESSONS, WORLDS } from "@/content";
 import { initialState, migrate } from "@/lib/state/types";
 import { completeBoss, completeLesson, recordAnswer, touchStreak, claimQuest, evaluateAchievements } from "@/lib/state/actions";
-import { isLessonUnlocked, isWorldUnlocked, bossAccess, nextLesson, weakTags } from "@/lib/engine/progression";
+import { isLessonUnlocked, isWorldUnlocked, bossAccess, currentWorld, nextLesson, weakTags } from "@/lib/engine/progression";
 
 const DAY = 86_400_000;
 
@@ -137,24 +137,34 @@ describe("progression", () => {
   it("locks world 2 until the world 1 boss is passed — XP alone never unlocks it", () => {
     const s = initialState();
     s.xp = 1_000_000;
+    expect(isWorldUnlocked(s, "bretagne")).toBe(true);
+    expect(isWorldUnlocked(s, "gilford")).toBe(false);
+    s.bosses.bretagne = { passed: true, bestScore: 80, attempts: 1 };
     expect(isWorldUnlocked(s, "gilford")).toBe(true);
-    expect(isWorldUnlocked(s, "belfast")).toBe(false);
-    s.bosses.gilford = { passed: true, bestScore: 80, attempts: 1 };
+  });
+  it("a save made before Brittany was added keeps its place in the journey", () => {
+    const s = initialState();
+    s.bosses.gilford = { passed: true, bestScore: 82, attempts: 1 };
+    s.lessons["be-l1"] = { completed: true, bestScore: 90, stars: 3, attempts: 1 };
+    expect(currentWorld(s).id).toBe("belfast");
+    expect(nextLesson(s)?.world.id).toBe("belfast");
+    expect(isWorldUnlocked(s, "bretagne")).toBe(true);
     expect(isWorldUnlocked(s, "belfast")).toBe(true);
   });
+
   it("unlocks lessons sequentially", () => {
     const s = initialState();
-    expect(isLessonUnlocked(s, "gi-l1")).toBe(true);
-    expect(isLessonUnlocked(s, "gi-l2")).toBe(false);
-    s.lessons["gi-l1"] = { completed: true, bestScore: 90, stars: 3, attempts: 1 };
-    expect(isLessonUnlocked(s, "gi-l2")).toBe(true);
-    expect(nextLesson(s)?.lesson.id).toBe("gi-l2");
+    expect(isLessonUnlocked(s, "br-l1")).toBe(true);
+    expect(isLessonUnlocked(s, "br-l2")).toBe(false);
+    s.lessons["br-l1"] = { completed: true, bestScore: 90, stars: 3, attempts: 1 };
+    expect(isLessonUnlocked(s, "br-l2")).toBe(true);
+    expect(nextLesson(s)?.lesson.id).toBe("br-l2");
   });
   it("boss access is early until all lessons are done", () => {
     const s = initialState();
-    expect(bossAccess(s, "gilford")).toBe("early");
-    for (const l of LESSONS.filter((x) => x.world.id === "gilford")) s.lessons[l.lesson.id] = { completed: true, bestScore: 80, stars: 2, attempts: 1 };
-    expect(bossAccess(s, "gilford")).toBe("ready");
+    expect(bossAccess(s, "bretagne")).toBe("early");
+    for (const l of LESSONS.filter((x) => x.world.id === "bretagne")) s.lessons[l.lesson.id] = { completed: true, bestScore: 80, stars: 2, attempts: 1 };
+    expect(bossAccess(s, "bretagne")).toBe("ready");
   });
 });
 
@@ -169,27 +179,27 @@ describe("runs and lesson completion", () => {
 
   it("completing a lesson with a good score awards XP, stars and adds words to SRS", () => {
     const s = initialState();
-    const r = buildLessonRun("gi-l1", 1);
+    const r = buildLessonRun("br-l1", 1);
     for (const st of r.steps.filter(isGraded)) r.results.push({ stepId: st.id, correct: true });
     const out = completeLesson(s, r);
     expect(out.passed).toBe(true);
     expect(out.stars).toBe(3);
-    expect(s.lessons["gi-l1"].completed).toBe(true);
+    expect(s.lessons["br-l1"].completed).toBe(true);
     expect(s.xp).toBeGreaterThan(0);
     expect(Object.keys(s.srs).length).toBeGreaterThanOrEqual(10);
   });
 
   it("a failed lesson is recorded but not completed", () => {
     const s = initialState();
-    const r = buildLessonRun("gi-l1", 1);
+    const r = buildLessonRun("br-l1", 1);
     r.steps.filter(isGraded).forEach((st, i) => r.results.push({ stepId: st.id, correct: i % 2 === 0 }));
     const out = completeLesson(s, r);
     expect(out.passed).toBe(false);
-    expect(s.lessons["gi-l1"].completed).toBe(false);
+    expect(s.lessons["br-l1"].completed).toBe(false);
   });
 
   it("retries do not inflate the score", () => {
-    const r = buildLessonRun("gi-l1", 1);
+    const r = buildLessonRun("br-l1", 1);
     const graded = r.steps.filter(isGraded);
     r.results.push({ stepId: graded[0].id, correct: false });
     r.results.push({ stepId: graded[0].id + "~retry", correct: true });
@@ -218,9 +228,9 @@ describe("boss exams", () => {
 
   it("passing the boss unlocks the next world; failing reports weaknesses", () => {
     const s = initialState();
-    for (const l of LESSONS.filter((x) => x.world.id === "gilford")) s.lessons[l.lesson.id] = { completed: true, bestScore: 80, stars: 2, attempts: 1 };
+    for (const l of LESSONS.filter((x) => x.world.id === "bretagne")) s.lessons[l.lesson.id] = { completed: true, bestScore: 80, stars: 2, attempts: 1 };
 
-    const fail = buildBossRun("gilford", 3);
+    const fail = buildBossRun("bretagne", 3);
     fail.steps.filter(isGraded).forEach((st, i) => {
       const e = st.kind === "exercise" ? st.exercise : undefined;
       fail.results.push({ stepId: st.id, correct: i % 3 === 0, wordId: e?.wordId, tag: e?.tag, score: st.kind === "write" ? 0.4 : undefined });
@@ -228,19 +238,19 @@ describe("boss exams", () => {
     const r1 = completeBoss(s, fail, false);
     expect(r1.passed).toBe(false);
     expect(r1.missedWords.length).toBeGreaterThan(0);
-    expect(isWorldUnlocked(s, "belfast")).toBe(false);
+    expect(isWorldUnlocked(s, "gilford")).toBe(false);
 
-    const pass = buildBossRun("gilford", 4);
+    const pass = buildBossRun("bretagne", 4);
     pass.steps.filter(isGraded).forEach((st) => pass.results.push({ stepId: st.id, correct: true, score: st.kind === "write" ? 0.9 : undefined }));
     const r2 = completeBoss(s, pass, false);
     expect(r2.passed).toBe(true);
     expect(r2.speakingAssessed).toBe(false);
-    expect(isWorldUnlocked(s, "belfast")).toBe(true);
+    expect(isWorldUnlocked(s, "gilford")).toBe(true);
   });
 
   it("an early attempt requires 80%", () => {
     const s = initialState();
-    const r = buildBossRun("gilford", 5);
+    const r = buildBossRun("bretagne", 5);
     const graded = r.steps.filter((st) => isGraded(st) && (st as { section?: string }).section !== "speaking");
     graded.forEach((st, i) => r.results.push({ stepId: st.id, correct: i < Math.floor(graded.length * 0.75), score: st.kind === "write" ? 0.75 : undefined }));
     const out = completeBoss(s, r, false);
@@ -276,7 +286,7 @@ describe("streaks, quests and achievements", () => {
 
   it("achievements unlock and grant items", () => {
     const s = initialState();
-    s.lessons["gi-l1"] = { completed: true, bestScore: 90, stars: 3, attempts: 1 };
+    s.lessons["br-l1"] = { completed: true, bestScore: 90, stars: 3, attempts: 1 };
     const out = evaluateAchievements(s);
     expect(out).toContain("first-lesson");
     expect(s.inventory.owned).toContain("held-lantern");

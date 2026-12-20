@@ -3,7 +3,7 @@ import type { World } from "../schema";
 
 export const gilford: World = {
   id: "gilford",
-  index: 1,
+  index: 2,
   name: "Where It All Begins",
   country: "Irlande du Nord",
   region: "Gilford",
@@ -11,15 +11,15 @@ export const gilford: World = {
   cefr: "A2",
   level: "A2",
   description:
-    "Tout commence à Gilford, un petit village du comté de Down posé au bord de la Bann. C'est ici, à l'écurie, que tu rencontres Come Back. Tu y remets en place les bases : te présenter, décrire ce qui se passe, connaître les règles, poser des questions et te repérer.",
+    "Première étape en pays anglophone : Gilford, un petit village du comté de Down posé au bord de la Bann. C'est ici, à l'écurie où tu travailles, que Come Back et toi posez vos valises. Tu y remets en place les bases : te présenter, décrire ce qui se passe, connaître les règles, poser des questions et te repérer.",
   arrival: {
-    mode: "start",
-    text: "Pas de billet pour cette étape : tout commence ici, à l'écurie de Gilford, là où tu travailles. C'est là que Come Back entre dans ta vie.",
+    mode: "ferry",
+    text: "Le ferry de Cherbourg traverse la mer pendant la nuit et accoste à Dublin. De là, environ une heure et demie de route vers le nord, sans contrôle à la frontière, jusqu'à Gilford, dans le comté de Down.",
   },
   guide: {
-    name: "Come Back",
-    role: "le poney bai de l'écurie",
-    intro: "Une robe brun-roux, une crinière noire et une petite étoile blanche sur le front. Come Back connaît chaque chemin le long de la Bann, et il est prêt à te suivre jusqu'au bout du voyage.",
+    name: "Niamh",
+    role: "palefrenière à l'écurie de Gilford",
+    intro: "Niamh a vingt-quatre ans, deux frères et un grand sourire. Elle connaît chaque chemin le long de la Bann, et elle est déjà folle de Come Back.",
   },
   facts: [
     "Gilford est un village du comté de Down, en Irlande du Nord, posé sur les rives de la Bann.",
@@ -34,7 +34,7 @@ export const gilford: World = {
       place: "L'écurie",
       title: "The Stable Yard",
       titleFr: "La cour de l'écurie",
-      story: "Six heures du matin, la brume flotte sur les prés. Dans la cour de l'écurie, les chevaux s'impatientent — et un poney bai à l'étoile blanche te regarde arriver. Il s'appelle Come Back.",
+      story: "Six heures du matin, la brume flotte sur les prés. Premier jour à l'écurie de Gilford : Come Back découvre son nouveau box, les chevaux du coin s'impatientent, et une jeune palefrenière vient à ta rencontre.",
       lessons: [
         lesson({
           id: "gi-l1",
@@ -65,14 +65,14 @@ export const gilford: World = {
             lines: [
               "Hi! My name is Niamh and I'm twenty-four. I'm a groom at a stable near Gilford, a small village in Northern Ireland.",
               "I've got two brothers, but I haven't got a horse — well, not my own! There are twelve horses at the stable, and they're all my friends.",
-              "My favourite is Come Back. He's a bay pony: his coat is reddish-brown, his mane is black and he's got a little white star on his forehead.",
-              "Today there's a new colleague at the yard. She's French and she's very friendly. Welcome to Gilford!",
+              "My favourite is Come Back, the new horse from France. He's a bay: his coat is reddish-brown, his mane is black and he's got a little white star on his forehead.",
+              "Today there's a new colleague at the yard. She's French, she's very friendly, and Come Back is her horse. Welcome to Gilford!",
             ],
             translation: [
               "Salut ! Je m'appelle Niamh et j'ai vingt-quatre ans. Je suis palefrenière dans une écurie près de Gilford, un petit village d'Irlande du Nord.",
               "J'ai deux frères, mais je n'ai pas de cheval — enfin, pas à moi ! Il y a douze chevaux à l'écurie, et ce sont tous mes amis.",
-              "Mon préféré, c'est Come Back. C'est un poney bai : sa robe est brun-roux, sa crinière est noire et il a une petite étoile blanche sur le front.",
-              "Aujourd'hui, il y a une nouvelle collègue à l'écurie. Elle est française et très sympathique. Bienvenue à Gilford !",
+              "Mon préféré, c'est Come Back, le nouveau cheval venu de France. C'est un bai : sa robe est brun-roux, sa crinière est noire et il a une petite étoile blanche sur le front.",
+              "Aujourd'hui, il y a une nouvelle collègue à l'écurie. Elle est française, très sympathique, et Come Back est son cheval. Bienvenue à Gilford !",
             ],
             questions: [
               q("What is Niamh's job?", ["She's a groom at a stable", "She's a farmer", "She's a teacher in Gilford"], "« I'm a groom at a stable near Gilford. » — a groom = un(e) palefrenier / palefrenière."),
@@ -103,7 +103,7 @@ export const gilford: World = {
           writing: write(
             "Introduce yourself: your name, age, nationality, job, family and something you have got.",
             "Présente-toi : nom, âge, nationalité, métier, famille et une chose que tu possèdes.",
-            "Hi! My name is Camille. I'm twenty-six and I'm French. I work at a stable in Northern Ireland. I've got one sister and two cats, but I haven't got a horse of my own. My favourite pony is called Come Back.",
+            "Hi! My name is Camille. I'm twenty-six and I'm French. I work at a stable in Northern Ireland. I've got one sister, two cats and a horse. His name is Come Back and he's my best friend.",
             { minWords: 30, target: ["\\b(i'm|i am)\\b", "\\b(i've got|i have got|i haven't got)\\b"], targetLabel: "be et have got" },
           ),
         }),
@@ -323,7 +323,7 @@ export const gilford: World = {
           writing: write(
             "Describe your family or your colleagues and something that belongs to each person.",
             "Décris ta famille ou tes collègues et quelque chose qui appartient à chaque personne.",
-            "My sister's name is Julie. Her car is old, but she loves it. My parents' house is in the countryside and their garden is beautiful. My colleague Niamh has got a dog; its name is Bran. And the little bay pony? He isn't mine, but he's my favourite!",
+            "My sister's name is Julie. Her car is old, but she loves it. My parents' house is in the countryside and their garden is beautiful. My colleague Niamh has got a dog; its name is Bran. And the bay horse with the white star? He's mine!",
             { minWords: 30, target: ["\\w+'s?\\s", "\\b(my|your|his|her|its|our|their|mine|yours|hers|ours|theirs)\\b"], targetLabel: "possessifs" },
           ),
         }),
@@ -366,24 +366,24 @@ export const gilford: World = {
               "Mrs Doyle: Hello! Are you new in Gilford? Where are you from?",
               "Traveller: I'm from France. I work at the stable up the road.",
               "Mrs Doyle: Lovely! How long are you here for?",
-              "Traveller: For a year, I think. Why do people call the bay pony 'Come Back'?",
-              "Mrs Doyle: Ha! Nobody knows. Some say he always comes back to the stable, wherever he goes.",
-              "Traveller: That's a nice story. What time does the café close?",
+              "Traveller: For a year, I think. I came with my horse, Come Back.",
+              "Mrs Doyle: Come Back? What a lovely name! Why is he called that?",
+              "Traveller: Nobody knows! Some say he always comes back home, wherever he goes. What time does the café close?",
               "Mrs Doyle: At five. Now, what can I get you?",
             ],
             translation: [
               "Mme Doyle : Bonjour ! Vous êtes nouvelle à Gilford ? D'où venez-vous ?",
               "Voyageuse : Je viens de France. Je travaille à l'écurie, en haut de la route.",
               "Mme Doyle : Formidable ! Vous êtes là pour combien de temps ?",
-              "Voyageuse : Pour un an, je crois. Pourquoi les gens appellent-ils le poney bai « Come Back » ?",
-              "Mme Doyle : Ha ! Personne ne sait. Certains disent qu'il revient toujours à l'écurie, où qu'il aille.",
-              "Voyageuse : C'est une jolie histoire. À quelle heure ferme le café ?",
+              "Voyageuse : Pour un an, je crois. Je suis venue avec mon cheval, Come Back.",
+              "Mme Doyle : Come Back ? Quel joli nom ! Pourquoi s'appelle-t-il comme ça ?",
+              "Voyageuse : Personne ne sait ! Certains disent qu'il revient toujours à la maison, où qu'il aille. À quelle heure ferme le café ?",
               "Mme Doyle : À cinq heures. Alors, qu'est-ce que je vous sers ?",
             ],
             questions: [
               q("Where does the traveller work?", ["At the stable up the road", "At the café", "At the mill"], "« I work at the stable up the road. »"),
               q("How long is the traveller staying?", ["For a year", "For a week", "For ever"], "« For a year, I think. »"),
-              q("According to Mrs Doyle, why is the pony called Come Back?", ["Nobody knows; some say he always comes back", "Because he never runs", "Because of a famous song"], "« Nobody knows. Some say he always comes back to the stable, wherever he goes. »"),
+              q("Why is the horse called Come Back?", ["Nobody knows; some say he always comes back home", "Because he never runs", "Because of a famous song"], "« Nobody knows! Some say he always comes back home, wherever he goes. »"),
             ],
           },
           exercises: [
@@ -400,7 +400,7 @@ export const gilford: World = {
           speaking: [
             say("Where are you from?", "D'où viens-tu ?", "Dans les questions en Wh-, la voix descend à la fin."),
             say("How long are you staying in Gilford?", "Combien de temps restes-tu à Gilford ?"),
-            say("Why is the pony called Come Back?", "Pourquoi le poney s'appelle-t-il Come Back ?"),
+            say("Why is your horse called Come Back?", "Pourquoi ton cheval s'appelle-t-il Come Back ?"),
           ],
           writing: write(
             "You meet someone new. Write six questions to get to know them.",
@@ -499,7 +499,7 @@ export const gilford: World = {
           "Hi Mum, it's me! I'm writing from the tack room. It's raining again, but I'm happy.",
           "I've got a new friend at work: her name is Niamh and she's very kind. She's got three horses of her own!",
           "Every morning I start at seven. On Saturdays, I help with the children's riding lessons in the arena.",
-          "My favourite pony is Come Back. He's small and brown, with a black mane. He can open the gate with his nose, so we always check it twice!",
+          "My horse, Come Back, is very happy here. He's brown, with a black mane. He can open the gate with his nose, so we always check it twice!",
           "Where are you going for your holidays? Can you come and visit me in Gilford?",
         ],
         questions: [
@@ -516,8 +516,8 @@ export const gilford: World = {
         kind: "listening",
         title: "The farrier's visit",
         lines: [
-          "Farrier: Morning! Whose pony is this?",
-          "Rider: He's not mine — he belongs to the stable. His name is Come Back.",
+          "Farrier: Morning! Whose horse is this?",
+          "Rider: He's mine — he came with me from France. His name is Come Back.",
           "Farrier: Right. And what's he doing? Is he eating my hat?",
           "Rider: Sorry! He loves hats. Come Back, stop it!",
           "Farrier: Ha! Don't worry. Can you hold his head, please? I'm checking his back feet.",
@@ -525,9 +525,9 @@ export const gilford: World = {
           "Farrier: In six weeks, on a Tuesday, at nine o'clock.",
         ],
         questions: [
-          q("Who does the pony belong to?", ["The stable", "The rider", "The farrier"], "« He belongs to the stable. »"),
+          q("Who does the horse belong to?", ["The rider", "The stable", "The farrier"], "« He's mine — he came with me from France. »"),
           q("What is Come Back doing?", ["Eating the farrier's hat", "Sleeping", "Running away"], "« Is he eating my hat? — Sorry! He loves hats. »"),
-          q("What does the farrier ask the rider to do?", ["Hold the pony's head", "Bring some carrots", "Open the gate"], "« Can you hold his head, please? »"),
+          q("What does the farrier ask the rider to do?", ["Hold the horse's head", "Bring some carrots", "Open the gate"], "« Can you hold his head, please? »"),
           q("When is the next visit?", ["In six weeks, on a Tuesday at nine", "Next Monday at six", "Tomorrow morning"], "« In six weeks, on a Tuesday, at nine o'clock. »"),
         ],
       },
@@ -537,14 +537,14 @@ export const gilford: World = {
       ...write(
         "Write an email to a friend about your new life: who you are, what you are doing these days, the rules at work and your week.",
         "Écris un e-mail à un(e) ami(e) sur ta nouvelle vie : qui tu es, ce que tu fais en ce moment, les règles au travail et ta semaine.",
-        "Hi Chloé! I'm writing from Northern Ireland. I'm working at a stable near Gilford and I'm learning a lot. My colleagues are very kind. At work, we can't run near the horses and we always close the gates. I start at seven in the morning, and on Saturdays I help with the riding lessons. My favourite pony has got a white star on his forehead!",
+        "Hi Chloé! I'm writing from Northern Ireland. I'm working at a stable near Gilford and I'm learning a lot. My colleagues are very kind. At work, we can't run near the horses and we always close the gates. I start at seven in the morning, and on Saturdays I help with the riding lessons. My horse, Come Back, has got a new friend: Niamh's grey mare!",
         { minWords: 45, target: ["\\b(am|is|are|'m|'s|'re)\\s+\\w+ing\\b", "\\b(can|can't|don't)\\b", "\\b(in|on|at)\\b"], targetLabel: "les structures de l'étape" },
       ),
       id: "gilford-boss-w",
     },
     speaking: [
       { ...say("I'm working at a stable in Northern Ireland.", "Je travaille dans une écurie en Irlande du Nord."), id: "gilford-boss-s1" },
-      { ...say("Whose pony is this? — He belongs to the stable.", "À qui est ce poney ? — Il appartient à l'écurie."), id: "gilford-boss-s2" },
+      { ...say("Whose horse is this? — He's mine. He came with me from France.", "À qui est ce cheval ? — Il est à moi. Il est venu de France avec moi."), id: "gilford-boss-s2" },
     ],
   },
 };

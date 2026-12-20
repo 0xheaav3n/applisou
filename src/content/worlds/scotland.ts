@@ -3,7 +3,7 @@ import type { World } from "../schema";
 
 export const scotland: World = {
   id: "scotland",
-  index: 7,
+  index: 9,
   name: "Lochs & Legends",
   country: "Écosse",
   region: "Les Highlands",

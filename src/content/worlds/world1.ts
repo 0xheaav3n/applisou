@@ -3,7 +3,7 @@ import type { World } from "../schema";
 
 export const world1: World = {
   id: "w1",
-  index: 3,
+  index: 4,
   name: "The Emerald Isle",
   country: "Irlande",
   region: "L'Ouest irlandais",

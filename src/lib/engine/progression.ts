@@ -53,12 +53,29 @@ export function bossAccess(state: AppState, worldId: string): "locked" | "early"
   return p.allDone ? "ready" : "early";
 }
 
+function worldStarted(state: AppState, worldId: string): boolean {
+  return !!state.bosses[worldId] || worldLessons(worldId).some((l) => state.lessons[l.lesson.id]?.completed);
+}
+
+/**
+ * Where the traveller is: the first unfinished stop from the furthest one already started.
+ * A stop inserted earlier in the route later on (Brittany, Cork) stays open but does not pull a save back.
+ */
 export function currentWorld(state: AppState): World {
-  for (const w of WORLDS) if (!state.bosses[w.id]?.passed) return w;
+  let furthest = 0;
+  WORLDS.forEach((w, i) => {
+    if (worldStarted(state, w.id)) furthest = i;
+  });
+  for (let i = furthest; i < WORLDS.length; i++) if (!state.bosses[WORLDS[i].id]?.passed) return WORLDS[i];
   return WORLDS[WORLDS.length - 1];
 }
 
 export function nextLesson(state: AppState): LessonRef | null {
+  const here = currentWorld(state);
+  if (isWorldUnlocked(state, here.id)) {
+    const ref = worldLessons(here.id).find((l) => !state.lessons[l.lesson.id]?.completed);
+    if (ref) return ref;
+  }
   for (const ref of LESSONS) {
     if (!isWorldUnlocked(state, ref.world.id)) break;
     if (!state.lessons[ref.lesson.id]?.completed) return ref;
@@ -71,7 +88,7 @@ export function provisionalLevel(state: AppState): { label: string; detail: stri
   const passed = WORLDS.filter((w) => state.bosses[w.id]?.passed);
   if (!passed.length) return { label: "A2 (point de départ)", detail: "Basé sur ton niveau déclaré. Réussis le premier examen pour une estimation." };
   const last = passed[passed.length - 1];
-  const labels: Record<string, string> = { gilford: "A2 en cours", belfast: "A2", w1: "A2 consolidé", wales: "A2+ / B1", w2: "B1 en cours", w3: "B1", scotland: "B1+", w4: "B2", w5: "C1 (visé)" };
+  const labels: Record<string, string> = { bretagne: "A2 (départ)", gilford: "A2 en cours", belfast: "A2", w1: "A2 consolidé", cork: "A2+", wales: "A2+ / B1", w2: "B1 en cours", w3: "B1", scotland: "B1+", w4: "B2", w5: "C1 (visé)" };
   return {
     label: labels[last.id] ?? last.cefr,
     detail: `Estimation provisoire d'après l'examen « ${last.boss.name} ». Ce n'est pas une certification officielle.`,

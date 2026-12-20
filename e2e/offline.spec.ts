@@ -28,8 +28,8 @@ test("works offline once installed (service worker)", async ({ page, context }) 
   await page.goto("/vocabulary");
   await expect(page.getByRole("heading", { name: "Vocabulaire" })).toBeVisible();
   await expect(page.getByText(/Hors ligne/)).toBeVisible();
-  await page.goto("/lesson?id=gi-l1");
-  await expect(page.getByText("Hello, I'm New Here")).toBeVisible();
+  await page.goto("/lesson?id=br-l1");
+  await expect(page.getByText("This Is Come Back")).toBeVisible();
   await page.goto("/");
   await expect(page.getByText("Billet du jour")).toBeVisible();
   await context.setOffline(false);

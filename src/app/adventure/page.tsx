@@ -13,7 +13,7 @@ import { TravelMap, type StopState } from "@/components/TravelMap";
 import { WorldScene } from "@/components/WorldScene";
 import { ParallaxMedia, ScrollCard } from "@/components/ScrollFx";
 import { companionStage, levelInfo } from "@/lib/engine/gamification";
-import { isWorldUnlocked, provisionalLevel, worldProgress, worldRequirement } from "@/lib/engine/progression";
+import { currentWorld, isWorldUnlocked, provisionalLevel, worldProgress, worldRequirement } from "@/lib/engine/progression";
 import { useAppState } from "@/lib/state/store";
 
 /** One row of the itinerary: a marker on the route line, and its content. */
@@ -44,13 +44,14 @@ export default function AdventurePage() {
   const lvl = provisionalLevel(s);
   const stage = companionStage(levelInfo(s.xp).level);
   const allDone = WORLDS.every((w) => s.bosses[w.id]?.passed);
+  const here = currentWorld(s);
   const states: Record<string, StopState> = Object.fromEntries(
-    WORLDS.map((w) => [w.id, s.bosses[w.id]?.passed ? "done" : isWorldUnlocked(s, w.id) ? "current" : "locked"]),
+    WORLDS.map((w) => [w.id, s.bosses[w.id]?.passed ? "done" : w.id === here.id ? "current" : isWorldUnlocked(s, w.id) ? "open" : "locked"]),
   );
   const cardWorld = card ? WORLDS.find((w) => w.id === card) : undefined;
   return (
     <div>
-      <PageHeader title="Aventure" subtitle="Six pays, neuf régions, de A2 à C1" />
+      <PageHeader title="Aventure" subtitle="Sept pays, onze étapes, de A2 à C1" />
       <div className="px-5">
         <section className="edge overflow-hidden rounded-[var(--radius-sheet)] border-2 border-line bg-paper" aria-label="Le voyage">
           <TravelMap states={states} stage={stage} equipped={s.inventory.equipped} onStop={setCard} />
@@ -85,7 +86,7 @@ export default function AdventurePage() {
                 const unlocked = isWorldUnlocked(s, w.id);
                 const p = worldProgress(s, w.id);
                 const req = worldRequirement(s, w.id);
-                const current = unlocked && !p.bossPassed;
+                const current = unlocked && !p.bossPassed && w.id === here.id;
                 const best = s.bosses[w.id]?.bestScore;
                 const arrived = unlocked;
                 return [
@@ -240,7 +241,7 @@ function CountryBlock({ name, first, regions, done, children }: { name: string; 
   );
 }
 
-/** The whole route at a glance: nine stops, the travelled part drawn in, Come Back where you are. */
+/** The whole route at a glance: eleven stops, the travelled part drawn in, Come Back where you are. */
 function JourneyStrip() {
   const s = useAppState();
   if (!s) return null;

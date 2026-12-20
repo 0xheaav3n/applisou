@@ -3,7 +3,7 @@
 import { Suspense, useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
-import { WORLDS } from "@/content";
+import { shortPlace, WORLDS } from "@/content";
 import { Companion, ItemThumb } from "@/components/Companion";
 import { WorldScene } from "@/components/WorldScene";
 import { Icon, type IconName } from "@/components/ui/Icon";
@@ -277,7 +277,7 @@ function CollectionPage() {
             <motion.div className="mt-3 grid grid-cols-2 gap-3" initial="hidden" animate="show" variants={{ show: { transition: { staggerChildren: 0.05 } } }}>
               {WORLDS.map((w) => {
                 const b = s.bosses[w.id];
-                const place = w.region.replace(/^(L'|La |Les |Le )/, "");
+                const place = shortPlace(w.region);
                 return (
                   <motion.div key={w.id} variants={CARD_IN}>
                     <Card className="flex h-full min-h-[12rem] flex-col items-center p-4 text-center">

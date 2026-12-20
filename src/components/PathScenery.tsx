@@ -44,6 +44,14 @@ type Prop =
 
 /** Big props shown beside nodes, then small fillers scattered around. */
 const DECOR: Record<string, { big: Prop[]; small: Prop[] }> = {
+  bretagne: {
+    big: ["tree", "hay", "cottage", "tree", "fence"],
+    small: ["flowers", "bush", "tuft"],
+  },
+  cork: {
+    big: ["boat", "cottage", "lighthouse", "boat", "rock"],
+    small: ["tuft", "flowers", "rock"],
+  },
   gilford: {
     big: ["tree", "fence", "hay", "tree", "bush"],
     small: ["flowers", "tuft", "bush"],

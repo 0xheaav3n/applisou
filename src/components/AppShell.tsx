@@ -12,7 +12,7 @@ import { NavGlyph, type NavGlyphName } from "./NavGlyph";
 import { usePortalTaps } from "./PortalIn";
 import { useEveningTheme } from "@/lib/evening";
 import { Button, IconBadge, Kicker, ListGroup, cx } from "./ui/primitives";
-import { WORLDS } from "@/content";
+import { shortPlace, WORLDS } from "@/content";
 import { setSound, sfx } from "@/lib/audio/sfx";
 import { setHaptics } from "@/lib/haptics";
 import { addTime } from "@/lib/state/actions";
@@ -198,7 +198,7 @@ function StorageError() {
   );
 }
 
-const STOPS = WORLDS.map((w) => w.region.replace(/^(L'|La |Les |Le )/, ""));
+const STOPS = WORLDS.map((w) => (w.country === "France" ? "Bretagne" : shortPlace(w.region)));
 
 function Onboarding() {
   const [step, setStep] = useState(0);
@@ -215,9 +215,9 @@ function Onboarding() {
               <Kicker tone="orange" className="mt-6">De A2 à C1, trente minutes par jour</Kicker>
               <h1 className="mt-2 text-[38px] font-semibold leading-[1.05]">The English Odyssey</h1>
               <p className="mt-4 text-[15px] leading-relaxed text-muted">
-                Un grand voyage à travers six pays anglophones, qui commence à l&apos;écurie de Gilford avec ton poney Come Back. À chaque étape : révision espacée, grammaire expliquée en français, écoute, lecture, écriture et oral.
+                Un grand voyage à travers le monde anglophone, qui commence en Bretagne, à La Chapelle-des-Fougeretz, avec ton cheval Come Back. À chaque étape : révision espacée, grammaire expliquée en français, écoute, lecture, écriture et oral.
               </p>
-              <ol className="mt-7 flex flex-wrap justify-center gap-x-1.5 gap-y-2 text-[13px] font-semibold text-forest" aria-label="Les cinq étapes du voyage">
+              <ol className="mt-7 flex flex-wrap justify-center gap-x-1.5 gap-y-2 text-[13px] font-semibold text-forest" aria-label={`Les ${STOPS.length} étapes du voyage`}>
                 {STOPS.map((stop, i) => (
                   <li key={stop} className="flex items-center gap-1.5">
                     <span className="rounded-full border border-forest/20 bg-paper px-3 py-1.5">{stop}</span>

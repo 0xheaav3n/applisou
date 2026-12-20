@@ -489,4 +489,60 @@ easily | facilement | adv | You can easily walk to the castle. | Tu peux facilem
 beautifully | magnifiquement | adv | The band played beautifully. | Le groupe a magnifiquement joué. | | |
 hard | dur ; durement | adv | The shipyard workers worked very hard. | Les ouvriers du chantier naval travaillaient très dur. | | | work hard;try hard
 nobody knows | personne ne sait | idiom | Nobody knows how old the mill is. | Personne ne sait quel âge a le moulin. | | |
+# nature
+tail | queue (d'un animal) | n | My horse swishes his tail to chase the flies. | Mon cheval agite la queue pour chasser les mouches. | | | wag its tail;a long tail
+coat | robe (d'un cheval) ; manteau | n | His coat shines after a good brush. | Sa robe brille après un bon pansage. | | | a winter coat;a shiny coat
+brown | marron, brun | adj | She's got a brown horse with a black mane. | Elle a un cheval brun à la crinière noire. | | | light brown;dark brown
+hoof | sabot | n | The farrier is checking his front hooves. | Le maréchal-ferrant vérifie ses sabots avant. | | | clean the hooves;pick out the hooves
+tooth | dent (pl. teeth) | n | The vet checks the horse's teeth once a year. | Le vétérinaire vérifie les dents du cheval une fois par an. | | | brush your teeth
+apple | pomme | n | He loves apples more than carrots. | Il préfère les pommes aux carottes. | | | an apple tree;a green apple
+grey | gris | adj | The old grey mare is the boss of the field. | La vieille jument grise est la cheffe du pré. | | | dark grey;go grey
+garden | jardin | n | The castle has got beautiful gardens. | Le château a de magnifiques jardins. | | | a back garden;the gardens
+stone | pierre ; en pierre | n | They live in an old stone house. | Ils habitent une vieille maison en pierre. | rock | | a stone wall;a stone bridge
+# everyday
+foot | pied (pl. feet) | n | My feet are cold after the walk. | J'ai froid aux pieds après la balade. | | | on foot;bare feet
+child | enfant (pl. children) | n | The children came to say goodbye. | Les enfants sont venus dire au revoir. | kid | adult | a young child
+knife | couteau (pl. knives) | n | Be careful, that knife is very sharp. | Fais attention, ce couteau est très tranchant. | | | a sharp knife
+bucket | seau | n | Fill the bucket with fresh water, please. | Remplis le seau d'eau fraîche, s'il te plaît. | pail | | a bucket of water
+help | aider ; aide | v | Can you help me with these bags? | Tu peux m'aider avec ces sacs ? | | | help someone with something
+carry | porter | v | Let me carry your suitcase. | Laisse-moi porter ta valise. | | | carry a bag
+bag | sac | n | My bag is too heavy for the plane. | Mon sac est trop lourd pour l'avion. | | | pack your bag;a shopping bag
+ready | prêt | adj | Are you ready? The bus is here. | Tu es prête ? Le bus est là. | | | get ready;ready to go
+date | date | n | What's the date today? | Quelle est la date aujourd'hui ? | | | a date of birth;set a date
+month | mois | n | We're leaving next month. | Nous partons le mois prochain. | | | last month;next month
+calendar | calendrier | n | I wrote the date on the calendar. | J'ai noté la date sur le calendrier. | | | a wall calendar
+night | nuit | n | The ferry sails at night. | Le ferry navigue de nuit. | | day | at night;last night
+polite | poli | adj | It's polite to say please and thank you. | C'est poli de dire s'il te plaît et merci. | courteous | rude | a polite request
+relax | se détendre, se reposer | v | After work, I relax with a cup of tea. | Après le travail, je me détends avec une tasse de thé. | rest | | relax at home
+goodbye | au revoir | phr | We said goodbye at the harbour. | Nous nous sommes dit au revoir au port. | bye | hello | say goodbye
+# food
+crêpe | crêpe | n | In Brittany, you can eat a crêpe with butter and sugar. | En Bretagne, on peut manger une crêpe au beurre et au sucre. | pancake | | a sweet crêpe
+cheese | fromage | n | This soft cheese comes from West Cork. | Ce fromage à pâte molle vient de l'ouest du comté de Cork. | | | a piece of cheese;goat's cheese
+buy | acheter | v | We bought some apples at the market. | Nous avons acheté des pommes au marché. | purchase | sell | buy something for someone
+soft | mou, doux, tendre | adj | This bread is still soft and warm. | Ce pain est encore tendre et chaud. | | hard | soft cheese;a soft voice
+strong | fort | adj | This cheese has got a very strong taste. | Ce fromage a un goût très fort. | | weak | strong coffee;a strong wind
+fish | poisson | n | They sell fresh fish at the harbour every morning. | Ils vendent du poisson frais au port tous les matins. | | | fish and chips;fresh fish
+# travel
+cabin | cabine | n | We slept in a small cabin on the ferry. | Nous avons dormi dans une petite cabine sur le ferry. | | | book a cabin
+deck | pont (d'un bateau) | n | Let's go up on deck and look at the sea. | Montons sur le pont regarder la mer. | | | the car deck;on deck
+seat | siège, place | n | Is this seat free? | Cette place est libre ? | place | | a window seat;take a seat
+booking | réservation | n | I've got a booking for two nights. | J'ai une réservation pour deux nuits. | reservation | | make a booking;a booking number
+crossing | traversée | n | The crossing was calm, so nobody was seasick. | La traversée était calme, donc personne n'a eu le mal de mer. | | | a ferry crossing;a rough crossing
+cross | traverser | v | Look both ways before you cross the road. | Regarde des deux côtés avant de traverser la route. | | | cross the street;cross the bridge
+walk | marcher ; promenade | v | We walked along the river for an hour. | Nous avons marché le long de la rivière pendant une heure. | | | go for a walk;a long walk
+tower | tour | n | You can climb to the top of the tower. | On peut monter en haut de la tour. | | | a clock tower;a castle tower
+wooden | en bois | adj | There's a little wooden bridge over the stream. | Il y a un petit pont en bois au-dessus du ruisseau. | | | a wooden fence;a wooden box
+narrow | étroit | adj | The streets of the old town are very narrow. | Les rues de la vieille ville sont très étroites. | | wide | a narrow street;a narrow staircase
+round | rond | adj | The castle has got a round tower. | Le château a une tour ronde. | | | a round table
+climb | monter, grimper | v | We climbed a hundred steps to the top. | Nous avons monté cent marches jusqu'au sommet. | | | climb a hill;climb the stairs
+top | sommet, haut | n | The view from the top is amazing. | La vue depuis le sommet est incroyable. | summit | bottom | at the top;on top of
+stairs | escalier, marches | n | The stairs in the tower are steep and narrow. | Les marches de la tour sont raides et étroites. | staircase | | go up the stairs;climb the stairs
+emigrant | émigrant(e) | n | Thousands of emigrants left Ireland from Cobh. | Des milliers d'émigrants ont quitté l'Irlande depuis Cobh. | | immigrant |
+colourful | coloré | adj | The houses on the hill are very colourful. | Les maisons sur la colline sont très colorées. | bright | dull | colourful houses
+# emotions
+kiss | embrasser ; bisou | v | People kiss the stone for good luck. | Les gens embrassent la pierre pour se porter chance. | | | give someone a kiss
+scary | effrayant | adj | Leaning over the edge was a bit scary. | Se pencher au-dessus du vide était un peu effrayant. | frightening | | a scary film
+brave | courageux | adj | You were very brave at the top of the tower! | Tu as été très courageuse en haut de la tour ! | courageous | cowardly | a brave decision
+afraid | qui a peur | adj | Are you afraid of heights? | Tu as le vertige ? | scared,frightened | | afraid of something
+luck | chance | n | Good luck for your exam! | Bonne chance pour ton examen ! | fortune | | good luck;bad luck
 `;

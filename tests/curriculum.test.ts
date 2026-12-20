@@ -6,8 +6,8 @@ import { worldSchema } from "@/content/schema";
 import { VOCAB_BY_ID } from "@/content/vocab";
 
 describe("curriculum", () => {
-  it("has nine valid worlds", () => {
-    expect(WORLDS).toHaveLength(9);
+  it("has eleven valid worlds", () => {
+    expect(WORLDS).toHaveLength(11);
     for (const w of WORLDS) {
       const r = worldSchema.safeParse(w);
       if (!r.success) throw new Error(`${w.id}: ${JSON.stringify(r.error.issues.slice(0, 3), null, 2)}`);

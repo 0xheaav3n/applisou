@@ -23,13 +23,13 @@ test("main journey: onboarding, navigation, lesson with resume, review, scenario
   await expect(page.getByRole("heading", { name: "Collection" }).first()).toBeVisible();
 
   // locked content stays locked
-  await page.goto("/lesson?id=gi-l2");
+  await page.goto("/lesson?id=br-l2");
   await expect(page.getByText("Leçon verrouillée")).toBeVisible();
-  await page.goto("/world?id=belfast");
+  await page.goto("/world?id=gilford");
   await expect(page.getByText(/Réussis l'examen final/).first()).toBeVisible();
 
   // start the first lesson, answer a few steps, reload: the lesson resumes
-  await page.goto("/lesson?id=gi-l1");
+  await page.goto("/lesson?id=br-l1");
   await page.getByRole("button", { name: "Commencer" }).click();
   await page.getByRole("button", { name: "Continuer" }).click();
   await page.getByRole("button", { name: "Continuer" }).click();
@@ -85,7 +85,7 @@ test("boss exam: no feedback during the exam, detailed results at the end", asyn
   const errors = collectErrors(page);
   await unlock(page);
   await onboard(page);
-  await page.goto("/boss?world=gilford");
+  await page.goto("/boss?world=bretagne");
   await expect(page.getByText("Ce n'est pas une certification officielle du CECRL.")).toBeVisible();
   await page.getByRole("button", { name: "Commencer l'examen" }).click();
   await walkRun(page);

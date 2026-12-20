@@ -3,7 +3,7 @@ import type { World } from "../schema";
 
 export const wales: World = {
   id: "wales",
-  index: 4,
+  index: 6,
   name: "The Land of Song",
   country: "Pays de Galles",
   region: "Le Pembrokeshire",
@@ -14,7 +14,7 @@ export const wales: World = {
     "Le ferry accoste à Fishguard, à la pointe ouest du pays de Galles. Falaises, macareux, chapelles de pierre et panneaux bilingues : dans le Pembrokeshire, tu exprimes tes émotions, tu nuances (trop, assez, tellement) et tu fais parler les gens.",
   arrival: {
     mode: "ferry",
-    text: "Depuis l'Ouest irlandais, la route rejoint Rosslare. Le ferry traverse la mer d'Irlande en quelques heures et accoste à Fishguard, sur la côte du Pembrokeshire.",
+    text: "Depuis Cork, la route longe la côte sud jusqu'à Rosslare. Le ferry traverse la mer d'Irlande en quelques heures et accoste à Fishguard, sur la côte du Pembrokeshire.",
   },
   guide: {
     name: "Megan",

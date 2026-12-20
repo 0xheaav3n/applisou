@@ -3,7 +3,7 @@
 import { motion } from "framer-motion";
 import Link from "next/link";
 import { CountUp } from "@/components/ui/CountUp";
-import { WORLDS } from "@/content";
+import { shortPlace, WORLDS } from "@/content";
 import { Companion } from "@/components/Companion";
 import { PetCompanion } from "@/components/PetCompanion";
 import { StreakFlame } from "@/components/StreakFlame";
@@ -55,7 +55,9 @@ export default function HomePage() {
       ? "On reprend là où on s'était arrêtés ?"
       : due > 0
         ? `${due} mot${due > 1 ? "s" : ""} m'attend${due > 1 ? "ent" : ""} pour la révision.`
-        : `On repart pour ${world.region.replace(/^(L'|La |Les |Le )/, "")} ?`;
+        : world.index === 1 && !wp.done
+          ? "Prête pour le grand départ ? Je t'attends dans mon box."
+          : `On repart pour ${shortPlace(world.region)} ?`;
 
   const nextWorld = WORLDS[world.index] ?? null;
   const nextReq = nextWorld ? worldRequirement(s, nextWorld.id) : null;

@@ -12,15 +12,15 @@
     "semantic_hash": ""
   },
   "e2e/journey.spec.ts": {
-    "mtime": 1797084352.1732788,
-    "seen": 1797084545.899674,
-    "ast_hash": "d997fc919ee62920f8efc2f7f218c5f9",
+    "mtime": 1797796758.8145638,
+    "seen": 1797797317.1807053,
+    "ast_hash": "35fec2026657afd4e124c14b59b824c5",
     "semantic_hash": ""
   },
   "e2e/offline.spec.ts": {
-    "mtime": 1797084352.1749618,
-    "seen": 1797084545.8996758,
-    "ast_hash": "e14074c7840dd0b7091daead27b7266e",
+    "mtime": 1797796758.8173766,
+    "seen": 1797797317.1807082,
+    "ast_hash": "446d6f705b41d9e46903c4de3a796d7e",
     "semantic_hash": ""
   },
   "eslint.config.mjs": {
@@ -36,9 +36,9 @@
     "semantic_hash": ""
   },
   "package.json": {
-    "mtime": 1797030196.2515635,
-    "seen": 1797076349.784278,
-    "ast_hash": "e8253d2746cbc861a4ab1bd95f97094e",
+    "mtime": 1797117506.738423,
+    "seen": 1797797317.1807446,
+    "ast_hash": "b101f8346af102665ec31f0db8124710",
     "semantic_hash": ""
   },
   "playwright.config.ts": {
@@ -54,9 +54,9 @@
     "semantic_hash": ""
   },
   "public/sw.js": {
-    "mtime": 1797033607.2396855,
-    "seen": 1797076349.7842808,
-    "ast_hash": "9a297d553be9c7cb4a281ddcf0726193",
+    "mtime": 1797122259.936432,
+    "seen": 1797797317.1807761,
+    "ast_hash": "d809a9e64c58fe8b036902a36a71e665",
     "semantic_hash": ""
   },
   "scripts/generate-icons.mjs": {
@@ -66,9 +66,9 @@
     "semantic_hash": ""
   },
   "src/app/adventure/page.tsx": {
-    "mtime": 1797095844.3615282,
-    "seen": 1797096707.9278386,
-    "ast_hash": "69ce1f9782f9c527615b3f8b6557f607",
+    "mtime": 1797796944.53825,
+    "seen": 1797797317.180797,
+    "ast_hash": "3873e474bcd6426f6f229bd09efd9ddd",
     "semantic_hash": ""
   },
   "src/app/api/health/route.ts": {
@@ -90,33 +90,33 @@
     "semantic_hash": ""
   },
   "src/app/boss/page.tsx": {
-    "mtime": 1797084087.8544953,
-    "seen": 1797084545.8998256,
-    "ast_hash": "ed73dc5f9078c15538dda1780dd587ce",
+    "mtime": 1797122177.5354319,
+    "seen": 1797797317.1809099,
+    "ast_hash": "f2c60cf45f187fb6319b89ae31e8e17b",
     "semantic_hash": ""
   },
   "src/app/collection/page.tsx": {
-    "mtime": 1797096386.0095136,
-    "seen": 1797096707.9279287,
-    "ast_hash": "939332907ed20339a9736ee3a81aad8d",
+    "mtime": 1797797063.9695954,
+    "seen": 1797797317.1809115,
+    "ast_hash": "c0209421c28d33fbd46fe908bb15114f",
     "semantic_hash": ""
   },
   "src/app/globals.css": {
-    "mtime": 1797096178.4313488,
-    "seen": 1797096707.9279306,
-    "ast_hash": "a768094b5b5efe837104309c141b6965",
+    "mtime": 1797681739.2526932,
+    "seen": 1797797317.1809134,
+    "ast_hash": "a650bdc733d25003a71cdee7b8a7216e",
     "semantic_hash": ""
   },
   "src/app/layout.tsx": {
-    "mtime": 1797032625.7336287,
-    "seen": 1797076349.7842884,
-    "ast_hash": "bb507882c3d08d0b9c4443ead462b604",
+    "mtime": 1797117563.7678442,
+    "seen": 1797797317.1809154,
+    "ast_hash": "1277a95420eecf62e0f8389926937c93",
     "semantic_hash": ""
   },
   "src/app/lesson/page.tsx": {
-    "mtime": 1797033054.8700287,
-    "seen": 1797076349.7842896,
-    "ast_hash": "b3db3ea93c9edf2255476a1948549f3c",
+    "mtime": 1797122177.5227666,
+    "seen": 1797797317.1809175,
+    "ast_hash": "b7298d774deda2756adbcd11da7da8c6",
     "semantic_hash": ""
   },
   "src/app/manifest.ts": {
@@ -132,33 +132,33 @@
     "semantic_hash": ""
   },
   "src/app/page.tsx": {
-    "mtime": 1797095844.3689928,
-    "seen": 1797096707.9279964,
-    "ast_hash": "5d6c64c9eef38b8b2ac1e5a6cbe4af80",
+    "mtime": 1797797063.9714563,
+    "seen": 1797797317.1809568,
+    "ast_hash": "21185437804eee7d206de6913fb589a0",
     "semantic_hash": ""
   },
   "src/app/practice/page.tsx": {
-    "mtime": 1797077512.5061567,
-    "seen": 1797078585.639424,
+    "mtime": 1797099334.5336528,
+    "seen": 1797797317.1809585,
     "ast_hash": "978eb270d266e8fe06f47ab798ef2dd4",
     "semantic_hash": ""
   },
   "src/app/professor/page.tsx": {
-    "mtime": 1797082536.9943292,
-    "seen": 1797084545.8999157,
-    "ast_hash": "2e9eafa2b34215ef0563a1913d4f317a",
+    "mtime": 1797681792.5760698,
+    "seen": 1797797317.1809602,
+    "ast_hash": "27130090ba05311a14489c71471faf1a",
     "semantic_hash": ""
   },
   "src/app/professor/scenario/page.tsx": {
-    "mtime": 1797078031.839007,
-    "seen": 1797078585.6394255,
-    "ast_hash": "86fcdc10e464191caf1b0fcd2bc64a19",
+    "mtime": 1797121878.0272195,
+    "seen": 1797797317.1809618,
+    "ast_hash": "cae87ac8f7559957e87df178dad30772",
     "semantic_hash": ""
   },
   "src/app/profile/page.tsx": {
-    "mtime": 1797077486.7668343,
-    "seen": 1797078585.6394265,
-    "ast_hash": "b99fafa5f9cc46f9c73972b7d1cadfb9",
+    "mtime": 1797681792.5756845,
+    "seen": 1797797317.1809635,
+    "ast_hash": "9f0275d64bb254fe3af8d31bda7a9934",
     "semantic_hash": ""
   },
   "src/app/robots.ts": {
@@ -186,9 +186,9 @@
     "semantic_hash": ""
   },
   "src/app/vocabulary/page.tsx": {
-    "mtime": 1797077553.2541704,
-    "seen": 1797078585.6394615,
-    "ast_hash": "ed51879a6c80c2d34d615c4f3fcaa5cc",
+    "mtime": 1797681792.5753446,
+    "seen": 1797797317.1810403,
+    "ast_hash": "8c05a2fb61a82a23213696759f53b849",
     "semantic_hash": ""
   },
   "src/app/vocabulary/review/page.tsx": {
@@ -198,39 +198,39 @@
     "semantic_hash": ""
   },
   "src/app/world/page.tsx": {
-    "mtime": 1797095844.3707616,
-    "seen": 1797096707.928242,
-    "ast_hash": "9e1ee3afbbaef875b29c2523570a7050",
+    "mtime": 1797498298.7434363,
+    "seen": 1797797317.1810608,
+    "ast_hash": "b5864a8242bb793e367cb7dd348bf130",
     "semantic_hash": ""
   },
   "src/components/AppShell.tsx": {
-    "mtime": 1797095844.3723931,
-    "seen": 1797096707.9282436,
-    "ast_hash": "ae4ace4901db9dae24caa5f5345aaf05",
+    "mtime": 1797797063.969233,
+    "seen": 1797797317.1810641,
+    "ast_hash": "ebb462eee151f54d31e8bfa96b685939",
     "semantic_hash": ""
   },
   "src/components/Companion.tsx": {
-    "mtime": 1797096107.697823,
-    "seen": 1797096707.928245,
-    "ast_hash": "d0f48771e6b179484881a3e4a73f0abd",
+    "mtime": 1797120675.443122,
+    "seen": 1797797317.1810694,
+    "ast_hash": "dcfc1dd058bf5e056706543cfd2e0444",
     "semantic_hash": ""
   },
   "src/components/Quests.tsx": {
-    "mtime": 1797077069.476176,
-    "seen": 1797078585.6396375,
-    "ast_hash": "7e3b273aaabbc2fcd49f41f279745d80",
+    "mtime": 1797121235.9557261,
+    "seen": 1797797317.1810799,
+    "ast_hash": "ad3c6d90c3f3aac437ca6498a3f548f8",
     "semantic_hash": ""
   },
   "src/components/WorldScene.tsx": {
-    "mtime": 1797095844.3741877,
-    "seen": 1797096707.9282656,
-    "ast_hash": "b4d5a57c550076ced7b25344b220d24a",
+    "mtime": 1797796816.5544343,
+    "seen": 1797797317.1810865,
+    "ast_hash": "3b0c4ef1526cf6dd4dc2658816fa490a",
     "semantic_hash": ""
   },
   "src/components/run/ResultScreen.tsx": {
-    "mtime": 1797077287.584967,
-    "seen": 1797078585.6396635,
-    "ast_hash": "1f6c4a1d6022bb93837895c5ccf458ff",
+    "mtime": 1797681792.575842,
+    "seen": 1797797317.1810884,
+    "ast_hash": "7eed28ab070793d6be4d4cbe99894c09",
     "semantic_hash": ""
   },
   "src/components/run/RunHost.tsx": {
@@ -240,9 +240,9 @@
     "semantic_hash": ""
   },
   "src/components/run/RunPlayer.tsx": {
-    "mtime": 1797077207.1585617,
-    "seen": 1797078585.6396818,
-    "ast_hash": "004ead43b3350218b0679806b0ebd943",
+    "mtime": 1797117849.4798648,
+    "seen": 1797797317.181112,
+    "ast_hash": "f97f71e191cde9274346240eb35eacd0",
     "semantic_hash": ""
   },
   "src/components/run/SimpleRunPage.tsx": {
@@ -270,9 +270,9 @@
     "semantic_hash": ""
   },
   "src/components/run/exercises.tsx": {
-    "mtime": 1797077232.053451,
-    "seen": 1797078585.6397016,
-    "ast_hash": "fa69996b469940ce49c5d98651877e33",
+    "mtime": 1797118178.615057,
+    "seen": 1797797317.1811812,
+    "ast_hash": "68d81481982a57f2b49fcaa0628d980d",
     "semantic_hash": ""
   },
   "src/components/run/steps.tsx": {
@@ -294,9 +294,9 @@
     "semantic_hash": ""
   },
   "src/components/ui/primitives.tsx": {
-    "mtime": 1797095844.3775518,
-    "seen": 1797096707.9284737,
-    "ast_hash": "28c182422f70a7754895631d8ca3b2d9",
+    "mtime": 1797681710.2461271,
+    "seen": 1797797317.1812527,
+    "ast_hash": "cc75a9fc921de072bb3c3665f9937f6b",
     "semantic_hash": ""
   },
   "src/content/builders.ts": {
@@ -306,15 +306,15 @@
     "semantic_hash": ""
   },
   "src/content/index.ts": {
-    "mtime": 1797084071.028384,
-    "seen": 1797084545.9002216,
-    "ast_hash": "39e8e48866f904ea72058dbed16612b9",
+    "mtime": 1797797060.6088793,
+    "seen": 1797797317.181274,
+    "ast_hash": "af2a891500423c55004f1f032919cf1d",
     "semantic_hash": ""
   },
   "src/content/scenarios.ts": {
-    "mtime": 1797084434.8152196,
-    "seen": 1797084545.9002225,
-    "ast_hash": "57f17c823711de0b70ceb22d788a237c",
+    "mtime": 1797796667.7569153,
+    "seen": 1797797317.1812754,
+    "ast_hash": "15d4bc893eae995f731aaaabe8bc49e9",
     "semantic_hash": ""
   },
   "src/content/schema.ts": {
@@ -324,9 +324,9 @@
     "semantic_hash": ""
   },
   "src/content/vocab/a2.ts": {
-    "mtime": 1797084316.4993298,
-    "seen": 1797084545.9002247,
-    "ast_hash": "8216a947b55f8e79d6f1d3f14adcc288",
+    "mtime": 1797796735.8129077,
+    "seen": 1797797317.1812944,
+    "ast_hash": "e2d36d779129c594f18778882befde3c",
     "semantic_hash": ""
   },
   "src/content/vocab/b1.ts": {
@@ -354,33 +354,33 @@
     "semantic_hash": ""
   },
   "src/content/worlds/world1.ts": {
-    "mtime": 1797084085.2220812,
-    "seen": 1797084545.9002752,
-    "ast_hash": "d8949dabdf4c7316ee53d36b48521289",
+    "mtime": 1797796593.654558,
+    "seen": 1797797317.1813793,
+    "ast_hash": "e6f88933eb89bf4b796490da4e57b877",
     "semantic_hash": ""
   },
   "src/content/worlds/world2.ts": {
-    "mtime": 1797084085.2227526,
-    "seen": 1797084545.9002762,
-    "ast_hash": "197418e45ca6a965c238c76f03225f91",
+    "mtime": 1797796593.6558778,
+    "seen": 1797797317.1813803,
+    "ast_hash": "9c1d9ed222a9afd878dba7f6fb46ea01",
     "semantic_hash": ""
   },
   "src/content/worlds/world3.ts": {
-    "mtime": 1797084085.2230697,
-    "seen": 1797084545.900277,
-    "ast_hash": "8bcaf631aac127297f9c7fcc4e2a356e",
+    "mtime": 1797796593.6562798,
+    "seen": 1797797317.1813815,
+    "ast_hash": "82ad63c0465935e45c8ca75581eddc5d",
     "semantic_hash": ""
   },
   "src/content/worlds/world4.ts": {
-    "mtime": 1797084085.2233891,
-    "seen": 1797084545.9002779,
-    "ast_hash": "edea8d0f9c99959e625f1e92bc94d0fc",
+    "mtime": 1797796593.6572216,
+    "seen": 1797797317.1813824,
+    "ast_hash": "58e8a3475db6a1d586fdabcd0d69e8ba",
     "semantic_hash": ""
   },
   "src/content/worlds/world5.ts": {
-    "mtime": 1797084085.2238164,
-    "seen": 1797084545.900279,
-    "ast_hash": "53342f72f845dda4584bb5a0c8d61152",
+    "mtime": 1797796593.6578865,
+    "seen": 1797797317.1813838,
+    "ast_hash": "ea5d891f1aeb898272efc6dc5e88399a",
     "semantic_hash": ""
   },
   "src/lib/audio/sfx.ts": {
@@ -402,15 +402,15 @@
     "semantic_hash": ""
   },
   "src/lib/engine/gamification.ts": {
-    "mtime": 1797084104.7937686,
-    "seen": 1797084545.9003265,
-    "ast_hash": "85f94f31506693a311ffcddcb64cd4a9",
+    "mtime": 1797796667.757466,
+    "seen": 1797797317.1814425,
+    "ast_hash": "f641e935eed540d94c819108b3c76a08",
     "semantic_hash": ""
   },
   "src/lib/engine/progression.ts": {
-    "mtime": 1797084335.4322968,
-    "seen": 1797084545.9003274,
-    "ast_hash": "70262e61805cbd206a7a097235d1df42",
+    "mtime": 1797796905.7517033,
+    "seen": 1797797317.1814444,
+    "ast_hash": "5854660af6c1c08351f34b5b1c16d596",
     "semantic_hash": ""
   },
   "src/lib/engine/random.ts": {
@@ -480,9 +480,9 @@
     "semantic_hash": ""
   },
   "src/lib/state/actions.ts": {
-    "mtime": 1797032961.8419077,
-    "seen": 1797076349.7843354,
-    "ast_hash": "3486b5a52502bfd4938d3aeb25672819",
+    "mtime": 1797120966.5601368,
+    "seen": 1797797317.181626,
+    "ast_hash": "3edc3b9a6ca873f55b16d08cdcfde626",
     "semantic_hash": ""
   },
   "src/lib/state/db.ts": {
@@ -498,9 +498,9 @@
     "semantic_hash": ""
   },
   "src/lib/state/types.ts": {
-    "mtime": 1797081193.1971593,
-    "seen": 1797081472.7753453,
-    "ast_hash": "600afeebf54fae4516e66e7866c9d2ed",
+    "mtime": 1797117596.282118,
+    "seen": 1797797317.1816623,
+    "ast_hash": "e573b489d841007e00ecef1d6d7768de",
     "semantic_hash": ""
   },
   "src/lib/sync.ts": {
@@ -516,15 +516,15 @@
     "semantic_hash": ""
   },
   "tests/curriculum.test.ts": {
-    "mtime": 1797084195.897161,
-    "seen": 1797084545.9006069,
-    "ast_hash": "82b340230c13982e0d30e9af6284758d",
+    "mtime": 1797796751.4867094,
+    "seen": 1797797317.1816938,
+    "ast_hash": "1f51518348506317a6f4e4dfb4d75b6f",
     "semantic_hash": ""
   },
   "tests/engine.test.ts": {
-    "mtime": 1797084335.4322968,
-    "seen": 1797084545.900608,
-    "ast_hash": "e8b5fc33ad5764993fcdd1dd24bd7470",
+    "mtime": 1797796908.87052,
+    "seen": 1797797317.1816952,
+    "ast_hash": "7fab2f9eb776d7d28dc38f11125fe786",
     "semantic_hash": ""
   },
   "tests/scenarios.test.ts": {
@@ -564,51 +564,51 @@
     "semantic_hash": ""
   },
   "README.md": {
-    "mtime": 1797084454.5798905,
-    "seen": 1797084545.9006815,
-    "ast_hash": "1053b09b50c71f61544a7483735aa237",
+    "mtime": 1797100335.8914616,
+    "seen": 1797797317.1817946,
+    "ast_hash": "66083f35049b734c9fbbcac28bdfc049",
     "semantic_hash": ""
   },
   "public/icons/apple-touch-icon.png": {
-    "mtime": 1797033634.4316866,
-    "seen": 1797076349.784349,
-    "ast_hash": "0b3c8152773b2e5eb72a9adb26b03eec",
+    "mtime": 1797122250.2081466,
+    "seen": 1797797317.1824656,
+    "ast_hash": "d331c278970953261bcef568fe2b22c9",
     "semantic_hash": ""
   },
   "public/icons/favicon-32.png": {
-    "mtime": 1797033634.4356866,
-    "seen": 1797076349.7843497,
-    "ast_hash": "c09c6c1167ebd7834ba31e223b360f08",
+    "mtime": 1797122250.2441466,
+    "seen": 1797797317.1824663,
+    "ast_hash": "53c0ee46109ec290e0d7ea4cf0e7037c",
     "semantic_hash": ""
   },
   "public/icons/icon-192.png": {
-    "mtime": 1797033634.4196866,
-    "seen": 1797076349.7843504,
-    "ast_hash": "e24791d1c915f98dd001025a6cfa69aa",
+    "mtime": 1797122250.1761465,
+    "seen": 1797797317.1824677,
+    "ast_hash": "1f2f64d303e49759fc9fff4651004b86",
     "semantic_hash": ""
   },
   "public/icons/icon-512.png": {
-    "mtime": 1797033634.4236865,
-    "seen": 1797076349.7843513,
-    "ast_hash": "f76c4fc9b9cedb5805b4acc3ef0b5daa",
+    "mtime": 1797122250.1481466,
+    "seen": 1797797317.1824687,
+    "ast_hash": "3022ca9ecd67df190d0a846f1ac25a76",
     "semantic_hash": ""
   },
   "public/icons/icon-maskable-512.png": {
-    "mtime": 1797033634.4316866,
-    "seen": 1797076349.784352,
-    "ast_hash": "804b2b5be266b72eef16805fc19e806c",
+    "mtime": 1797122250.2801466,
+    "seen": 1797797317.1824696,
+    "ast_hash": "eea51c1e88073494802a186396e7679f",
     "semantic_hash": ""
   },
   "public/icons/icon.svg": {
-    "mtime": 1797033634.4116867,
-    "seen": 1797076349.7843528,
-    "ast_hash": "f34b5c03740031028f97953654cfe0cb",
+    "mtime": 1797122250.0521464,
+    "seen": 1797797317.1824708,
+    "ast_hash": "9dc69b79805b707a501e0aa576add9d3",
     "semantic_hash": ""
   },
   "src/app/icon.png": {
-    "mtime": 1797033634.4356866,
-    "seen": 1797076349.7843535,
-    "ast_hash": "9cb1822f7ddee95085eb7eb1301083a5",
+    "mtime": 1797122250.3081465,
+    "seen": 1797797317.182472,
+    "ast_hash": "d1e2bee8b904d74958a5ce2c3a171188",
     "semantic_hash": ""
   },
   "DESIGN.md": {
@@ -636,9 +636,9 @@
     "semantic_hash": ""
   },
   "docs/compagnon/README.md": {
-    "mtime": 1797096525.3054833,
-    "seen": 1797096707.9292955,
-    "ast_hash": "f3ce65bbcc431bff65ad954d5f760155",
+    "mtime": 1797100335.8920887,
+    "seen": 1797797317.1817963,
+    "ast_hash": "8d5e4278eadd7bb4f1ba565adb3da32e",
     "semantic_hash": ""
   },
   "docs/compagnon/come-back-dans-app.png": {
@@ -654,387 +654,387 @@
     "semantic_hash": ""
   },
   "docs/compagnon/svg/accessoires/acc-bowtie-porte.svg": {
-    "mtime": 1797096518.7175522,
-    "seen": 1797096707.9294164,
-    "ast_hash": "404667ff0d7f44582817efb2a4c937e5",
+    "mtime": 1797100321.914294,
+    "seen": 1797797317.18211,
+    "ast_hash": "e9fc50b3ae738bd60dee8944ee1dc6b5",
     "semantic_hash": ""
   },
   "docs/compagnon/svg/accessoires/acc-bowtie.svg": {
-    "mtime": 1797096518.7175522,
-    "seen": 1797096707.9294183,
-    "ast_hash": "2b007c069b59f8a01973679cb1f47064",
+    "mtime": 1797100321.9141636,
+    "seen": 1797797317.1821117,
+    "ast_hash": "b2d2af745c7b7c36b717cb84e1237ec4",
     "semantic_hash": ""
   },
   "docs/compagnon/svg/accessoires/acc-glasses-porte.svg": {
-    "mtime": 1797096518.7135522,
-    "seen": 1797096707.9294221,
-    "ast_hash": "fa18aea0529bca09d51478caada06a94",
+    "mtime": 1797100321.9137208,
+    "seen": 1797797317.182116,
+    "ast_hash": "866fb8f72dcf9f98e7deeaa2e8fd0866",
     "semantic_hash": ""
   },
   "docs/compagnon/svg/accessoires/acc-glasses.svg": {
-    "mtime": 1797096518.7135522,
-    "seen": 1797096707.9294233,
-    "ast_hash": "14894ea59228353b9eb6523fafaf4462",
+    "mtime": 1797100321.913562,
+    "seen": 1797797317.1821184,
+    "ast_hash": "742723fdaf22fe43be6065825ee975d9",
     "semantic_hash": ""
   },
   "docs/compagnon/svg/accessoires/acc-headphones-porte.svg": {
-    "mtime": 1797096518.7175522,
-    "seen": 1797096707.9294245,
-    "ast_hash": "3ce3d8fcd3dfb1a5a07fd6ffe7b2b19f",
+    "mtime": 1797100321.913995,
+    "seen": 1797797317.1821198,
+    "ast_hash": "77ccd0763f25aa0353fe765b4c003277",
     "semantic_hash": ""
   },
   "docs/compagnon/svg/accessoires/acc-headphones.svg": {
-    "mtime": 1797096518.7175522,
-    "seen": 1797096707.929426,
-    "ast_hash": "e50ea65d7c2c5058f94f7988bbc54c33",
+    "mtime": 1797100321.9138653,
+    "seen": 1797797317.1821218,
+    "ast_hash": "808e25fd1f5ec58b8afb670d0c23752e",
     "semantic_hash": ""
   },
   "docs/compagnon/svg/accessoires/acc-medal-porte.svg": {
-    "mtime": 1797096518.7175522,
-    "seen": 1797096707.9294271,
-    "ast_hash": "cfeef584c02ac6e27fe7812c2c939f59",
+    "mtime": 1797100321.9146569,
+    "seen": 1797797317.1821227,
+    "ast_hash": "cc12a57f42f9928c74c26357a7c18132",
     "semantic_hash": ""
   },
   "docs/compagnon/svg/accessoires/acc-medal.svg": {
-    "mtime": 1797096518.7175522,
-    "seen": 1797096707.9294288,
-    "ast_hash": "95f6cb7a868d11b28863b22026b0771b",
+    "mtime": 1797100321.914518,
+    "seen": 1797797317.1821241,
+    "ast_hash": "b4536ecd179246d16b4a1ce1bc920753",
     "semantic_hash": ""
   },
   "docs/compagnon/svg/accessoires/acc-scarf-porte.svg": {
-    "mtime": 1797096518.7135522,
-    "seen": 1797096707.92943,
-    "ast_hash": "20390043bf857d323124a28e33263aa0",
+    "mtime": 1797100321.9134,
+    "seen": 1797797317.1821249,
+    "ast_hash": "6af6305030755668fb0397bb7c40c869",
     "semantic_hash": ""
   },
   "docs/compagnon/svg/accessoires/acc-scarf.svg": {
-    "mtime": 1797096518.7135522,
-    "seen": 1797096707.9294312,
-    "ast_hash": "d689968ed446ba2d77b65df7489242bd",
+    "mtime": 1797100321.9132526,
+    "seen": 1797797317.182126,
+    "ast_hash": "97c7231cd97f98b43a138fd90006f256",
     "semantic_hash": ""
   },
   "docs/compagnon/svg/accessoires/bag-explorer-porte.svg": {
-    "mtime": 1797096518.7175522,
-    "seen": 1797096707.9294353,
-    "ast_hash": "55151b27b461dce86f830a7f26451d0a",
+    "mtime": 1797100321.9151952,
+    "seen": 1797797317.18213,
+    "ast_hash": "e0670097155defe8c4c68b94e3bd8af8",
     "semantic_hash": ""
   },
   "docs/compagnon/svg/accessoires/bag-explorer.svg": {
-    "mtime": 1797096518.7175522,
-    "seen": 1797096707.9294364,
-    "ast_hash": "0df1bdb3fe29fc8b427586386c47ab67",
+    "mtime": 1797100321.9150639,
+    "seen": 1797797317.1821313,
+    "ast_hash": "afd46f2cfb6a528d14c3d38e7b953315",
     "semantic_hash": ""
   },
   "docs/compagnon/svg/accessoires/bag-satchel-porte.svg": {
-    "mtime": 1797096518.7175522,
-    "seen": 1797096707.9294374,
-    "ast_hash": "2a24d63c6ddebc4c677d6683c3a971af",
+    "mtime": 1797100321.91492,
+    "seen": 1797797317.1821322,
+    "ast_hash": "308d99f420840fb54f8a28d051afaa12",
     "semantic_hash": ""
   },
   "docs/compagnon/svg/accessoires/bag-satchel.svg": {
-    "mtime": 1797096518.7175522,
-    "seen": 1797096707.929439,
-    "ast_hash": "edb9a9a7d8176d84fdf89b5f95597bf2",
+    "mtime": 1797100321.9147906,
+    "seen": 1797797317.1821332,
+    "ast_hash": "c0e600f656d4168e13e15fec97e08f75",
     "semantic_hash": ""
   },
   "docs/compagnon/svg/accessoires/bag-scroll-porte.svg": {
-    "mtime": 1797096518.7175522,
-    "seen": 1797096707.9294398,
-    "ast_hash": "8752d343dde92992cfd2ddf077f9d70f",
+    "mtime": 1797100321.9155457,
+    "seen": 1797797317.1821344,
+    "ast_hash": "6f6beac82eb6b344ab1bc629fefb24f1",
     "semantic_hash": ""
   },
   "docs/compagnon/svg/accessoires/bag-scroll.svg": {
-    "mtime": 1797096518.7175522,
-    "seen": 1797096707.929441,
-    "ast_hash": "7c5be2ab9a6509b7bec1d543c56f19ef",
+    "mtime": 1797100321.9153316,
+    "seen": 1797797317.1821353,
+    "ast_hash": "401aa6d4c5db75ec6aa3bac2da77a2e5",
     "semantic_hash": ""
   },
   "docs/compagnon/svg/accessoires/hat-beanie-porte.svg": {
-    "mtime": 1797096518.7095523,
-    "seen": 1797096707.9294424,
-    "ast_hash": "2bbf87fa2479b2483fae728f650cb64f",
+    "mtime": 1797100321.9084566,
+    "seen": 1797797317.1821418,
+    "ast_hash": "745f5bb557dadb6bf716b1965f17a98e",
     "semantic_hash": ""
   },
   "docs/compagnon/svg/accessoires/hat-beanie.svg": {
-    "mtime": 1797096518.7095523,
-    "seen": 1797096707.9294436,
-    "ast_hash": "e194a8dc422018c9684a08972764344a",
+    "mtime": 1797100321.908322,
+    "seen": 1797797317.1821427,
+    "ast_hash": "8deef43109e4f0d20c40602d705cb520",
     "semantic_hash": ""
   },
   "docs/compagnon/svg/accessoires/hat-captain-porte.svg": {
-    "mtime": 1797096518.7135522,
-    "seen": 1797096707.9294448,
-    "ast_hash": "c2910faac6daa0d3ac8749f85ffd1d65",
+    "mtime": 1797100321.9089947,
+    "seen": 1797797317.1821456,
+    "ast_hash": "2c29facb67a2330b5c97ec521bf084eb",
     "semantic_hash": ""
   },
   "docs/compagnon/svg/accessoires/hat-captain.svg": {
-    "mtime": 1797096518.7095523,
-    "seen": 1797096707.929446,
-    "ast_hash": "9f51fde420584f05904fc12a124d86d4",
+    "mtime": 1797100321.9088647,
+    "seen": 1797797317.1821465,
+    "ast_hash": "021f2d1e5a8567c0254e02a4c2681d55",
     "semantic_hash": ""
   },
   "docs/compagnon/svg/accessoires/hat-crown-porte.svg": {
-    "mtime": 1797096518.7135522,
-    "seen": 1797096707.929447,
-    "ast_hash": "a863fe2cd52be325532c2ce537a20ede",
+    "mtime": 1797100321.9101179,
+    "seen": 1797797317.182152,
+    "ast_hash": "c2d680ca1f89b99544d9fcefae8a9bd7",
     "semantic_hash": ""
   },
   "docs/compagnon/svg/accessoires/hat-crown.svg": {
-    "mtime": 1797096518.7135522,
-    "seen": 1797096707.929448,
-    "ast_hash": "2df31ca1120d3ee3816a437dc24979ad",
+    "mtime": 1797100321.9099896,
+    "seen": 1797797317.1821527,
+    "ast_hash": "bb0fbc587f366f65065ef14a535e1774",
     "semantic_hash": ""
   },
   "docs/compagnon/svg/accessoires/hat-explorer-porte.svg": {
-    "mtime": 1797096518.7095523,
-    "seen": 1797096707.9294488,
-    "ast_hash": "9aef3ef3c22a499d839681cf11fba8d2",
+    "mtime": 1797100321.908728,
+    "seen": 1797797317.18216,
+    "ast_hash": "13ec6395ce4dc3c7bb57151b0c6b3552",
     "semantic_hash": ""
   },
   "docs/compagnon/svg/accessoires/hat-explorer.svg": {
-    "mtime": 1797096518.7095523,
-    "seen": 1797096707.9294498,
-    "ast_hash": "383fef1ac03143befb5cb5bbcf04eaa5",
+    "mtime": 1797100321.9085994,
+    "seen": 1797797317.1821609,
+    "ast_hash": "85b85e8ceae01b02ec6bfd8474171d38",
     "semantic_hash": ""
   },
   "docs/compagnon/svg/accessoires/hat-flower-porte.svg": {
-    "mtime": 1797096518.7135522,
-    "seen": 1797096707.929453,
-    "ast_hash": "42d322796ce855813590d02ea753623f",
+    "mtime": 1797100321.9092636,
+    "seen": 1797797317.1821673,
+    "ast_hash": "068cd5b16553b1dd576f21138b4f5cd9",
     "semantic_hash": ""
   },
   "docs/compagnon/svg/accessoires/hat-flower.svg": {
-    "mtime": 1797096518.7135522,
-    "seen": 1797096707.9294536,
-    "ast_hash": "fab20b84a713f0b46c12cbbba1dbbe9d",
+    "mtime": 1797100321.909135,
+    "seen": 1797797317.1821685,
+    "ast_hash": "1979f7ca32dcb9df11c0e1b1f0d2691a",
     "semantic_hash": ""
   },
   "docs/compagnon/svg/accessoires/hat-graduate-porte.svg": {
-    "mtime": 1797096518.7135522,
-    "seen": 1797096707.9294546,
-    "ast_hash": "c89ed77fd7549efa3c87781c6a233037",
+    "mtime": 1797100321.9103868,
+    "seen": 1797797317.1821697,
+    "ast_hash": "2519dfa537a5fe3e4ae8b3f89ce66fa8",
     "semantic_hash": ""
   },
   "docs/compagnon/svg/accessoires/hat-graduate.svg": {
-    "mtime": 1797096518.7135522,
-    "seen": 1797096707.9294555,
-    "ast_hash": "4b0be95aa29bcc6dc0b399e78b1dbe90",
+    "mtime": 1797100321.9102628,
+    "seen": 1797797317.1821706,
+    "ast_hash": "d9a93d4608e414a7cdee3e72dd96357f",
     "semantic_hash": ""
   },
   "docs/compagnon/svg/accessoires/hat-ranger-porte.svg": {
-    "mtime": 1797096518.7135522,
-    "seen": 1797096707.9294567,
-    "ast_hash": "cd096ac2ab1a62eef46373d2ccd32890",
+    "mtime": 1797100321.9098523,
+    "seen": 1797797317.1821804,
+    "ast_hash": "922d75e4e44765aa0050f7ab6a1ba9db",
     "semantic_hash": ""
   },
   "docs/compagnon/svg/accessoires/hat-ranger.svg": {
-    "mtime": 1797096518.7135522,
-    "seen": 1797096707.9294577,
-    "ast_hash": "34bf59ea2d1394343b5c0b961b72d12e",
+    "mtime": 1797100321.9097226,
+    "seen": 1797797317.1821811,
+    "ast_hash": "e155f727b35a7203257933323e8cff3a",
     "semantic_hash": ""
   },
   "docs/compagnon/svg/accessoires/hat-snow-porte.svg": {
-    "mtime": 1797096518.7135522,
-    "seen": 1797096707.9294584,
-    "ast_hash": "ce5a160833723e36629a02e9db65862b",
+    "mtime": 1797100321.9106765,
+    "seen": 1797797317.1821842,
+    "ast_hash": "b704f7e3d270200ecee2b45460019131",
     "semantic_hash": ""
   },
   "docs/compagnon/svg/accessoires/hat-snow.svg": {
-    "mtime": 1797096518.7135522,
-    "seen": 1797096707.9294596,
-    "ast_hash": "ddfce5cf9c786093aa894092d8c82a0e",
+    "mtime": 1797100321.910517,
+    "seen": 1797797317.1821854,
+    "ast_hash": "f8bb500f854122916b843ddf085b1f4d",
     "semantic_hash": ""
   },
   "docs/compagnon/svg/accessoires/hat-straw-porte.svg": {
-    "mtime": 1797096518.7135522,
-    "seen": 1797096707.9294608,
-    "ast_hash": "770983d26f53a408f19ff446ed2ea422",
+    "mtime": 1797100321.910962,
+    "seen": 1797797317.1821866,
+    "ast_hash": "39158ee7f35cf7a32a5f9008550c7a98",
     "semantic_hash": ""
   },
   "docs/compagnon/svg/accessoires/hat-straw.svg": {
-    "mtime": 1797096518.7135522,
-    "seen": 1797096707.9294615,
-    "ast_hash": "005378330bed4e37fcfa8ecd06c226ec",
+    "mtime": 1797100321.9108298,
+    "seen": 1797797317.1821876,
+    "ast_hash": "c35fb3d8effee2d988415d0bd47375ed",
     "semantic_hash": ""
   },
   "docs/compagnon/svg/accessoires/hat-wizard-porte.svg": {
-    "mtime": 1797096518.7135522,
-    "seen": 1797096707.9294624,
-    "ast_hash": "6875f66c308748f584f7af9a52cbfa17",
+    "mtime": 1797100321.9095573,
+    "seen": 1797797317.1821904,
+    "ast_hash": "3673baf1d400403c042944970a49c108",
     "semantic_hash": ""
   },
   "docs/compagnon/svg/accessoires/hat-wizard.svg": {
-    "mtime": 1797096518.7135522,
-    "seen": 1797096707.9294636,
-    "ast_hash": "e21072f7f91817ce8cdb1cc7a7f16d0d",
+    "mtime": 1797100321.9094107,
+    "seen": 1797797317.1821911,
+    "ast_hash": "ef60dd6b1731668a9a2392d15611fb44",
     "semantic_hash": ""
   },
   "docs/compagnon/svg/accessoires/held-book-porte.svg": {
-    "mtime": 1797096518.7175522,
-    "seen": 1797096707.9294646,
-    "ast_hash": "4d4fb23cf7741e738c03d28045dc8041",
+    "mtime": 1797100321.9163692,
+    "seen": 1797797317.1821918,
+    "ast_hash": "b7804e421eac1c486c6e0a6336268110",
     "semantic_hash": ""
   },
   "docs/compagnon/svg/accessoires/held-book.svg": {
-    "mtime": 1797096518.7175522,
-    "seen": 1797096707.9294658,
-    "ast_hash": "05da1f252119a200eb117c60102408fd",
+    "mtime": 1797100321.9162385,
+    "seen": 1797797317.182193,
+    "ast_hash": "4ebb702c0e4c70943f4dc41565324526",
     "semantic_hash": ""
   },
   "docs/compagnon/svg/accessoires/held-lantern-porte.svg": {
-    "mtime": 1797096518.7175522,
-    "seen": 1797096707.9294693,
-    "ast_hash": "7b9b961f25c61318f50efbbdab1b9cf0",
+    "mtime": 1797100321.9160995,
+    "seen": 1797797317.182196,
+    "ast_hash": "e94d3946751bf4ea52195306f2998a5a",
     "semantic_hash": ""
   },
   "docs/compagnon/svg/accessoires/held-lantern.svg": {
-    "mtime": 1797096518.7175522,
-    "seen": 1797096707.9294705,
-    "ast_hash": "3a2fa5475a2850df117bd42f01ca3f68",
+    "mtime": 1797100321.9159608,
+    "seen": 1797797317.1821966,
+    "ast_hash": "aad242d9ece4267acd87aac0c01224e2",
     "semantic_hash": ""
   },
   "docs/compagnon/svg/accessoires/held-mic-porte.svg": {
-    "mtime": 1797096518.7215521,
-    "seen": 1797096707.9294715,
-    "ast_hash": "5887c6dcda40e7b58bdeb8a3a18916f3",
+    "mtime": 1797100321.918257,
+    "seen": 1797797317.1821978,
+    "ast_hash": "1d5885de8468e7d2e5512c4b9fb0cb40",
     "semantic_hash": ""
   },
   "docs/compagnon/svg/accessoires/held-mic.svg": {
-    "mtime": 1797096518.7215521,
-    "seen": 1797096707.9294724,
-    "ast_hash": "99ef59639f065661fe3bd5059a0f358f",
+    "mtime": 1797100321.9181223,
+    "seen": 1797797317.1821988,
+    "ast_hash": "1ddf85085a039cdd92c0c1a29f5ffcc3",
     "semantic_hash": ""
   },
   "docs/compagnon/svg/accessoires/held-mug-porte.svg": {
-    "mtime": 1797096518.7175522,
-    "seen": 1797096707.9294732,
-    "ast_hash": "ff106d0b71082063cafa7f83f995db44",
+    "mtime": 1797100321.9166448,
+    "seen": 1797797317.1821997,
+    "ast_hash": "e031c827da63460d66277459954e718f",
     "semantic_hash": ""
   },
   "docs/compagnon/svg/accessoires/held-mug.svg": {
-    "mtime": 1797096518.7175522,
-    "seen": 1797096707.929474,
-    "ast_hash": "34bcb88ac9a8b4d50aba34de630e3ed9",
+    "mtime": 1797100321.9165046,
+    "seen": 1797797317.182201,
+    "ast_hash": "71c4c06329d11b5fc23bc10b78634857",
     "semantic_hash": ""
   },
   "docs/compagnon/svg/accessoires/held-quill-porte.svg": {
-    "mtime": 1797096518.7175522,
-    "seen": 1797096707.9294753,
-    "ast_hash": "b9b24416265140408d44a03a93af7b88",
+    "mtime": 1797100321.9174483,
+    "seen": 1797797317.1822016,
+    "ast_hash": "959ca04b2b057683af484d42d0ea0a03",
     "semantic_hash": ""
   },
   "docs/compagnon/svg/accessoires/held-quill.svg": {
-    "mtime": 1797096518.7175522,
-    "seen": 1797096707.9294763,
-    "ast_hash": "ee08b1ef83dc0470bb01ba6c96ec2886",
+    "mtime": 1797100321.9173203,
+    "seen": 1797797317.1822023,
+    "ast_hash": "8a69e05295ec1df5cfcd5339b23aa1e8",
     "semantic_hash": ""
   },
   "docs/compagnon/svg/accessoires/held-star-porte.svg": {
-    "mtime": 1797096518.7215521,
-    "seen": 1797096707.9294775,
-    "ast_hash": "170219d73db4e78d623be94eac8edbcd",
+    "mtime": 1797100321.9177103,
+    "seen": 1797797317.1822066,
+    "ast_hash": "14b88f8c41801cc0a8c80c7311d00221",
     "semantic_hash": ""
   },
   "docs/compagnon/svg/accessoires/held-star.svg": {
-    "mtime": 1797096518.7175522,
-    "seen": 1797096707.9294784,
-    "ast_hash": "5ff2758bc7884bb99a9a6748efd1d731",
+    "mtime": 1797100321.9175887,
+    "seen": 1797797317.1822076,
+    "ast_hash": "2c8b273f9e059a2005a3b6f9500918ef",
     "semantic_hash": ""
   },
   "docs/compagnon/svg/accessoires/held-telescope-porte.svg": {
-    "mtime": 1797096518.7175522,
-    "seen": 1797096707.9294791,
-    "ast_hash": "01288694a16e7fa0caa003804d32ff33",
+    "mtime": 1797100321.9171786,
+    "seen": 1797797317.1822085,
+    "ast_hash": "4580a51ce193f7fb01c28afc4f1548bd",
     "semantic_hash": ""
   },
   "docs/compagnon/svg/accessoires/held-telescope.svg": {
-    "mtime": 1797096518.7175522,
-    "seen": 1797096707.9294798,
-    "ast_hash": "28817ecbb5aa227caa8d54b62a964e5b",
+    "mtime": 1797100321.9170449,
+    "seen": 1797797317.1822093,
+    "ast_hash": "c26f2eccfeeaa18d4f1b8e56c93ba4d6",
     "semantic_hash": ""
   },
   "docs/compagnon/svg/accessoires/held-umbrella-porte.svg": {
-    "mtime": 1797096518.7175522,
-    "seen": 1797096707.9294808,
-    "ast_hash": "a43799d1314ed716b65712c2db2c56a9",
+    "mtime": 1797100321.9169116,
+    "seen": 1797797317.1822102,
+    "ast_hash": "ba584e7a2755af8fffac23a683aea58c",
     "semantic_hash": ""
   },
   "docs/compagnon/svg/accessoires/held-umbrella.svg": {
-    "mtime": 1797096518.7175522,
-    "seen": 1797096707.9294817,
-    "ast_hash": "e24f2a49a1886a5e6abc784ea1f916fc",
+    "mtime": 1797100321.9167852,
+    "seen": 1797797317.1822112,
+    "ast_hash": "b5ba3cc61a5ae65feb0c93e3102942bd",
     "semantic_hash": ""
   },
   "docs/compagnon/svg/accessoires/outfit-knight-porte.svg": {
-    "mtime": 1797096518.7095523,
-    "seen": 1797096707.9294825,
-    "ast_hash": "f4fca78fdd3296b4ad1464aa3bf5a80f",
+    "mtime": 1797100321.9051437,
+    "seen": 1797797317.1822376,
+    "ast_hash": "46d08d75a60aa3bfc3894dbe4581d827",
     "semantic_hash": ""
   },
   "docs/compagnon/svg/accessoires/outfit-knight.svg": {
-    "mtime": 1797096518.7095523,
-    "seen": 1797096707.9294832,
-    "ast_hash": "95185b06a2f999f2c39b6014d6d4bcc1",
+    "mtime": 1797100321.905011,
+    "seen": 1797797317.1822386,
+    "ast_hash": "3f306463cb5d15f6af33fd772d61d8d9",
     "semantic_hash": ""
   },
   "docs/compagnon/svg/accessoires/outfit-raincoat-porte.svg": {
-    "mtime": 1797096518.7095523,
-    "seen": 1797096707.9294844,
-    "ast_hash": "f01e723ba6082678cddd6aefa0e114c7",
+    "mtime": 1797100321.9043274,
+    "seen": 1797797317.1822476,
+    "ast_hash": "7bea342c25f3118263ad3da4cb5b6b82",
     "semantic_hash": ""
   },
   "docs/compagnon/svg/accessoires/outfit-raincoat.svg": {
-    "mtime": 1797096518.7095523,
-    "seen": 1797096707.9294853,
-    "ast_hash": "8d644ed18b5591cc1d943f7eb3290af7",
+    "mtime": 1797100321.9040854,
+    "seen": 1797797317.1822484,
+    "ast_hash": "0277739aa386dca5f59118df0f981b86",
     "semantic_hash": ""
   },
   "docs/compagnon/svg/accessoires/outfit-sailor-porte.svg": {
-    "mtime": 1797096518.7095523,
-    "seen": 1797096707.929486,
-    "ast_hash": "cfe33ad6c09837946710a54aea3b0c4e",
+    "mtime": 1797100321.9046144,
+    "seen": 1797797317.1822543,
+    "ast_hash": "f75f1306a113772faea7cc634a4d7c22",
     "semantic_hash": ""
   },
   "docs/compagnon/svg/accessoires/outfit-sailor.svg": {
-    "mtime": 1797096518.7095523,
-    "seen": 1797096707.9294868,
-    "ast_hash": "903cb339132f89429697ad386f85fc0a",
+    "mtime": 1797100321.9044757,
+    "seen": 1797797317.1822553,
+    "ast_hash": "56720f58ad270b57626e5a8b58bd0a6d",
     "semantic_hash": ""
   },
   "docs/compagnon/svg/accessoires/outfit-scholar-porte.svg": {
-    "mtime": 1797096518.7095523,
-    "seen": 1797096707.929488,
-    "ast_hash": "95ec4147f103e737aef891f983641cdb",
+    "mtime": 1797100321.9048772,
+    "seen": 1797797317.1822565,
+    "ast_hash": "a4cda7212903879a558804b6a7ae2a77",
     "semantic_hash": ""
   },
   "docs/compagnon/svg/accessoires/outfit-scholar.svg": {
-    "mtime": 1797096518.7095523,
-    "seen": 1797096707.9294887,
-    "ast_hash": "2d3045257f7cfe26359916ee739b6373",
+    "mtime": 1797100321.904752,
+    "seen": 1797797317.1822572,
+    "ast_hash": "cb22df8ab7ff2f6a5d00b4af3fc6fcba",
     "semantic_hash": ""
   },
   "docs/compagnon/svg/accessoires/outfit-sweater-porte.svg": {
-    "mtime": 1797096518.7095523,
-    "seen": 1797096707.9294899,
-    "ast_hash": "2026cc3ee57d2259986fdcf7a7408733",
+    "mtime": 1797100321.9054186,
+    "seen": 1797797317.1822672,
+    "ast_hash": "62d58e8eb89048e39f35f9ba87f5d457",
     "semantic_hash": ""
   },
   "docs/compagnon/svg/accessoires/outfit-sweater.svg": {
-    "mtime": 1797096518.7095523,
-    "seen": 1797096707.929491,
-    "ast_hash": "2ecc3d122f2d48aa1daa3ff1076770d7",
+    "mtime": 1797100321.9052866,
+    "seen": 1797797317.1822681,
+    "ast_hash": "e63d76aa83a2f92c82392439617e92eb",
     "semantic_hash": ""
   },
   "docs/compagnon/svg/accessoires/outfit-traveller-porte.svg": {
-    "mtime": 1797096518.7095523,
-    "seen": 1797096707.9294922,
-    "ast_hash": "2271e0a4e511ec89a9e7edfcc2195156",
+    "mtime": 1797100321.9038699,
+    "seen": 1797797317.1822689,
+    "ast_hash": "7b32db962b7a545a57edb6d6270dbc4a",
     "semantic_hash": ""
   },
   "docs/compagnon/svg/accessoires/outfit-traveller.svg": {
-    "mtime": 1797096518.705552,
-    "seen": 1797096707.9294932,
-    "ast_hash": "ca814eae59423960e6e02d814e4ac800",
+    "mtime": 1797100321.9036622,
+    "seen": 1797797317.1822698,
+    "ast_hash": "615c54483bb9bdf6316437af784be903",
     "semantic_hash": ""
   },
   "docs/compagnon/svg/come-back-base.svg": {
@@ -1110,27 +1110,27 @@
     "semantic_hash": ""
   },
   "src/content/worlds/belfast.ts": {
-    "mtime": 1797083753.8640037,
-    "seen": 1797084545.9002717,
-    "ast_hash": "a4915d3f4f72b818f2b506413bd5e07c",
+    "mtime": 1797796593.654406,
+    "seen": 1797797317.1813698,
+    "ast_hash": "ee7cb27a272911f732b51f5c62329c3c",
     "semantic_hash": ""
   },
   "src/content/worlds/gilford.ts": {
-    "mtime": 1797083645.2319999,
-    "seen": 1797084545.9002728,
-    "ast_hash": "d17aff84d23e8d7726cdd0d35e115880",
+    "mtime": 1797796650.206356,
+    "seen": 1797797317.1813753,
+    "ast_hash": "cf6ad68e18a6901b2338952b99bd2870",
     "semantic_hash": ""
   },
   "src/content/worlds/scotland.ts": {
-    "mtime": 1797083984.868012,
-    "seen": 1797084545.9002733,
-    "ast_hash": "75f42b9dc7bac3a71f401944ac525832",
+    "mtime": 1797796593.6567788,
+    "seen": 1797797317.1813767,
+    "ast_hash": "efa37da77fcd1b470cebdc6c7d32c46c",
     "semantic_hash": ""
   },
   "src/content/worlds/wales.ts": {
-    "mtime": 1797083869.3240077,
-    "seen": 1797084545.9002743,
-    "ast_hash": "5f80ff334eff42ea4a8989e50fa61d19",
+    "mtime": 1797796650.2067485,
+    "seen": 1797797317.1813781,
+    "ast_hash": "0c48bd602720e5c7818db357cf1967dd",
     "semantic_hash": ""
   },
   "docs/captures/voyage-1-itineraire.png": {
@@ -1152,51 +1152,51 @@
     "semantic_hash": ""
   },
   "docs/compagnon/svg/accessoires/acc-bridle-porte.svg": {
-    "mtime": 1797096518.7135522,
-    "seen": 1797096707.9294195,
-    "ast_hash": "456bfcd0c08ff543a822b3f9f8582710",
+    "mtime": 1797100321.9127824,
+    "seen": 1797797317.182113,
+    "ast_hash": "4518c7d95ef153296f0aa452f6a2dc69",
     "semantic_hash": ""
   },
   "docs/compagnon/svg/accessoires/acc-bridle.svg": {
-    "mtime": 1797096518.7135522,
-    "seen": 1797096707.9294207,
-    "ast_hash": "e453db8a8d1be291274068004724dd97",
+    "mtime": 1797100321.912635,
+    "seen": 1797797317.1821148,
+    "ast_hash": "ceab3bea133c4ebe291173df8e096cb2",
     "semantic_hash": ""
   },
   "docs/compagnon/svg/accessoires/acc-tartan-porte.svg": {
-    "mtime": 1797096518.7135522,
-    "seen": 1797096707.9294326,
-    "ast_hash": "6cc6e128668acfe48180035ea6d4e76c",
+    "mtime": 1797100321.9131222,
+    "seen": 1797797317.1821275,
+    "ast_hash": "9c5f0ff346b9d31c9738c7466016c222",
     "semantic_hash": ""
   },
   "docs/compagnon/svg/accessoires/acc-tartan.svg": {
-    "mtime": 1797096518.7135522,
-    "seen": 1797096707.9294338,
-    "ast_hash": "8e695328cc2b42e8f2dd97d248c82dfd",
+    "mtime": 1797100321.9129307,
+    "seen": 1797797317.1821294,
+    "ast_hash": "d4b0a309b55c25bc5f45645d96951397",
     "semantic_hash": ""
   },
   "docs/compagnon/svg/accessoires/hat-flatcap-porte.svg": {
-    "mtime": 1797096518.7095523,
-    "seen": 1797096707.9294508,
-    "ast_hash": "c8b0cbc4b42bb4e4da82bc2ae91aaedc",
+    "mtime": 1797100321.908179,
+    "seen": 1797797317.182165,
+    "ast_hash": "9fbc8793f466d1bdb0f9bf5a0666450a",
     "semantic_hash": ""
   },
   "docs/compagnon/svg/accessoires/hat-flatcap.svg": {
-    "mtime": 1797096518.7095523,
-    "seen": 1797096707.9294517,
-    "ast_hash": "006b22ca24dae5ae748eb7110ca80ee2",
+    "mtime": 1797100321.9080148,
+    "seen": 1797797317.1821663,
+    "ast_hash": "833df710783728666d08929a28b0fd42",
     "semantic_hash": ""
   },
   "docs/compagnon/svg/accessoires/held-daffodil-porte.svg": {
-    "mtime": 1797096518.7175522,
-    "seen": 1797096707.9294672,
-    "ast_hash": "f0dddd9894091cbdcef5bc61f10df889",
+    "mtime": 1797100321.915824,
+    "seen": 1797797317.182194,
+    "ast_hash": "c527b597a57def6032b314617fd18fa0",
     "semantic_hash": ""
   },
   "docs/compagnon/svg/accessoires/held-daffodil.svg": {
-    "mtime": 1797096518.7175522,
-    "seen": 1797096707.9294684,
-    "ast_hash": "2d10f1e9c8cb8dcc73e7043fdbfdb691",
+    "mtime": 1797100321.915684,
+    "seen": 1797797317.1821952,
+    "ast_hash": "d2431aa60ad3dd7428ae4c60c92dc67f",
     "semantic_hash": ""
   },
   "src/components/ui/CountUp.tsx": {
@@ -1254,15 +1254,831 @@
     "semantic_hash": ""
   },
   "docs/compagnon/come-back-objets.png": {
-    "mtime": 1797096518.7300496,
-    "seen": 1797096707.929415,
-    "ast_hash": "e22e6973da35929da2905dc027c9b3fd",
+    "mtime": 1797100321.9257846,
+    "seen": 1797797317.1821084,
+    "ast_hash": "97f46c1f8828defc77ffeb671f766f70",
+    "semantic_hash": ""
+  },
+  "src/app/stable/page.tsx": {
+    "mtime": 1797796844.5296466,
+    "seen": 1797797317.1810007,
+    "ast_hash": "9402f5f769e9fe1daae1439b2b18401f",
+    "semantic_hash": ""
+  },
+  "src/components/Ambience.tsx": {
+    "mtime": 1797120732.7160923,
+    "seen": 1797797317.1810625,
+    "ast_hash": "936fc1c4292ad373e4db7be4eb4ac3f4",
+    "semantic_hash": ""
+  },
+  "src/components/ArrivalPostcard.tsx": {
+    "mtime": 1797121568.110896,
+    "seen": 1797797317.1810653,
+    "ast_hash": "6288d09e573db05bf9822f80f98c7ed5",
+    "semantic_hash": ""
+  },
+  "src/components/BigCelebration.tsx": {
+    "mtime": 1797121097.4458888,
+    "seen": 1797797317.1810668,
+    "ast_hash": "efce19c32bc8535624db9808cd30a3cf",
+    "semantic_hash": ""
+  },
+  "src/components/CoinFlight.tsx": {
+    "mtime": 1797121015.7281024,
+    "seen": 1797797317.1810675,
+    "ast_hash": "2bee86d03936eb1493389e77db92b1f3",
+    "semantic_hash": ""
+  },
+  "src/components/GuidePortrait.tsx": {
+    "mtime": 1797121841.548132,
+    "seen": 1797797317.18107,
+    "ast_hash": "386dfe62edb6e8599c55bf7c5f063856",
+    "semantic_hash": ""
+  },
+  "src/components/LessonBackdrop.tsx": {
+    "mtime": 1797121895.3496463,
+    "seen": 1797797317.1810722,
+    "ast_hash": "5637f5989aeb669739e97cd943906790",
+    "semantic_hash": ""
+  },
+  "src/components/MasteryPlant.tsx": {
+    "mtime": 1797121790.34413,
+    "seen": 1797797317.1810732,
+    "ast_hash": "66ae16de3a7fe214d555612acd335ca3",
+    "semantic_hash": ""
+  },
+  "src/components/NavGlyph.tsx": {
+    "mtime": 1797122142.7601428,
+    "seen": 1797797317.1810744,
+    "ast_hash": "9793540fed8108393776e5c2f7d808a0",
+    "semantic_hash": ""
+  },
+  "src/components/PathScenery.tsx": {
+    "mtime": 1797796822.7030876,
+    "seen": 1797797317.1810756,
+    "ast_hash": "7c3f533ae4447b9ce3b6fed7d15d4dd3",
+    "semantic_hash": ""
+  },
+  "src/components/PetCompanion.tsx": {
+    "mtime": 1797120859.7690399,
+    "seen": 1797797317.1810765,
+    "ast_hash": "1be18cf6a570985d31a3ddef25971df4",
+    "semantic_hash": ""
+  },
+  "src/components/PortalIn.tsx": {
+    "mtime": 1797122637.7537208,
+    "seen": 1797797317.1810772,
+    "ast_hash": "49164e201544a499a9fbd1bc620232d3",
+    "semantic_hash": ""
+  },
+  "src/components/Postcard.tsx": {
+    "mtime": 1797797066.435211,
+    "seen": 1797797317.1810782,
+    "ast_hash": "88c6deb5d9fe2ed92c32f3f9eec95dde",
+    "semantic_hash": ""
+  },
+  "src/components/ScrollFx.tsx": {
+    "mtime": 1797681814.778611,
+    "seen": 1797797317.1810808,
+    "ast_hash": "440749589409644db06a3ef6c449e629",
+    "semantic_hash": ""
+  },
+  "src/components/StreakFlame.tsx": {
+    "mtime": 1797120981.5481012,
+    "seen": 1797797317.1810818,
+    "ast_hash": "3aafb958bb2e19d22a7e83addd608d19",
+    "semantic_hash": ""
+  },
+  "src/components/TravelMap.tsx": {
+    "mtime": 1797797094.0366464,
+    "seen": 1797797317.181083,
+    "ast_hash": "e2ab133af8fffdaf3dd40074136a4ca4",
+    "semantic_hash": ""
+  },
+  "src/components/TrotIn.tsx": {
+    "mtime": 1797120830.7606344,
+    "seen": 1797797317.1810842,
+    "ast_hash": "96b10bf05c45000c1dbfe2bd776b2e20",
+    "semantic_hash": ""
+  },
+  "src/components/WeekStrip.tsx": {
+    "mtime": 1797120989.6135318,
+    "seen": 1797797317.1810849,
+    "ast_hash": "a04ec063b619a1140d341a73e95de36c",
+    "semantic_hash": ""
+  },
+  "src/components/home/HomeParts.tsx": {
+    "mtime": 1797681739.2523234,
+    "seen": 1797797317.181087,
+    "ast_hash": "b23c94af6c6f946d8dda34073bd6563c",
+    "semantic_hash": ""
+  },
+  "src/components/ui/Confetti.tsx": {
+    "mtime": 1797117879.5662785,
+    "seen": 1797797317.1811981,
+    "ast_hash": "956a66c88a546fccf5669d986be54498",
+    "semantic_hash": ""
+  },
+  "src/content/worlds/bretagne.ts": {
+    "mtime": 1797796708.9695942,
+    "seen": 1797797317.1813715,
+    "ast_hash": "e4bfcb6787ca1cc615f1ef659f899629",
+    "semantic_hash": ""
+  },
+  "src/content/worlds/cork.ts": {
+    "mtime": 1797796751.482153,
+    "seen": 1797797317.1813731,
+    "ast_hash": "a3833d9f363d61c61115084040a939bc",
+    "semantic_hash": ""
+  },
+  "src/lib/ambience.ts": {
+    "mtime": 1797120709.9320915,
+    "seen": 1797797317.1813855,
+    "ast_hash": "b8a507c9e560c4880f776eed595b0128",
+    "semantic_hash": ""
+  },
+  "src/lib/evening.ts": {
+    "mtime": 1797122272.303806,
+    "seen": 1797797317.1815286,
+    "ast_hash": "a2b0877716c19cfe0864b21d9b0d1b13",
+    "semantic_hash": ""
+  },
+  "src/lib/fx.ts": {
+    "mtime": 1797121004.879611,
+    "seen": 1797797317.1815295,
+    "ast_hash": "d7e76fe21e90facbdda4b10943d6c1ef",
+    "semantic_hash": ""
+  },
+  "tests/shop.test.ts": {
+    "mtime": 1797100172.453683,
+    "seen": 1797797317.1817262,
+    "ast_hash": "f694c99433e1cf6113d2d52a072c18b1",
+    "semantic_hash": ""
+  },
+  "docs/captures/accueil-diorama.png": {
+    "mtime": 1797498902.9438813,
+    "seen": 1797797317.1817977,
+    "ast_hash": "84c3c673dd6f02a4c5bcc521305624f4",
+    "semantic_hash": ""
+  },
+  "docs/captures/ambiances.png": {
+    "mtime": 1797120937.135373,
+    "seen": 1797797317.181799,
+    "ast_hash": "c036e950e146d62af044cf0ec4b65e40",
+    "semantic_hash": ""
+  },
+  "docs/captures/boutique-du-jour.png": {
+    "mtime": 1797100545.3053327,
+    "seen": 1797797317.1818004,
+    "ast_hash": "3edef581fa235fb7b574cdf75a8d073f",
+    "semantic_hash": ""
+  },
+  "docs/captures/box-come-back.png": {
+    "mtime": 1797121430.734252,
+    "seen": 1797797317.1818016,
+    "ast_hash": "11219c273ba2bfa7b0666bf62b9b462f",
+    "semantic_hash": ""
+  },
+  "docs/captures/carte-voyage.png": {
+    "mtime": 1797121749.4241285,
+    "seen": 1797797317.1818023,
+    "ast_hash": "eccdb29b186a3352b74719fd093678f9",
+    "semantic_hash": ""
+  },
+  "docs/captures/chemins-decor.png": {
+    "mtime": 1797119866.6131732,
+    "seen": 1797797317.1818032,
+    "ast_hash": "d5b22348361d20c976b49107af0af061",
+    "semantic_hash": ""
+  },
+  "docs/captures/come-back-trot.png": {
+    "mtime": 1797120937.1367874,
+    "seen": 1797797317.181804,
+    "ast_hash": "3420550d08150c7f6503cad4066d68e5",
+    "semantic_hash": ""
+  },
+  "docs/captures/ecrans-vivants.png": {
+    "mtime": 1797122108.5721414,
+    "seen": 1797797317.1818054,
+    "ast_hash": "1fb77b9f027d42c85dd77dbaeed3ede5",
+    "semantic_hash": ""
+  },
+  "docs/captures/effets-motion.png": {
+    "mtime": 1797682106.2335093,
+    "seen": 1797797317.1818063,
+    "ast_hash": "4ea5f0eba5005fb3d8e7d02004ea7b51",
+    "semantic_hash": ""
+  },
+  "docs/captures/finitions.png": {
+    "mtime": 1797122706.6361628,
+    "seen": 1797797317.181807,
+    "ast_hash": "41c416d4c87ae5edc137043ef4101d82",
+    "semantic_hash": ""
+  },
+  "docs/captures/paysage-avant-apres.png": {
+    "mtime": 1797498903.7678814,
+    "seen": 1797797317.1818085,
+    "ast_hash": "1814ccc212654ce31311010dd49848a2",
+    "semantic_hash": ""
+  },
+  "docs/captures/recompenses.png": {
+    "mtime": 1797121239.1801162,
+    "seen": 1797797317.1818094,
+    "ast_hash": "25a8714f62081cafd4ba79a2fe13fc4f",
+    "semantic_hash": ""
+  },
+  "docs/captures/refonte-ui.png": {
+    "mtime": 1797118428.3384562,
+    "seen": 1797797317.1818957,
+    "ast_hash": "92b624f35efcbc857557baf354411ce4",
+    "semantic_hash": ""
+  },
+  "docs/captures/voyage-bretagne-cork.png": {
+    "mtime": 1797797304.6905832,
+    "seen": 1797797317.1820576,
+    "ast_hash": "b8d6ca1073f30716db2976aa27db489c",
+    "semantic_hash": ""
+  },
+  "docs/compagnon/svg/accessoires/hat-antenna-porte.svg": {
+    "mtime": 1797100321.9118278,
+    "seen": 1797797317.1821363,
+    "ast_hash": "e5b26e8e83f8e145f6b7426f3b6bb8ab",
+    "semantic_hash": ""
+  },
+  "docs/compagnon/svg/accessoires/hat-antenna.svg": {
+    "mtime": 1797100321.911787,
+    "seen": 1797797317.1821373,
+    "ast_hash": "14adde39bdada366b10a1a1e64617c6b",
+    "semantic_hash": ""
+  },
+  "docs/compagnon/svg/accessoires/hat-astro-porte.svg": {
+    "mtime": 1797100321.9123087,
+    "seen": 1797797317.1821384,
+    "ast_hash": "0167ce83b6ca081164cfba3f36cbc41d",
+    "semantic_hash": ""
+  },
+  "docs/compagnon/svg/accessoires/hat-astro.svg": {
+    "mtime": 1797100321.9122589,
+    "seen": 1797797317.1821392,
+    "ast_hash": "b9e6c4c0a5849540d15b95c5b169596f",
+    "semantic_hash": ""
+  },
+  "docs/compagnon/svg/accessoires/hat-bandana-porte.svg": {
+    "mtime": 1797100321.9117403,
+    "seen": 1797797317.18214,
+    "ast_hash": "f868de642bf18a90ce551a8aa556f440",
+    "semantic_hash": ""
+  },
+  "docs/compagnon/svg/accessoires/hat-bandana.svg": {
+    "mtime": 1797100321.9116719,
+    "seen": 1797797317.1821408,
+    "ast_hash": "2bf6755d041054484753f1c52e0f9339",
+    "semantic_hash": ""
+  },
+  "docs/compagnon/svg/accessoires/hat-bearskin-porte.svg": {
+    "mtime": 1797100321.9111753,
+    "seen": 1797797317.1821437,
+    "ast_hash": "6b418511e638711844bedae9b51d861c",
+    "semantic_hash": ""
+  },
+  "docs/compagnon/svg/accessoires/hat-bearskin.svg": {
+    "mtime": 1797100321.9111428,
+    "seen": 1797797317.1821444,
+    "ast_hash": "826d9a87df0abb654cdd8dab2b5c4e87",
+    "semantic_hash": ""
+  },
+  "docs/compagnon/svg/accessoires/hat-chef-porte.svg": {
+    "mtime": 1797100321.9120684,
+    "seen": 1797797317.1821475,
+    "ast_hash": "05864e70731e0aee23cd61a84c6d4094",
+    "semantic_hash": ""
+  },
+  "docs/compagnon/svg/accessoires/hat-chef.svg": {
+    "mtime": 1797100321.9120374,
+    "seen": 1797797317.1821487,
+    "ast_hash": "b631c885e8ff3b6338021d575e35c117",
+    "semantic_hash": ""
+  },
+  "docs/compagnon/svg/accessoires/hat-cowboy-porte.svg": {
+    "mtime": 1797100321.911526,
+    "seen": 1797797317.1821496,
+    "ast_hash": "c04b49a7192b0c5cfa15528f4d21d3bf",
+    "semantic_hash": ""
+  },
+  "docs/compagnon/svg/accessoires/hat-cowboy.svg": {
+    "mtime": 1797100321.9114876,
+    "seen": 1797797317.1821506,
+    "ast_hash": "95ca65f00e0fae9cdfb09ac890769e7f",
+    "semantic_hash": ""
+  },
+  "docs/compagnon/svg/accessoires/hat-darkhelm-porte.svg": {
+    "mtime": 1797100321.911333,
+    "seen": 1797797317.182154,
+    "ast_hash": "213cdc61dbaf69807742d06bafcb1b2c",
+    "semantic_hash": ""
+  },
+  "docs/compagnon/svg/accessoires/hat-darkhelm.svg": {
+    "mtime": 1797100321.911295,
+    "seen": 1797797317.1821547,
+    "ast_hash": "5091c70c600b6b76bd157cf86937511e",
+    "semantic_hash": ""
+  },
+  "docs/compagnon/svg/accessoires/hat-deerstalker-porte.svg": {
+    "mtime": 1797100321.9119883,
+    "seen": 1797797317.1821558,
+    "ast_hash": "eeeebe4e56f91a8d625253f3501a0198",
+    "semantic_hash": ""
+  },
+  "docs/compagnon/svg/accessoires/hat-deerstalker.svg": {
+    "mtime": 1797100321.9119499,
+    "seen": 1797797317.182157,
+    "ast_hash": "55c5efee368a1daede4a4628de1ded63",
+    "semantic_hash": ""
+  },
+  "docs/compagnon/svg/accessoires/hat-dino-porte.svg": {
+    "mtime": 1797100321.9123962,
+    "seen": 1797797317.1821578,
+    "ast_hash": "09d3e525f9f7d77d52cea688ca86428e",
+    "semantic_hash": ""
+  },
+  "docs/compagnon/svg/accessoires/hat-dino.svg": {
+    "mtime": 1797100321.912357,
+    "seen": 1797797317.182159,
+    "ast_hash": "d54bc1f6167dad5870f339012438aac2",
+    "semantic_hash": ""
+  },
+  "docs/compagnon/svg/accessoires/hat-fire-porte.svg": {
+    "mtime": 1797100321.9121547,
+    "seen": 1797797317.1821623,
+    "ast_hash": "77d86342bc83be2641a3708faa6136f5",
+    "semantic_hash": ""
+  },
+  "docs/compagnon/svg/accessoires/hat-fire.svg": {
+    "mtime": 1797100321.9121153,
+    "seen": 1797797317.1821635,
+    "ast_hash": "a4e5909c2c2aaec3935f0231eecb413f",
+    "semantic_hash": ""
+  },
+  "docs/compagnon/svg/accessoires/hat-heromask-porte.svg": {
+    "mtime": 1797100321.9116254,
+    "seen": 1797797317.1821713,
+    "ast_hash": "cf3c2d65be1fbff186a0fb1e6268f717",
+    "semantic_hash": ""
+  },
+  "docs/compagnon/svg/accessoires/hat-heromask.svg": {
+    "mtime": 1797100321.9115875,
+    "seen": 1797797317.1821723,
+    "ast_hash": "7cba13f012e9a49f3c3cbf0c86cc5a9a",
+    "semantic_hash": ""
+  },
+  "docs/compagnon/svg/accessoires/hat-hood-porte.svg": {
+    "mtime": 1797100321.9112592,
+    "seen": 1797797317.1821733,
+    "ast_hash": "be54b3c92b3797ec5c854bf075885e49",
+    "semantic_hash": ""
+  },
+  "docs/compagnon/svg/accessoires/hat-hood.svg": {
+    "mtime": 1797100321.9112236,
+    "seen": 1797797317.182174,
+    "ast_hash": "d078739631c5e4376736c88cb384e690",
+    "semantic_hash": ""
+  },
+  "docs/compagnon/svg/accessoires/hat-jockey-porte.svg": {
+    "mtime": 1797100321.9111052,
+    "seen": 1797797317.182175,
+    "ast_hash": "dbc98b3e1c0797d5cbccde55e1028b44",
+    "semantic_hash": ""
+  },
+  "docs/compagnon/svg/accessoires/hat-jockey.svg": {
+    "mtime": 1797100321.911063,
+    "seen": 1797797317.182176,
+    "ast_hash": "e12fcc12c79abe48d871eaf20c1b235c",
+    "semantic_hash": ""
+  },
+  "docs/compagnon/svg/accessoires/hat-nightcap-porte.svg": {
+    "mtime": 1797100321.9124727,
+    "seen": 1797797317.1821768,
+    "ast_hash": "a837f8dae06ad0ceddda340d8a0514ce",
+    "semantic_hash": ""
+  },
+  "docs/compagnon/svg/accessoires/hat-nightcap.svg": {
+    "mtime": 1797100321.9124415,
+    "seen": 1797797317.1821778,
+    "ast_hash": "fef2e97c7d0ff5f4e71006b34e74226f",
+    "semantic_hash": ""
+  },
+  "docs/compagnon/svg/accessoires/hat-pirate-porte.svg": {
+    "mtime": 1797100321.912223,
+    "seen": 1797797317.1821783,
+    "ast_hash": "493f7c6da393e72d020c44845f2f5b3d",
+    "semantic_hash": ""
+  },
+  "docs/compagnon/svg/accessoires/hat-pirate.svg": {
+    "mtime": 1797100321.9121912,
+    "seen": 1797797317.182179,
+    "ast_hash": "862a5830f5246f63f905cc7334a5828c",
+    "semantic_hash": ""
+  },
+  "docs/compagnon/svg/accessoires/hat-shells-porte.svg": {
+    "mtime": 1797100321.9119046,
+    "seen": 1797797317.1821818,
+    "ast_hash": "8bc5071b0607b96ccf00f71460c48451",
+    "semantic_hash": ""
+  },
+  "docs/compagnon/svg/accessoires/hat-shells.svg": {
+    "mtime": 1797100321.9118726,
+    "seen": 1797797317.182183,
+    "ast_hash": "f21379e20051a4750151631762b36c5e",
+    "semantic_hash": ""
+  },
+  "docs/compagnon/svg/accessoires/hat-tiara-porte.svg": {
+    "mtime": 1797100321.911442,
+    "seen": 1797797317.1821883,
+    "ast_hash": "c07aed93b8e36c40224eee5cfeecfe7d",
+    "semantic_hash": ""
+  },
+  "docs/compagnon/svg/accessoires/hat-tiara.svg": {
+    "mtime": 1797100321.91141,
+    "seen": 1797797317.1821892,
+    "ast_hash": "b6ca6c1813deede7ae1123c053775321",
+    "semantic_hash": ""
+  },
+  "docs/compagnon/svg/accessoires/held-redsaber-porte.svg": {
+    "mtime": 1797100321.91791,
+    "seen": 1797797317.1822035,
+    "ast_hash": "303558712f3210b0e197247083e1761b",
+    "semantic_hash": ""
+  },
+  "docs/compagnon/svg/accessoires/held-redsaber.svg": {
+    "mtime": 1797100321.917879,
+    "seen": 1797797317.1822045,
+    "ast_hash": "2666263d64d1f269ca68c0ad7c87d8d8",
+    "semantic_hash": ""
+  },
+  "docs/compagnon/svg/accessoires/held-saber-porte.svg": {
+    "mtime": 1797100321.917832,
+    "seen": 1797797317.1822052,
+    "ast_hash": "c1c19e2d2e4fef785a2ca87b582db6b2",
+    "semantic_hash": ""
+  },
+  "docs/compagnon/svg/accessoires/held-saber.svg": {
+    "mtime": 1797100321.917796,
+    "seen": 1797797317.182206,
+    "ast_hash": "79bce60e7e004bdb073228b8cc992a78",
+    "semantic_hash": ""
+  },
+  "docs/compagnon/svg/accessoires/held-wand-porte.svg": {
+    "mtime": 1797100321.917991,
+    "seen": 1797797317.182212,
+    "ast_hash": "a0efebe6e9dfda71c8e37e63592823b3",
+    "semantic_hash": ""
+  },
+  "docs/compagnon/svg/accessoires/held-wand.svg": {
+    "mtime": 1797100321.9179578,
+    "seen": 1797797317.1822128,
+    "ast_hash": "1c72777fb1c95f1fff8f85b6c00809a6",
+    "semantic_hash": ""
+  },
+  "docs/compagnon/svg/accessoires/outfit-aran-porte.svg": {
+    "mtime": 1797100321.9059687,
+    "seen": 1797797317.1822135,
+    "ast_hash": "46c3b417597d5af1f453f49cd8ba1abc",
+    "semantic_hash": ""
+  },
+  "docs/compagnon/svg/accessoires/outfit-aran.svg": {
+    "mtime": 1797100321.9059262,
+    "seen": 1797797317.1822147,
+    "ast_hash": "20dfe8ce391ba4851680b2be3ca173e5",
+    "semantic_hash": ""
+  },
+  "docs/compagnon/svg/accessoires/outfit-astronaut-porte.svg": {
+    "mtime": 1797100321.9068737,
+    "seen": 1797797317.1822155,
+    "ast_hash": "8b2182ed7d37f3a2a0c54a68941f51af",
+    "semantic_hash": ""
+  },
+  "docs/compagnon/svg/accessoires/outfit-astronaut.svg": {
+    "mtime": 1797100321.9068348,
+    "seen": 1797797317.1822162,
+    "ast_hash": "8de32c78131900906cb2c8cee25a1e0a",
+    "semantic_hash": ""
+  },
+  "docs/compagnon/svg/accessoires/outfit-chef-porte.svg": {
+    "mtime": 1797100321.9066455,
+    "seen": 1797797317.1822171,
+    "ast_hash": "14775474c085be45274b15a59966934f",
+    "semantic_hash": ""
+  },
+  "docs/compagnon/svg/accessoires/outfit-chef.svg": {
+    "mtime": 1797100321.9066038,
+    "seen": 1797797317.182218,
+    "ast_hash": "1e1978fabe30a0aa952f55dd4182a04c",
+    "semantic_hash": ""
+  },
+  "docs/compagnon/svg/accessoires/outfit-corsair-porte.svg": {
+    "mtime": 1797100321.9075012,
+    "seen": 1797797317.1822186,
+    "ast_hash": "615975e8e647f8147ee4bde38cb63005",
+    "semantic_hash": ""
+  },
+  "docs/compagnon/svg/accessoires/outfit-corsair.svg": {
+    "mtime": 1797100321.9074798,
+    "seen": 1797797317.1822193,
+    "ast_hash": "dc85b0d40668b9e3282053807cb112ee",
+    "semantic_hash": ""
+  },
+  "docs/compagnon/svg/accessoires/outfit-darkknight-porte.svg": {
+    "mtime": 1797100321.9071367,
+    "seen": 1797797317.1822202,
+    "ast_hash": "5f5b36ed19af027ea74ec1299e9f161a",
+    "semantic_hash": ""
+  },
+  "docs/compagnon/svg/accessoires/outfit-darkknight.svg": {
+    "mtime": 1797100321.907095,
+    "seen": 1797797317.1822212,
+    "ast_hash": "21b9cf730e273ccc9d497aefb222e12c",
+    "semantic_hash": ""
+  },
+  "docs/compagnon/svg/accessoires/outfit-detective-porte.svg": {
+    "mtime": 1797100321.9062967,
+    "seen": 1797797317.1822221,
+    "ast_hash": "0696228ee97c08c7fbefdd187a92b380",
+    "semantic_hash": ""
+  },
+  "docs/compagnon/svg/accessoires/outfit-detective.svg": {
+    "mtime": 1797100321.906255,
+    "seen": 1797797317.1822228,
+    "ast_hash": "ab685c262352337fa093e0a5c0ec8030",
+    "semantic_hash": ""
+  },
+  "docs/compagnon/svg/accessoires/outfit-dino-porte.svg": {
+    "mtime": 1797100321.9069495,
+    "seen": 1797797317.1822236,
+    "ast_hash": "0149c58e697a108dae35e5eb112ed328",
+    "semantic_hash": ""
+  },
+  "docs/compagnon/svg/accessoires/outfit-dino.svg": {
+    "mtime": 1797100321.9069164,
+    "seen": 1797797317.182224,
+    "ast_hash": "876a077ea604fe7e21dfdac44c42110e",
+    "semantic_hash": ""
+  },
+  "docs/compagnon/svg/accessoires/outfit-firefighter-porte.svg": {
+    "mtime": 1797100321.9067323,
+    "seen": 1797797317.182225,
+    "ast_hash": "958cff6bc6a4a8ce706cfc635513a3dd",
+    "semantic_hash": ""
+  },
+  "docs/compagnon/svg/accessoires/outfit-firefighter.svg": {
+    "mtime": 1797100321.906688,
+    "seen": 1797797317.1822257,
+    "ast_hash": "b995ee4c12eafc1f2a969311d4771c68",
+    "semantic_hash": ""
+  },
+  "docs/compagnon/svg/accessoires/outfit-guard-porte.svg": {
+    "mtime": 1797100321.9062083,
+    "seen": 1797797317.1822264,
+    "ast_hash": "4bc823901fbedadbce8a60093448af07",
+    "semantic_hash": ""
+  },
+  "docs/compagnon/svg/accessoires/outfit-guard.svg": {
+    "mtime": 1797100321.906177,
+    "seen": 1797797317.182227,
+    "ast_hash": "9a2a7d23c8c3cf1f7ea7b5de73f54066",
+    "semantic_hash": ""
+  },
+  "docs/compagnon/svg/accessoires/outfit-hawaii-porte.svg": {
+    "mtime": 1797100321.9065595,
+    "seen": 1797797317.1822276,
+    "ast_hash": "3050cba8856395427550e86b1f31b69f",
+    "semantic_hash": ""
+  },
+  "docs/compagnon/svg/accessoires/outfit-hawaii.svg": {
+    "mtime": 1797100321.9065166,
+    "seen": 1797797317.1822286,
+    "ast_hash": "7be67dbf7767b6b7562ad46de03a0945",
+    "semantic_hash": ""
+  },
+  "docs/compagnon/svg/accessoires/outfit-hero-porte.svg": {
+    "mtime": 1797100321.9074433,
+    "seen": 1797797317.1822293,
+    "ast_hash": "62bd20b097d4a477cec59d1f2faedaf9",
+    "semantic_hash": ""
+  },
+  "docs/compagnon/svg/accessoires/outfit-hero.svg": {
+    "mtime": 1797100321.9074001,
+    "seen": 1797797317.18223,
+    "ast_hash": "c1d6f27708c84e91745813d88df008dd",
+    "semantic_hash": ""
+  },
+  "docs/compagnon/svg/accessoires/outfit-icequeen-porte.svg": {
+    "mtime": 1797100321.9072175,
+    "seen": 1797797317.1822307,
+    "ast_hash": "7a9e6414619004ae4f189357b9ec1720",
+    "semantic_hash": ""
+  },
+  "docs/compagnon/svg/accessoires/outfit-icequeen.svg": {
+    "mtime": 1797100321.907183,
+    "seen": 1797797317.1822317,
+    "ast_hash": "bbd3d9838b2bdafd68efb03a429d3ff3",
+    "semantic_hash": ""
+  },
+  "docs/compagnon/svg/accessoires/outfit-jazz-porte.svg": {
+    "mtime": 1797100321.906478,
+    "seen": 1797797317.1822329,
+    "ast_hash": "49412e5e779b52a6c5f6c15ec36510ac",
+    "semantic_hash": ""
+  },
+  "docs/compagnon/svg/accessoires/outfit-jazz.svg": {
+    "mtime": 1797100321.9064348,
+    "seen": 1797797317.1822336,
+    "ast_hash": "94523efd3d51106c391176b6e0f86be6",
+    "semantic_hash": ""
+  },
+  "docs/compagnon/svg/accessoires/outfit-jockey-porte.svg": {
+    "mtime": 1797100321.9058158,
+    "seen": 1797797317.1822345,
+    "ast_hash": "37878dd7dd518903cb7fa07cd8db825d",
+    "semantic_hash": ""
+  },
+  "docs/compagnon/svg/accessoires/outfit-jockey.svg": {
+    "mtime": 1797100321.905791,
+    "seen": 1797797317.1822355,
+    "ast_hash": "1ae891a71bf71038d61ba5c570b38895",
+    "semantic_hash": ""
+  },
+  "docs/compagnon/svg/accessoires/outfit-kilt-porte.svg": {
+    "mtime": 1797100321.9063902,
+    "seen": 1797797317.182236,
+    "ast_hash": "dc75c00d9c5dd458cf958474d2476a62",
+    "semantic_hash": ""
+  },
+  "docs/compagnon/svg/accessoires/outfit-kilt.svg": {
+    "mtime": 1797100321.9063418,
+    "seen": 1797797317.1822367,
+    "ast_hash": "cde26e4fbe51914ad432b78c243b67d4",
+    "semantic_hash": ""
+  },
+  "docs/compagnon/svg/accessoires/outfit-mermaid-porte.svg": {
+    "mtime": 1797100321.907708,
+    "seen": 1797797317.1822393,
+    "ast_hash": "b76352795f14160644686756f653c110",
+    "semantic_hash": ""
+  },
+  "docs/compagnon/svg/accessoires/outfit-mermaid.svg": {
+    "mtime": 1797100321.907672,
+    "seen": 1797797317.18224,
+    "ast_hash": "f2e157a67e570d217fb98b51e78d59af",
+    "semantic_hash": ""
+  },
+  "docs/compagnon/svg/accessoires/outfit-overalls-porte.svg": {
+    "mtime": 1797100321.9058928,
+    "seen": 1797797317.182241,
+    "ast_hash": "30d3d5e1bdb2d509304827dddaf3ee02",
+    "semantic_hash": ""
+  },
+  "docs/compagnon/svg/accessoires/outfit-overalls.svg": {
+    "mtime": 1797100321.9058588,
+    "seen": 1797797317.1822417,
+    "ast_hash": "80d479025c13d3b40a9587f669109188",
+    "semantic_hash": ""
+  },
+  "docs/compagnon/svg/accessoires/outfit-pirate-porte.svg": {
+    "mtime": 1797100321.9067948,
+    "seen": 1797797317.1822426,
+    "ast_hash": "8eaa47f83f6c30afa7330ce7bdd07821",
+    "semantic_hash": ""
+  },
+  "docs/compagnon/svg/accessoires/outfit-pirate.svg": {
+    "mtime": 1797100321.9067738,
+    "seen": 1797797317.1822436,
+    "ast_hash": "0e7d7cbca904cd617901ec4459c13a07",
+    "semantic_hash": ""
+  },
+  "docs/compagnon/svg/accessoires/outfit-pumpkin-porte.svg": {
+    "mtime": 1797100321.9077866,
+    "seen": 1797797317.1822443,
+    "ast_hash": "7e38f0cff5ea12492d2152cebf2544fd",
+    "semantic_hash": ""
+  },
+  "docs/compagnon/svg/accessoires/outfit-pumpkin.svg": {
+    "mtime": 1797100321.9077542,
+    "seen": 1797797317.182245,
+    "ast_hash": "7c71db475ccb7831bc4172116636e3c4",
+    "semantic_hash": ""
+  },
+  "docs/compagnon/svg/accessoires/outfit-pyjama-porte.svg": {
+    "mtime": 1797100321.9070065,
+    "seen": 1797797317.182246,
+    "ast_hash": "c858ec49ab0416c84fb02f1910e46641",
+    "semantic_hash": ""
+  },
+  "docs/compagnon/svg/accessoires/outfit-pyjama.svg": {
+    "mtime": 1797100321.9069853,
+    "seen": 1797797317.182247,
+    "ast_hash": "074a98a2d220e21a7c943d906bdf3fa6",
+    "semantic_hash": ""
+  },
+  "docs/compagnon/svg/accessoires/outfit-riding-porte.svg": {
+    "mtime": 1797100321.905753,
+    "seen": 1797797317.1822493,
+    "ast_hash": "7659959427c1bd0c7d3aaaf87a546284",
+    "semantic_hash": ""
+  },
+  "docs/compagnon/svg/accessoires/outfit-riding.svg": {
+    "mtime": 1797100321.905704,
+    "seen": 1797797317.1822503,
+    "ast_hash": "59fc5a6c4d3c8a3111f1f1d33dfa55ae",
+    "semantic_hash": ""
+  },
+  "docs/compagnon/svg/accessoires/outfit-robot-porte.svg": {
+    "mtime": 1797100321.907651,
+    "seen": 1797797317.1822512,
+    "ast_hash": "b99fa7d8c9f62abc79bff8cb613464f3",
+    "semantic_hash": ""
+  },
+  "docs/compagnon/svg/accessoires/outfit-robot.svg": {
+    "mtime": 1797100321.9076147,
+    "seen": 1797797317.1822517,
+    "ast_hash": "4aa40717a5fe92ad0cd92e22ec1610ad",
+    "semantic_hash": ""
+  },
+  "docs/compagnon/svg/accessoires/outfit-rugby-porte.svg": {
+    "mtime": 1797100321.906054,
+    "seen": 1797797317.1822526,
+    "ast_hash": "f0564bf77d177d140c4d6b2db58fc610",
+    "semantic_hash": ""
+  },
+  "docs/compagnon/svg/accessoires/outfit-rugby.svg": {
+    "mtime": 1797100321.9060156,
+    "seen": 1797797317.1822534,
+    "ast_hash": "f735f758dea979ebd3db2a633fa46f23",
+    "semantic_hash": ""
+  },
+  "docs/compagnon/svg/accessoires/outfit-sheriff-porte.svg": {
+    "mtime": 1797100321.9073317,
+    "seen": 1797797317.182258,
+    "ast_hash": "929b9be489612e6aef9325e84a5e2da8",
+    "semantic_hash": ""
+  },
+  "docs/compagnon/svg/accessoires/outfit-sheriff.svg": {
+    "mtime": 1797100321.9072967,
+    "seen": 1797797317.1822586,
+    "ast_hash": "9de970784fa72512432a72b8425fd03b",
+    "semantic_hash": ""
+  },
+  "docs/compagnon/svg/accessoires/outfit-spaceknight-porte.svg": {
+    "mtime": 1797100321.9070609,
+    "seen": 1797797317.1822596,
+    "ast_hash": "a67b21c7c74eda2c9baf3d628f8c4c52",
+    "semantic_hash": ""
+  },
+  "docs/compagnon/svg/accessoires/outfit-spaceknight.svg": {
+    "mtime": 1797100321.9070263,
+    "seen": 1797797317.1822603,
+    "ast_hash": "d3815131afa28a6a620a9303988633a8",
+    "semantic_hash": ""
+  },
+  "docs/compagnon/svg/accessoires/outfit-spaceranger-porte.svg": {
+    "mtime": 1797100321.9072595,
+    "seen": 1797797317.182261,
+    "ast_hash": "149dc9c9913bd0df8548740d54a8eafd",
+    "semantic_hash": ""
+  },
+  "docs/compagnon/svg/accessoires/outfit-spaceranger.svg": {
+    "mtime": 1797100321.90724,
+    "seen": 1797797317.1822617,
+    "ast_hash": "167df35eb5e34c8295c4b5134cf8b1b2",
+    "semantic_hash": ""
+  },
+  "docs/compagnon/svg/accessoires/outfit-wetsuit-porte.svg": {
+    "mtime": 1797100321.9061313,
+    "seen": 1797797317.1822708,
+    "ast_hash": "b95c94a09de418e26250b4b5acc65e64",
+    "semantic_hash": ""
+  },
+  "docs/compagnon/svg/accessoires/outfit-wetsuit.svg": {
+    "mtime": 1797100321.9060915,
+    "seen": 1797797317.1822715,
+    "ast_hash": "0563e8ed27ec0e87be67e84b4ae18bba",
+    "semantic_hash": ""
+  },
+  "docs/compagnon/svg/accessoires/outfit-wizard-porte.svg": {
+    "mtime": 1797100321.9075718,
+    "seen": 1797797317.1822722,
+    "ast_hash": "0176f5b03a6321b65b599a16681aefc3",
+    "semantic_hash": ""
+  },
+  "docs/compagnon/svg/accessoires/outfit-wizard.svg": {
+    "mtime": 1797100321.9075227,
+    "seen": 1797797317.182273,
+    "ast_hash": "fda1a4011cc3243a3de451030cdbc1f1",
     "semantic_hash": ""
   },
   "package-lock.json": {
-    "mtime": 1797030196.3275635,
-    "seen": 1797076349.7843542,
-    "ast_hash": "dfa80306c80fb1bfab206b48f53bac60",
+    "mtime": 1797117506.798423,
+    "seen": 1797797317.1824732,
+    "ast_hash": "14d1f588bdebaa2ee843f14fd9732df7",
     "semantic_hash": ""
   }
 }

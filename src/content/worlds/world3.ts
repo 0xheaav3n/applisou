@@ -3,7 +3,7 @@ import type { World } from "../schema";
 
 export const world3: World = {
   id: "w3",
-  index: 6,
+  index: 8,
   name: "London Calling",
   country: "Angleterre",
   region: "Londres",

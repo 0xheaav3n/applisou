@@ -90,12 +90,12 @@ export const SCENARIOS: Scenario[] = [
         ],
       },
       {
-        npc: "There you go. Oh, and this little bay pony here is Come Back. He's a bit cheeky, but he's lovely.",
-        npcFr: "Tiens. Oh, et ce petit poney bai, c'est Come Back. Il est un peu coquin, mais adorable.",
-        expect: ["lovely", "cute", "hello", "beautiful", "star", "love", "name"],
+        npc: "There you go. Oh, and your horse is settling in well! Come Back's a bit cheeky, but everyone loves him already.",
+        npcFr: "Tiens. Oh, et ton cheval s'installe bien ! Come Back est un peu coquin, mais tout le monde l'adore déjà.",
+        expect: ["lovely", "thank", "happy", "glad", "star", "love", "carrot", "home"],
         replies: [
-          { en: "He's lovely! I love the white star on his forehead.", grade: "best" },
-          { en: "Hello, Come Back! Can I give him a carrot later?", grade: "best" },
+          { en: "Thank you! I'm so glad he feels at home here.", grade: "best" },
+          { en: "That's lovely! Can I give him a carrot later?", grade: "best" },
           { en: "He is very cute, he has a star on the front.", grade: "wrong", note: "« Le front » (partie du visage) se dit « forehead ». « Front » veut dire « l'avant »." },
         ],
       },

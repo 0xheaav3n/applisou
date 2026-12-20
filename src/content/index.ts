@@ -1,6 +1,8 @@
+import { bretagne } from "./worlds/bretagne";
 import { gilford } from "./worlds/gilford";
 import { belfast } from "./worlds/belfast";
 import { world1 } from "./worlds/world1";
+import { cork } from "./worlds/cork";
 import { wales } from "./worlds/wales";
 import { scotland } from "./worlds/scotland";
 import { world2 } from "./worlds/world2";
@@ -9,18 +11,23 @@ import { world4 } from "./worlds/world4";
 import { world5 } from "./worlds/world5";
 import type { Chapter, Exercise, Lesson, World } from "./schema";
 
-export const WORLDS: World[] = [gilford, belfast, world1, wales, world2, world3, scotland, world4, world5];
+export const WORLDS: World[] = [bretagne, gilford, belfast, world1, cork, wales, world2, world3, scotland, world4, world5];
 
 /**
- * The thread that ties the nine stops together: one journey, six countries,
- * nine regions at the same scale, each reached by a real route from the previous one.
+ * The thread that ties the eleven stops together: one journey, seven countries,
+ * eleven regions at the same scale, each reached by a real route from the previous one.
  */
 export const JOURNEY = {
   title: "Le grand voyage de Come Back",
   prologue:
-    "Tout commence à Gilford, en Irlande du Nord, dans l'écurie où tu travailles. C'est là que tu rencontres Come Back, un poney bai au regard malicieux. Ensemble, vous partez à travers le monde anglophone : six pays, neuf régions, de la petite ville de Gilford jusqu'à la côte californienne. À chaque étape, un guide t'accueille, des histoires t'attendent et un examen te donne le tampon de ton passeport.",
-  epilogue: "Au bout de la route, face au Pacifique, Come Back, fidèle à son nom, te ramène à Gilford, là où tout a commencé.",
+    "Tout commence à la maison, à La Chapelle-des-Fougeretz, en Bretagne, dans le box de Come Back, ton cheval. Ensemble, vous partez à travers le monde anglophone : de Cherbourg, le ferry vous emmène en Irlande, puis la route continue jusqu'à la côte californienne. Sept pays, onze étapes. À chaque étape, un guide t'accueille, des histoires t'attendent et un examen te donne le tampon de ton passeport.",
+  epilogue: "Au bout de la route, face au Pacifique, Come Back, fidèle à son nom, te ramène à la maison, à La Chapelle-des-Fougeretz, là où tout a commencé.",
 };
+
+/** A place name without its article ("Le Pembrokeshire" → "Pembrokeshire"), except for towns where it is part of the name. */
+export function shortPlace(region: string): string {
+  return region.includes("-") ? region : region.replace(/^(L'|La |Les |Le )/, "");
+}
 
 export const COUNTRIES: { name: string; worlds: World[] }[] = [];
 for (const w of WORLDS) {

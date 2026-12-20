@@ -8,7 +8,7 @@ import { Icon } from "./ui/Icon";
 
 /**
  * The journey as a hand-drawn travel map: Ireland and Great Britain (simplified coastlines),
- * the United States in an inset, the nine stops joined by the route. The part already travelled
+ * Brittany and the United States in insets, the eleven stops joined by the route. The part already travelled
  * is drawn in gold, the vehicle of the latest leg rides along it, Come Back stands where you are.
  */
 
@@ -39,9 +39,11 @@ function blob(points: [number, number][]) {
 
 /** Map position of each stop, by world id. The two American stops sit in the inset. */
 const STOP: Record<string, [number, number]> = {
+  bretagne: [290, 310], // in the Brittany inset, bottom right
   gilford: P(-7.0, 54.15), // drawn a little south-west of its real place, so Belfast stays readable
   belfast: P(-5.93, 54.6),
   w1: P(-9.38, 53.02),
+  cork: P(-8.3, 51.86),
   wales: P(-4.98, 52.0),
   w2: P(-5.48, 50.25),
   w3: P(-0.12, 51.5),
@@ -58,7 +60,7 @@ function leg(a: [number, number], b: [number, number], bend = 0.22) {
   return { d: `M${a[0]} ${a[1]} Q${cx} ${cy} ${b[0]} ${b[1]}`, mid: [0.25 * a[0] + 0.5 * cx + 0.25 * b[0], 0.25 * a[1] + 0.5 * cy + 0.25 * b[1]] as [number, number] };
 }
 
-export type StopState = "done" | "current" | "locked";
+export type StopState = "done" | "current" | "open" | "locked";
 
 export function TravelMap({ states, stage, equipped, onStop }: { states: Record<string, StopState>; stage: CompanionStage; equipped: Record<string, string>; onStop: (worldId: string) => void }) {
   const reduce = useReducedMotion();
@@ -109,7 +111,17 @@ export function TravelMap({ states, stage, equipped, onStop }: { states: Record<
             ÉTATS-UNIS
           </text>
         </g>
-        <text x="300" y="300" textAnchor="middle" fontSize="9" fontStyle="italic" fill="#5c97a3" fontFamily="var(--font-display)">
+        {/* Brittany, where the journey starts and ends, as an inset (the ferry leaves from Cherbourg) */}
+        <g>
+          <rect x="222" y="270" width="130" height="66" rx="12" fill="#f6efdc" stroke="#d9c7a6" strokeWidth="2" />
+          <path d="M232 300 Q238 290 252 292 L266 288 Q278 286 286 292 L300 294 Q306 290 312 292 L318 286 Q320 280 326 280 L332 282 Q334 290 336 296 L344 298 Q346 312 340 324 L300 328 Q284 330 270 326 Q254 324 244 318 Q232 312 232 300 Z" fill="#c9df9f" stroke="#8fae6a" strokeWidth="1.4" />
+          <circle cx="328" cy="283" r="2.6" fill="#3e6fa0" stroke="#fff" strokeWidth="1" />
+          <text x="328" y="278" textAnchor="middle" fontSize="7" fontWeight="700" fill="#3e6fa0">Cherbourg</text>
+          <text x="262" y="332" textAnchor="middle" fontSize="8.5" fontWeight="800" fill="#5b7a3a" letterSpacing="1.2">
+            BRETAGNE
+          </text>
+        </g>
+        <text x="179" y="331" textAnchor="middle" fontSize="9" fontStyle="italic" fill="#5c97a3" fontFamily="var(--font-display)">
           Océan Atlantique
         </text>
         <text x="96" y="58" textAnchor="middle" fontSize="8" fontStyle="italic" fill="#5c97a3" fontFamily="var(--font-display)">
@@ -154,14 +166,16 @@ export function TravelMap({ states, stage, equipped, onStop }: { states: Record<
             key={w.id}
             type="button"
             onClick={() => onStop(w.id)}
-            aria-label={`Étape ${w.index} : ${w.region}${st === "done" ? ", réussie" : st === "current" ? ", tu es ici" : ", verrouillée"}`}
+            aria-label={`Étape ${w.index} : ${w.region}${st === "done" ? ", réussie" : st === "current" ? ", tu es ici" : st === "open" ? ", ouverte" : ", verrouillée"}`}
             className={
               "absolute grid -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border-2 text-[11px] font-black " +
               (st === "done"
                 ? "h-7 w-7 border-paper bg-forest text-paper shadow-[0_2px_0_var(--color-forest-edge)]"
                 : st === "current"
                   ? "h-8 w-8 border-paper bg-orange text-paper shadow-[0_3px_0_var(--color-orange-edge)]"
-                  : "h-6 w-6 border-paper bg-locked text-faint shadow-[0_2px_0_var(--color-locked-edge)]")
+                  : st === "open"
+                    ? "h-7 w-7 border-forest bg-paper text-forest shadow-[0_2px_0_var(--color-forest-edge)]"
+                    : "h-6 w-6 border-paper bg-locked text-faint shadow-[0_2px_0_var(--color-locked-edge)]")
             }
             style={{ left: `${(x / VB.w) * 100}%`, top: `${(y / VB.h) * 100}%` }}
             initial={{ scale: 0 }}

@@ -1,5 +1,6 @@
 "use client";
 
+import { EventBanner } from "@/components/EventBanner";
 import { motion } from "framer-motion";
 import Link from "next/link";
 import { CountUp } from "@/components/ui/CountUp";
@@ -12,7 +13,7 @@ import { Icon, type IconName } from "@/components/ui/Icon";
 import { Kicker, LinkButton, ListGroup, ListRow, ProgressBar, SectionTitle, cx } from "@/components/ui/primitives";
 import { companionStage, levelInfo, STAGE_NAMES } from "@/lib/engine/gamification";
 import { currentWorld, nextLesson, recommendations, worldProgress, worldRequirement } from "@/lib/engine/progression";
-import { HomeHero, HeroTitle, HudPill, LessonTrail, MinuteRing, NextStop, Reveal, TicketTexture, Wordmark } from "@/components/home/HomeParts";
+import { HomeHero, HeroTitle, HudPill, SoundToggle, LessonTrail, MinuteRing, NextStop, Reveal, TicketTexture, Wordmark } from "@/components/home/HomeParts";
 import { todayKey } from "@/lib/engine/random";
 import { WeekStrip } from "@/components/WeekStrip";
 import { dueCards } from "@/lib/engine/srs";
@@ -94,6 +95,9 @@ export default function HomePage() {
           </span>
         </motion.div>
         <PetCompanion stage={stage} equipped={s.inventory.equipped} name={s.profile.companionName} learner={s.profile.name} bubble={bubble} celebrate={sessionDone} />
+        <div className="pt-safe absolute left-3 top-[3.75rem]">
+          <SoundToggle on={s.settings.music} />
+        </div>
         <div className="pt-safe absolute inset-x-3 top-0 flex items-center justify-end gap-2 pt-3">
           <span className="mr-auto pl-1">
             <Wordmark />
@@ -181,6 +185,8 @@ export default function HomePage() {
           </LinkButton>
         </div>
       </motion.section>
+
+      <EventBanner s={s} />
 
       {/* Two quick doors */}
       <Reveal className="mt-4 grid grid-cols-2 gap-3" delay={0.6}>

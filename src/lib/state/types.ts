@@ -82,6 +82,15 @@ export const appStateSchema = z.object({
     companionName: z.string().default("Come Back"),
     onboarded: z.boolean().default(false),
     dailyGoalMin: z.number().default(30),
+    /** How the companion looks, to match the real horse. */
+    look: z
+      .object({
+        coat: z.enum(["bay", "darkbay", "chestnut", "black", "grey", "palomino", "buckskin"]).default("bay"),
+        face: z.enum(["none", "star", "star-stripe", "blaze", "bald"]).default("star-stripe"),
+        socks: z.enum(["none", "front", "hind", "four"]).default("none"),
+        mane: z.enum(["auto", "black", "flaxen", "grey"]).default("auto"),
+      })
+      .optional(),
   }),
   settings: z.object({
     voiceURI: z.string().optional(),
@@ -92,6 +101,9 @@ export const appStateSchema = z.object({
     reducedMotion: z.enum(["system", "on", "off"]).default("system"),
     showTranslations: z.boolean().default(true),
     autoplayAudio: z.boolean().default(true),
+    /** Soft background music and nature sounds of the current stop. */
+    music: z.boolean().default(true),
+    theme: z.enum(["system", "light", "dark"]).default("system"),
   }),
   xp: z.number().default(0),
   coins: z.number().default(0),
@@ -138,6 +150,8 @@ export const appStateSchema = z.object({
   celebrations: z.array(z.object({ id: z.string(), kind: z.string(), title: z.string(), detail: z.string().optional() })).default([]),
   /** Chapter chests already opened (chapter id → time), each worth a few coins once. */
   chests: z.record(z.string(), z.number()).default({}),
+  /** Seasonal challenges by edition (e.g. "christmas-2026"): best score and whether it was passed. */
+  events: z.record(z.string(), z.object({ passed: z.boolean(), best: z.number() })).default({}),
 });
 
 export type AppState = z.infer<typeof appStateSchema>;
@@ -160,6 +174,8 @@ export function initialState(now = Date.now()): AppState {
       reducedMotion: "system",
       showTranslations: true,
       autoplayAudio: true,
+      music: true,
+      theme: "system",
     },
     xp: 0,
     coins: 0,
@@ -176,6 +192,7 @@ export function initialState(now = Date.now()): AppState {
     professor: { difficulties: {}, history: [] },
     celebrations: [],
     chests: {},
+    events: {},
   };
 }
 

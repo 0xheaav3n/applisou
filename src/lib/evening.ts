@@ -47,6 +47,12 @@ export function useEveningTheme() {
   const evening = on && (phase === "dusk" || phase === "night");
   useEffect(() => {
     document.documentElement.dataset.evening = evening ? "on" : "off";
-    document.querySelector('meta[name="theme-color"]')?.setAttribute("content", evening ? "#f1e2c6" : "#fbf5ea");
+    const paint = () => {
+      const dark = document.documentElement.dataset.theme === "dark";
+      document.querySelector('meta[name="theme-color"]')?.setAttribute("content", dark ? "#1b1a17" : evening ? "#f1e2c6" : "#fbf5ea");
+    };
+    paint();
+    document.documentElement.addEventListener("eo:theme-light", paint);
+    return () => document.documentElement.removeEventListener("eo:theme-light", paint);
   }, [evening]);
 }

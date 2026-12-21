@@ -58,7 +58,8 @@ export type Unlock =
   | { type: "coins"; cost: number }
   | { type: "achievement"; id: string }
   | { type: "level"; level: number }
-  | { type: "seasonal"; months: number[]; label: string };
+  | { type: "seasonal"; months: number[]; label: string }
+  | { type: "event"; label: string };
 
 export interface Item {
   id: string;
@@ -114,6 +115,9 @@ export const ITEMS: Item[] = [
   { id: "hat-crown", slot: "hat", name: "Couronne de Mardi Gras", description: "Réservée aux grands orateurs.", unlock: { type: "achievement", id: "lessons-all" } },
   { id: "hat-graduate", slot: "hat", name: "Toque de diplômé", description: "L'Odyssée accomplie.", unlock: { type: "achievement", id: "boss-w5" } },
   { id: "hat-snow", slot: "hat", name: "Bonnet à pompon", description: "Disponible en hiver.", unlock: { type: "seasonal", months: [12, 1, 2], label: "Hiver" } },
+  { id: "hat-santa", slot: "hat", name: "Bonnet de Père Noël", description: "Gagné au défi de Noël.", unlock: { type: "event", label: "Défi de Noël" } },
+  { id: "hat-shamrock", slot: "hat", name: "Chapeau de la Saint-Patrick", description: "Vert, avec un trèfle à la boucle. Gagné au défi de la Saint-Patrick.", unlock: { type: "event", label: "Défi de la Saint-Patrick" } },
+  { id: "hat-witch", slot: "hat", name: "Chapeau de sorcière", description: "Avec une petite chauve-souris. Gagné au défi d'Halloween.", unlock: { type: "event", label: "Défi d'Halloween" } },
   { id: "hat-straw", slot: "hat", name: "Chapeau de paille", description: "Disponible en été.", unlock: { type: "seasonal", months: [6, 7, 8], label: "Été" } },
   { id: "hat-jockey", slot: "hat", name: "Bombe de jockey", description: "Assortie à la casaque, pompon compris.", unlock: { type: "coins", cost: 100 } },
   { id: "hat-bearskin", slot: "hat", name: "Bonnet à poil", description: "Très haut, très noir, très sérieux.", unlock: { type: "coins", cost: 180 } },
@@ -184,6 +188,8 @@ export function itemAvailability(item: Item, state: AppState, date = new Date())
       return { owned, available: !owned && levelInfo(state.xp).level >= u.level, reason: `Niveau ${u.level}` };
     case "seasonal":
       return { owned, available: !owned && isSeasonActive(u, date), reason: `Saison : ${u.label}` };
+    case "event":
+      return { owned, available: false, reason: u.label };
   }
 }
 

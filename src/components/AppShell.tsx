@@ -6,7 +6,8 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState, type ReactNode } from "react";
 import { BigCelebration } from "./BigCelebration";
 import { CoinFlight } from "./CoinFlight";
-import { Companion } from "./Companion";
+import { Companion, LookCtx } from "./Companion";
+import { DEFAULT_LOOK } from "@/lib/look";
 import { Icon } from "./ui/Icon";
 import { NavGlyph, type NavGlyphName } from "./NavGlyph";
 import { usePortalTaps } from "./PortalIn";
@@ -14,6 +15,8 @@ import { useEveningTheme } from "@/lib/evening";
 import { Button, IconBadge, Kicker, ListGroup, cx } from "./ui/primitives";
 import { shortPlace, WORLDS } from "@/content";
 import { setSound, sfx } from "@/lib/audio/sfx";
+import { playAmbience, setCueSound, setMusic, stopAmbience } from "@/lib/audio/ambient";
+import { currentWorld } from "@/lib/engine/progression";
 import { setHaptics } from "@/lib/haptics";
 import { addTime } from "@/lib/state/actions";
 import { getStatus, hydrate, resetToFresh, update, useAppState, useStoreStatus } from "@/lib/state/store";
@@ -63,18 +66,54 @@ export function AppShell({ children }: { children: ReactNode }) {
   useEffect(() => {
     if (!state) return;
     setSound(state.settings.sound);
+    setCueSound(state.settings.sound);
+    setMusic(state.settings.music);
     setHaptics(state.settings.haptics);
     document.documentElement.dataset.reducedMotion = state.settings.reducedMotion === "on" ? "true" : state.settings.reducedMotion === "off" ? "false" : "system";
   }, [state?.settings.sound, state?.settings.haptics, state?.settings.reducedMotion, state]);
 
+  // dark theme: chosen in the profile, or following the phone when set to "Auto"
+  const theme = state?.settings.theme;
+  useEffect(() => {
+    if (!theme) return;
+    const mq = window.matchMedia("(prefers-color-scheme: dark)");
+    const apply = () => {
+      const dark = theme === "dark" || (theme === "system" && mq.matches);
+      document.documentElement.dataset.theme = dark ? "dark" : "light";
+      if (dark) document.querySelector('meta[name="theme-color"]')?.setAttribute("content", "#1b1a17");
+      else document.documentElement.dispatchEvent(new Event("eo:theme-light"));
+    };
+    apply();
+    mq.addEventListener("change", apply);
+    return () => mq.removeEventListener("change", apply);
+  }, [theme]);
+
+  // music and nature sounds of the stop on the calm screens; silence where English is spoken
+  const music = state?.settings.music;
+  const hereId = state ? currentWorld(state).id : null;
+  useEffect(() => {
+    if (!music || !hereId) return stopAmbience();
+    const calm = pathname === "/" || ["/world", "/adventure", "/stable", "/collection"].some((p) => pathname.startsWith(p));
+    if (!calm) return stopAmbience();
+    const id = pathname.startsWith("/world") ? (new URLSearchParams(window.location.search).get("id") ?? hereId) : hereId;
+    playAmbience(id);
+  }, [pathname, music, hereId]);
+
   if (status === "error") return <StorageError />;
   if (!state) return <Splash />;
-  if (!state.profile.onboarded && !pathname.startsWith("/unlock")) return <Onboarding />;
+  const look = state.profile.look ?? DEFAULT_LOOK;
+  if (!state.profile.onboarded && !pathname.startsWith("/unlock"))
+    return (
+      <LookCtx.Provider value={look}>
+        <Onboarding />
+      </LookCtx.Provider>
+    );
 
   const rm = state.settings.reducedMotion;
   return (
+    <LookCtx.Provider value={look}>
     <MotionConfig reducedMotion={rm === "on" ? "always" : rm === "off" ? "never" : "user"}>
-    <div className="relative z-10 mx-auto min-h-dvh max-w-[560px]">
+    <div className="relative z-10 mx-auto min-h-dvh max-w-[560px] md:max-w-[820px]">
       {!online && (
         <div className="pt-safe sticky top-0 z-40 flex items-center justify-center gap-2 bg-night px-4 pb-2 text-[13px] font-medium text-paper" role="status">
           <Icon name="wifiOff" size={16} /> Hors ligne : ta progression reste sur l&apos;appareil
@@ -95,6 +134,7 @@ export function AppShell({ children }: { children: ReactNode }) {
       <CoinFlight />
     </div>
     </MotionConfig>
+    </LookCtx.Provider>
   );
 }
 

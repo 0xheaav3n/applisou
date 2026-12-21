@@ -10,6 +10,7 @@ import { Icon } from "@/components/ui/Icon";
 import { cx } from "@/components/ui/primitives";
 import { WorldScene } from "@/components/WorldScene";
 import { useAmbience } from "@/lib/ambience";
+import { update } from "@/lib/state/store";
 
 const EASE = [0.2, 0.8, 0.2, 1] as const;
 
@@ -68,6 +69,24 @@ export function HeroTitle({ greeting, name }: { greeting: string; name: string }
 }
 
 /** Streak, coins and level: they drop in one after the other. */
+/** Music and nature sounds on or off, right from the poster. */
+export function SoundToggle({ on }: { on: boolean }) {
+  return (
+    <motion.button
+      type="button"
+      aria-pressed={on}
+      aria-label={on ? "Couper la musique et l'ambiance" : "Activer la musique et l'ambiance"}
+      onClick={() => update((s) => void (s.settings.music = !on), { skipAchievements: true })}
+      className="glass grid h-10 w-10 place-items-center rounded-full text-ink transition-transform active:scale-90"
+      initial={{ opacity: 0, scale: 0.6 }}
+      animate={{ opacity: 1, scale: 1 }}
+      transition={{ delay: 0.6 }}
+    >
+      <Icon name={on ? "volume" : "volumeOff"} size={19} />
+    </motion.button>
+  );
+}
+
 export function HudPill({ i, href, label, className, coin, children }: { i: number; href: string; label: string; className?: string; coin?: boolean; children: ReactNode }) {
   return (
     <motion.div initial={{ opacity: 0, y: -18 }} animate={{ opacity: 1, y: 0 }} transition={{ type: "spring", stiffness: 420, damping: 24, delay: 0.25 + i * 0.08 }}>

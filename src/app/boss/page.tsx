@@ -2,7 +2,9 @@
 
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { Suspense, useCallback } from "react";
+import { Suspense, useCallback, useState } from "react";
+import { AnimatePresence } from "framer-motion";
+import { JourneyCutscene } from "@/components/JourneyCutscene";
 import { JOURNEY, TAG_LABELS, WORLD_BY_ID, WORLDS } from "@/content";
 import { SKILL_LABELS, type Skill } from "@/content/schema";
 import { getWord } from "@/content/vocab";
@@ -13,6 +15,7 @@ import { ResultScreen } from "@/components/run/ResultScreen";
 import { Icon } from "@/components/ui/Icon";
 import { Button, Card, EmptyState, LinkButton, ProgressBar, cx } from "@/components/ui/primitives";
 import { sttSupported } from "@/lib/audio/speech";
+import { companionStage, levelInfo } from "@/lib/engine/gamification";
 import { BOSS_EARLY_PASS, BOSS_PASS, BOSS_SKILL_MIN, bossAccess, provisionalLevel, worldProgress } from "@/lib/engine/progression";
 import { buildBossRun } from "@/lib/engine/runs";
 import { completeBoss } from "@/lib/state/actions";
@@ -74,7 +77,7 @@ function Preface({ worldId, onStart }: { worldId: string; onStart: () => void })
   const early = !p.allDone;
   const stt = sttSupported();
   return (
-    <div className="relative z-10 mx-auto min-h-dvh max-w-md px-5 pt-safe pb-safe">
+    <div className="relative z-10 mx-auto min-h-dvh max-w-md md:max-w-xl px-5 pt-safe pb-safe">
       <Link href={`/world?id=${worldId}`} aria-label="Retour" className="-ml-2.5 mt-1 grid h-11 w-11 place-items-center rounded-full transition-colors hover:bg-ink/5 active:bg-ink/10">
         <Icon name="left" />
       </Link>
@@ -137,7 +140,24 @@ function BossResultView({ worldId, result }: { worldId: string; result: BossResu
   const weaknesses = skills.filter(([, v]) => v.c / v.n < 0.6).map(([k]) => SKILL_LABELS[k as Skill] ?? k);
   const threshold = result.early ? BOSS_EARLY_PASS : BOSS_PASS;
   const lvl = provisionalLevel(s);
+  // the travel film plays once, right after a pass
+  const [film, setFilm] = useState(() => result.passed && Date.now() - result.date < 10 * 60_000);
   return (
+    <>
+    <AnimatePresence>
+      {film && (
+        <JourneyCutscene
+          from={w}
+          to={nextWorld ?? WORLDS[0]}
+          home={!nextWorld}
+          text={nextWorld ? nextWorld.arrival.text : JOURNEY.epilogue}
+          stage={companionStage(levelInfo(s.xp).level)}
+          equipped={s.inventory.equipped}
+          name={s.profile.companionName}
+          onDone={() => setFilm(false)}
+        />
+      )}
+    </AnimatePresence>
     <ResultScreen
       title={result.passed ? "Examen réussi !" : "Pas encore…"}
       subtitle={result.passed ? (nextWorld ? `Étape suivante ouverte : ${nextWorld.region}. ${nextWorld.arrival.text}` : `Tu as terminé l'Odyssée ! ${JOURNEY.epilogue}`) : `Il fallait ${threshold} % et au moins ${BOSS_SKILL_MIN} % par compétence. Tu peux réessayer quand tu veux.`}
@@ -228,5 +248,6 @@ function BossResultView({ worldId, result }: { worldId: string; result: BossResu
         Niveau estimé : <strong className="text-ink">{lvl.label}</strong>. {lvl.detail}
       </p>
     </ResultScreen>
+    </>
   );
 }

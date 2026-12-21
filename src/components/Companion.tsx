@@ -3,6 +3,10 @@
 import { createContext, useContext, useId, useLayoutEffect, useRef, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import type { CompanionStage, Slot } from "@/lib/engine/gamification";
+import { DEFAULT_LOOK, paints, type Look } from "@/lib/look";
+
+/** The look of the real horse (coat, markings, mane), provided once by the app shell. */
+export const LookCtx = createContext<Look>(DEFAULT_LOOK);
 
 export type Mood = "idle" | "happy" | "cheer" | "think" | "sad" | "sleepy";
 
@@ -15,17 +19,7 @@ export type Mood = "idle" | "happy" | "cheer" | "think" | "sad" | "sleepy";
  * Items are shaded with shared "materials" (3-stop gradients), a soft drop shadow and highlights,
  * and a few of them move (lantern flame, steam, tassel, scarf tail, twinkling stars) unless motion is reduced.
  */
-/** Bay coat (brown-red body, black mane, tail and lower legs), like the real horse it portrays. */
-export const PONY_STAGES: Record<CompanionStage, { coat: string; shade: string; light: string; mane: string; maneDark: string }> = {
-  1: { coat: "#A85C38", shade: "#8E4A2C", light: "#C07A52", mane: "#231C19", maneDark: "#3A302B" },
-  2: { coat: "#A25734", shade: "#884629", light: "#BA744D", mane: "#201916", maneDark: "#3A302B" },
-  3: { coat: "#9C5231", shade: "#824226", light: "#B46E48", mane: "#1D1714", maneDark: "#3A302B" },
-  4: { coat: "#964D2E", shade: "#7C3E23", light: "#AE6843", mane: "#1B1512", maneDark: "#3A302B" },
-  5: { coat: "#90482B", shade: "#763A21", light: "#A8623F", mane: "#181210", maneDark: "#4A3A30" },
-};
-const MUZZLE = "#5E3A2C";
 const WHITE = "#FFFAF2";
-const LEG_DARK = "#231C19";
 const HOOF = "#3E3631";
 const INK = "#2A2925";
 const MOUTH = "#F3D9C2";
@@ -108,7 +102,8 @@ export function Companion({
 }) {
   const reduce = useReducedMotion();
   const p = "it" + useId().replace(/[^a-zA-Z0-9]/g, "");
-  const c = PONY_STAGES[stage];
+  const look = useContext(LookCtx);
+  const c = paints(look, stage);
   const anim = !reduce && float;
   const bounce = mood === "cheer" ? { y: [0, -10, 0] } : anim ? { y: [0, -3, 0] } : undefined;
   const base = layers === "all";
@@ -136,9 +131,9 @@ export function Companion({
 
         {equipped.backpack && <ItemShape slot="backpack" id={equipped.backpack} />}
         {base && equipped.outfit && <OutfitBack id={equipped.outfit} />}
-        {base && <Body c={c} mood={mood} stage={stage} wear={wear} />}
+        {base && <Body c={c} mood={mood} stage={stage} wear={wear} socks={look.socks} />}
         {equipped.outfit && <ItemShape slot="outfit" id={equipped.outfit} legs={!base} />}
-        {base && <Head c={c} />}
+        {base && <Head c={c} face={look.face} />}
         {base && <Face mood={mood} />}
         {equipped.accessory && <ItemShape slot="accessory" id={equipped.accessory} />}
         {hat && !hatOnTop && <ItemShape slot="hat" id={hat} />}
@@ -275,6 +270,9 @@ const HAT_AT: Record<string, string> = {
   "hat-captain": "translate(0 -20)",
   "hat-flower": "translate(0 -18)",
   "hat-wizard": "translate(100 64) scale(0.75) translate(-100 -84)",
+  "hat-witch": "translate(100 64) scale(0.78) translate(-100 -84)",
+  "hat-santa": "translate(0 -18)",
+  "hat-shamrock": "translate(0 -22)",
   "hat-crown": "translate(100 62) scale(0.62) translate(-100 -84)",
   "hat-graduate": "translate(0 -24)",
   "hat-ranger": "translate(100 100) scale(1.06 1.02) translate(-100 -96)",
@@ -289,10 +287,12 @@ const ACCESSORY_AT: Record<string, string> = {
   "acc-tartan": "translate(0 30)",
 };
 
-type Coat = (typeof PONY_STAGES)[CompanionStage];
+type Coat = ReturnType<typeof paints>;
 
-function Body({ c, mood, stage, wear }: { c: Coat; mood: Mood; stage: CompanionStage; wear?: LegWear }) {
+function Body({ c, mood, stage, wear, socks }: { c: Coat; mood: Mood; stage: CompanionStage; wear?: LegWear; socks: Look["socks"] }) {
   const lift = mood === "cheer";
+  const front = socks === "front" || socks === "four" ? WHITE : c.points;
+  const hind = socks === "hind" || socks === "four" ? WHITE : c.points;
   return (
     <g>
       {/* tail */}
@@ -304,7 +304,7 @@ function Body({ c, mood, stage, wear }: { c: Coat; mood: Mood; stage: CompanionS
       {[66, 118].map((x) => (
         <g key={x}>
           <rect x={x} y="150" width="16" height="31" rx="7" fill={c.shade} />
-          <rect x={x} y="163" width="16" height="16" rx="5" fill={LEG_DARK} />
+          <rect x={x} y="163" width="16" height="16" rx="5" fill={hind} />
           <rect x={x} y="173" width="16" height="9" rx="4" fill={HOOF} />
           {wear && <LegPiece wear={wear} x={x} w={16} top={150} />}
         </g>
@@ -315,13 +315,13 @@ function Body({ c, mood, stage, wear }: { c: Coat; mood: Mood; stage: CompanionS
       {/* front legs */}
       <g transform={lift ? "rotate(28 91 156)" : undefined}>
         <rect x="84" y="152" width="14" height="31" rx="7" fill={c.coat} />
-        <rect x="84" y="165" width="14" height="15" rx="5" fill={LEG_DARK} />
+        <rect x="84" y="165" width="14" height="15" rx="5" fill={front} />
         <rect x="84" y="175" width="14" height="9" rx="4" fill={HOOF} />
         {wear && <LegPiece wear={wear} x={84} w={14} top={152} />}
       </g>
       <g transform={lift ? "rotate(-28 109 156)" : undefined}>
         <rect x="102" y="152" width="14" height="31" rx="7" fill={c.coat} />
-        <rect x="102" y="165" width="14" height="15" rx="5" fill={LEG_DARK} />
+        <rect x="102" y="165" width="14" height="15" rx="5" fill={front} />
         <rect x="102" y="175" width="14" height="9" rx="4" fill={HOOF} />
         {wear && <LegPiece wear={wear} x={102} w={14} top={152} />}
       </g>
@@ -330,7 +330,7 @@ function Body({ c, mood, stage, wear }: { c: Coat; mood: Mood; stage: CompanionS
   );
 }
 
-function Head({ c }: { c: Coat }) {
+function Head({ c, face }: { c: Coat; face: Look["face"] }) {
   return (
     <g>
       {/* mane falling on both sides, behind the head */}
@@ -339,13 +339,21 @@ function Head({ c }: { c: Coat }) {
       <path d="M100 58c28 0 46 18 46 44 0 26-18 42-46 42s-46-16-46-42c0-26 18-44 46-44Z" fill={c.coat} />
       {/* muzzle: lighter band then dark nose, as on a bay */}
       <ellipse cx="100" cy="122" rx="30" ry="19" fill={c.light} />
-      <ellipse cx="100" cy="127" rx="25" ry="14" fill={MUZZLE} />
+      <ellipse cx="100" cy="127" rx="25" ry="14" fill={face === "bald" ? "#E8C9B8" : c.muzzle} />
       <ellipse cx="91" cy="123" rx="2.8" ry="3.6" fill="#1E1613" />
       <ellipse cx="109" cy="123" rx="2.8" ry="3.6" fill="#1E1613" />
-      {/* white star with a thin, slightly off-centre stripe down the face */}
-      <path d="M95 76c3-3 9-3 11 1 1 3-1 6-3 8-1 1-2 3-2 5l-1 14c0 2-1 3-2 3s-1-1-1-3l0-13c0-2-1-4-2-6-2-2-2-6 0-9Z" fill={WHITE} />
+      <FaceMark face={face} />
     </g>
   );
+}
+
+/** White marking on the face: star, star and stripe, blaze, or bald face. */
+function FaceMark({ face }: { face: Look["face"] }) {
+  if (face === "none") return null;
+  if (face === "star") return <path d="M100 74l4 6 6 2-5 4 1 7-6-3-6 3 1-7-5-4 6-2Z" fill={WHITE} />;
+  if (face === "star-stripe") return <path d="M95 76c3-3 9-3 11 1 1 3-1 6-3 8-1 1-2 3-2 5l-1 14c0 2-1 3-2 3s-1-1-1-3l0-13c0-2-1-4-2-6-2-2-2-6 0-9Z" fill={WHITE} />;
+  if (face === "blaze") return <path d="M92 72c5-4 12-4 16 0l-2 12c-1 6-1 12 0 18l3 10c1 4-2 7-9 7s-10-3-9-7l3-10c1-6 1-12 0-18Z" fill={WHITE} />;
+  return <path d="M86 70c8-6 20-6 28 0 3 10 2 22 6 34 4 12-6 22-20 22s-24-10-20-22c4-12 3-24 6-34Z" fill={WHITE} />;
 }
 
 function Ears({ c, mood }: { c: Coat; mood: Mood }) {
@@ -353,8 +361,8 @@ function Ears({ c, mood }: { c: Coat; mood: Mood }) {
   const ear = (
     <g transform={droop ? "rotate(-28 76 68)" : undefined}>
       <path d="M68 76C60 60 59 46 63 34c11 6 20 17 22 31Z" fill={c.coat} />
-      <path d="M70 68c-4-9-5-18-3-26 6 5 10 11 12 19Z" fill="#C98A70" />
-      <path d="M63 34c4 2 7 4 10 7l-9 3c-1-3-1-7-1-10Z" fill={LEG_DARK} />
+      <path d="M70 68c-4-9-5-18-3-26 6 5 10 11 12 19Z" fill={c.ear} />
+      <path d="M63 34c4 2 7 4 10 7l-9 3c-1-3-1-7-1-10Z" fill={c.points} />
     </g>
   );
   return (
@@ -563,6 +571,54 @@ function Hat({ id }: { id: string }) {
         </g>
       );
     }
+    case "hat-santa":
+      return (
+        <g>
+          <path d="M58 84c2-26 20-42 44-42 20 0 34 10 42 24 6 10 10 22 18 30-10 2-18-4-22-12-4 8-6 4-10 0Z" fill={m("scarlet")} />
+          <path d="M70 70c6-14 18-22 32-22" stroke={HI} strokeWidth="4" fill="none" opacity="0.25" strokeLinecap="round" />
+          <path d="M124 54c10 6 16 18 24 30" stroke="#86201B" strokeWidth="2" fill="none" opacity="0.35" strokeLinecap="round" />
+          <rect x="54" y="78" width="94" height="16" rx="8" fill={m("cream")} />
+          <g fill="#E4D8C2" opacity="0.8">
+            {[62, 74, 86, 98, 110, 122, 134].map((x, i) => (
+              <circle key={x} cx={x} cy={86 + (i % 2) * 2} r="2.2" />
+            ))}
+          </g>
+          <circle cx="160" cy="98" r="9" fill={m("cream")} />
+          <circle cx="157" cy="95" r="2.6" fill={HI} opacity="0.8" />
+        </g>
+      );
+    case "hat-witch":
+      return (
+        <g>
+          <path d="M104 4c-2 10 4 14 0 24l28 58H66l26-54c4-10 4-20 12-28Z" fill={m("ink")} />
+          <path d="M96 22c-4 18-14 40-20 56" stroke={HI} strokeWidth="4" fill="none" opacity="0.14" strokeLinecap="round" />
+          <ellipse cx="100" cy="86" rx="56" ry="10" fill={m("ink")} />
+          <ellipse cx="100" cy="84" rx="48" ry="6" fill="#000" opacity="0.35" />
+          <path d="M70 74q30 8 60 0l2 8q-32 9-64 0Z" fill={m("orange")} />
+          <rect x="93" y="74" width="14" height="11" rx="2" fill="none" stroke={MATS.gold[1]} strokeWidth="2.4" />
+          <g transform="translate(112 44) rotate(-12)">
+            <path d="M0 0c-4-4-9-4-12 0 2 0 4 1 5 3 1-2 4-3 7-3Zm0 0c4-4 9-4 12 0-2 0-4 1-5 3-1-2-4-3-7-3Z" fill={MATS.orange[1]} />
+            <circle r="2.2" fill={MATS.orange[1]} />
+          </g>
+        </g>
+      );
+    case "hat-shamrock":
+      return (
+        <g>
+          <ellipse cx="100" cy="86" rx="52" ry="10" fill={m("green")} />
+          <path d="M70 86l4-38c0-6 12-10 26-10s26 4 26 10l4 38Z" fill={m("green")} />
+          <ellipse cx="100" cy="48" rx="26" ry="6" fill="#4F8A62" />
+          <path d="M78 80l3-30" stroke={HI} strokeWidth="4" fill="none" opacity="0.22" strokeLinecap="round" />
+          <rect x="72" y="70" width="56" height="10" fill={m("ink")} />
+          <rect x="94" y="69" width="12" height="12" rx="1.5" fill="none" stroke={MATS.gold[1]} strokeWidth="2.4" />
+          <g transform="translate(116 62)" fill={MATS.lime[1]}>
+            <circle cx="0" cy="-4" r="4" />
+            <circle cx="-4" cy="1" r="4" />
+            <circle cx="4" cy="1" r="4" />
+            <path d="M0 2q1 6 4 9" stroke={MATS.green[2]} strokeWidth="1.6" fill="none" />
+          </g>
+        </g>
+      );
     case "hat-wizard":
       return (
         <g>

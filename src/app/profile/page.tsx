@@ -154,7 +154,7 @@ function Stats() {
   return (
     <>
       <SectionTitle>Statistiques</SectionTitle>
-      <div className="grid grid-cols-2 gap-2.5">
+      <div className="grid grid-cols-2 gap-2.5 md:grid-cols-4">
         <Stat label="Temps d'étude" value={`${hours} h ${mins.toString().padStart(2, "0")}`} icon="clock" />
         <Stat label="Série" value={`${s.streak.current} j (record ${s.streak.best})`} icon="flame" tone="text-orange-ink" />
         <Stat label="Mots rencontrés" value={counts.total} icon="book" tone="text-teal-ink" />
@@ -274,7 +274,25 @@ function Settings() {
         </div>
         <Toggle label="Lecture audio automatique" description="Les mots et dictées sont lus à l'affichage" checked={s.settings.autoplayAudio} onChange={(v) => set((st) => void (st.settings.autoplayAudio = v))} />
         <Toggle label="Afficher les traductions" description="Aides en français dans les exercices" checked={s.settings.showTranslations} onChange={(v) => set((st) => void (st.settings.showTranslations = v))} />
-        <Toggle label="Effets sonores" checked={s.settings.sound} onChange={(v) => set((st) => void (st.settings.sound = v))} />
+        <Toggle label="Effets sonores" description="Bonnes réponses, sabots, ferry, mouettes…" checked={s.settings.sound} onChange={(v) => set((st) => void (st.settings.sound = v))} />
+        <Toggle label="Musique et ambiance" description="Une petite musique et les bruits de la nature de chaque étape, coupés pendant les leçons" checked={s.settings.music} onChange={(v) => set((st) => void (st.settings.music = v))} />
+        <div className="py-3">
+          <p className="text-[15px] font-medium">Thème</p>
+          <div className="mt-2 grid grid-cols-3 gap-2">
+            {(
+              [
+                ["system", "Auto"],
+                ["light", "Clair"],
+                ["dark", "Sombre"],
+              ] as const
+            ).map(([v, l]) => (
+              <button key={v} type="button" aria-pressed={s.settings.theme === v} onClick={() => set((st) => void (st.settings.theme = v))} className={cx("h-11 rounded-xl border text-sm font-semibold transition-colors", s.settings.theme === v ? "border-forest/40 bg-forest/10 text-forest" : "border-line bg-paper text-ink")}>
+                {l}
+              </button>
+            ))}
+          </div>
+          <p className="mt-1.5 text-[12.5px] text-muted">Auto suit le réglage du téléphone.</p>
+        </div>
         <Toggle label="Vibrations" description="Sur les appareils compatibles (pas sur iPhone)" checked={s.settings.haptics} onChange={(v) => set((st) => void (st.settings.haptics = v))} />
         <Toggle label="Lumière du soir" description="Couleurs plus chaudes et plus douces après le coucher du soleil (réglage de cet appareil)" checked={evening} onChange={setEvening} />
         <div className="py-3">

@@ -149,9 +149,9 @@ function ScenarioView() {
   };
 
   return (
-    <div className="relative z-10 mx-auto flex min-h-dvh max-w-[560px] flex-col">
+    <div className="relative z-10 mx-auto flex min-h-dvh max-w-[560px] md:max-w-[680px] flex-col">
       {world && (
-        <div aria-hidden="true" className="pointer-events-none fixed inset-x-0 top-0 -z-10 mx-auto h-[300px] max-w-[560px] overflow-hidden opacity-30">
+        <div aria-hidden="true" className="pointer-events-none fixed inset-x-0 top-0 -z-10 mx-auto h-[300px] max-w-[560px] md:max-w-[680px] overflow-hidden opacity-30">
           <WorldScene worldId={world.id} className="block h-full w-full" />
           <div className="absolute inset-0 bg-gradient-to-b from-transparent via-cream/40 to-cream" />
         </div>
@@ -267,7 +267,7 @@ function ScenarioView() {
       </div>
 
       {!done && (
-        <div className="fixed inset-x-0 bottom-0 z-20 mx-auto max-w-[560px] border-t border-line/70 bg-cream/95 px-4 pt-3 backdrop-blur pb-safe">
+        <div className="fixed inset-x-0 bottom-0 z-20 mx-auto max-w-[560px] md:max-w-[680px] border-t border-line/70 bg-cream/95 px-4 pt-3 backdrop-blur pb-safe">
           {awaitingNext ? (
             <div className="pb-3">
               <Button

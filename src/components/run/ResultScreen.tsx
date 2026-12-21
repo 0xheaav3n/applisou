@@ -71,7 +71,7 @@ export function ResultScreen({ title, subtitle, score, stars, xp, coins, good = 
   const s = useAppState();
   const stage = s ? companionStage(levelInfo(s.xp).level) : 1;
   return (
-    <div className="relative z-10 mx-auto min-h-dvh max-w-md px-5 pt-safe pb-safe">
+    <div className="relative z-10 mx-auto min-h-dvh max-w-md md:max-w-xl px-5 pt-safe pb-safe">
       {good && <Confetti />}
       <div className="animate-rise pt-10 text-center">
         <div className="relative mx-auto w-fit">

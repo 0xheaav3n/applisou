@@ -73,7 +73,7 @@ export default function SessionPage() {
   const stage = companionStage(levelInfo(s.xp).level);
 
   return (
-    <div className="relative z-10 mx-auto min-h-dvh max-w-[560px] px-5 pt-safe pb-safe">
+    <div className="relative z-10 mx-auto min-h-dvh max-w-[560px] md:max-w-[680px] px-5 pt-safe pb-safe">
       <header className="pt-1">
         <Link href="/" aria-label="Retour à l'accueil" className="-ml-2.5 mt-1 grid h-11 w-11 place-items-center rounded-full transition-colors hover:bg-ink/5 active:bg-ink/10">
           <Icon name="left" />

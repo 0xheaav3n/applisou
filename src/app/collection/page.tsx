@@ -26,6 +26,7 @@ function sourceOf(item: Item): Source {
   if (u.type === "default") return { label: "Départ", icon: "start", glow: "#DDE8DC", chip: "bg-forest/10 text-forest" };
   if (u.type === "coins") return { label: "Boutique", icon: "coin", glow: "#F8E6B4", chip: "bg-sun-soft text-sun-ink" };
   if (u.type === "level") return { label: "Niveau", icon: "bolt", glow: "#D6EBE8", chip: "bg-teal-soft text-teal-ink" };
+  if (u.type === "event") return { label: "Événement", icon: "gift", glow: "#F3D6D2", chip: "bg-bad-soft text-bad", foil: true };
   if (u.type === "seasonal") return { label: "Saisonnier", icon: "leaf", glow: "#D6EBE8", chip: "bg-teal-soft text-teal-ink" };
   if (u.id.startsWith("boss-")) return { label: "Trophée d'étape", icon: "flag", glow: "#F7D9C4", chip: "bg-orange-soft text-orange-ink", foil: true };
   return { label: "Succès", icon: "trophy", glow: "#E4E6D2", chip: "bg-forest/10 text-forest" };
@@ -166,7 +167,7 @@ function CollectionPage() {
                 );
               })}
             </div>
-            <motion.div key={slot} className="mt-4 grid grid-cols-2 gap-3" initial="hidden" animate="show" variants={{ show: { transition: { staggerChildren: 0.045 } } }}>
+            <motion.div key={slot} className="mt-4 grid grid-cols-2 gap-3 md:grid-cols-3" initial="hidden" animate="show" variants={{ show: { transition: { staggerChildren: 0.045 } } }}>
               {s.inventory.equipped[slot] && (
                 <motion.button
                   variants={CARD_IN}
@@ -248,7 +249,7 @@ function CollectionPage() {
           <p className="mt-4 text-[13px] text-muted">
             <span className="font-semibold text-ink">{earned}</span> succès sur {ACHIEVEMENTS.length}
           </p>
-          <motion.div className="mt-3 grid grid-cols-2 gap-3" initial="hidden" animate="show" variants={{ show: { transition: { staggerChildren: 0.03 } } }}>
+          <motion.div className="mt-3 grid grid-cols-2 gap-3 md:grid-cols-3" initial="hidden" animate="show" variants={{ show: { transition: { staggerChildren: 0.03 } } }}>
             {ACHIEVEMENTS.map((a) => {
               const got = s.achievements[a.id];
               return (
@@ -274,7 +275,7 @@ function CollectionPage() {
         {tab === "trophies" && (
           <>
             <p className="mt-4 text-[13px] text-muted">Un tampon par examen réussi. Ton passeport se remplit d&apos;étape en étape.</p>
-            <motion.div className="mt-3 grid grid-cols-2 gap-3" initial="hidden" animate="show" variants={{ show: { transition: { staggerChildren: 0.05 } } }}>
+            <motion.div className="mt-3 grid grid-cols-2 gap-3 md:grid-cols-3" initial="hidden" animate="show" variants={{ show: { transition: { staggerChildren: 0.05 } } }}>
               {WORLDS.map((w) => {
                 const b = s.bosses[w.id];
                 const place = shortPlace(w.region);
@@ -406,7 +407,7 @@ function Shop({ s, preview, onTry, onBuy, onWear }: ShopProps) {
               </div>
             </Card>
           )}
-          <div className="mt-3 grid grid-cols-2 gap-3">
+          <div className="mt-3 grid grid-cols-2 gap-3 md:grid-cols-3">
             {others.map((item) => {
               const trying = preview?.id === item.id;
               return (

@@ -161,7 +161,7 @@ export function RunPlayer({ runKey, exitHref, exam, level, onComplete }: RunPlay
   })();
 
   return (
-    <div className="relative z-10 mx-auto flex min-h-dvh max-w-[560px] flex-col">
+    <div className="relative z-10 mx-auto flex min-h-dvh max-w-[560px] md:max-w-[680px] flex-col">
       <header className="pt-safe sticky top-0 z-30 bg-cream/90 px-3 pb-2 backdrop-blur-xl">
         <div className="flex items-center gap-2 pt-1">
           <Link href={exitHref} aria-label="Quitter (la progression est enregistrée)" className="grid h-11 w-11 shrink-0 place-items-center rounded-full text-faint transition-colors hover:bg-ink/5 active:bg-ink/10" onClick={() => stopSpeaking()}>
@@ -277,7 +277,7 @@ function FeedbackBar({ outcome, step, combo, onExplain, onContinue }: { outcome:
       initial={{ y: 80, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
       transition={{ type: "spring", stiffness: 420, damping: 34 }}
-      className={cx("fixed inset-x-0 bottom-0 z-30 mx-auto max-w-[560px] rounded-t-[var(--radius-sheet)] border-t-2 px-5 pt-4 pb-safe shadow-[var(--shadow-float)]", good ? "border-good/25 bg-good-soft" : "border-bad/25 bg-bad-soft")}
+      className={cx("fixed inset-x-0 bottom-0 z-30 mx-auto max-w-[560px] md:max-w-[680px] rounded-t-[var(--radius-sheet)] border-t-2 px-5 pt-4 pb-safe shadow-[var(--shadow-float)]", good ? "border-good/25 bg-good-soft" : "border-bad/25 bg-bad-soft")}
       role="status"
       aria-live="polite"
     >

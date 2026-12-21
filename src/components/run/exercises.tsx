@@ -26,7 +26,7 @@ export interface Outcome {
 /** Fixed bottom action area (above the safe area). */
 export function ActionBar({ children, className }: { children: ReactNode; className?: string }) {
   return (
-    <div className={cx("fixed inset-x-0 bottom-0 z-20 mx-auto max-w-[560px] border-t-2 border-line bg-cream/95 px-5 pt-3.5 backdrop-blur-xl pb-safe", className)}>
+    <div className={cx("fixed inset-x-0 bottom-0 z-20 mx-auto max-w-[560px] md:max-w-[680px] border-t-2 border-line bg-cream/95 px-5 pt-3.5 backdrop-blur-xl pb-safe", className)}>
       <div className="flex gap-3 pb-3">{children}</div>
     </div>
   );

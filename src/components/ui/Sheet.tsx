@@ -30,7 +30,7 @@ export function Sheet({ open, onClose, title, children }: { open: boolean; onClo
             animate={{ y: 0 }}
             exit={{ y: "100%" }}
             transition={{ type: "spring", stiffness: 380, damping: 38 }}
-            className="relative max-h-[88dvh] w-full max-w-[560px] overflow-y-auto rounded-t-[1.75rem] bg-cream px-5 pt-3 shadow-[var(--shadow-lift)] pb-safe"
+            className="relative max-h-[88dvh] w-full max-w-[560px] md:max-w-[640px] overflow-y-auto rounded-t-[1.75rem] bg-cream px-5 pt-3 shadow-[var(--shadow-lift)] pb-safe"
           >
             <div className="sticky top-0 z-10 -mx-5 flex items-center justify-between bg-cream px-5 pb-2 pt-1">
               <span className="mx-auto mb-1 block h-1.5 w-10 rounded-full bg-line" />

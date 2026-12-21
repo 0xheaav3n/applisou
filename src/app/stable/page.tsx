@@ -5,8 +5,9 @@ import { useState } from "react";
 import { WORLDS } from "@/content";
 import { Companion, ItemThumb } from "@/components/Companion";
 import { Sheet } from "@/components/ui/Sheet";
+import { LookEditor } from "@/components/LookEditor";
 import { Icon } from "@/components/ui/Icon";
-import { Kicker, LinkButton, PageHeader, ProgressBar, cx } from "@/components/ui/primitives";
+import { Button, Kicker, LinkButton, PageHeader, ProgressBar, cx } from "@/components/ui/primitives";
 import { useAmbience, type DayPhase } from "@/lib/ambience";
 import { ITEM_BY_ID, companionStage, itemAvailability, levelInfo } from "@/lib/engine/gamification";
 import { useAppState } from "@/lib/state/store";
@@ -35,6 +36,7 @@ export default function StablePage() {
   const s = useAppState();
   const ambience = useAmbience();
   const [open, setOpen] = useState<number | null>(null);
+  const [looking, setLooking] = useState(false);
   if (!s) return null;
   const stage = companionStage(levelInfo(s.xp).level);
   const items = WORLDS.map((w) => {
@@ -79,6 +81,11 @@ export default function StablePage() {
             );
           })}
         </div>
+
+        <Button variant="secondary" full icon="heart" className="mt-4" onClick={() => setLooking(true)}>
+          Le faire ressembler au vrai {s.profile.companionName}
+        </Button>
+        <LookEditor open={looking} onClose={() => setLooking(false)} look={s.profile.look} stage={stage} name={s.profile.companionName} />
 
         <div className="mt-5 rounded-[var(--radius-card)] border-2 border-line bg-paper p-4 shadow-[0_3px_0_var(--color-line)]">
           <div className="flex items-baseline justify-between">

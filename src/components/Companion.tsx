@@ -89,6 +89,7 @@ export function Companion({
   float = true,
   layers = "all",
   label = "Ton compagnon",
+  wind = false,
 }: {
   stage?: CompanionStage;
   mood?: Mood;
@@ -99,6 +100,8 @@ export function Companion({
   /** "items" draws only the equipped items (used for the reference sheet) */
   layers?: "all" | "items";
   label?: string;
+  /** mane, forelock and tail streaming in the wind (on a ferry deck) */
+  wind?: boolean;
 }) {
   const reduce = useReducedMotion();
   const p = "it" + useId().replace(/[^a-zA-Z0-9]/g, "");
@@ -119,7 +122,7 @@ export function Companion({
         viewBox="0 0 200 200"
         width={size}
         height={size}
-        className={[className, anim ? "it-live" : ""].filter(Boolean).join(" ")}
+        className={[className, anim ? "it-live" : "", wind ? "cb-wind" : ""].filter(Boolean).join(" ")}
         role="img"
         aria-label={label}
         animate={bounce}
@@ -334,8 +337,8 @@ function Head({ c, face }: { c: Coat; face: Look["face"] }) {
   return (
     <g>
       {/* mane falling on both sides, behind the head */}
-      <path d="M126 62c24 6 34 28 30 52-2 14-8 24-16 30 3-14 1-26-6-36Z" fill={c.mane} />
-      <path d="M74 62c-22 8-30 28-26 50 2 10 6 17 11 21-2-13 0-26 7-36Z" fill={c.mane} />
+      <path className="cb-mane" d="M126 62c24 6 34 28 30 52-2 14-8 24-16 30 3-14 1-26-6-36Z" fill={c.mane} />
+      <path className="cb-mane cb-mane-l" d="M74 62c-22 8-30 28-26 50 2 10 6 17 11 21-2-13 0-26 7-36Z" fill={c.mane} />
       <path d="M100 58c28 0 46 18 46 44 0 26-18 42-46 42s-46-16-46-42c0-26 18-44 46-44Z" fill={c.coat} />
       {/* muzzle: lighter band then dark nose, as on a bay */}
       <ellipse cx="100" cy="122" rx="30" ry="19" fill={c.light} />
@@ -380,7 +383,7 @@ function Forelock({ c, stage, hidden }: { c: Coat; stage: CompanionStage; hidden
     <g>
       {!hidden && (
         <>
-          <path d="M80 70c4-14 18-20 30-16 10 3 16 11 16 22-6-6-12-8-17-6 3 6 1 12-5 17 0-8-4-12-10-13-4 3-9 5-15 5 2-4 2-7 1-9Z" fill={c.mane} />
+          <path className="cb-forelock" d="M80 70c4-14 18-20 30-16 10 3 16 11 16 22-6-6-12-8-17-6 3 6 1 12-5 17 0-8-4-12-10-13-4 3-9 5-15 5 2-4 2-7 1-9Z" fill={c.mane} />
           <path d="M98 60c8 0 14 4 18 10" stroke={c.maneDark} strokeWidth="2.5" fill="none" strokeLinecap="round" opacity="0.6" />
         </>
       )}

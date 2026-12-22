@@ -31,7 +31,7 @@ export function HomeHero({ worldId, children }: { worldId: string; children: Rea
         </div>
       </motion.div>
       <div className="pointer-events-none absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-[rgba(24,22,30,0.3)] to-transparent" />
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-56 bg-gradient-to-t from-[rgba(22,24,30,0.74)] via-[rgba(22,24,30,0.3)] to-transparent" />
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-56 bg-gradient-to-t from-[rgba(22,24,30,0.82)] via-[rgba(22,24,30,0.55)] to-transparent" />
       <motion.div style={{ opacity: fade }} className="absolute inset-0">
         {children}
       </motion.div>
@@ -42,8 +42,10 @@ export function HomeHero({ worldId, children }: { worldId: string; children: Rea
 /** Greeting, then the name written letter by letter. */
 export function HeroTitle({ greeting, name }: { greeting: string; name: string }) {
   return (
-    <div className="pointer-events-none absolute bottom-[124px] left-5 right-40 text-paper">
-      <motion.p className="text-[15px] font-semibold text-paper/85" initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, delay: 0.55, ease: EASE }}>
+    <div className="pointer-events-none absolute bottom-[124px] left-5 right-40 isolate text-paper">
+      {/* a soft shade behind the words, so they stay readable whatever the light of the hour */}
+      <div aria-hidden className="absolute -bottom-4 -left-12 -right-20 -top-16 -z-10 bg-[radial-gradient(closest-side,rgba(22,24,30,0.8),rgba(22,24,30,0.6)_55%,rgba(22,24,30,0)_100%)]" />
+      <motion.p className="text-[15px] font-semibold text-paper" initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, delay: 0.55, ease: EASE }}>
         {greeting},
       </motion.p>
       <h1 className="relative truncate text-[44px] font-bold leading-[1.02] text-paper drop-shadow-[0_2px_8px_rgba(0,0,0,0.25)]" aria-label={name}>

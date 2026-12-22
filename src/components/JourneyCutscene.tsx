@@ -6,6 +6,7 @@ import { useEffect, useState } from "react";
 import { shortPlace } from "@/content";
 import type { World } from "@/content/schema";
 import { Companion } from "./Companion";
+import { FerryVoyage } from "./journey/FerryVoyage";
 import { WorldScene } from "./WorldScene";
 import { Button } from "./ui/primitives";
 import { cue, playAmbience } from "@/lib/audio/ambient";
@@ -40,6 +41,8 @@ export function JourneyCutscene({
 }) {
   const reduce = useReducedMotion();
   const [phase, setPhase] = useState<Phase>(reduce ? "arrive" : "depart");
+  /** the crossing ended in the sun: the new stop appears out of white light */
+  const [bright, setBright] = useState(false);
   const mode: Mode = home ? "plane" : to.arrival.mode === "start" ? "ferry" : to.arrival.mode;
 
   useEffect(() => {
@@ -54,7 +57,10 @@ export function JourneyCutscene({
         cue("waves");
         window.setTimeout(() => cue("gull"), 1600);
       } else cue(mode === "train" ? "train" : "plane");
-      const t = window.setTimeout(() => setPhase("arrive"), 4300);
+      const t = window.setTimeout(() => {
+        setBright(mode === "ferry");
+        setPhase("arrive");
+      }, 4300);
       return () => window.clearTimeout(t);
     }
     playAmbience(to.id);
@@ -91,18 +97,29 @@ export function JourneyCutscene({
             </motion.div>
           )}
           {phase === "travel" && (
-            <motion.div key="travel" className="relative flex-1" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0, transition: { duration: 0.5 } }}>
-              <TravelStrip mode={mode} stage={stage} equipped={equipped} />
+            <motion.div key="travel" className="relative flex-1" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0, transition: { duration: mode === "ferry" ? 0 : 0.5 } }}>
+              {mode === "ferry" ? <FerryVoyage stage={stage} equipped={equipped} flashAt={2.85} /> : <TravelStrip mode={mode} stage={stage} equipped={equipped} />}
+              {mode === "ferry" && <div className="pointer-events-none absolute inset-x-0 bottom-0 h-[36%] bg-gradient-to-t from-[#16202e] from-30% via-[#16202e]/80 to-transparent" />}
               <Caption kicker={mode === "ferry" ? "En ferry" : mode === "train" ? "En train" : "En avion"} title={home ? "Direction la maison" : `Direction ${place}`} sub={text} />
             </motion.div>
           )}
           {phase === "arrive" && (
-            <motion.div key="arrive" className="relative flex-1" initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
+            <motion.div key="arrive" className="relative flex-1" initial={{ opacity: bright ? 1 : 0 }} animate={{ opacity: 1 }}>
               <WorldScene worldId={to.id} depth enter className="absolute inset-0 h-full w-full" />
               <div className="absolute inset-0 bg-gradient-to-t from-[#16202e] via-[#16202e]/30 to-transparent" />
               <motion.div className="absolute bottom-[34%] left-1/2 -translate-x-1/2" initial={reduce ? false : { x: "-80vw" }} animate={{ x: 0 }} transition={{ type: "spring", stiffness: 60, damping: 14, delay: 0.6 }}>
                 <Companion size={132} stage={stage} equipped={equipped} mood="cheer" />
               </motion.div>
+              {bright && (
+                <motion.div
+                  aria-hidden
+                  className="pointer-events-none absolute inset-0 z-10"
+                  style={{ background: "radial-gradient(circle at 40% 45%, #fffdf4 0%, #fff4dc 45%, rgba(255,240,210,0.9) 100%)" }}
+                  initial={{ opacity: 1 }}
+                  animate={{ opacity: 0 }}
+                  transition={{ duration: 1.1, ease: [0.2, 0.7, 0.3, 1] }}
+                />
+              )}
               <div className="pb-safe absolute inset-x-0 bottom-0 px-6 pb-8 text-center">
                 <motion.p className="text-[13px] font-extrabold uppercase tracking-[0.14em] text-sun" initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1 }}>
                   {home ? "Fin du voyage" : `Étape ${to.index} · ${to.country}`}

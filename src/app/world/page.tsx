@@ -127,7 +127,7 @@ function Hero({
         />
         {!locked && <SkyTint ambience={ambience} worldId={worldId} />}
       </motion.div>
-      <div className="absolute inset-x-0 bottom-0 h-52 bg-gradient-to-t from-[rgba(22,24,30,0.8)] via-[rgba(22,24,30,0.3)] to-transparent" />
+      <div className="absolute inset-x-0 bottom-0 h-44 bg-gradient-to-t from-[rgba(22,24,30,0.86)] via-[rgba(22,24,30,0.58)] to-transparent" />
       <motion.div
         style={{ opacity: fade }}
         className="absolute inset-x-5 bottom-12 text-paper"
@@ -177,7 +177,8 @@ function World() {
     <div className="overflow-x-clip">
       <div className="relative">
         <Hero worldId={w.id} locked={!unlocked}>
-          <p className="text-[14px] font-bold text-paper/85">
+          <p className="relative isolate text-[14px] font-bold text-paper">
+            <span aria-hidden className="absolute -inset-x-8 -inset-y-5 -z-10 bg-[radial-gradient(closest-side,rgba(22,24,30,0.82),rgba(22,24,30,0.55)_55%,rgba(22,24,30,0)_100%)]" />
             Étape {w.index} du voyage · {w.country} · niveau {w.cefr}
           </p>
           <h1 className="mt-1 text-[44px] font-bold leading-[1] text-paper">

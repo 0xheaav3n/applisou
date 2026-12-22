@@ -2,6 +2,7 @@
 
 import { createContext, useContext, useEffect, useId, useRef, type ReactNode } from "react";
 import { WORLD_BY_ID } from "@/content";
+import { Air, BACKLIGHT, Bloom, CastShadow, Glitter, Grade, LightCtx, LightDefs, LowSun, MistBank, SkyWash, makeLight, mix, useLight, useLightPhase } from "./SceneLight";
 
 /**
  * Original illustrations for each stop of the journey, drawn as vintage travel posters:
@@ -42,6 +43,10 @@ export function WorldScene({
   const rich = depth && !locked;
   const cls = [className, animated && !locked ? "scene-live" : "", enter && !locked ? "scene-enter" : "", rich ? "scene-deep" : ""].filter(Boolean).join(" ");
   const haze = WORLD_BY_ID[worldId]?.palette.sky ?? "#E8EBD5";
+  const phase = useLightPhase(rich);
+  const light = locked ? null : makeLight(worldId, phase, rich, g);
+  // shadows of the cut-outs fall away from the light, and their lit rim faces it
+  const away = light ? Math.max(-1, Math.min(1, (160 - light.src[0]) / 40)) : 0;
   return (
     <svg
       ref={ref}
@@ -56,13 +61,13 @@ export function WorldScene({
         <filter id={g("cut")} x="-10%" y="-30%" width="120%" height="160%" colorInterpolationFilters="sRGB">
           {/* soft shadow of the paper plane on the one behind it */}
           <feGaussianBlur in="SourceAlpha" stdDeviation="2" result="blur" />
-          <feOffset in="blur" dy="0.7" result="drop" />
+          <feOffset in="blur" dx={away * 1.2} dy="0.7" result="drop" />
           <feFlood floodColor="#24180c" floodOpacity="0.46" />
           <feComposite in2="drop" operator="in" result="shadow" />
           {/* a thin light rim along the top edge, where the cut catches the sun */}
-          <feOffset in="SourceAlpha" dy="0.75" result="down" />
+          <feOffset in="SourceAlpha" dx={away * 0.6} dy="0.75" result="down" />
           <feComposite in="SourceAlpha" in2="down" operator="out" result="edge" />
-          <feFlood floodColor="#FFF8E6" floodOpacity="0.55" />
+          <feFlood floodColor={light?.p.rim ?? "#FFF8E6"} floodOpacity={light?.p.rimOpacity ?? 0.55} />
           <feComposite in2="edge" operator="in" result="rim" />
           <feMerge>
             <feMergeNode in="shadow" />
@@ -71,15 +76,24 @@ export function WorldScene({
           </feMerge>
         </filter>
       )}
-      <DepthCtx.Provider value={{ on: rich, cut: `url(#${g("cut")})`, haze }}>{Scene && <Scene g={g} />}</DepthCtx.Provider>
-      {rich && <Motes worldId={worldId} />}
-      {rich && <Foreground worldId={worldId} />}
+      {rich && light && (
+        // distant planes go soft (a static blur: nothing animated lives inside it)
+        <filter id={g("far")} x="-5%" y="-20%" width="110%" height="140%">
+          <feGaussianBlur stdDeviation="0.55" />
+        </filter>
+      )}
+      <LightCtx.Provider value={light}>
+        <LightDefs />
+        <DepthCtx.Provider value={{ on: rich, cut: `url(#${g("cut")})`, far: rich && light ? `url(#${g("far")})` : undefined, haze }}>{Scene && <Scene g={g} />}</DepthCtx.Provider>
+        {rich && <Motes worldId={worldId} />}
+        {rich && <Foreground worldId={worldId} />}
+      </LightCtx.Provider>
       <Grain g={g} />
     </svg>
   );
 }
 
-const DepthCtx = createContext<{ on: boolean; cut: string; haze: string }>({ on: false, cut: "", haze: "#fff" });
+const DepthCtx = createContext<{ on: boolean; cut: string; far?: string; haze: string }>({ on: false, cut: "", haze: "#fff" });
 
 /** Feeds --sy (how far the scene has scrolled away, 0 to 1) and --px (pointer, -1 to 1) to the CSS. */
 function useParallax(ref: React.RefObject<SVGSVGElement | null>, on: boolean) {
@@ -143,8 +157,12 @@ const FOREGROUND: Record<string, Fg | null> = {
 
 /** Grass and flowers framing the bottom of the poster, swaying gently, nearest to the eye. */
 function Foreground({ worldId }: { worldId: string }) {
-  const f = FOREGROUND[worldId];
-  if (!f) return null;
+  const light = useLight();
+  const base = FOREGROUND[worldId];
+  if (!base) return null;
+  // the nearest plane stands against the low sun: it falls into shadow
+  const k = light ? BACKLIGHT[light.phase] : 0;
+  const f = light ? { ...base, dark: mix(base.dark, light.p.shadow, k), light: mix(base.light, light.p.shadow, k * 0.8) } : base;
   const rnd = seeded(worldId);
   const tufts: ReactNode[] = [];
   for (let x = 58; x <= 262; x += 7 + rnd() * 6) {
@@ -182,6 +200,7 @@ function Foreground({ worldId }: { worldId: string }) {
 
 /** Specks of pollen and dust catching the light. */
 function Motes({ worldId }: { worldId: string }) {
+  const light = useLight();
   const rnd = seeded(`${worldId}-motes`);
   return (
     <g className="px px-3" aria-hidden="true">
@@ -192,7 +211,7 @@ function Motes({ worldId }: { worldId: string }) {
           cx={70 + rnd() * 180}
           cy={50 + rnd() * 90}
           r={0.45 + rnd() * 0.7}
-          fill="#FFF6D6"
+          fill={light?.p.glint ?? "#FFF6D6"}
           style={{ animationDelay: `${-rnd() * 9}s`, animationDuration: `${7 + rnd() * 6}s` }}
         />
       ))}
@@ -228,9 +247,15 @@ function RG({ id, stops }: { id: string; stops: [string, string, number?][] }) {
 }
 
 /** One depth layer: used for the staggered entrance. */
-function L({ d, children }: { d: 1 | 2 | 3 | 4 | 5; children: ReactNode }) {
+function L({ d, children, over }: { d: 1 | 2 | 3 | 4 | 5; children: ReactNode; over?: ReactNode }) {
   const deep = useContext(DepthCtx);
-  if (!deep.on) return <g className={`ly ly-${d}`}>{children}</g>;
+  if (!deep.on)
+    return (
+      <g className={`ly ly-${d}`}>
+        {children}
+        {over}
+      </g>
+    );
   return (
     <g className={`px px-${d}`}>
       {/* aerial perspective: each nearer plane leaves a little more air over the ones behind */}
@@ -238,6 +263,8 @@ function L({ d, children }: { d: 1 | 2 | 3 | 4 | 5; children: ReactNode }) {
       <g className={`ly ly-${d}`} filter={d === 2 || d === 3 ? deep.cut : undefined}>
         {children}
       </g>
+      {/* moving details sit outside the filtered cut-out, so the filter is never redrawn per frame */}
+      {over && <g className={`ly ly-${d}`}>{over}</g>}
     </g>
   );
 }
@@ -275,7 +302,10 @@ function Sun({ g, cx, cy, r, core, glow, rays }: SceneProps & { cx: number; cy: 
   );
 }
 
-function Cloud({ x, y, s = 1, tint = "#FFFDF8", shade = "#E9E2D6", delay = 0 }: { x: number; y: number; s?: number; tint?: string; shade?: string; delay?: number }) {
+function Cloud({ x, y, s = 1, tint: t, shade: sh, delay = 0 }: { x: number; y: number; s?: number; tint?: string; shade?: string; delay?: number }) {
+  const light = useLight();
+  const tint = t ?? light?.p.cloud[0] ?? "#FFFDF8";
+  const shade = sh ?? light?.p.cloud[1] ?? "#E9E2D6";
   return (
     <g className="sc-cloud" style={{ animationDelay: `${delay}s` }}>
       <g transform={`translate(${x} ${y}) scale(${s})`}>
@@ -515,47 +545,81 @@ function Cork({ g }: SceneProps) {
 /* ------------------------------------------------------------------ */
 /* 1. Gilford: a spring morning at the stable by the River Bann        */
 /* ------------------------------------------------------------------ */
+const GILFORD_FAR = "M0 88C40 72 72 74 102 82 134 68 172 66 206 78 242 68 282 70 320 80V112H0Z";
+const GILFORD_MID = "M0 102C50 86 110 88 150 98 200 86 262 88 320 98V132H0Z";
+const GILFORD_RIVER = "M0 130C60 119 122 133 182 125S282 115 320 121V133C282 127 232 135 182 137S62 133 0 142Z";
+
 function Gilford({ g }: SceneProps) {
+  const deep = useContext(DepthCtx);
+  const lit = useLight();
   return (
     <g>
       <LG id={g("sky")} stops={[["0", "#B9D7D2"], ["0.55", "#E8EBD5"], ["1", "#F7DDB3"]]} />
-      <LG id={g("far")} stops={[["0", "#A3C2B2"], ["1", "#CFDDC8"]]} />
-      <LG id={g("mid")} stops={[["0", "#86B57C"], ["1", "#A9CB94"]]} />
+      {/* the further the plane, the paler and closer to the sky */}
+      <LG id={g("far")} stops={[["0", "#B4CDBE"], ["1", "#D9E3CF"]]} />
+      <LG id={g("mid")} stops={[["0", "#86B57C"], ["1", "#A3C78E"]]} />
       <LG id={g("near")} stops={[["0", "#6E9F60"], ["1", "#4C7C45"]]} />
       <LG id={g("river")} stops={[["0", "#A8D1D8"], ["1", "#78AFBF"]]} />
       <LG id={g("roof")} stops={[["0", "#5E6C78"], ["1", "#434F5A"]]} />
+      <clipPath id={g("riverclip")}>
+        <path d={GILFORD_RIVER} />
+      </clipPath>
       <rect width="320" height="160" fill={`url(#${g("sky")})`} />
+      <SkyWash />
+      {/* sky plane: the low sun sets behind the far hills */}
       <L d={1}>
-        <Sun g={g} cx={74} cy={62} r={12} core="#FFEFC4" glow="#FFD98A" rays />
+        {lit ? <LowSun /> : <Sun g={g} cx={128} cy={64} r={12} core="#FFEFC4" glow="#FFD98A" rays />}
         <Cloud x={170} y={30} s={0.9} delay={-3} />
         <Cloud x={290} y={20} s={0.6} delay={-9} />
-        <path d="M0 88C40 72 72 74 102 82 134 68 172 66 206 78 242 68 282 70 320 80V112H0Z" fill={`url(#${g("far")})`} />
-        {/* old linen mill on the far bank */}
-        <g fill="#9DB4A7">
-          <rect x="232" y="72" width="34" height="14" />
-          <rect x="250" y="54" width="5" height="20" />
-          <path d="M232 72l8-5h26v5Z" />
-        </g>
+        <Cloud x={64} y={42} s={0.7} delay={-6} />
       </L>
-      <L d={2}>
-        <path d="M0 102C50 86 110 88 150 98 200 86 262 88 320 98V132H0Z" fill={`url(#${g("mid")})`} />
-        {/* hedgerows of the patchwork fields */}
+      {/* far plane: hills and the old linen mill, soft and hazy */}
+      <L d={1}>
+        <g filter={deep.far}>
+          <path d={GILFORD_FAR} fill={`url(#${g("far")})`} />
+          <g fill="#A9BFB2">
+            <rect x="232" y="72" width="34" height="14" />
+            <rect x="250" y="54" width="5" height="20" />
+            <path d="M232 72l8-5h26v5Z" />
+          </g>
+        </g>
+        <Air d={GILFORD_FAR} opacity={deep.on ? 0.36 : 0.2} />
+      </L>
+      <MistBank y={84} h={16} delay={-7} />
+      {/* middle plane: the patchwork fields and the Bann */}
+      <L
+        d={2}
+        over={<path className="sc-shimmer" d="M40 133q20-4 40 0M196 128q18-4 36 0" stroke="#E6F4F4" strokeWidth="1.2" fill="none" strokeLinecap="round" />}
+      >
+        <path d={GILFORD_MID} fill={`url(#${g("mid")})`} />
         <g stroke="#5D8F58" strokeWidth="2.6" strokeLinecap="round" strokeDasharray="0.1 3.6" fill="none">
           <path d="M14 100C54 93 96 95 138 101" />
           <path d="M168 95C210 90 254 92 306 99" />
           <path d="M106 94C110 102 113 110 117 120" />
           <path d="M236 92C238 100 242 108 246 116" />
         </g>
-        <path d="M0 130C60 119 122 133 182 125S282 115 320 121V133C282 127 232 135 182 137S62 133 0 142Z" fill={`url(#${g("river")})`} />
-        <path className="sc-shimmer" d="M40 133q20-4 40 0M196 128q18-4 36 0" stroke="#E6F4F4" strokeWidth="1.2" fill="none" strokeLinecap="round" />
+        <path d={GILFORD_RIVER} fill={`url(#${g("river")})`} />
+        <Air d={GILFORD_MID} opacity={deep.on ? 0.12 : 0.06} />
       </L>
-      <L d={3}>
-        {/* whitewashed stone stable with slate roof and half-doors */}
+      <MistBank y={104} h={14} delay={-15} opacity={0.8} />
+      {/* near plane: the whitewashed stable, the field and the hay bales */}
+      <L
+        d={3}
+        over={
+          <g className="sc-peek">
+            <path d="M229 110c0-6 3-10 7-10 3 0 5 2 5 5l1 6Z" fill="#7A4326" />
+            <path d="M234 101l1.5 5" stroke="#FFF8EC" strokeWidth="1.4" strokeLinecap="round" />
+            <path d="M231 101q2-3 6-2" stroke="#1E1410" strokeWidth="2" fill="none" />
+          </g>
+        }
+      >
         <g>
           <path d="M186 95 199 79H275L288 95Z" fill={`url(#${g("roof")})`} />
           <path d="M199 79H275" stroke="#7B8893" strokeWidth="1" />
           <rect x="190" y="94" width="94" height="27" fill="#F5EFE2" />
           <rect x="190" y="94" width="94" height="3.5" fill="#000" opacity="0.1" />
+          {/* the gable end turned away from the sun sits in its own shade */}
+          <rect x="268" y="94" width="16" height="27" fill="#3A2A3A" opacity={lit ? 0.08 + lit.p.shadowOpacity * 0.3 : 0.06} />
           <rect x="266" y="72" width="7" height="10" fill="#E9E1D0" />
           {[200, 226, 252].map((x) => (
             <g key={x}>
@@ -564,23 +628,23 @@ function Gilford({ g }: SceneProps) {
               <path d={`M${x} 110.5h15`} stroke="#2F5340" strokeWidth="1.2" />
             </g>
           ))}
-          {/* a horse looking over the middle door */}
-          <g className="sc-peek">
-            <path d="M229 110c0-6 3-10 7-10 3 0 5 2 5 5l1 6Z" fill="#7A4326" />
-            <path d="M234 101l1.5 5" stroke="#FFF8EC" strokeWidth="1.4" strokeLinecap="round" />
-            <path d="M231 101q2-3 6-2" stroke="#1E1410" strokeWidth="2" fill="none" />
-          </g>
         </g>
         <path d="M0 120C80 113 200 115 320 117V160H0Z" fill={`url(#${g("near")})`} />
-        {/* round hay bales */}
+        <CastShadow x={237} y={118.5} w={94} h={38} />
+        <CastShadow x={296} y={127} w={16} h={18} />
+        <CastShadow x={281} y={128.5} w={12} h={13} />
         <g>
           <circle cx="296" cy="118" r="9" fill="#E6C77E" />
           <circle cx="296" cy="118" r="5" fill="none" stroke="#C9A65C" strokeWidth="1.2" />
           <circle cx="281" cy="122" r="6.5" fill="#DDBB6E" />
         </g>
       </L>
+      {/* foreground: the paddock and a grazing pony, darker against the light */}
       <L d={4}>
-        {/* white paddock fence */}
+        {[6, 32, 58, 84, 110, 136, 160].map((x) => (
+          <CastShadow key={x} x={x + 1.75} y={143} w={3.5} h={18} soft={0.8} />
+        ))}
+        <CastShadow x={102} y={152} w={30} h={18} />
         <g>
           <path d="M0 126h162M0 135h162" stroke="#F8F3EA" strokeWidth="2.6" />
           <path d="M0 127.5h162M0 136.5h162" stroke="#000" strokeWidth="0.8" opacity="0.08" />
@@ -588,9 +652,8 @@ function Gilford({ g }: SceneProps) {
             <rect key={x} x={x} y="121" width="3.5" height="22" rx="0.8" fill="#F8F3EA" />
           ))}
         </g>
-        {/* Come Back's cousin, a bay pony grazing */}
         <g transform="translate(102 141)">
-          <ellipse cx="0" cy="12" rx="20" ry="2.6" fill="#2A3A20" opacity="0.18" />
+          {!lit && <ellipse cx="0" cy="12" rx="20" ry="2.6" fill="#2A3A20" opacity="0.18" />}
           <path d="M-16-4c-7 2-9 9-6 16" stroke="#1C130E" strokeWidth="3.4" fill="none" strokeLinecap="round" />
           {[-12, -7, 7, 12].map((x) => (
             <path key={x} d={`M${x} 3v9`} stroke={Math.abs(x) === 7 ? "#5E321C" : "#6E3A20"} strokeWidth="3.2" strokeLinecap="round" />
@@ -599,7 +662,8 @@ function Gilford({ g }: SceneProps) {
             <path key={`h${x}`} d={`M${x} 8.5v3.5`} stroke="#1C130E" strokeWidth="3.2" strokeLinecap="round" />
           ))}
           <ellipse cx="0" cy="0" rx="17" ry="8.5" fill="#86492A" />
-          <path d="M-12-4c6-4 16-4 22-1" stroke="#A35F38" strokeWidth="2" fill="none" opacity="0.7" strokeLinecap="round" />
+          {/* sunlit back */}
+          <path d="M-12-4c6-4 16-4 22-1" stroke={lit ? lit.p.rim : "#A35F38"} strokeWidth="2" fill="none" opacity={lit ? 0.75 : 0.7} strokeLinecap="round" />
           <g className="sc-graze">
             <path d="M10-6C17-8 22-3 24 4L27 12C27.5 14 25 15 23.5 13.5L19 6C17 3 13 1 9 0Z" fill="#86492A" />
             <path d="M9-7.5C15-9.5 20-6 22-1" stroke="#1C130E" strokeWidth="2.6" fill="none" strokeLinecap="round" />
@@ -609,7 +673,6 @@ function Gilford({ g }: SceneProps) {
         </g>
       </L>
       <L d={5}>
-        {/* foreground meadow flowers */}
         <g>
           {[[176, 150], [192, 156], [214, 148], [238, 154], [262, 150], [286, 156], [306, 149], [14, 154], [40, 150], [62, 157]].map(([x, y], i) => (
             <g key={i}>
@@ -618,8 +681,16 @@ function Gilford({ g }: SceneProps) {
             </g>
           ))}
         </g>
-        <Birds y={40} delay={-4} />
+        <Birds y={40} delay={-4} color={lit && lit.phase !== "day" ? "#2A1E2A" : undefined} />
       </L>
+      {/* the light of the hour over the land, then the glints and the bloom on top */}
+      <Grade />
+      {lit && (
+        <g className={deep.on ? "px px-2" : undefined} clipPath={`url(#${g("riverclip")})`}>
+          <Glitter y={127} h={11} spread={30} />
+        </g>
+      )}
+      <Bloom />
     </g>
   );
 }

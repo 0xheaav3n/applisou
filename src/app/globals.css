@@ -343,6 +343,13 @@ input, textarea {
 .scene-live .sc-fog { animation: sc-fog 22s ease-in-out infinite; }
 .scene-live .sc-drive { animation: sc-drive 16s linear infinite; }
 .scene-live .sc-firefly { animation: sc-firefly 3.2s ease-in-out infinite; }
+/* low-sun light (src/components/SceneLight.tsx): glints, mist banks, light streaks; opacity and transform only */
+@keyframes sc-glint { 0%, 100% { opacity: 0.1; } 45% { opacity: 0.95; } 60% { opacity: 0.35; } }
+@keyframes sc-bank { 0%, 100% { transform: translateX(-14px); } 50% { transform: translateX(14px); } }
+@keyframes sc-streak { 0%, 100% { opacity: 0.35; } 50% { opacity: 0.7; } }
+.scene-live .sc-glint { animation: sc-glint 2.3s ease-in-out infinite; }
+.scene-live .sc-bank { animation: sc-bank 34s ease-in-out infinite; }
+.scene-live .sc-streak { animation: sc-streak 6s ease-in-out infinite; }
 .sc-nessie-rest { transform: translateY(13px); }
 
 /* Paper diorama (WorldScene depth + parallax): each plane slides at its own speed.
@@ -575,3 +582,32 @@ input, textarea {
 .ts-scroll-fast { animation: ts-scroll 1.6s linear infinite; }
 .ts-bob { transform-box: fill-box; transform-origin: center; animation: ts-bob 2.4s ease-in-out infinite; }
 .ts-rattle { transform-box: fill-box; animation: ts-rattle 0.3s linear infinite; }
+
+/* ------------------------------------------------------------------ */
+/* Journey: the ferry crossing (src/components/journey/FerryVoyage.tsx) */
+/* Only transform and opacity move; reduced motion stops everything.    */
+/* ------------------------------------------------------------------ */
+@keyframes fv-scroll { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(-50%, 0, 0); } }
+@keyframes fv-cam-ferry { 0%, 100% { transform: rotate(-1.1deg) translate3d(0, 0, 0) scale(1.06); } 50% { transform: rotate(1.1deg) translate3d(0, 4px, 0) scale(1.06); } }
+@keyframes fv-bob { 0%, 100% { transform: translate3d(0, 0, 0) rotate(0.8deg); } 50% { transform: translate3d(0, 5px, 0) rotate(-0.8deg); } }
+@keyframes fv-glint { 0%, 100% { opacity: 0.05; } 40% { opacity: 1; } 55% { opacity: 0.3; } }
+@keyframes fv-trail { 0% { transform: translate3d(-40%, 0, 0); opacity: 0; } 30%, 70% { opacity: 1; } 100% { transform: translate3d(90%, 0, 0); opacity: 0; } }
+@keyframes fv-pulse { 0%, 100% { opacity: 0.85; } 50% { opacity: 1; } }
+@keyframes fv-gull { from { transform: translate3d(-60px, 0, 0); } to { transform: translate3d(110vw, -30px, 0); } }
+@keyframes fv-wake { 0%, 100% { opacity: 0.55; } 50% { opacity: 1; } }
+.fv-scroll { animation: fv-scroll 20s linear infinite; will-change: transform; }
+.fv-cam-ferry { animation: fv-cam-ferry 5.4s ease-in-out infinite; transform-origin: 50% 70%; will-change: transform; }
+.fv-bob { animation: fv-bob 2.7s ease-in-out infinite; transform-origin: 50% 90%; }
+.fv-glint { animation: fv-glint 1.9s ease-in-out infinite; }
+.fv-trail { animation: fv-trail 7s ease-in-out infinite; }
+.fv-pulse { animation: fv-pulse 4s ease-in-out infinite; }
+.fv-gull { animation: fv-gull 9s linear infinite; animation-delay: -2s; }
+.fv-wake { animation: fv-wake 1.6s ease-in-out infinite; }
+
+/* Come Back's mane, forelock and tail streaming in the wind (Companion `wind`) */
+@keyframes cb-mane { 0%, 100% { transform: skewX(-6deg) translateX(-1px); } 50% { transform: skewX(-14deg) translateX(-3px); } }
+@keyframes cb-tail { 0%, 100% { transform: rotate(-16deg); } 50% { transform: rotate(-26deg); } }
+.cb-wind .cb-mane, .cb-wind .cb-forelock { transform-box: fill-box; transform-origin: 70% 0%; animation: cb-mane 0.7s ease-in-out infinite; }
+.cb-wind .cb-mane-l { animation-delay: -0.2s; }
+.cb-wind .cb-forelock { animation-duration: 0.55s; }
+.cb-wind .it-tail { transform-box: fill-box; transform-origin: 0% 0%; animation: cb-tail 0.8s ease-in-out infinite; }

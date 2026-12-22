@@ -2,6 +2,7 @@
 
 import type { CSSProperties } from "react";
 import { NO_SNOW, type Ambience, type DayPhase } from "@/lib/ambience";
+import { LIGHT_RIGS } from "@/components/SceneLight";
 
 /**
  * Time-of-day tint and seasonal weather drawn over the illustrated scenes.
@@ -17,7 +18,8 @@ const TINT: Record<DayPhase, CSSProperties | null> = {
 
 /** Overlay for a hero illustration: colour of the hour, stars at night, then the weather. */
 export function SkyTint({ ambience, worldId }: { ambience: Ambience; worldId: string }) {
-  const tint = TINT[ambience.phase];
+  // scenes with their own low-sun rig take the colour of the hour themselves
+  const tint = LIGHT_RIGS[worldId] ? null : TINT[ambience.phase];
   return (
     <div className="pointer-events-none absolute inset-0" aria-hidden>
       {tint && <div className="absolute inset-0" style={tint} />}

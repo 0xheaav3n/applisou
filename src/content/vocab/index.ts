@@ -2,6 +2,7 @@ import { A2 } from "./a2";
 import { B1 } from "./b1";
 import { B2 } from "./b2";
 import { C1 } from "./c1";
+import { YARD_A2, YARD_B1 } from "./yard";
 import type { Cefr, Pos, Topic, VocabEntry } from "../schema";
 
 export function slugify(s: string): string {
@@ -58,6 +59,9 @@ export const VOCAB: VocabEntry[] = [
   ...parseVocab(B1, "B1"),
   ...parseVocab(B2, "B2"),
   ...parseVocab(C1, "C1"),
+  // the English of a working yard (see src/content/yard.ts)
+  ...parseVocab(YARD_A2, "A2"),
+  ...parseVocab(YARD_B1, "B1"),
 ];
 
 export const VOCAB_BY_ID: Record<string, VocabEntry> = Object.fromEntries(VOCAB.map((v) => [v.id, v]));

@@ -35,3 +35,29 @@ describe("vocabulary database", () => {
     }
   });
 });
+
+import { YARD_THEMES } from "@/content/yard";
+import { VOCAB_BY_ID } from "@/content/vocab";
+import { buildYardRun } from "@/lib/engine/yardRun";
+import { initialState } from "@/lib/state/types";
+
+describe("stable English (yard)", () => {
+  it("every theme word exists and every theme has enough material", () => {
+    for (const t of YARD_THEMES) {
+      expect(t.words.length, t.id).toBeGreaterThanOrEqual(10);
+      expect(t.phrases.length, t.id).toBeGreaterThanOrEqual(5);
+      for (const w of t.words) expect(VOCAB_BY_ID[w], `${t.id}: ${w}`).toBeTruthy();
+      for (const p of t.phrases) expect(/[.!?]$/.test(p.en), p.en).toBe(true);
+    }
+  });
+
+  it("builds a session for every theme", () => {
+    const st = initialState();
+    for (const t of YARD_THEMES) {
+      const run = buildYardRun(st, t.id, 42);
+      expect(run, t.id).toBeTruthy();
+      expect(run!.steps.filter((s) => s.kind === "word").length).toBe(t.words.length);
+      expect(run!.steps.length).toBeGreaterThan(t.words.length + 10);
+    }
+  });
+});

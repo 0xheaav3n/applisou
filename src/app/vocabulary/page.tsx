@@ -8,7 +8,7 @@ import { WordCard } from "@/components/run/steps";
 import { SpeakInline } from "@/components/run/audio";
 import { Icon } from "@/components/ui/Icon";
 import { MasteryPlant, PLANT_ORDER } from "@/components/MasteryPlant";
-import { Button, Card, LinkButton, PageHeader, cx } from "@/components/ui/primitives";
+import { Button, Card, LinkButton, ListGroup, ListRow, PageHeader, cx } from "@/components/ui/primitives";
 import { Sheet } from "@/components/ui/Sheet";
 import { normalize } from "@/lib/engine/answer";
 import { vocabCounts } from "@/lib/engine/gamification";
@@ -91,6 +91,10 @@ export default function VocabularyPage() {
             </LinkButton>
           </Card>
         </div>
+
+        <ListGroup className="mt-4">
+          <ListRow href="/yard" icon="horse" tone="orange" title="Anglais de l'écurie" detail="Les mots et les consignes du travail avec les chevaux" />
+        </ListGroup>
 
         <Card className="edge edge-line mt-4 border-2 p-4">
           <h2 className="text-[17px] font-extrabold">Ton jardin de mots</h2>

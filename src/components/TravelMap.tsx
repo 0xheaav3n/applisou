@@ -1,9 +1,11 @@
 "use client";
 
 import { motion, useReducedMotion } from "framer-motion";
+import { useEffect, useState } from "react";
 import { WORLDS } from "@/content";
 import type { CompanionStage } from "@/lib/engine/gamification";
 import { Companion } from "./Companion";
+import { PALETTES, mix, useLightPhase, type Palette } from "./SceneLight";
 import { Icon } from "./ui/Icon";
 
 /**
@@ -57,8 +59,29 @@ function leg(a: [number, number], b: [number, number], bend = 0.22) {
   const mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2;
   const dx = b[0] - a[0], dy = b[1] - a[1];
   const cx = mx - dy * bend, cy = my + dx * bend;
-  return { d: `M${a[0]} ${a[1]} Q${cx} ${cy} ${b[0]} ${b[1]}`, mid: [0.25 * a[0] + 0.5 * cx + 0.25 * b[0], 0.25 * a[1] + 0.5 * cy + 0.25 * b[1]] as [number, number] };
+  return {
+    d: `M${a[0]} ${a[1]} Q${cx} ${cy} ${b[0]} ${b[1]}`,
+    mid: [0.25 * a[0] + 0.5 * cx + 0.25 * b[0], 0.25 * a[1] + 0.5 * cy + 0.25 * b[1]] as [number, number],
+    /** points along the curve, for Come Back's walk */
+    at: (t: number): [number, number] => [(1 - t) ** 2 * a[0] + 2 * (1 - t) * t * cx + t * t * b[0], (1 - t) ** 2 * a[1] + 2 * (1 - t) * t * cy + t * t * b[1]],
+  };
 }
+
+/** Where the sun goes down on the map: low over the Atlantic, west of Ireland. The moon rises in the east. */
+const SUN: [number, number] = [30, 96];
+const MOON: [number, number] = [322, 40];
+/** Light comes from the west-north-west: shadows fall to the east-south-east. */
+const SHADOW: [number, number] = [5, 4];
+
+/** The map's light for this hour: a golden hour by day, the full sunset at dusk, moonlight at night. */
+function mapLight(phase: ReturnType<typeof useLightPhase>): { p: Palette; k: number; night: boolean } {
+  if (phase === "night") return { p: PALETTES.night, k: 0.55, night: true };
+  if (phase === "dawn") return { p: PALETTES.dawn, k: 0.8, night: false };
+  return { p: PALETTES.dusk, k: phase === "day" ? 0.6 : 0.9, night: false };
+}
+
+/** Last stop Come Back was seen at on this map, so he can walk to the new one next time. */
+const HERE_KEY = "eo-map-here";
 
 export type StopState = "done" | "current" | "open" | "locked";
 
@@ -72,39 +95,89 @@ export function TravelMap({ states, stage, equipped, onStop }: { states: Record<
   const latest = [...legs].reverse().find((l) => l.travelled);
   const here = WORLDS.find((w) => states[w.id] === "current") ?? WORLDS[WORLDS.length - 1];
   const [hx, hy] = STOP[here.id];
+  const { p, k, night } = mapLight(useLightPhase(true));
+  const [lx, ly] = night ? MOON : SUN;
+  const walk = useWalk(here.id, legs, !!reduce);
 
   return (
     <div className="relative">
-      <svg viewBox={`0 0 ${VB.w} ${VB.h}`} className="block w-full" role="img" aria-label="Carte du voyage">
+      <svg viewBox={`0 0 ${VB.w} ${VB.h}`} className={"block w-full" + (reduce ? "" : " scene-live")} role="img" aria-label="Carte du voyage">
         <defs>
           <pattern id="tm-waves" width="22" height="12" patternUnits="userSpaceOnUse">
             <path d="M1 8 q5 -5 10 0 t10 0" fill="none" stroke="#9fcfd8" strokeWidth="1.3" strokeLinecap="round" />
           </pattern>
+          <linearGradient id="tm-sky" x1="0" y1="0" x2="1" y2="0.35">
+            <stop offset="0" stopColor={p.wash ? p.wash[1] : p.glow} stopOpacity={0.55 * k} />
+            <stop offset="0.45" stopColor={p.wash ? p.wash[1] : p.glow} stopOpacity={0.14 * k} />
+            <stop offset="1" stopColor={p.wash ? p.wash[0] : p.glow} stopOpacity={0.22 * k} />
+          </linearGradient>
+          <radialGradient id="tm-bloom">
+            <stop offset="0" stopColor={p.glow} stopOpacity={0.75 * k} />
+            <stop offset="0.3" stopColor={p.glow} stopOpacity={0.3 * k} />
+            <stop offset="1" stopColor={p.glow} stopOpacity="0" />
+          </radialGradient>
+          <radialGradient id="tm-halo">
+            <stop offset="0" stopColor={p.core} stopOpacity="0.9" />
+            <stop offset="0.35" stopColor={p.glow} stopOpacity="0.45" />
+            <stop offset="1" stopColor={p.glow} stopOpacity="0" />
+          </radialGradient>
+          <radialGradient id="tm-disc">
+            <stop offset="0" stopColor="#FFFDF0" />
+            <stop offset="0.5" stopColor={p.core} />
+            <stop offset="1" stopColor={night ? p.core : p.glow} />
+          </radialGradient>
+          <radialGradient id="tm-mist">
+            <stop offset="0" stopColor={p.mist} stopOpacity="1" />
+            <stop offset="1" stopColor={p.mist} stopOpacity="0" />
+          </radialGradient>
           <filter id="tm-paper" x="0" y="0" width="1" height="1">
             <feTurbulence baseFrequency="0.9" numOctaves="2" seed="4" />
             <feColorMatrix values="0 0 0 0 0.45  0 0 0 0 0.35  0 0 0 0 0.2  0 0 0 0.06 0" />
             <feComposite in2="SourceGraphic" operator="in" />
           </filter>
         </defs>
-        {/* sea */}
-        <rect width={VB.w} height={VB.h} fill="#cfe9ee" />
+        {/* sea, warmed from the west by the low sun (or cooled by the moon) */}
+        <rect width={VB.w} height={VB.h} fill={night ? mix("#cfe9ee", "#2a3a6a", 0.55) : "#cfe9ee"} />
         <rect width={VB.w} height={VB.h} fill="url(#tm-waves)" opacity="0.55" />
-        {/* land, with a pale shore line */}
+        <rect width={VB.w} height={VB.h} fill="url(#tm-sky)" />
+        <circle cx={lx} cy={ly} r="190" fill="url(#tm-bloom)" />
+        {/* the sun's path on the water, glinting */}
+        <g className={night ? "opacity-70" : undefined}>
+          {GLINTS.map(([x, y, w], i) => (
+            <rect key={i} className="sc-glint" x={(night ? MOON[0] - (x - SUN[0]) : x) - w / 2} y={y + (night ? MOON[1] - SUN[1] : 0)} width={w} height="1.6" rx="0.8" fill={p.glint} style={{ animationDelay: `${(i * 0.37) % 2.3}s` }} />
+          ))}
+        </g>
+        {/* land: cast shadow, warm rim on the side facing the light, pale shore, then the land itself */}
         {[IE, GB].map((pts, i) => (
           <g key={i}>
+            <path d={blob(pts)} transform={`translate(${night ? -SHADOW[0] * 0.5 : SHADOW[0]} ${SHADOW[1]})`} fill={p.shadow} opacity={p.shadowOpacity * 1.1} />
+            <path d={blob(pts)} transform={night ? "translate(1.4 -1.2)" : "translate(-1.6 -1.3)"} fill="none" stroke={p.rim} strokeWidth="8" strokeLinejoin="round" opacity={p.rimOpacity * k} />
             <path d={blob(pts)} fill="#bfe0c6" stroke="#f6f1e2" strokeWidth="7" strokeLinejoin="round" />
             <path d={blob(pts)} fill={i === 0 ? "#9fcf8d" : "#b4d68f"} stroke="#7a9d6a" strokeWidth="1.4" />
           </g>
         ))}
-        {/* hills and a few trees for texture */}
+        {/* hills and a few trees for texture, each with its shadow and a lit western slope */}
         {[
           [-4.5, 57.1], [-3.6, 56.8], [-5.1, 56.4], [-3.8, 52.6], [-3.4, 54.4], [-8.2, 53.6], [-9.4, 52.1], [-2.1, 54.2],
         ].map(([lon, lat], i) => {
           const [x, y] = P(lon, lat);
-          return <path key={i} d={`M${x - 9} ${y + 4} q9 -14 18 0 Z`} fill="#86b673" opacity="0.8" />;
+          return (
+            <g key={i}>
+              <path d={`M${x} ${y - 10} L${x + 9} ${y + 4} L${x + 16} ${y + 6} Z`} fill={p.shadow} opacity={p.shadowOpacity * 0.9} />
+              <path d={`M${x - 9} ${y + 4} q9 -14 18 0 Z`} fill="#86b673" opacity="0.85" />
+              <path d={`M${x - 9} ${y + 4} q4.5 -12 9 -10 Z`} fill={p.rim} opacity={p.rimOpacity * k * 0.8} />
+            </g>
+          );
         })}
+        {/* mist banks drifting over the Irish Sea and the Atlantic */}
+        <g className="pointer-events-none">
+          <ellipse className="sc-mist" cx="150" cy="208" rx="70" ry="9" fill="url(#tm-mist)" opacity={p.mistOpacity * k} />
+          <ellipse className="sc-mist" cx="60" cy="150" rx="56" ry="7" fill="url(#tm-mist)" opacity={p.mistOpacity * k * 0.9} style={{ animationDelay: "-6s" }} />
+          <ellipse className="sc-mist" cx="230" cy="250" rx="80" ry="8" fill="url(#tm-mist)" opacity={p.mistOpacity * k * 0.8} style={{ animationDelay: "-11s" }} />
+        </g>
         {/* the United States, as a separate inset across the Atlantic */}
         <g>
+          <rect x={8 + SHADOW[0]} y={276 + SHADOW[1]} width="128" height="60" rx="12" fill={p.shadow} opacity={p.shadowOpacity} />
           <rect x="8" y="276" width="128" height="60" rx="12" fill="#f6efdc" stroke="#d9c7a6" strokeWidth="2" />
           <path d="M18 292 Q30 284 58 286 L96 284 Q118 286 124 292 L126 312 Q118 316 112 324 L100 318 Q84 322 70 318 Q50 326 36 318 Q20 312 18 300 Z" fill="#e8c98d" stroke="#c49a5a" strokeWidth="1.4" />
           <text x="72" y="332" textAnchor="middle" fontSize="8.5" fontWeight="800" fill="#7a5512" letterSpacing="1.2">
@@ -113,6 +186,7 @@ export function TravelMap({ states, stage, equipped, onStop }: { states: Record<
         </g>
         {/* Brittany, where the journey starts and ends, as an inset (the ferry leaves from Cherbourg) */}
         <g>
+          <rect x={222 + SHADOW[0]} y={270 + SHADOW[1]} width="130" height="66" rx="12" fill={p.shadow} opacity={p.shadowOpacity} />
           <rect x="222" y="270" width="130" height="66" rx="12" fill="#f6efdc" stroke="#d9c7a6" strokeWidth="2" />
           <path d="M232 300 Q238 290 252 292 L266 288 Q278 286 286 292 L300 294 Q306 290 312 292 L318 286 Q320 280 326 280 L332 282 Q334 290 336 296 L344 298 Q346 312 340 324 L300 328 Q284 330 270 326 Q254 324 244 318 Q232 312 232 300 Z" fill="#c9df9f" stroke="#8fae6a" strokeWidth="1.4" />
           <circle cx="328" cy="283" r="2.6" fill="#3e6fa0" stroke="#fff" strokeWidth="1" />
@@ -121,17 +195,23 @@ export function TravelMap({ states, stage, equipped, onStop }: { states: Record<
             BRETAGNE
           </text>
         </g>
-        <text x="179" y="331" textAnchor="middle" fontSize="9" fontStyle="italic" fill="#5c97a3" fontFamily="var(--font-display)">
+        <text x="179" y="331" textAnchor="middle" fontSize="9" fontStyle="italic" fill={night ? "#e6ecff" : "#3f7884"} fontFamily="var(--font-display)">
           Océan Atlantique
         </text>
-        <text x="96" y="58" textAnchor="middle" fontSize="8" fontStyle="italic" fill="#5c97a3" fontFamily="var(--font-display)">
+        <text x="104" y="58" textAnchor="middle" fontSize="8" fontStyle="italic" fill={night ? "#e6ecff" : "#3f7884"} fontFamily="var(--font-display)">
           Atlantique Nord
         </text>
+        {/* the low sun itself, half set on the western edge (the moon at night) */}
+        <circle cx={lx} cy={ly} r={night ? 34 : 44} fill="url(#tm-halo)" />
+        <circle cx={lx} cy={ly} r={night ? 9 : 13} fill="url(#tm-disc)" />
+        {/* the colour of the hour over everything drawn so far */}
+        <rect width={VB.w} height={VB.h} fill={p.grade ?? "transparent"} opacity={(p.gradeOpacity ?? 0) * k * 0.6} style={{ mixBlendMode: "multiply" }} />
         <rect width={VB.w} height={VB.h} filter="url(#tm-paper)" />
 
         {/* the route */}
         {legs.map((l, i) => (
           <g key={i}>
+            {l.travelled && <path d={l.d} fill="none" stroke={p.glow} strokeWidth="9" strokeLinecap="round" opacity={0.35 * k} />}
             <path d={l.d} fill="none" stroke="#fffaf0" strokeWidth="5" strokeLinecap="round" opacity="0.8" />
             <path d={l.d} fill="none" stroke={l.travelled ? "#e9a72b" : "#8f8a7d"} strokeWidth={l.travelled ? 3 : 2} strokeDasharray={l.travelled ? "6 5" : "3 6"} strokeLinecap="round" />
           </g>
@@ -188,17 +268,67 @@ export function TravelMap({ states, stage, equipped, onStop }: { states: Record<
           </motion.button>
         );
       })}
-      {/* Come Back waits at the current stop */}
+      {/* Come Back walks along the route to the new stop (once), then waits there */}
       <motion.div
-        className="pointer-events-none absolute -translate-x-1/2"
-        style={{ left: `${(hx / VB.w) * 100}%`, top: `${(hy / VB.h) * 100}%`, marginTop: -78 }}
-        initial={{ y: -20, opacity: 0 }}
-        animate={{ y: 0, opacity: 1 }}
-        transition={{ type: "spring", stiffness: 260, damping: 14, delay: 0.7 }}
+        className="pointer-events-none absolute inset-0"
+        initial={false}
+        animate={walk ? { x: [walk[0], ...walk].map(([x]) => `${(x / VB.w) * 100}%`), y: [walk[0], ...walk].map(([, y]) => `${(y / VB.h) * 100}%`) } : { x: `${(hx / VB.w) * 100}%`, y: `${(hy / VB.h) * 100}%` }}
+        transition={walk ? { duration: WALK_HOLD + walkTime(walk), ease: "linear", times: walkTimes(walk.length + 1, walk) } : { duration: 0 }}
         aria-hidden
       >
-        <Companion size={62} stage={stage} equipped={equipped} mood="happy" />
+        <motion.div
+          className="absolute left-0 top-0 -translate-x-1/2"
+          style={{ marginTop: -78 }}
+          initial={{ y: -20, opacity: 0 }}
+          animate={walk ? { y: [0, 0, ...HOPS], opacity: 1 } : { y: 0, opacity: 1 }}
+          transition={
+            walk
+              ? { y: { duration: WALK_HOLD + walkTime(walk), times: [0, WALK_HOLD / (WALK_HOLD + walkTime(walk)), ...HOPS.map((_, i) => (WALK_HOLD + ((i + 1) / HOPS.length) * walkTime(walk)) / (WALK_HOLD + walkTime(walk)))] }, opacity: { duration: 0.4, delay: 0.3 } }
+              : { type: "spring", stiffness: 260, damping: 14, delay: 0.7 }
+          }
+        >
+          <Companion size={62} stage={stage} equipped={equipped} mood="happy" />
+        </motion.div>
       </motion.div>
     </div>
   );
+}
+
+/** Short glints on the water, in the sun's path west of Ireland (x, y, width). */
+const GLINTS: [number, number, number][] = [
+  [44, 104, 16], [58, 110, 10], [40, 116, 22], [66, 122, 12], [50, 128, 18], [78, 134, 9], [42, 140, 14], [62, 146, 20], [36, 154, 10], [74, 160, 13], [52, 168, 16], [68, 178, 9],
+];
+
+/** Come Back waits this long at the old stop before setting off (seconds). */
+const WALK_HOLD = 1;
+const walkTime = (pts: [number, number][]) => Math.min(4.5, 1.2 + pts.length * 0.07);
+/** Hops while walking: up and down, ending on the ground. */
+const HOPS = [-7, 0, -7, 0, -7, 0, -7, 0, -7, 0];
+/** Keyframe times: the hold at the start, then the points spread evenly over the walk. */
+function walkTimes(n: number, pts: [number, number][]) {
+  const hold = WALK_HOLD / (WALK_HOLD + walkTime(pts));
+  return Array.from({ length: n }, (_, i) => (i === 0 ? 0 : hold + ((i - 1) / (n - 2)) * (1 - hold)));
+}
+
+/**
+ * The points Come Back walks through when the current stop has changed since he was last seen on the map
+ * (only forwards, along the travelled legs). Null when there is nothing to walk, or with reduced motion.
+ */
+function useWalk(hereId: string, legs: { to: { id: string }; at: (t: number) => [number, number] }[], reduce: boolean): [number, number][] | null {
+  const [walk, setWalk] = useState<[number, number][] | null>(null);
+  useEffect(() => {
+    const prev = localStorage.getItem(HERE_KEY);
+    localStorage.setItem(HERE_KEY, hereId);
+    if (reduce || !prev || prev === hereId) return;
+    const from = WORLDS.findIndex((w) => w.id === prev);
+    const to = WORLDS.findIndex((w) => w.id === hereId);
+    if (from < 0 || to <= from) return;
+    const pts: [number, number][] = [];
+    for (const l of legs.slice(from, to)) for (let i = 0; i <= 12; i++) pts.push(l.at(i / 12));
+    // the reveal happens once, after mount: the stored stop has just been read
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setWalk(pts);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [hereId, reduce]);
+  return walk;
 }

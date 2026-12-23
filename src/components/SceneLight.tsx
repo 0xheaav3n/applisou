@@ -75,7 +75,7 @@ export interface Palette {
   bloom: number;
 }
 
-const PALETTES: Record<LightPhase, Palette> = {
+export const PALETTES: Record<LightPhase, Palette> = {
   dawn: {
     core: "#FFF3DC", glow: "#FFB48C", rim: "#FFD9BC", rimOpacity: 0.6, shadow: "#4A2E44", shadowOpacity: 0.26, reach: 1.25,
     wash: ["#B9A3D6", "#FFC2A0"], washOpacity: 0.42, grade: "#FFD2BC", gradeOpacity: 0.22,

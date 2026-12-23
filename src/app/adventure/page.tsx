@@ -44,6 +44,7 @@ export default function AdventurePage() {
   const lvl = provisionalLevel(s);
   const stage = companionStage(levelInfo(s.xp).level);
   const allDone = WORLDS.every((w) => s.bosses[w.id]?.passed);
+  const cards = WORLDS.filter((w) => s.bosses[w.id]?.passed).length;
   const here = currentWorld(s);
   const states: Record<string, StopState> = Object.fromEntries(
     WORLDS.map((w) => [w.id, s.bosses[w.id]?.passed ? "done" : w.id === here.id ? "current" : isWorldUnlocked(s, w.id) ? "open" : "locked"]),
@@ -63,6 +64,16 @@ export default function AdventurePage() {
             </div>
           </div>
           <JourneyStrip />
+          <Link href="/album" className="flex items-center gap-3 border-t-2 border-line-soft px-4 py-3 transition-colors hover:bg-cream/60 active:bg-cream-2/70">
+            <IconBadge icon="album" tone="teal" size={36} />
+            <span className="min-w-0 flex-1">
+              <span className="block text-[15px] font-semibold text-ink">Album souvenir</span>
+              <span className="block text-[13px] text-muted">
+                {cards} carte{cards > 1 ? "s" : ""} postale{cards > 1 ? "s" : ""} sur {WORLDS.length}, avec {s.profile.companionName}
+              </span>
+            </span>
+            <Icon name="right" size={18} className="shrink-0 text-faint" />
+          </Link>
         </section>
 
         <div className="edge mt-4 flex items-start gap-3 rounded-[var(--radius-card)] border-2 border-line bg-paper p-4">

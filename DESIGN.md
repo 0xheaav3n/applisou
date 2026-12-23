@@ -111,6 +111,27 @@ Chaque trajet est un paysage qui défile à plusieurs vitesses, à l'heure doré
 
 Le trajet se termine par un **fondu blanc dans le soleil**, et l'étape suivante apparaît en sortant de cette lumière.
 
+## Carte du voyage (`src/components/TravelMap.tsx`)
+
+La carte reçoit la même lumière que les paysages, vue d'en haut.
+- Le soleil se couche à l'ouest, sur l'Atlantique. La nuit, la lune se lève à l'est. La palette suit l'heure : en journée, une heure dorée douce (palette du soir, plus légère), le soir le couchant entier, la nuit le clair de lune.
+- Les terres sont du papier découpé. Elles portent une ombre vers l'est-sud-est et un liseré chaud du côté du soleil. Les collines ont une pente éclairée et une pente à l'ombre.
+- Le reflet du soleil scintille sur la mer. Des bancs de brume passent sur la mer d'Irlande et sur l'Atlantique. Le chemin déjà fait luit.
+- Quand l'étape en cours change, Come Back marche le long de la route, de l'ancienne étape à la nouvelle, une seule fois (en sautillant). Sa dernière étape vue est gardée dans `eo-map-here`. Avec « Réduire les animations », il est posé directement à la nouvelle étape.
+- Seules les opacités et les transformations sont animées.
+
+## Album souvenir (`/album`)
+
+- Une carte postale par étape réussie. Come Back est dans le paysage, avec sa tenue du moment. Les étapes à venir sont des emplacements en pointillés.
+- Un voile sombre en dégradé rond passe sous le nom du lieu. Il garde le contraste à 4,5:1 même sur les ciels les plus clairs.
+- « Partager la carte » (si l'appareil le permet) et « Enregistrer l'image » fabriquent une image PNG de 1080 × 1350 dans le navigateur. Elle reprend les dessins affichés à l'écran et les polices de l'application. L'image ne passe par aucun serveur et fonctionne hors ligne. Un nom trop long passe sur deux lignes.
+
+## Anglais de l'écurie (`/yard`)
+
+- Six thèmes : le matin à la cour, au pré, le pansage, la sellerie, la santé, à cheval. Pour chaque thème : les mots à écouter, les consignes avec leur traduction et une note quand c'est utile (registre, anglais d'Irlande, faux amis), puis une séance d'entraînement.
+- C'est l'anglais courant des écuries d'Irlande et du Royaume-Uni. Rien n'y décrit une écurie réelle.
+- Les mots font partie du vocabulaire commun (`src/content/vocab/yard.ts`). Ils rejoignent donc les révisions espacées.
+
 ## Performance et accessibilité des scènes
 
 - **Fluidité** : on n'anime que `transform` et `opacity`.

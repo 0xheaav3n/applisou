@@ -56,6 +56,7 @@ export default function ProfilePage() {
             </div>
             <Stamps />
             <ListRow href="/collection" icon="trophy" tone="sun" title="Collection et passeport" detail="Garde-robe, boutique du jour, succès et tampons" className="border-t border-[#e9dcc2]" />
+            <ListRow href="/album" icon="album" tone="teal" title="Album souvenir" detail="Une carte postale par étape réussie, à partager" className="border-t border-[#e9dcc2]" />
             <ListRow href="/stable" icon="heart" tone="orange" title={`Le box de ${s.profile.companionName}`} detail="Ses souvenirs de voyage, rapportés étape par étape" className="border-t border-[#e9dcc2]" />
           </div>
         </motion.div>

@@ -82,9 +82,30 @@ export function WorldScene({
           <feGaussianBlur stdDeviation="0.55" />
         </filter>
       )}
+      {light && (
+        // the air of the hour laid over a distant plane, inside its own outline (static content only)
+        <filter id={g("air")} x="-5%" y="-20%" width="110%" height="140%" colorInterpolationFilters="sRGB">
+          {rich && <feGaussianBlur in="SourceGraphic" stdDeviation="0.55" result="soft" />}
+          <feFlood floodColor={light.p.air} floodOpacity={(rich ? 0.38 : 0.2) * (light.phase === "day" ? 0.6 : 1)} />
+          <feComposite in2={rich ? "soft" : "SourceGraphic"} operator="in" result="tint" />
+          <feMerge>
+            <feMergeNode in={rich ? "soft" : "SourceGraphic"} />
+            <feMergeNode in="tint" />
+          </feMerge>
+        </filter>
+      )}
       <LightCtx.Provider value={light}>
         <LightDefs />
-        <DepthCtx.Provider value={{ on: rich, cut: `url(#${g("cut")})`, far: rich && light ? `url(#${g("far")})` : undefined, haze }}>{Scene && <Scene g={g} />}</DepthCtx.Provider>
+        <DepthCtx.Provider value={{ on: rich, cut: `url(#${g("cut")})`, far: rich && light ? `url(#${g("far")})` : undefined, air: light ? `url(#${g("air")})` : undefined, haze }}>
+          {Scene && <Scene g={g} />}
+        </DepthCtx.Provider>
+        {/* Gilford places its own grade and bloom around the river glints */}
+        {worldId !== "gilford" && (
+          <>
+            <Grade />
+            <Bloom />
+          </>
+        )}
         {rich && <Motes worldId={worldId} />}
         {rich && <Foreground worldId={worldId} />}
       </LightCtx.Provider>
@@ -93,7 +114,13 @@ export function WorldScene({
   );
 }
 
-const DepthCtx = createContext<{ on: boolean; cut: string; far?: string; haze: string }>({ on: false, cut: "", haze: "#fff" });
+const DepthCtx = createContext<{ on: boolean; cut: string; far?: string; air?: string; haze: string }>({ on: false, cut: "", haze: "#fff" });
+
+/** A distant plane: soft, and closer to the colour of the sky. Only static shapes go inside. */
+function Far({ children }: { children: ReactNode }) {
+  const deep = useContext(DepthCtx);
+  return <g filter={deep.air}>{children}</g>;
+}
 
 /** Feeds --sy (how far the scene has scrolled away, 0 to 1) and --px (pointer, -1 to 1) to the CSS. */
 function useParallax(ref: React.RefObject<SVGSVGElement | null>, on: boolean) {
@@ -247,11 +274,12 @@ function RG({ id, stops }: { id: string; stops: [string, string, number?][] }) {
 }
 
 /** One depth layer: used for the staggered entrance. */
-function L({ d, children, over }: { d: 1 | 2 | 3 | 4 | 5; children: ReactNode; over?: ReactNode }) {
+function L({ d, children, over, under }: { d: 1 | 2 | 3 | 4 | 5; children?: ReactNode; over?: ReactNode; under?: ReactNode }) {
   const deep = useContext(DepthCtx);
   if (!deep.on)
     return (
       <g className={`ly ly-${d}`}>
+        {under}
         {children}
         {over}
       </g>
@@ -260,6 +288,8 @@ function L({ d, children, over }: { d: 1 | 2 | 3 | 4 | 5; children: ReactNode; o
     <g className={`px px-${d}`}>
       {/* aerial perspective: each nearer plane leaves a little more air over the ones behind */}
       {(d === 2 || d === 3) && <rect x="-40" y="-40" width="400" height="240" fill={deep.haze} opacity="0.06" />}
+      {/* moving water and the like sit under the cut-out, outside its filter */}
+      {under && <g className={`ly ly-${d}`}>{under}</g>}
       <g className={`ly ly-${d}`} filter={d === 2 || d === 3 ? deep.cut : undefined}>
         {children}
       </g>
@@ -286,6 +316,8 @@ function Grain({ g }: SceneProps) {
 }
 
 function Sun({ g, cx, cy, r, core, glow, rays }: SceneProps & { cx: number; cy: number; r: number; core: string; glow: string; rays?: boolean }) {
+  const light = useLight();
+  if (light) return <LowSun />;
   return (
     <g>
       <RG id={g("sunglow")} stops={[["0", glow, 0.75], ["0.35", glow, 0.28], ["1", glow, 0]]} />
@@ -328,12 +360,15 @@ function Birds({ y, delay = 0, color = "#2A2925", s = 1 }: { y: number; delay?: 
 }
 
 /** Water: gradient body, a few slow shimmering highlights. */
-function Water({ g, y, top, bottom, glint = "#FFFFFF", lines }: SceneProps & { y: number; top: string; bottom: string; glint?: string; lines: [number, number, number][] }) {
+function Water({ g, y, top, bottom, glint = "#FFFFFF", lines, path = 26 }: SceneProps & { y: number; top: string; bottom: string; glint?: string; lines: [number, number, number][]; path?: number }) {
+  const light = useLight();
   return (
     <g>
       <LG id={g("water")} stops={[["0", top], ["1", bottom]]} />
       <rect y={y} width="320" height={160 - y} fill={`url(#${g("water")})`} />
-      <g stroke={glint} strokeLinecap="round" fill="none">
+      {/* the sun's path on the water */}
+      {light && <Glitter y={y + 0.4} h={Math.min(path, 160 - y)} spread={Math.min(34, path)} />}
+      <g stroke={light?.p.glint ?? glint} strokeLinecap="round" fill="none">
         {lines.map(([x, ly, w], i) => (
           <path key={i} className="sc-shimmer" style={{ animationDelay: `${-i * 0.9}s` }} d={`M${x} ${ly}h${w}`} strokeWidth={ly > y + 25 ? 1.6 : 1.1} opacity="0.55" />
         ))}
@@ -356,18 +391,24 @@ function Brittany({ g }: SceneProps) {
       <LG id={g("slate")} stops={[["0", "#5B6673"], ["1", "#3D4651"]]} />
       <LG id={g("granite")} stops={[["0", "#D9D2C3"], ["1", "#BEB4A1"]]} />
       <rect width="320" height="160" fill={`url(#${g("sky")})`} />
+      <SkyWash />
       <L d={1}>
         <Sun g={g} cx={250} cy={46} r={11} core="#FFF0C8" glow="#FFDC94" rays />
         <Cloud x={92} y={26} s={1.05} delay={-2} />
         <Cloud x={196} y={18} s={0.7} delay={-7} />
         <Cloud x={300} y={34} s={0.55} delay={-11} />
-        <path d="M0 92C36 80 70 82 104 88 140 78 182 76 220 84 258 76 290 78 320 84V112H0Z" fill={`url(#${g("far")})`} />
-        {/* a village spire far away across the fields */}
-        <g fill="#A7BAB0">
-          <rect x="150" y="70" width="8" height="12" />
-          <path d="M150 70l4-16 4 16Z" />
-        </g>
       </L>
+      <L d={1}>
+        <Far>
+          <path d="M0 92C36 80 70 82 104 88 140 78 182 76 220 84 258 76 290 78 320 84V112H0Z" fill={`url(#${g("far")})`} />
+          {/* a village spire far away across the fields */}
+          <g fill="#A7BAB0">
+            <rect x="150" y="70" width="8" height="12" />
+            <path d="M150 70l4-16 4 16Z" />
+          </g>
+        </Far>
+      </L>
+      <MistBank y={86} h={16} delay={-5} />
       <L d={2}>
         <path d="M0 104C48 92 104 94 152 102 204 92 262 92 320 100V136H0Z" fill={`url(#${g("mid")})`} />
         {/* the bocage: hedges of oaks on their earth banks */}
@@ -383,7 +424,20 @@ function Brittany({ g }: SceneProps) {
           <path d="M118 106C124 114 128 122 134 132" stroke="#5E8A4C" strokeWidth="2.4" strokeDasharray="0.1 3.4" strokeLinecap="round" fill="none" />
         </g>
       </L>
-      <L d={3}>
+      <MistBank y={104} h={12} delay={-13} opacity={0.7} />
+      <L
+        d={3}
+        over={
+          <>
+            <circle className="sc-smoke" cx="208" cy="69" r="2.2" fill="#F1ECE3" />
+            <g className="sc-peek">
+              <path d="M240 112c0-6 3-9 6.5-9 3 0 5 2 5 5l1 4Z" fill="#7A4326" />
+              <path d="M245 103.5l1.4 4.4" stroke="#FFF8EC" strokeWidth="1.5" strokeLinecap="round" />
+              <path d="M242 103.5q2.5-3 6.5-1.6" stroke="#1E1410" strokeWidth="2.1" fill="none" />
+            </g>
+          </>
+        }
+      >
         {/* the longère: a long, low granite house with a slate roof and two dormers */}
         <g>
           <path d="M118 96 128 80H206L216 96Z" fill={`url(#${g("slate")})`} />
@@ -403,7 +457,6 @@ function Brittany({ g }: SceneProps) {
           <rect x="128" y="104" width="8" height="7" fill="#5C7F92" />
           <rect x="196" y="104" width="8" height="7" fill="#5C7F92" />
           <rect x="205" y="72" width="6" height="10" fill="#C9BFAC" />
-          <circle className="sc-smoke" cx="208" cy="69" r="2.2" fill="#F1ECE3" />
         </g>
         {/* Come Back's box, a little timber stable next to the house, and him looking out */}
         <g>
@@ -412,15 +465,15 @@ function Brittany({ g }: SceneProps) {
           <path d="M224 106h42M224 111h42M224 116h42" stroke="#9C6B42" strokeWidth="0.7" />
           <rect x="236" y="106" width="16" height="14" fill="#5E3B24" />
           <rect x="236" y="106" width="16" height="6" fill="#2B2019" />
-          <g className="sc-peek">
-            <path d="M240 112c0-6 3-9 6.5-9 3 0 5 2 5 5l1 4Z" fill="#7A4326" />
-            <path d="M245 103.5l1.4 4.4" stroke="#FFF8EC" strokeWidth="1.5" strokeLinecap="round" />
-            <path d="M242 103.5q2.5-3 6.5-1.6" stroke="#1E1410" strokeWidth="2.1" fill="none" />
-          </g>
         </g>
         <path d="M0 118C80 111 200 113 320 116V160H0Z" fill={`url(#${g("near")})`} />
+        <CastShadow x={167} y={117} w={94} h={36} />
+        <CastShadow x={245} y={118.5} w={42} h={24} />
       </L>
       <L d={4}>
+        <CastShadow x={42} y={146} w={22} h={34} />
+        <CastShadow x={280} y={146} w={36} h={14} soft={0.7} />
+        <CastShadow x={210} y={139} w={13} h={14} />
         {/* an old apple tree in blossom */}
         <g>
           <path d="M44 146c1-10 0-18-3-26M43 128c-6-4-10-6-15-6M42 124c5-5 10-7 15-7" stroke="#6A4A32" strokeWidth="3" fill="none" strokeLinecap="round" />
@@ -465,29 +518,38 @@ function Cork({ g }: SceneProps) {
       <LG id={g("far")} stops={[["0", "#9DB7AE"], ["1", "#C3D3C8"]]} />
       <LG id={g("hill")} stops={[["0", "#7FAD70"], ["1", "#5E8E52"]]} />
       <rect width="320" height="160" fill={`url(#${g("sky")})`} />
+      <SkyWash />
       <L d={1}>
         <Sun g={g} cx={60} cy={40} r={11} core="#FFF1C9" glow="#FFE09A" rays />
         <Cloud x={160} y={24} delay={-4} />
         <Cloud x={270} y={36} s={0.7} delay={-10} />
-        <path d="M0 96C40 84 80 82 120 88 160 80 210 80 250 86 286 80 306 82 320 86V112H0Z" fill={`url(#${g("far")})`} />
-        {/* a lighthouse at the mouth of the harbour */}
-        <g>
-          <path d="M290 90l2-14h4l2 14Z" fill="#F6F1E6" />
-          <rect x="291.5" y="80" width="5" height="3" fill="#C6453A" />
-          <path d="M291 76h6l-3-3Z" fill="#3D4651" />
-        </g>
       </L>
-      <L d={2}>
-        <Water g={g} y={108} top="#5E9CB2" bottom="#2F6A80" lines={[[30, 118, 22], [90, 126, 18], [180, 120, 26], [240, 132, 20], [130, 140, 30], [60, 150, 24], [210, 152, 28]]} />
-        {/* a ship heading out to sea */}
-        <g className="sc-bob">
-          <path d="M214 112h44l-5 7h-36Z" fill="#2E3B48" />
-          <rect x="222" y="104" width="26" height="8" fill="#F6F1E6" />
-          <rect x="224" y="106" width="22" height="2" fill="#7FA8C0" />
-          <rect x="238" y="98" width="5" height="6" fill="#C6453A" />
-          <circle className="sc-smoke" cx="240.5" cy="95" r="2" fill="#EDE8DE" />
-        </g>
+      <L d={1}>
+        <Far>
+          <path d="M0 96C40 84 80 82 120 88 160 80 210 80 250 86 286 80 306 82 320 86V112H0Z" fill={`url(#${g("far")})`} />
+          {/* a lighthouse at the mouth of the harbour */}
+          <g>
+            <path d="M290 90l2-14h4l2 14Z" fill="#F6F1E6" />
+            <rect x="291.5" y="80" width="5" height="3" fill="#C6453A" />
+            <path d="M291 76h6l-3-3Z" fill="#3D4651" />
+          </g>
+        </Far>
       </L>
+      <MistBank y={92} h={16} delay={-9} />
+      <L
+        d={2}
+        under={<Water g={g} y={108} top="#5E9CB2" bottom="#2F6A80" path={34} lines={[[30, 118, 22], [90, 126, 18], [180, 120, 26], [240, 132, 20], [130, 140, 30], [60, 150, 24], [210, 152, 28]]} />}
+        over={
+          // a ship heading out to sea
+          <g className="sc-bob">
+            <path d="M214 112h44l-5 7h-36Z" fill="#2E3B48" />
+            <rect x="222" y="104" width="26" height="8" fill="#F6F1E6" />
+            <rect x="224" y="106" width="22" height="2" fill="#7FA8C0" />
+            <rect x="238" y="98" width="5" height="6" fill="#C6453A" />
+            <circle className="sc-smoke" cx="240.5" cy="95" r="2" fill="#EDE8DE" />
+          </g>
+        }
+      />
       <L d={3}>
         {/* the hill above the harbour */}
         <path d="M0 74C30 70 60 66 96 70 120 72 150 80 176 92 190 99 196 106 200 112H0Z" fill={`url(#${g("hill")})`} />
@@ -522,6 +584,7 @@ function Cork({ g }: SceneProps) {
         {/* bollards and a coiled rope on the quay */}
         {[24, 64, 120, 168].map((x) => (
           <g key={x}>
+            <CastShadow x={x + 2} y={111} w={4} h={7} />
             <rect x={x} y="104" width="4" height="7" rx="1.5" fill="#2E3B48" />
           </g>
         ))}
@@ -708,19 +771,27 @@ function Belfast({ g }: SceneProps) {
       <LG id={g("glass")} stops={[["0", "#E7EBF0"], ["1", "#9AA6B6"]]} x2="1" y2="1" />
       <LG id={g("crane")} stops={[["0", "#F7CF45"], ["1", "#D9A51F"]]} x2="1" y2="0" />
       <rect width="320" height="160" fill={`url(#${g("sky")})`} />
+      <SkyWash />
       <L d={1}>
         <Sun g={g} cx={52} cy={104} r={11} core="#FFE2A6" glow="#FFC27A" />
         <Cloud x={150} y={26} s={1} tint="#F1C6A8" shade="#C99A8E" delay={-5} />
         <Cloud x={258} y={40} s={0.7} tint="#E9B79C" shade="#B98B85" delay={-11} />
-        {/* Cave Hill, with the profile people call Napoleon's Nose */}
-        <path d="M0 96C16 86 34 76 52 70L60 62 66 64C76 66 92 72 112 78 152 86 224 88 320 84V114H0Z" fill={`url(#${g("hill")})`} />
       </L>
-      <L d={2}>
-        <path d="M0 114V98h10V92h12v6h8V88h10v10h8V94h14v8h10V90l6-6 6 6v24ZM262 114V94h12V86h10v8h10V90h14v10h12v14Z" fill={`url(#${g("city")})`} />
-        <path d="M70 90l6-14 6 14Z" fill="#3E4058" />
-        {lit.map(([x, y], i) => (
+      <L d={1}>
+        {/* Cave Hill, with the profile people call Napoleon's Nose */}
+        <Far>
+          <path d="M0 96C16 86 34 76 52 70L60 62 66 64C76 66 92 72 112 78 152 86 224 88 320 84V114H0Z" fill={`url(#${g("hill")})`} />
+        </Far>
+      </L>
+      <MistBank y={92} h={14} delay={-4} opacity={0.6} />
+      <L
+        d={2}
+        over={lit.map(([x, y], i) => (
           <rect key={i} className={i % 3 ? undefined : "sc-flicker"} style={{ animationDelay: `${-i * 0.7}s` }} x={x} y={y} width="2.2" height="2.6" fill="#FFD9A0" />
         ))}
+      >
+        <path d="M0 114V98h10V92h12v6h8V88h10v10h8V94h14v8h10V90l6-6 6 6v24ZM262 114V94h12V86h10v8h10V90h14v10h12v14Z" fill={`url(#${g("city")})`} />
+        <path d="M70 90l6-14 6 14Z" fill="#3E4058" />
         {/* Titanic Belfast: four silvery prows, the height of the ship's hull */}
         <g>
           <path d="M116 114l8-28 14 6-2 22Z" fill={`url(#${g("glass")})`} />
@@ -729,11 +800,21 @@ function Belfast({ g }: SceneProps) {
           <path d="M124 86l14 6M143 82l16 6M162 84l15 10" stroke="#FFFFFF" strokeWidth="0.9" opacity="0.7" />
         </g>
       </L>
-      <L d={3}>
+      <L
+        d={3}
+        over={[206, 258].map((x, i) => (
+          <g key={x} transform={`translate(${x} 34)`}>
+            <g className="sc-swing" style={{ animationDelay: `${-i * 1.7}s` }}>
+              <path d={`M${i ? 10 : 26} 16v${i ? 30 : 22}`} stroke="#2A2925" strokeWidth="0.8" />
+              <path d={`M${i ? 10 : 26} ${i ? 46 : 38}a2.4 2.4 0 1 0 2.4 2.4`} stroke="#2A2925" strokeWidth="1.3" fill="none" />
+            </g>
+          </g>
+        ))}
+      >
         {/* Samson & Goliath */}
         <RG id={g("craneglow")} stops={[["0", "#FFD45E", 0.35], ["1", "#FFD45E", 0]]} />
         <ellipse cx="240" cy="70" rx="70" ry="44" fill={`url(#${g("craneglow")})`} />
-        {[206, 258].map((x, i) => (
+        {[206, 258].map((x) => (
           <g key={x} transform={`translate(${x} 34)`}>
             <path d="M-3 14h7l-1 86h-6ZM33 14h7l1 86h-7Z" fill={`url(#${g("crane")})`} />
             <path d="M0 26l36 22M36 26 0 48M0 54l36 22M36 54 0 76" stroke="#C4921B" strokeWidth="1.3" />
@@ -742,10 +823,6 @@ function Belfast({ g }: SceneProps) {
             <text x="19" y="13.5" textAnchor="middle" fontSize="6.5" fontFamily="system-ui, sans-serif" fontWeight="800" fill="#2A2925">
               H&amp;W
             </text>
-            <g className="sc-swing" style={{ animationDelay: `${-i * 1.7}s` }}>
-              <path d={`M${i ? 10 : 26} 16v${i ? 30 : 22}`} stroke="#2A2925" strokeWidth="0.8" />
-              <path d={`M${i ? 10 : 26} ${i ? 46 : 38}a2.4 2.4 0 1 0 2.4 2.4`} stroke="#2A2925" strokeWidth="1.3" fill="none" />
-            </g>
           </g>
         ))}
         <rect y="112" width="320" height="4" fill="#3A3C4E" />
@@ -793,28 +870,36 @@ function Ireland({ g }: SceneProps) {
       <LG id={g("cl3")} stops={[["0", "#7E705D"], ["1", "#5E5346"]]} />
       <LG id={g("field")} stops={[["0", "#8DBE77"], ["1", "#5F9752"]]} />
       <rect width="320" height="160" fill={`url(#${g("sky")})`} />
+      <SkyWash />
       <L d={1}>
         <Sun g={g} cx={238} cy={44} r={11} core="#FFF1C9" glow="#FFE19A" rays />
         <Cloud x={120} y={28} delay={-2} />
         <Cloud x={60} y={44} s={0.6} delay={-8} />
-        <path d="M176 100 206 74 236 70 266 62 320 58V104Z" fill={`url(#${g("cl1")})`} />
-        <path d="M206 74 236 70 266 62 320 58v3l-54 4-30 8-30 4Z" fill="#B7C9A3" />
       </L>
-      <L d={2}>
-        <Water g={g} y={100} top="#5B9DB4" bottom="#2E6880" lines={[[120, 110, 18], [150, 120, 26], [96, 132, 20], [170, 140, 30], [130, 152, 24]]} />
+      <L d={1}>
+        <Far>
+          <path d="M176 100 206 74 236 70 266 62 320 58V104Z" fill={`url(#${g("cl1")})`} />
+          <path d="M206 74 236 70 266 62 320 58v3l-54 4-30 8-30 4Z" fill="#B7C9A3" />
+        </Far>
+      </L>
+      <L
+        d={2}
+        under={<Water g={g} y={100} top="#5B9DB4" bottom="#2E6880" path={30} lines={[[120, 110, 18], [150, 120, 26], [96, 132, 20], [170, 140, 30], [130, 152, 24]]} />}
+        over={<path className="sc-foam" d="M206 118q8-3 16 0t16 0" stroke="#F4F8F6" strokeWidth="1.6" fill="none" strokeLinecap="round" />}
+      >
         <path d="M206 116 236 80 276 72 320 68V120Z" fill={`url(#${g("cl2")})`} />
         <path d="M236 80 276 72 320 68v4l-44 4-38 8Z" fill="#8FB27A" />
         <path d="M244 88v24M258 82v32M276 78v38M298 74v42" stroke="#857965" strokeWidth="0.8" opacity="0.6" />
         {/* a sea stack */}
         <path d="M222 118l3-22h7l2 22Z" fill="#8A7E6A" />
         <path d="M225 96h7l-1 2h-5Z" fill="#8FB27A" />
-        <path className="sc-foam" d="M206 118q8-3 16 0t16 0" stroke="#F4F8F6" strokeWidth="1.6" fill="none" strokeLinecap="round" />
+        <CastShadow x={228} y={118} w={10} h={22} soft={0.6} />
       </L>
-      <L d={3}>
+      <MistBank y={98} h={12} delay={-11} opacity={0.6} />
+      <L d={3} over={<path className="sc-foam" d="M244 156q6-3 12 0" stroke="#F4F8F6" strokeWidth="1.6" fill="none" strokeLinecap="round" />}>
         <path d="M250 160 262 98 296 88 320 84V160Z" fill={`url(#${g("cl3")})`} />
         <path d="M262 98 296 88 320 84v5l-24 3-32 9Z" fill="#7FA66A" />
         <path d="M270 110v40M286 100v54M304 96v58" stroke="#4E4438" strokeWidth="1" opacity="0.5" />
-        <path className="sc-foam" d="M244 156q6-3 12 0" stroke="#F4F8F6" strokeWidth="1.6" fill="none" strokeLinecap="round" />
         <path d="M0 104C40 94 110 94 168 104S220 122 236 160H0Z" fill={`url(#${g("field")})`} />
         {/* dry-stone walls */}
         <g stroke="#E6E1D4" strokeWidth="1.8" strokeDasharray="2 1.4" fill="none" opacity="0.9">
@@ -824,6 +909,12 @@ function Ireland({ g }: SceneProps) {
         </g>
       </L>
       <L d={4}>
+        {cottages.map(([x]) => (
+          <CastShadow key={x} x={x + 12} y={116} w={24} h={22} />
+        ))}
+        {[[26, 140], [50, 146], [112, 136], [138, 148]].map(([x, y]) => (
+          <CastShadow key={x} x={x} y={y + 6} w={10} h={7} soft={0.8} />
+        ))}
         {cottages.map(([x, door]) => (
           <g key={x} transform={`translate(${x} 92)`}>
             <rect x="0" y="9" width="24" height="15" fill="#FBF6EA" />
@@ -865,17 +956,22 @@ function Wales({ g }: SceneProps) {
       <LG id={g("top")} stops={[["0", "#7DAA67"], ["1", "#5E8E4F"]]} />
       <LG id={g("stone")} stops={[["0", "#B49A9E"], ["1", "#977C82"]]} />
       <rect width="320" height="160" fill={`url(#${g("sky")})`} />
+      <SkyWash />
       <L d={1}>
         <Sun g={g} cx={64} cy={42} r={11} core="#FFF6DA" glow="#FFE8B0" rays />
         <Cloud x={160} y={30} delay={-4} />
         <Cloud x={270} y={22} s={0.7} delay={-10} />
-        {/* Ramsey Island in the haze */}
-        <path d="M14 102c10-12 28-16 44-10 8 3 14 6 22 10Z" fill="#A9BDB6" />
       </L>
-      <L d={2}>
-        <Water g={g} y={100} top="#5FA3B8" bottom="#2F7087" lines={[[30, 110, 20], [70, 120, 26], [20, 132, 22], [100, 140, 30], [60, 152, 24]]} />
+      <L d={1}>
+        {/* Ramsey Island in the haze */}
+        <Far>
+          <path d="M14 102c10-12 28-16 44-10 8 3 14 6 22 10Z" fill="#A9BDB6" />
+        </Far>
+      </L>
+      <L d={2} under={<Water g={g} y={100} top="#5FA3B8" bottom="#2F7087" path={30} lines={[[30, 110, 20], [70, 120, 26], [20, 132, 22], [100, 140, 30], [60, 152, 24]]} />}>
         {/* the valley and the cathedral of St Davids */}
         <path d="M150 104C170 86 200 78 232 80S292 84 320 80V112H150Z" fill="#9DBB86" />
+        <CastShadow x={209} y={100} w={50} h={34} />
         <g transform="translate(226 62)">
           <rect x="-34" y="20" width="34" height="18" fill={`url(#${g("stone")})`} />
           <path d="M-36 21 -17 10 2 21Z" fill="#6E5A5E" />
@@ -887,13 +983,13 @@ function Wales({ g }: SceneProps) {
           <path d="M-28 26h4v6h-4ZM-18 26h4v6h-4ZM-8 26h4v6h-4Z" fill="#4E4044" opacity="0.7" />
         </g>
       </L>
-      <L d={3}>
+      <MistBank y={96} h={12} delay={-6} opacity={0.6} />
+      <L d={3} over={<path className="sc-foam" d="M118 120q5-3 10 0t10 0" stroke="#F4F8F6" strokeWidth="1.6" fill="none" strokeLinecap="round" />}>
         <path d="M128 160V112C140 96 166 88 196 88 236 88 280 94 320 92V160Z" fill={`url(#${g("cliff")})`} />
         <path d="M124 114C138 96 166 86 196 86 236 86 280 92 320 90V100C280 102 236 96 196 96 170 96 148 104 134 118Z" fill={`url(#${g("top")})`} />
         <path d="M148 122v34M170 110v48M194 104v56M222 104v56" stroke="#5A5144" strokeWidth="0.9" opacity="0.55" />
         {/* coast path */}
         <path d="M150 104C178 94 214 92 250 94S300 96 320 94" stroke="#EADFC2" strokeWidth="1.6" fill="none" strokeDasharray="4 3" />
-        <path className="sc-foam" d="M118 120q5-3 10 0t10 0" stroke="#F4F8F6" strokeWidth="1.6" fill="none" strokeLinecap="round" />
       </L>
       <L d={4}>
         {/* sea pinks (thrift) along the cliff top */}
@@ -905,6 +1001,7 @@ function Wales({ g }: SceneProps) {
         ))}
         {/* puffin on a rock */}
         <path d="M24 160c2-14 12-22 26-22s22 10 24 22Z" fill="#6E6556" />
+        <CastShadow x={48} y={145} w={12} h={22} />
         <g transform="translate(48 134)">
           <g className="sc-hop" style={{ animationDuration: "3.4s" }}>
             <ellipse cx="0" cy="0" rx="6.5" ry="9" fill="#1F1E1C" />
@@ -938,28 +1035,38 @@ function Cornwall({ g }: SceneProps) {
       <LG id={g("hill")} stops={[["0", "#9CC18F"], ["1", "#7FA875"]]} />
       <LG id={g("sand")} stops={[["0", "#F6E7C3"], ["1", "#E9D3A3"]]} />
       <rect width="320" height="160" fill={`url(#${g("sky")})`} />
+      <SkyWash />
       <L d={1}>
         <Sun g={g} cx={150} cy={30} r={11} core="#FFFBEA" glow="#FFF1BF" rays />
         <Cloud x={70} y={30} delay={-6} />
         <Cloud x={250} y={22} s={0.8} delay={-1} />
       </L>
-      <L d={2}>
-        <Water g={g} y={98} top="#3FB1B0" bottom="#1C7489" lines={[[120, 110, 22], [160, 118, 30], [210, 128, 24], [140, 136, 34], [230, 146, 26]]} />
-        {/* Godrevy lighthouse on its island */}
-        <path d="M232 100c8-12 26-16 44-14 18 2 30 8 44 6V104H232Z" fill="#8A7E68" />
-        <path d="M236 98c10-8 24-11 40-10 16 1 30 6 44 4v4c-14 2-28-3-44-4-16-1-30 2-40 9Z" fill="#8DB57F" />
+      <L
+        d={2}
+        under={<Water g={g} y={98} top="#3FB1B0" bottom="#1C7489" path={34} lines={[[120, 110, 22], [160, 118, 30], [210, 128, 24], [140, 136, 34], [230, 146, 26]]} />}
+        over={
+          <g transform="translate(270 54)">
+            <path className="sc-beam" d="M14 0 86-18v34Z" fill="#FFE8A3" />
+          </g>
+        }
+      >
+        {/* Godrevy lighthouse on its island, out in the bay */}
+        <Far>
+          <path d="M232 100c8-12 26-16 44-14 18 2 30 8 44 6V104H232Z" fill="#8A7E68" />
+          <path d="M236 98c10-8 24-11 40-10 16 1 30 6 44 4v4c-14 2-28-3-44-4-16-1-30 2-40 9Z" fill="#8DB57F" />
+        </Far>
         <g transform="translate(270 54)">
           <path d="M1 38 4 4h10l3 34Z" fill="#FBF8F1" />
           <path d="M1 38 4 4h3l-2 34Z" fill="#E3DED2" />
           <rect x="2.5" y="-4" width="13" height="9" fill="#2F3A40" />
           <rect x="4" y="-2.5" width="10" height="5" fill="#FFE8A3" />
           <path d="M2-4h14l-7-5Z" fill="#2F3A40" />
-          <path className="sc-beam" d="M14 0 86-18v34Z" fill="#FFE8A3" />
           <rect x="-12" y="26" width="13" height="12" fill="#FBF8F1" />
           <path d="M-13 27l7.5-6 7.5 6Z" fill="#596770" />
         </g>
       </L>
-      <L d={3}>
+      <MistBank y={94} h={12} delay={-8} opacity={0.55} />
+      <L d={3} over={<path className="sc-foam" d="M40 112q20 1 40 6t28 8" stroke="#FFFFFF" strokeWidth="1.5" fill="none" strokeLinecap="round" opacity="0.8" />}>
         <path d="M0 108C14 80 50 70 92 84L110 108Z" fill={`url(#${g("hill")})`} />
         {houses.map(([x, y, c], i) => (
           <g key={i} transform={`translate(${x} ${y})`}>
@@ -978,7 +1085,7 @@ function Cornwall({ g }: SceneProps) {
           <rect x="3" y="6" width="3" height="5" fill="#6A6258" />
         </g>
         <path d="M0 110C40 106 80 110 112 122 92 134 50 138 0 136Z" fill={`url(#${g("sand")})`} />
-        <path className="sc-foam" d="M40 112q20 1 40 6t28 8" stroke="#FFFFFF" strokeWidth="1.5" fill="none" strokeLinecap="round" opacity="0.8" />
+        <CastShadow x={96.5} y={109} w={9} h={30} />
       </L>
       <L d={4}>
         {/* harbour boats */}
@@ -1011,19 +1118,29 @@ function London({ g }: SceneProps) {
       <LG id={g("far")} stops={[["0", "#5A5A86"], ["1", "#7A6F98"]]} />
       <LG id={g("stone")} stops={[["0", "#E8C783"], ["1", "#B9935A"]]} />
       <rect width="320" height="160" fill={`url(#${g("sky")})`} />
+      <SkyWash />
       <L d={1}>
         {[[30, 20], [90, 12], [140, 28], [200, 16], [300, 30], [250, 10]].map(([x, y], i) => (
           <circle key={i} className="sc-twinkle" style={{ animationDelay: `${-i * 0.8}s` }} cx={x} cy={y} r="0.9" fill="#FFF6E0" />
         ))}
         <Cloud x={120} y={40} s={0.8} tint="#C7A3B8" shade="#9E819F" delay={-7} />
-        {/* the City far behind: the Shard and St Paul's */}
-        <path d="M150 112V96h8v-8h10v8h6V90h8v22ZM186 112 196 58 206 112Z M214 112V92h4a9 9 0 0 1 18 0h4v20Z" fill={`url(#${g("far")})`} />
-        <path d="M224 82v-6" stroke="#5A5A86" strokeWidth="1.5" />
+        <LowSun />
       </L>
-      <L d={2}>
-        {/* the Eye, turning very slowly */}
-        <g transform="translate(270 70)">
-          <g className="sc-spin">
+      <L d={1}>
+        {/* the City far behind: the Shard and St Paul's */}
+        <Far>
+          <path d="M150 112V96h8v-8h10v8h6V90h8v22ZM186 112 196 58 206 112Z M214 112V92h4a9 9 0 0 1 18 0h4v20Z" fill={`url(#${g("far")})`} />
+          <path d="M224 82v-6" stroke="#5A5A86" strokeWidth="1.5" />
+        </Far>
+      </L>
+      <MistBank y={100} h={14} delay={-3} opacity={0.5} />
+      <L
+        d={2}
+        over={
+          <>
+            {/* the Eye, turning very slowly */}
+            <g transform="translate(270 70)">
+              <g className="sc-spin">
             <circle r="34" fill="none" stroke="#E7D9EE" strokeWidth="1.6" opacity="0.85" />
             <circle r="31" fill="none" stroke="#E7D9EE" strokeWidth="0.6" opacity="0.6" />
             {Array.from({ length: 16 }, (_, i) => {
@@ -1034,10 +1151,17 @@ function London({ g }: SceneProps) {
               const a = (i * Math.PI) / 8;
               return <circle key={`c${i}`} className="sc-twinkle" style={{ animationDelay: `${-i * 0.35}s` }} cx={(34 * Math.cos(a)).toFixed(1)} cy={(34 * Math.sin(a)).toFixed(1)} r="1.6" fill="#BFE4F0" />;
             })}
-          </g>
-          <circle r="3" fill="#E7D9EE" />
-          <path d="M-16 42 0 0 16 42" stroke="#E7D9EE" strokeWidth="2" fill="none" />
-        </g>
+              </g>
+              <circle r="3" fill="#E7D9EE" />
+              <path d="M-16 42 0 0 16 42" stroke="#E7D9EE" strokeWidth="2" fill="none" />
+            </g>
+            {Array.from({ length: 12 }, (_, i) =>
+              i % 4 ? null : <rect key={i} className="sc-flicker" style={{ animationDelay: `${-i * 0.5}s` }} x={68 + i * 7} y="104" width="2.2" height="4" fill="#FFE6A8" />,
+            )}
+            <circle className="sc-glow" cx="50" cy="54" r="11" fill="#FFE6A8" opacity="0.35" />
+          </>
+        }
+      >
         {/* Palace of Westminster and the Elizabeth Tower */}
         <g>
           <rect x="62" y="84" width="92" height="30" fill={`url(#${g("stone")})`} />
@@ -1045,43 +1169,47 @@ function London({ g }: SceneProps) {
             <path key={x} d={`M${x} 84v-${i % 2 ? 8 : 5}h3v${i % 2 ? 8 : 5}`} fill="#D9B470" />
           ))}
           <path d="M66 92h86M66 100h86" stroke="#9E7B45" strokeWidth="0.6" opacity="0.7" />
-          {Array.from({ length: 12 }, (_, i) => (
-            <rect key={i} className={i % 4 ? undefined : "sc-flicker"} style={{ animationDelay: `${-i * 0.5}s` }} x={68 + i * 7} y="104" width="2.2" height="4" fill="#FFE6A8" />
-          ))}
+          {Array.from({ length: 12 }, (_, i) => (i % 4 ? <rect key={i} x={68 + i * 7} y="104" width="2.2" height="4" fill="#FFE6A8" /> : null))}
           <g transform="translate(40 18)">
             <rect x="0" y="26" width="20" height="96" fill={`url(#${g("stone")})`} />
             <path d="M0 26 10 2l10 24Z" fill="#3C4A60" />
             <path d="M10 2V-6" stroke="#3C4A60" strokeWidth="1.4" />
             <rect x="-1" y="26" width="22" height="20" fill="#D9B470" />
             <circle cx="10" cy="36" r="7" fill="#FFF2C9" />
-            <circle className="sc-glow" cx="10" cy="36" r="11" fill="#FFE6A8" opacity="0.35" />
             <path d="M10 36v-4.5M10 36l3.4 1.8" stroke="#2A2925" strokeWidth="1" strokeLinecap="round" />
             <path d="M4 56v60M10 56v60M16 56v60" stroke="#9E7B45" strokeWidth="0.7" />
           </g>
         </g>
       </L>
-      <L d={3}>
-        {/* Westminster Bridge */}
-        <rect y="112" width="320" height="6" fill="#3F5B4E" />
-        <path d="M0 118h320v3H0Z" fill="#2F463B" />
-        {[20, 70, 120, 170, 220, 270].map((x) => (
-          <g key={x}>
-            <path d={`M${x} 112v-9`} stroke="#2F463B" strokeWidth="1" />
-            <circle className="sc-flicker" style={{ animationDelay: `${-x / 50}s` }} cx={x} cy="102" r="1.8" fill="#FFE6A8" />
-          </g>
-        ))}
-        <g className="sc-drive">
-          <g transform="translate(150 94)">
+      <L
+        d={3}
+        over={
+          <>
+            {[20, 70, 120, 170, 220, 270].map((x) => (
+              <circle key={x} className="sc-flicker" style={{ animationDelay: `${-x / 50}s` }} cx={x} cy="102" r="1.8" fill="#FFE6A8" />
+            ))}
+            <g className="sc-drive">
+              <g transform="translate(150 94)">
+                <CastShadow x={17} y={20} w={30} h={12} soft={0.8} />
             <rect x="0" y="0" width="34" height="18" rx="2.5" fill="#C8382F" />
             <rect x="3" y="3" width="28" height="4.5" rx="1" fill="#FFE9C2" />
             <rect x="3" y="10" width="22" height="4" rx="1" fill="#FFE9C2" />
             <circle cx="8" cy="18" r="2.6" fill="#1E1E1E" />
             <circle cx="27" cy="18" r="2.6" fill="#1E1E1E" />
-          </g>
-        </g>
+              </g>
+            </g>
+          </>
+        }
+      >
+        {/* Westminster Bridge */}
+        <rect y="112" width="320" height="6" fill="#3F5B4E" />
+        <path d="M0 118h320v3H0Z" fill="#2F463B" />
+        {[20, 70, 120, 170, 220, 270].map((x) => (
+          <path key={x} d={`M${x} 112v-9`} stroke="#2F463B" strokeWidth="1" />
+        ))}
       </L>
       <L d={4}>
-        <Water g={g} y={121} top="#3F4E7A" bottom="#1F2747" glint="#FFD98E" lines={[[44, 128, 14], [48, 138, 10], [52, 150, 16], [100, 130, 30], [120, 144, 24], [262, 130, 10], [270, 142, 14], [190, 136, 20]]} />
+        <Water g={g} y={121} top="#3F4E7A" bottom="#1F2747" glint="#FFD98E" path={30} lines={[[44, 128, 14], [48, 138, 10], [52, 150, 16], [100, 130, 30], [120, 144, 24], [262, 130, 10], [270, 142, 14], [190, 136, 20]]} />
       </L>
     </g>
   );
@@ -1100,34 +1228,46 @@ function Scotland({ g }: SceneProps) {
       <LG id={g("heather")} stops={[["0", "#8A6A9E"], ["1", "#5E4A6E"]]} />
       <LG id={g("mist")} stops={[["0", "#FFFFFF", 0], ["0.5", "#FFFFFF", 0.7], ["1", "#FFFFFF", 0]]} />
       <rect width="320" height="160" fill={`url(#${g("sky")})`} />
+      <SkyWash />
       <L d={1}>
         <Sun g={g} cx={236} cy={40} r={10} core="#FFF6E2" glow="#FFE9C4" />
-        <path d="M0 92 34 60 58 72 92 44 124 70 150 58 184 80 214 54 252 74 286 58 320 72V100H0Z" fill={`url(#${g("m1")})`} />
-        <path d="M92 44l9 8-5-1-4 4-4-4-6 2ZM214 54l8 7-5-1-3 3-4-3-5 1Z" fill="#F4F4F6" opacity="0.9" />
       </L>
-      <L d={2}>
+      <L d={1}>
+        <Far>
+          <path d="M0 92 34 60 58 72 92 44 124 70 150 58 184 80 214 54 252 74 286 58 320 72V100H0Z" fill={`url(#${g("m1")})`} />
+          <path d="M92 44l9 8-5-1-4 4-4-4-6 2ZM214 54l8 7-5-1-3 3-4-3-5 1Z" fill="#F4F4F6" opacity="0.9" />
+        </Far>
+      </L>
+      <MistBank y={80} h={16} delay={-12} opacity={0.7} />
+      <L d={2} over={<rect className="sc-mist" x="-40" y="88" width="400" height="16" fill={`url(#${g("mist")})`} />}>
         <path d="M0 104 40 78 74 92 110 70 150 94 190 76 228 96 262 80 320 98V112H0Z" fill={`url(#${g("m2")})`} />
-        <rect className="sc-mist" x="-40" y="88" width="400" height="16" fill={`url(#${g("mist")})`} />
       </L>
-      <L d={3}>
-        <Water g={g} y={108} top="#7F98AE" bottom="#56708A" lines={[[40, 116, 20], [120, 122, 30], [230, 118, 24], [180, 130, 26]]} />
-        {/* Nessie, now and then */}
-        <svg x="150" y="104" width="56" height="16" overflow="hidden">
-          <g className="sc-nessie sc-nessie-rest" fill="#3A5444">
-            <path d="M4 16c0-8 4-12 8-12s6 4 6 12Z" />
-            <path d="M22 16c0-6 3-9 6-9s5 3 5 9Z" />
-            <path d="M37 16c0-9 2-14 6-14 3 0 5 2 5 5h-3c0-1-1-2-2-2-2 0-2 4-2 11Z" />
-            <circle cx="44" cy="4.5" r="0.8" fill="#E7E6E6" />
-          </g>
-        </svg>
-        <g transform="translate(96 114)">
-          <g className="sc-bob">
-            <path d="M0 4h22l-4 5H3Z" fill="#FBF8F1" />
-            <rect x="7" y="-3" width="7" height="7" fill="#B8463C" />
-          </g>
-        </g>
+      <L
+        d={3}
+        under={<Water g={g} y={108} top="#7F98AE" bottom="#56708A" path={24} lines={[[40, 116, 20], [120, 122, 30], [230, 118, 24], [180, 130, 26]]} />}
+        over={
+          <>
+            {/* Nessie, now and then */}
+            <svg x="150" y="104" width="56" height="16" overflow="hidden">
+              <g className="sc-nessie sc-nessie-rest" fill="#3A5444">
+                <path d="M4 16c0-8 4-12 8-12s6 4 6 12Z" />
+                <path d="M22 16c0-6 3-9 6-9s5 3 5 9Z" />
+                <path d="M37 16c0-9 2-14 6-14 3 0 5 2 5 5h-3c0-1-1-2-2-2-2 0-2 4-2 11Z" />
+                <circle cx="44" cy="4.5" r="0.8" fill="#E7E6E6" />
+              </g>
+            </svg>
+            <g transform="translate(96 114)">
+              <g className="sc-bob">
+                <path d="M0 4h22l-4 5H3Z" fill="#FBF8F1" />
+                <rect x="7" y="-3" width="7" height="7" fill="#B8463C" />
+              </g>
+            </g>
+          </>
+        }
+      >
         {/* Urquhart Castle on its headland */}
         <path d="M196 132c10-14 30-20 54-18 24 2 48 8 70 6V136H196Z" fill={`url(#${g("m3")})`} />
+        <CastShadow x={248} y={122} w={48} h={38} />
         <g transform="translate(224 82)">
           <path d="M0 40V6l3-4 2 3 3-5 3 4 3-2 2 4v34Z" fill="#8F897A" />
           <path d="M0 40V6l3-4 2 3 3-5 3 4" fill="none" stroke="#6F6A5E" strokeWidth="0.8" />
@@ -1162,6 +1302,7 @@ function Scotland({ g }: SceneProps) {
 /* 8. Louisiana: sunset on the Mississippi, steamboat and cypresses    */
 /* ------------------------------------------------------------------ */
 function Louisiana({ g }: SceneProps) {
+  const lit = useLight();
   const balcony = (x: number, y: number, w: number) => (
     <g>
       <rect x={x} y={y} width={w} height="1.6" fill="#2E3A33" />
@@ -1176,21 +1317,68 @@ function Louisiana({ g }: SceneProps) {
       <LG id={g("sky")} stops={[["0", "#6E5B8E"], ["0.4", "#D9837B"], ["0.75", "#F2B27A"], ["1", "#FAD39A"]]} />
       <LG id={g("river")} stops={[["0", "#C58A73"], ["1", "#5B4A62"]]} />
       <rect width="320" height="160" fill={`url(#${g("sky")})`} />
+      <SkyWash />
       <L d={1}>
         <Sun g={g} cx={212} cy={96} r={22} core="#FFD995" glow="#FFB66E" rays />
         <Cloud x={110} y={36} tint="#F2B4A0" shade="#C98A8C" delay={-3} />
         <Cloud x={280} y={48} s={0.7} tint="#F2B4A0" shade="#C98A8C" delay={-12} />
-        <path d="M0 108h320v6H0Z" fill="#6F5D78" opacity="0.6" />
       </L>
-      <L d={2}>
-        <rect y="112" width="320" height="48" fill={`url(#${g("river")})`} />
-        <g stroke="#FFD995" strokeLinecap="round">
-          {[[196, 118, 32], [200, 126, 24], [204, 134, 18], [206, 144, 14], [208, 154, 10]].map(([x, y, w], i) => (
-            <path key={i} className="sc-shimmer" style={{ animationDelay: `${-i * 0.6}s` }} d={`M${x} ${y}h${w}`} strokeWidth="1.6" opacity="0.7" />
-          ))}
-        </g>
+      <L d={1}>
+        <Far>
+          <path d="M0 108h320v6H0Z" fill="#6F5D78" opacity="0.6" />
+        </Far>
       </L>
-      <L d={3}>
+      <L
+        d={2}
+        under={
+          <>
+            <rect y="112" width="320" height="48" fill={`url(#${g("river")})`} />
+            {lit ? (
+              <Glitter y={112.4} h={34} spread={30} />
+            ) : (
+              <g stroke="#FFD995" strokeLinecap="round">
+                {[[196, 118, 32], [200, 126, 24], [204, 134, 18], [206, 144, 14], [208, 154, 10]].map(([x, y, w], i) => (
+                  <path key={i} className="sc-shimmer" style={{ animationDelay: `${-i * 0.6}s` }} d={`M${x} ${y}h${w}`} strokeWidth="1.6" opacity="0.7" />
+                ))}
+              </g>
+            )}
+          </>
+        }
+      />
+      <MistBank y={104} h={12} delay={-7} opacity={0.5} />
+      <L
+        d={3}
+        over={
+          <>
+            {[22, 64].map((x) => (
+              <circle key={x} className="sc-flicker" cx={x} cy="96" r="2.2" fill="#FFE29A" />
+            ))}
+            {/* paddle steamer with its stern wheel */}
+            <g transform="translate(148 88)">
+              {[0, 1.2, 2.4].map((d) => (
+                <circle key={d} className="sc-smoke" cx="22" cy="-16" r="3.5" fill="#F3DCCB" style={{ animationDelay: `${-d}s` }} />
+              ))}
+              <g className="sc-bob" style={{ animationDuration: "5s" }}>
+                <path d="M0 22h70l-6 8H6Z" fill="#FBF6EC" />
+                <rect x="6" y="12" width="56" height="10" fill="#FBF6EC" />
+                <rect x="14" y="4" width="38" height="8" fill="#FBF6EC" />
+                {lit && <path d="M64 12V22M52 4v8M70 22l-6 8" stroke="#3A2A44" strokeWidth="3" opacity="0.18" />}
+                <path d="M6 12h56M14 4h38M4 22h66" stroke="#B8463C" strokeWidth="1.6" />
+                <path d="M10 17h48M18 8h30" stroke="#5B4A62" strokeWidth="0.8" strokeDasharray="2 2" />
+                <rect x="19" y="-14" width="4" height="18" fill="#2A2925" />
+                <rect x="29" y="-14" width="4" height="18" fill="#2A2925" />
+                <path d="M18-14h6M28-14h6" stroke="#E0A93B" strokeWidth="1.6" />
+                <g transform="translate(72 20)">
+                  <g className="sc-spin-fast">
+                    <circle r="9" fill="#B8463C" />
+                    <path d="M0-9v18M-9 0h18M-6.4-6.4l12.8 12.8M6.4-6.4-6.4 6.4" stroke="#FBF6EC" strokeWidth="1" />
+                  </g>
+                </g>
+              </g>
+            </g>
+          </>
+        }
+      >
         {/* French Quarter townhouses with galleries and gas lamps */}
         <g>
           <rect x="0" y="50" width="44" height="64" fill="#D98C86" />
@@ -1213,32 +1401,7 @@ function Louisiana({ g }: SceneProps) {
           <rect x="104" y="78" width="5" height="10" fill="#FFE7B8" opacity="0.85" />
           {balcony(0, 82, 44)}
           {balcony(44, 86, 42)}
-          {[22, 64].map((x) => (
-            <circle key={x} className="sc-flicker" cx={x} cy="96" r="2.2" fill="#FFE29A" />
-          ))}
           <rect y="112" width="120" height="3" fill="#4A3F4E" />
-        </g>
-        {/* paddle steamer with its stern wheel */}
-        <g transform="translate(148 88)">
-          {[0, 1.2, 2.4].map((d) => (
-            <circle key={d} className="sc-smoke" cx="22" cy="-16" r="3.5" fill="#F3DCCB" style={{ animationDelay: `${-d}s` }} />
-          ))}
-          <g className="sc-bob" style={{ animationDuration: "5s" }}>
-            <path d="M0 22h70l-6 8H6Z" fill="#FBF6EC" />
-            <rect x="6" y="12" width="56" height="10" fill="#FBF6EC" />
-            <rect x="14" y="4" width="38" height="8" fill="#FBF6EC" />
-            <path d="M6 12h56M14 4h38M4 22h66" stroke="#B8463C" strokeWidth="1.6" />
-            <path d="M10 17h48M18 8h30" stroke="#5B4A62" strokeWidth="0.8" strokeDasharray="2 2" />
-            <rect x="19" y="-14" width="4" height="18" fill="#2A2925" />
-            <rect x="29" y="-14" width="4" height="18" fill="#2A2925" />
-            <path d="M18-14h6M28-14h6" stroke="#E0A93B" strokeWidth="1.6" />
-            <g transform="translate(72 20)">
-              <g className="sc-spin-fast">
-                <circle r="9" fill="#B8463C" />
-                <path d="M0-9v18M-9 0h18M-6.4-6.4l12.8 12.8M6.4-6.4-6.4 6.4" stroke="#FBF6EC" strokeWidth="1" />
-              </g>
-            </g>
-          </g>
         </g>
       </L>
       <L d={4}>
@@ -1267,6 +1430,7 @@ function Louisiana({ g }: SceneProps) {
 /* 9. California: golden hour, fog under the Golden Gate, Big Sur     */
 /* ------------------------------------------------------------------ */
 function California({ g }: SceneProps) {
+  const lit = useLight();
   return (
     <g>
       <LG id={g("sky")} stops={[["0", "#9C88B0"], ["0.45", "#F0A07C"], ["0.8", "#F9CD92"], ["1", "#FBE2B0"]]} />
@@ -1274,17 +1438,34 @@ function California({ g }: SceneProps) {
       <LG id={g("cliff")} stops={[["0", "#7A5C4A"], ["1", "#4A3A32"]]} />
       <LG id={g("fog")} stops={[["0", "#FFFFFF", 0], ["0.4", "#FFF4EA", 0.85], ["1", "#FFF4EA", 0]]} />
       <rect width="320" height="160" fill={`url(#${g("sky")})`} />
+      <SkyWash />
       <L d={1}>
         <Sun g={g} cx={250} cy={104} r={18} core="#FFE3A6" glow="#FFB874" rays />
-        <path d="M0 104c30-10 56-14 82-8 20-10 44-12 66-6V112H0Z" fill="#B58C8E" opacity="0.7" />
-        <rect y="104" width="320" height="56" fill={`url(#${g("sea")})`} />
-        <g stroke="#FFE3A6" strokeLinecap="round">
-          {[[232, 110, 36], [238, 118, 26], [242, 128, 20], [244, 140, 16], [246, 152, 12]].map(([x, y, w], i) => (
-            <path key={i} className="sc-shimmer" style={{ animationDelay: `${-i * 0.5}s` }} d={`M${x} ${y}h${w}`} strokeWidth="1.6" opacity="0.75" />
-          ))}
-        </g>
       </L>
-      <L d={2}>
+      <L d={1}>
+        <Far>
+          <path d="M0 104c30-10 56-14 82-8 20-10 44-12 66-6V112H0Z" fill="#B58C8E" opacity="0.7" />
+        </Far>
+        <rect y="104" width="320" height="56" fill={`url(#${g("sea")})`} />
+        {lit ? (
+          <Glitter y={104.4} h={40} spread={34} />
+        ) : (
+          <g stroke="#FFE3A6" strokeLinecap="round">
+            {[[232, 110, 36], [238, 118, 26], [242, 128, 20], [244, 140, 16], [246, 152, 12]].map(([x, y, w], i) => (
+              <path key={i} className="sc-shimmer" style={{ animationDelay: `${-i * 0.5}s` }} d={`M${x} ${y}h${w}`} strokeWidth="1.6" opacity="0.75" />
+            ))}
+          </g>
+        )}
+      </L>
+      <L
+        d={2}
+        over={
+          <>
+            <rect className="sc-fog" x="-60" y="94" width="300" height="24" rx="12" fill={`url(#${g("fog")})`} />
+            <rect className="sc-fog" style={{ animationDelay: "-9s" }} x="120" y="100" width="260" height="18" rx="9" fill={`url(#${g("fog")})`} />
+          </>
+        }
+      >
         {/* the Golden Gate Bridge, its far tower in the haze */}
         <g fill="none" stroke="#C0452F">
           <path d="M214 112V60" strokeWidth="3" opacity="0.7" />
@@ -1298,19 +1479,17 @@ function California({ g }: SceneProps) {
             return <path key={i} d={`M${x} 107v-${Math.max(2, 26 - Math.abs(((x - 120) % 94) - 47) * 0.5)}`} strokeWidth="0.5" opacity="0.8" />;
           })}
         </g>
-        <rect className="sc-fog" x="-60" y="94" width="300" height="24" rx="12" fill={`url(#${g("fog")})`} />
-        <rect className="sc-fog" style={{ animationDelay: "-9s" }} x="120" y="100" width="260" height="18" rx="9" fill={`url(#${g("fog")})`} />
       </L>
-      <L d={3}>
+      <L d={3} over={<path className="sc-foam" d="M60 150q6-3 12 0t12 0" stroke="#FFF4EA" strokeWidth="1.6" fill="none" strokeLinecap="round" />}>
         {/* Big Sur headland with a windswept Monterey cypress */}
         <path d="M0 160V96c14-4 30-2 42 6 12 8 20 22 30 34 8 10 20 18 28 24Z" fill={`url(#${g("cliff")})`} />
         <path d="M0 96c14-4 30-2 42 6l-4 3c-12-6-26-8-38-5Z" fill="#7C8A5A" />
+        <CastShadow x={25.5} y={99} w={8} h={34} />
         <g fill="#2F3A2C">
           <path d="M22 98 24 72h3l2 26Z" />
           <path d="M4 70c6-6 18-8 28-4 10-4 22-2 28 4-6 4-16 4-24 2-8 3-22 4-32-2Z" />
           <path d="M14 62c6-4 14-4 20-1 6-2 12-1 16 2-6 3-14 3-20 1-6 2-12 1-16-2Z" />
         </g>
-        <path className="sc-foam" d="M60 150q6-3 12 0t12 0" stroke="#FFF4EA" strokeWidth="1.6" fill="none" strokeLinecap="round" />
       </L>
       <L d={4}>
         <Birds y={44} delay={-5} color="#5A3E40" s={1.2} />

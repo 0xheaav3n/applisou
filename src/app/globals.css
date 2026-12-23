@@ -573,18 +573,8 @@ input, textarea {
 }
 [data-reduced-motion="true"] .ring-spin::before { animation: none; }
 
-/* Travel scenes: the landscape scrolls past the vehicle */
-@keyframes ts-scroll { from { transform: translateX(0); } to { transform: translateX(-240px); } }
-@keyframes ts-bob { 0%, 100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(3px) rotate(-0.8deg); } }
-@keyframes ts-rattle { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(1px); } }
-.ts-scroll-slow { animation: ts-scroll 9s linear infinite; }
-.ts-scroll-mid { animation: ts-scroll 4.5s linear infinite; }
-.ts-scroll-fast { animation: ts-scroll 1.6s linear infinite; }
-.ts-bob { transform-box: fill-box; transform-origin: center; animation: ts-bob 2.4s ease-in-out infinite; }
-.ts-rattle { transform-box: fill-box; animation: ts-rattle 0.3s linear infinite; }
-
 /* ------------------------------------------------------------------ */
-/* Journey: the ferry crossing (src/components/journey/FerryVoyage.tsx) */
+/* Journey: ferry, train and plane (src/components/journey/*Voyage.tsx)   */
 /* Only transform and opacity move; reduced motion stops everything.    */
 /* ------------------------------------------------------------------ */
 @keyframes fv-scroll { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(-50%, 0, 0); } }
@@ -603,6 +593,24 @@ input, textarea {
 .fv-pulse { animation: fv-pulse 4s ease-in-out infinite; }
 .fv-gull { animation: fv-gull 9s linear infinite; animation-delay: -2s; }
 .fv-wake { animation: fv-wake 1.6s ease-in-out infinite; }
+/* train: the camera shakes with the rails, the carriage rattles */
+@keyframes fv-cam-train {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1.05); }
+  20% { transform: translate3d(0.6px, -0.8px, 0) scale(1.05); }
+  40% { transform: translate3d(-0.5px, 0.4px, 0) scale(1.05); }
+  60% { transform: translate3d(0.4px, 0.9px, 0) scale(1.05); }
+  80% { transform: translate3d(-0.7px, -0.3px, 0) scale(1.05); }
+}
+@keyframes fv-rattle { 0%, 100% { transform: translate3d(0, 0, 0); } 50% { transform: translate3d(0, 1.2px, 0); } }
+.fv-cam-train { animation: fv-cam-train 0.42s linear infinite; will-change: transform; }
+.fv-rattle { animation: fv-rattle 0.19s steps(2, jump-none) infinite; }
+/* plane: the horizon tilts in the window as the plane banks, the cabin sways a little */
+@keyframes fv-bank { 0%, 100% { transform: rotate(-4deg); } 50% { transform: rotate(3deg) translate3d(0, -6px, 0); } }
+@keyframes fv-cabin { 0%, 100% { transform: rotate(-0.6deg); } 50% { transform: rotate(0.6deg); } }
+@keyframes fv-shadow { 0%, 100% { transform: translate3d(0, 0, 0); } 50% { transform: translate3d(-14px, 6px, 0); } }
+.fv-bank { animation: fv-bank 6.5s ease-in-out infinite; will-change: transform; }
+.fv-cabin { animation: fv-cabin 6.5s ease-in-out infinite; transform-origin: 50% 40%; }
+.fv-shadow { animation: fv-shadow 6.5s ease-in-out infinite; }
 
 /* Come Back's mane, forelock and tail streaming in the wind (Companion `wind`) */
 @keyframes cb-mane { 0%, 100% { transform: skewX(-6deg) translateX(-1px); } 50% { transform: skewX(-14deg) translateX(-3px); } }

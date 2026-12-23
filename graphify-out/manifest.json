@@ -102,9 +102,9 @@
     "semantic_hash": ""
   },
   "src/app/globals.css": {
-    "mtime": 1797952669.3337915,
-    "seen": 1797953749.9946523,
-    "ast_hash": "5a456782db47d40e0a9782601a49ebf5",
+    "mtime": 1798064626.132879,
+    "seen": 1798065180.0760355,
+    "ast_hash": "6dbcf1038b9cba0e8045cf48f22ad5a9",
     "semantic_hash": ""
   },
   "src/app/layout.tsx": {
@@ -198,9 +198,9 @@
     "semantic_hash": ""
   },
   "src/app/world/page.tsx": {
-    "mtime": 1797953511.5160832,
-    "seen": 1797953749.994827,
-    "ast_hash": "12dee57c29930bbfbb505544cf85e7ab",
+    "mtime": 1798064122.5702472,
+    "seen": 1798065180.0764456,
+    "ast_hash": "4f59a244fafc152725cf0784fdd99c81",
     "semantic_hash": ""
   },
   "src/components/AppShell.tsx": {
@@ -222,9 +222,9 @@
     "semantic_hash": ""
   },
   "src/components/WorldScene.tsx": {
-    "mtime": 1797952515.2809446,
-    "seen": 1797953749.9948869,
-    "ast_hash": "5df9f35fb44630bfa573bbf5d24e4090",
+    "mtime": 1798064656.200623,
+    "seen": 1798065180.076899,
+    "ast_hash": "caaf481a0e24c4c5c5294377c6c26d96",
     "semantic_hash": ""
   },
   "src/components/run/ResultScreen.tsx": {
@@ -612,9 +612,9 @@
     "semantic_hash": ""
   },
   "DESIGN.md": {
-    "mtime": 1797076863.5629652,
-    "seen": 1797078585.6404462,
-    "ast_hash": "3bdb412dffb43558149aa63ee663b617",
+    "mtime": 1798064963.139694,
+    "seen": 1798065180.07861,
+    "ast_hash": "3ec528546f7a78724f586e1e20af2fac",
     "semantic_hash": ""
   },
   "docs/captures/refonte-1-accueil.png": {
@@ -2088,9 +2088,9 @@
     "semantic_hash": ""
   },
   "src/components/JourneyCutscene.tsx": {
-    "mtime": 1797952944.9875512,
-    "seen": 1797953749.9948466,
-    "ast_hash": "1764693464b82ea98c2e470125b13f42",
+    "mtime": 1798064398.6280348,
+    "seen": 1798065180.0766199,
+    "ast_hash": "735aa082a6caa0b4523bce9cdad32150",
     "semantic_hash": ""
   },
   "src/components/LookEditor.tsx": {
@@ -2154,15 +2154,15 @@
     "semantic_hash": ""
   },
   "src/components/SceneLight.tsx": {
-    "mtime": 1797952944.986968,
-    "seen": 1797953749.9948719,
-    "ast_hash": "bbe72edec173106759634a01e206f073",
+    "mtime": 1798063777.9486892,
+    "seen": 1798065180.0768013,
+    "ast_hash": "cbfbcc077e776604f94ff77d897bfca6",
     "semantic_hash": ""
   },
   "src/components/journey/FerryVoyage.tsx": {
-    "mtime": 1797952944.987333,
-    "seen": 1797953749.9948907,
-    "ast_hash": "96e193659f04bf504c104d0a57dbbe47",
+    "mtime": 1798064295.6217346,
+    "seen": 1798065180.0769217,
+    "ast_hash": "cb45de449c7bb3bb8bbac6f8b61c3fbe",
     "semantic_hash": ""
   },
   "src/lib/theme.ts": {
@@ -2187,6 +2187,54 @@
     "mtime": 1797953721.293396,
     "seen": 1797953749.995858,
     "ast_hash": "fde9c2012f9b28a7a9f80403fac14f0a",
+    "semantic_hash": ""
+  },
+  "src/components/journey/PlaneVoyage.tsx": {
+    "mtime": 1798064398.6118789,
+    "seen": 1798065180.0769236,
+    "ast_hash": "4671b6cc9f9e37cd94b993d93172f2c8",
+    "semantic_hash": ""
+  },
+  "src/components/journey/TrainVoyage.tsx": {
+    "mtime": 1798064549.055342,
+    "seen": 1798065180.0769258,
+    "ast_hash": "f640447f947a4435624d2ed27bae77e1",
+    "semantic_hash": ""
+  },
+  "src/components/journey/VoyageParts.tsx": {
+    "mtime": 1798064289.9847093,
+    "seen": 1798065180.0769274,
+    "ast_hash": "f14863068ab98a5373a0eaec0e3e41ca",
+    "semantic_hash": ""
+  },
+  "docs/captures/lumiere-4-etapes-a.png": {
+    "mtime": 1798065150.89274,
+    "seen": 1798065180.0789618,
+    "ast_hash": "ba80e360af86aa6e9e8048a8f1f9e33d",
+    "semantic_hash": ""
+  },
+  "docs/captures/lumiere-4-etapes-b.png": {
+    "mtime": 1798065152.52474,
+    "seen": 1798065180.0789642,
+    "ast_hash": "1f9e37e8780587929f9c2f6e6514e4a0",
+    "semantic_hash": ""
+  },
+  "docs/captures/lumiere-4-etapes-c.png": {
+    "mtime": 1798065153.70474,
+    "seen": 1798065180.0789654,
+    "ast_hash": "a93c6a270ed90da4fb5e6afe82511628",
+    "semantic_hash": ""
+  },
+  "docs/captures/lumiere-5-avion.png": {
+    "mtime": 1798065170.9487407,
+    "seen": 1798065180.078967,
+    "ast_hash": "bb22c014ae352be33a91abd7dc288161",
+    "semantic_hash": ""
+  },
+  "docs/captures/lumiere-5-train.png": {
+    "mtime": 1798065167.6087406,
+    "seen": 1798065180.0789683,
+    "ast_hash": "2703de5e9d268d68282ede3e7e2703a6",
     "semantic_hash": ""
   },
   "package-lock.json": {

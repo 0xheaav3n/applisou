@@ -23,11 +23,23 @@ export interface LightRig {
   moon: [number, number];
   /** top of the water band, if the scene has water near the sun's column */
   water?: { y: number; h: number };
+  /** a stop painted at the end of the day: daytime is shown in evening light */
+  evening?: boolean;
 }
 
 /** Stops already lit this way. The others keep their poster look until they are redrawn. */
 export const LIGHT_RIGS: Record<string, LightRig> = {
+  bretagne: { sun: [190, 64], moon: [112, 32] },
   gilford: { sun: [128, 66], moon: [176, 36], water: { y: 127, h: 9 } },
+  belfast: { sun: [176, 64], moon: [132, 32], evening: true },
+  w1: { sun: [184, 66], moon: [122, 30] },
+  cork: { sun: [178, 64], moon: [150, 30] },
+  wales: { sun: [164, 52], moon: [176, 28] },
+  w2: { sun: [180, 64], moon: [128, 28] },
+  w3: { sun: [166, 66], moon: [120, 30], evening: true },
+  scotland: { sun: [184, 66], moon: [120, 28] },
+  w4: { sun: [134, 66], moon: [214, 32], evening: true },
+  w5: { sun: [168, 64], moon: [196, 30], evening: true },
 };
 
 export interface Palette {
@@ -114,6 +126,7 @@ export function useLightPhase(rich: boolean): LightPhase {
 export function makeLight(worldId: string, phase: LightPhase, rich: boolean, g: (k: string) => string): Light | null {
   const rig = LIGHT_RIGS[worldId];
   if (!rig) return null;
+  if (rig.evening && phase === "day") phase = "dusk";
   const p = PALETTES[phase];
   const src: [number, number] = phase === "night" ? rig.moon : [rig.sun[0], rig.sun[1] + p.sink];
   return { on: true, rich, phase, rig, p, src, g };

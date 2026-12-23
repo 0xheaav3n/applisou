@@ -1,6 +1,6 @@
 # The English Odyssey — système de design
 
-Direction : **carnet de voyage**. L'app est un carnet qu'on emporte d'Irlande jusqu'en Californie : papier crème, encre verte, tampons de passeport. Le style de base du projet (cosy, crème, vert forêt, sarcelle, orange, soleil) est conservé : on le rend plus précis, plus calme et plus cohérent.
+Direction : **carnet de voyage**. L'app est un carnet qu'on emporte de Bretagne jusqu'en Californie, et retour : papier crème, encre verte, tampons de passeport, paysages en papier découpé. Le style de base du projet (cosy, crème, vert forêt, sarcelle, orange, soleil) est conservé : on le rend plus précis, plus calme et plus cohérent.
 
 ## Couleurs
 
@@ -20,7 +20,7 @@ Règle : les couleurs d'accent pures ne servent qu'aux **fonds et icônes** ; po
 ## Typographie
 
 - **Fraunces** (titres) : 34 / 28 / 22 / 18 px, graisse 600, interlettrage −1 %.
-- **Plus Jakarta Sans** (texte) : 16 px corps, 15 px listes, 13 px aides, 12 px minimum.
+- **Nunito** (texte) : 16 px corps, 15 px listes, 13 px aides, 12 px minimum.
 - Casse de phrase partout. Plus de petites étiquettes en capitales espacées : un intitulé de section est une phrase courte, en couleur, sans majuscules forcées.
 
 ## Formes et profondeur
@@ -32,7 +32,7 @@ Règle : les couleurs d'accent pures ne servent qu'aux **fonds et icônes** ; po
 ## Le moment fort (un seul par écran)
 
 1. **Le billet du jour** (accueil) : la séance de 30 min est un billet de train vert forêt, avec talon détachable perforé où s'affichent les minutes.
-2. **L'itinéraire** (aventure) : les cinq mondes sont des étapes reliées par une route en pointillés ; un examen réussi pose un **tampon** de passeport sur la carte postale du monde.
+2. **L'itinéraire** (aventure) : les onze étapes, de La Chapelle-des-Fougeretz à la Californie, sont reliées par une route en pointillés ; un examen réussi pose un **tampon** de passeport sur la carte postale de l'étape.
 
 Tout le reste reste sobre : listes groupées, filets fins, beaucoup d'air.
 
@@ -42,7 +42,7 @@ Tout le reste reste sobre : listes groupées, filets fins, beaucoup d'air.
 Accueil                         Aventure
 ┌──────────────────────────┐    ┌──────────────────────────┐
 │ Bonsoir,          🔥3 ◎40│    │ Aventure                 │
-│ Clément                  │    │ Cinq étapes, de A2 à C1  │
+│ Clément                  │    │ Onze étapes, de A2 à C1  │
 │ ┌──────────────┬───────┐ │    │  ●─┬────────────────────┐│
 │ │ Billet du jour│  12  │ │    │  │ │ carte postale  [tampon]
 │ │ Ta séance     │ /30  │ │    │  │ └────────────────────┘│
@@ -67,4 +67,55 @@ Accueil                         Aventure
 5. Une seule famille d'icônes au trait (2 px), jamais d'emoji comme icône.
 6. La navigation tient en 5 onglets ; la collection est accessible depuis le compagnon et le profil.
 
-Hors périmètre pour l'instant : mode sombre.
+## Thème et écrans
+
+- **Thème** : Profil > Thème (Auto, Clair, Sombre). Le mode sombre passe le papier en brun-noir chaud (`#1B1A17`, cartes `#24221E`) avec une encre claire (`#F1EADC`). En thème clair, le papier crème se réchauffe un peu le soir.
+- **iPad** : à partir de 768 px (`md`), la colonne s'élargit de 560 à 820 px.
+
+## Lumière des paysages (`src/components/SceneLight.tsx`)
+
+Chaque étape est éclairée par **un soleil bas**, avec un halo doux, placé dans la scène (`LIGHT_RIGS`).
+
+- **Position** : le soleil est à x 100–220 et y ≤ 66 dans la scène 320 × 160. Ainsi il reste visible sur un héros d'iPhone et ne passe pas sous le titre.
+- **Heure** : la couleur et la hauteur suivent l'heure (aube, jour, soir, nuit).
+  - Le soir, le soleil descend et rougit.
+  - La nuit, la lune le remplace.
+  - Le mode sombre affiche la lumière du soir.
+  - Les étapes peintes au couchant (`evening` : Belfast, Londres, Louisiane, Californie) restent au soir en journée.
+- **Ombres** : toutes les ombres portées (`CastShadow`) partent à l'opposé du soleil, plus longues quand il est bas. L'ombre des plans découpés suit le même sens.
+- **Bord éclairé** : un liseré chaud borde les plans, du côté tourné vers le soleil. Le premier plan, à contre-jour, s'assombrit.
+- **Eau** : un chemin de reflets scintillants (`Glitter`) part sous le soleil.
+- **Couleur de l'heure** : un voile sur le ciel (`SkyWash`), une teinte sur la terre (`Grade`, en multiplication) et un halo sur toute l'image (`Bloom`, en écran).
+
+## Profondeur
+
+Au moins quatre plans : **ciel**, **lointain**, **milieu** et **premier plan** sombre. Les herbes du bas forment un plan de plus.
+
+- **Lointain** : plus un plan est loin, plus il est clair, légèrement flou et proche de la couleur du ciel. Le composant `Far` lui applique un voile de l'air de l'heure, découpé dans sa propre silhouette, et un flou fixe.
+- **Brume** : des bancs de brume lents (`MistBank`) glissent entre les plans.
+- **Défilement** : sur les héros, les plans glissent à des vitesses différentes au défilement (parallaxe).
+
+## Voyages (`src/components/journey/`)
+
+Chaque trajet est un paysage qui défile à plusieurs vitesses, à l'heure dorée :
+
+- le **lointain** est lent et pâle ;
+- le **milieu** est plus rapide ;
+- le **premier plan** est sombre, rapide et flou.
+
+| Trajet | Caméra | Come Back |
+|---|---|---|
+| Ferry | roulis avec la houle | sur le pont, crinière au vent, ombre sur le pont |
+| Train | vibration des rails | dans un wagon à chevaux, crinière au vent, ombre sur la paroi |
+| Avion | l'horizon penche dans le hublot | assis au hublot, ombre sur la cloison ; l'ombre de l'avion court sur les nuages |
+
+Le trajet se termine par un **fondu blanc dans le soleil**, et l'étape suivante apparaît en sortant de cette lumière.
+
+## Performance et accessibilité des scènes
+
+- **Fluidité** : on n'anime que `transform` et `opacity`.
+  - Aucun filtre SVG animé, et aucun élément animé à l'intérieur d'un groupe filtré : `L` place les détails mobiles dans `over` (au-dessus) ou `under` (dessous, comme l'eau).
+  - Les flous sont fixes. Dans les voyages, chaque plan est un calque qui ne fait que se translater.
+- **Réduire les animations** : toutes les boucles s'arrêtent (`.scene-live`, règles globales) et le voyage passe directement à l'arrivée.
+- **Hors ligne** : tout est dessiné en SVG et en CSS. Aucune image ni police externe, aucune dépendance.
+- **Contraste** : un texte posé sur un paysage atteint 4,5:1 (3:1 au-delà de 24 px), mesuré sous chaque éclairage. Il repose sur un dégradé bas et une ombre douce, placée juste derrière les petits textes.

@@ -1,8 +1,8 @@
 "use client";
 
-import { motion, useReducedMotion } from "framer-motion";
-import type { ReactNode } from "react";
+import { useReducedMotion } from "framer-motion";
 import { Companion } from "@/components/Companion";
+import { Birds, LightTrails, LowSunDisc, Strip, SunFlash } from "./VoyageParts";
 import type { CompanionStage } from "@/lib/engine/gamification";
 
 /**
@@ -23,17 +23,9 @@ export function FerryVoyage({ stage, equipped, flashAt }: { stage: CompanionStag
       <div className={reduce ? "absolute inset-[-4%]" : "fv-cam-ferry absolute inset-[-4%]"}>
         {/* sky of the golden hour */}
         <div className="absolute inset-0" style={{ background: `linear-gradient(180deg, #34407a 0%, #7a5f9e 24%, #e0806a 46%, #ffbf7a ${HORIZON - 2}%, #ffd79a ${HORIZON}%)` }} />
-        {/* the low sun and its halo */}
-        <div className="fv-pulse absolute rounded-full" style={{ left: `${SUN.x}%`, top: `${SUN.y}%`, width: 420, height: 420, transform: "translate(-50%,-50%)", background: "radial-gradient(circle, rgba(255,226,160,0.85) 0%, rgba(255,170,100,0.35) 22%, rgba(255,140,90,0.1) 48%, rgba(255,140,90,0) 70%)" }} />
-        <div className="absolute rounded-full" style={{ left: `${SUN.x}%`, top: `${SUN.y}%`, width: 50, height: 50, transform: "translate(-50%,-50%)", background: "radial-gradient(circle, #fffef6 0%, #fff0c2 55%, #ffc97a 100%)", boxShadow: "0 0 30px 8px rgba(255,214,140,0.7)" }} />
-        {/* light trails across the haze */}
-        {[
-          [SUN.y - 3.5, 0.5, 7, 0],
-          [SUN.y - 0.6, 0.35, 5.5, -2],
-          [SUN.y + 1.6, 0.6, 8.5, -4],
-        ].map(([top, op, dur, delay], i) => (
-          <div key={i} className="fv-trail absolute h-[2px] w-[70%] rounded-full" style={{ top: `${top}%`, left: "-10%", opacity: op, animationDuration: `${dur}s`, animationDelay: `${delay}s`, background: "linear-gradient(90deg, rgba(255,240,200,0), rgba(255,240,200,0.95), rgba(255,240,200,0))" }} />
-        ))}
+        {/* the low sun and its halo, light trails across the haze */}
+        <LowSunDisc x={SUN.x} y={SUN.y} />
+        <LightTrails y={SUN.y} />
         {/* far coast: pale, close to the sky, almost still */}
         <Strip bottom={100 - HORIZON - 0.2} height={6} dur={80} opacity={0.85}>
           <path d="M0 80V40C60 30 110 22 170 30S270 44 330 34C380 20 440 14 500 26S610 40 680 30C730 24 770 32 800 40V80Z" fill="#bf8094" />
@@ -58,15 +50,7 @@ export function FerryVoyage({ stage, equipped, flashAt }: { stage: CompanionStag
             <path key={x} d={`M${x} ${14 + (i % 3) * 10}q14-6 28 0`} stroke="#ffd5b0" strokeWidth="2" fill="none" strokeLinecap="round" />
           ))}
         </Strip>
-        {/* gulls */}
-        <div className="fv-gull absolute left-0 top-[22%]">
-          <svg width="44" height="18" viewBox="0 0 44 18">
-            <g stroke="#2f2440" strokeWidth="1.8" fill="none" strokeLinecap="round">
-              <path d="M2 10q5-6 10 0q5-6 10 0" />
-              <path d="M26 4q4-4 8 0q4-4 8 0" />
-            </g>
-          </svg>
-        </div>
+        <Birds top="22%" />
         {/* the ferry, rolling on the swell, Come Back on deck */}
         <div className="absolute left-1/2 w-[290px] -translate-x-1/2" style={{ bottom: "33%" }}>
           <div className={reduce ? "relative" : "fv-bob relative"}>
@@ -86,32 +70,7 @@ export function FerryVoyage({ stage, equipped, flashAt }: { stage: CompanionStag
         </Strip>
       </div>
       {/* the picture dissolves into the sun */}
-      {!reduce && (
-        <motion.div
-          className="pointer-events-none absolute inset-0"
-          style={{ background: `radial-gradient(circle at ${SUN.x}% ${SUN.y}%, #fffdf4 0%, #fff4dc 35%, rgba(255,240,210,0.92) 70%, rgba(255,240,210,0.85) 100%)` }}
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: flashAt, duration: 0.85, ease: [0.5, 0, 0.9, 0.6] }}
-        />
-      )}
-    </div>
-  );
-}
-
-/** A plane of the landscape that scrolls forever: two copies of an 800-wide tile, moved by half. */
-function Strip({ bottom, height, dur, opacity = 1, blur, children }: { bottom: number; height: number; dur: number; opacity?: number; blur?: number; children: ReactNode }) {
-  const tile = (
-    <svg viewBox="0 0 800 80" preserveAspectRatio="none" className="h-full w-[250vw] max-w-none shrink-0">
-      {children}
-    </svg>
-  );
-  return (
-    <div className="absolute inset-x-0 overflow-hidden" style={{ bottom: `${bottom}%`, height: `${height}%`, opacity, filter: blur ? `blur(${blur}px)` : undefined }}>
-      <div className="fv-scroll flex h-full w-max" style={{ animationDuration: `${dur}s` }}>
-        {tile}
-        {tile}
-      </div>
+      {!reduce && <SunFlash x={SUN.x} y={SUN.y} at={flashAt} />}
     </div>
   );
 }

@@ -87,6 +87,25 @@ Chaque étape est éclairée par **un soleil bas**, avec un halo doux, placé da
 - **Eau** : un chemin de reflets scintillants (`Glitter`) part sous le soleil.
 - **Couleur de l'heure** : un voile sur le ciel (`SkyWash`), une teinte sur la terre (`Grade`, en multiplication) et un halo sur toute l'image (`Bloom`, en écran).
 
+## Paysages des étapes (`src/components/scenes/`)
+
+Chaque étape a son fichier (`Brittany.tsx`, `Gilford.tsx`, `Belfast.tsx`…). La boîte à outils commune est dans `scenes/kit.tsx` : plans (`L`, `Far`), dégradés, soleil, nuages, eau, arbres, sapins, fenêtres, murets de pierre sèche, moutons, silhouettes.
+
+- **Ressemblance** : chaque scène montre des repères réels et reconnaissables, dessinés à plat, dans le style affiche de voyage. Exemples :
+  - Belfast : Samson et Goliath, Titanic Belfast, le City Hall, le Big Fish.
+  - L'Ouest irlandais : les falaises de Moher, O'Brien's Tower, les îles d'Aran, Doolin.
+  - Cork : Cobh, St Colman's Cathedral, le Deck of Cards.
+  - Le Pembrokeshire : la cathédrale St Davids, le palais des évêques, Ramsey Island, des macareux.
+  - Les Cornouailles : le port de St Ives, Smeaton's Pier, St Ia, le phare de Godrevy.
+  - Londres : Tower Bridge, la Tour de Londres, la City.
+  - Les Highlands : le Loch Ness, Urquhart Castle, une vache Highland.
+  - La Louisiane : la cathédrale Saint-Louis, les Pontalba, les balcons de fonte, un bateau à aubes.
+  - La Californie : le Golden Gate, les Marin Headlands dans le brouillard, un cyprès de Monterey.
+- **Lieux privés** : rien n'invente l'écurie réelle de Lisa ni la maison de Come Back. La longère bretonne et l'écurie de Gilford sont génériques.
+- **Cadrage** : sur iPhone, le héros d'étape (340 px de haut) montre la bande x ≈ 68–252 de la scène. Le titre en couvre le bas. Les monuments se placent donc dans cette bande, au-dessus de y ≈ 92, et l'horizon se situe vers y 78–104.
+- **Lisibilité** : le dégradé derrière le titre est plus court (`h-44`), et un voile radial local reste derrière l'étiquette. Quand une scène est trop claire derrière le titre, on fonce la scène, par exemple le sable de St Ives, plutôt que le voile de toutes les étapes. Il faut au moins 4,5:1 pour l'étiquette et 3:1 pour le titre, vérifiés sur les 11 étapes et dans 5 ambiances.
+- **Animation** : uniquement `transform` et `opacity`, avec les classes existantes (`sc-bob`, `sc-drive`, `sc-sway`, `sc-smoke`, `sc-spin-fast`…). Un véhicule qui roule est découpé (`clipPath`) sur sa route, par exemple le bus sur le tablier de Tower Bridge.
+
 ## Profondeur
 
 Au moins quatre plans : **ciel**, **lointain**, **milieu** et **premier plan** sombre. Les herbes du bas forment un plan de plus.

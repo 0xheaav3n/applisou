@@ -112,7 +112,7 @@ function Hero({
   const fade = useTransform(scrollY, [0, 220], [1, 0]);
   const ambience = useAmbience();
   return (
-    <div className="relative h-[300px] overflow-hidden">
+    <div className="relative h-[340px] overflow-hidden">
       <motion.div
         style={{ y, scale }}
         className="absolute inset-0 origin-bottom"
@@ -127,7 +127,7 @@ function Hero({
         />
         {!locked && <SkyTint ambience={ambience} worldId={worldId} />}
       </motion.div>
-      <div className="absolute inset-x-0 bottom-0 h-56 bg-gradient-to-t from-[rgba(22,24,30,0.86)] from-10% via-[rgba(22,24,30,0.54)] via-45% to-transparent" />
+      <div className="absolute inset-x-0 bottom-0 h-44 bg-gradient-to-t from-[rgba(22,24,30,0.84)] from-15% via-[rgba(22,24,30,0.46)] via-50% to-transparent" />
       <motion.div
         style={{ opacity: fade }}
         className="absolute inset-x-5 bottom-12 text-paper"
@@ -178,7 +178,7 @@ function World() {
       <div className="relative">
         <Hero worldId={w.id} locked={!unlocked}>
           <p className="relative isolate text-[14px] font-bold text-paper">
-            <span aria-hidden className="absolute -inset-x-8 -inset-y-6 -z-10 bg-[radial-gradient(closest-side,rgba(22,24,30,0.92),rgba(22,24,30,0.78)_60%,rgba(22,24,30,0)_100%)]" />
+            <span aria-hidden className="absolute -inset-x-8 -inset-y-6 -z-10 bg-[radial-gradient(closest-side,rgba(22,24,30,0.94),rgba(22,24,30,0.84)_62%,rgba(22,24,30,0)_100%)]" />
             Étape {w.index} du voyage · {w.country} · niveau {w.cefr}
           </p>
           <h1 className="mt-1 text-[44px] font-bold leading-[1] text-paper">

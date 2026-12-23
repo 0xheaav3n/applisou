@@ -198,9 +198,9 @@
     "semantic_hash": ""
   },
   "src/app/world/page.tsx": {
-    "mtime": 1798064122.5702472,
-    "seen": 1798065180.0764456,
-    "ast_hash": "4f59a244fafc152725cf0784fdd99c81",
+    "mtime": 1798069425.0708194,
+    "seen": 1798070177.2106798,
+    "ast_hash": "71ed8676d6af3c0cb141e1d66ca6f14b",
     "semantic_hash": ""
   },
   "src/components/AppShell.tsx": {
@@ -222,9 +222,9 @@
     "semantic_hash": ""
   },
   "src/components/WorldScene.tsx": {
-    "mtime": 1798067711.144448,
-    "seen": 1798067782.322274,
-    "ast_hash": "fb0ddbe58752eb4273d74223132e128a",
+    "mtime": 1798069106.6140723,
+    "seen": 1798070177.2111325,
+    "ast_hash": "17a4c957811dcd70a9c5d4cbcab6e042",
     "semantic_hash": ""
   },
   "src/components/run/ResultScreen.tsx": {
@@ -612,9 +612,9 @@
     "semantic_hash": ""
   },
   "DESIGN.md": {
-    "mtime": 1798067193.1060436,
-    "seen": 1798067339.000955,
-    "ast_hash": "9e2d5d8be2cf3a652da546d2b5b1b47d",
+    "mtime": 1798070175.7943897,
+    "seen": 1798070177.2124379,
+    "ast_hash": "6c2ee6fe49c39bad4ed8bfac47c00b59",
     "semantic_hash": ""
   },
   "docs/captures/refonte-1-accueil.png": {
@@ -2319,6 +2319,108 @@
     "mtime": 1798067769.4248335,
     "seen": 1798067782.3240964,
     "ast_hash": "9ec1ca84becf4046b358cf5e23eb73d0",
+    "semantic_hash": ""
+  },
+  "src/components/scenes/Belfast.tsx": {
+    "mtime": 1798069139.4648972,
+    "seen": 1798070177.211367,
+    "ast_hash": "d59f2948dd72f57c1f24b36012133f43",
+    "semantic_hash": ""
+  },
+  "src/components/scenes/Brittany.tsx": {
+    "mtime": 1798068181.837083,
+    "seen": 1798070177.2113686,
+    "ast_hash": "1309a86fdca49f9dfeaca0faa0067e09",
+    "semantic_hash": ""
+  },
+  "src/components/scenes/California.tsx": {
+    "mtime": 1798069097.6421592,
+    "seen": 1798070177.2113693,
+    "ast_hash": "d3760c88ffb945b2e60ca2631d566d82",
+    "semantic_hash": ""
+  },
+  "src/components/scenes/Cork.tsx": {
+    "mtime": 1798069785.151534,
+    "seen": 1798070177.21137,
+    "ast_hash": "c4d80ffc8bbc5239defbe80762dce89a",
+    "semantic_hash": ""
+  },
+  "src/components/scenes/Cornwall.tsx": {
+    "mtime": 1798069285.1826491,
+    "seen": 1798070177.2113707,
+    "ast_hash": "4d9d94a26f18bb38e8d7278cbb5e0f98",
+    "semantic_hash": ""
+  },
+  "src/components/scenes/Gilford.tsx": {
+    "mtime": 1798068295.9406648,
+    "seen": 1798070177.2113717,
+    "ast_hash": "662ddce76b361c5a061ef649e8d10ad4",
+    "semantic_hash": ""
+  },
+  "src/components/scenes/Ireland.tsx": {
+    "mtime": 1798069889.402083,
+    "seen": 1798070177.2113726,
+    "ast_hash": "38814ddeaf68392f2feb2d7d30e5b515",
+    "semantic_hash": ""
+  },
+  "src/components/scenes/London.tsx": {
+    "mtime": 1798068805.8168707,
+    "seen": 1798070177.2113733,
+    "ast_hash": "6f8babcad0c3cbaace906a54edeee261",
+    "semantic_hash": ""
+  },
+  "src/components/scenes/Louisiana.tsx": {
+    "mtime": 1798069785.151797,
+    "seen": 1798070177.211374,
+    "ast_hash": "9d1c24716efe29d74d37a450ab4537a5",
+    "semantic_hash": ""
+  },
+  "src/components/scenes/Scotland.tsx": {
+    "mtime": 1798068901.1383245,
+    "seen": 1798070177.2113748,
+    "ast_hash": "bfcdefca1c070bf2ea8e8236ee8ec799",
+    "semantic_hash": ""
+  },
+  "src/components/scenes/Wales.tsx": {
+    "mtime": 1798069785.1513665,
+    "seen": 1798070177.211376,
+    "ast_hash": "9992c11d1e3d10eb56659730ed5a14b9",
+    "semantic_hash": ""
+  },
+  "src/components/scenes/kit.tsx": {
+    "mtime": 1798068052.2488437,
+    "seen": 1798070177.2113764,
+    "ast_hash": "095a33ca5acbdb2d92b209bc84528004",
+    "semantic_hash": ""
+  },
+  "docs/captures/paysages-3-avant-apres-1.png": {
+    "mtime": 1798069743.888904,
+    "seen": 1798070177.2128537,
+    "ast_hash": "39a2bd5023559afd279efa92814dc869",
+    "semantic_hash": ""
+  },
+  "docs/captures/paysages-4-avant-apres-2.png": {
+    "mtime": 1798069746.6009042,
+    "seen": 1798070177.2128553,
+    "ast_hash": "8d3e71be8a22c38d0c59faa2f9b6b306",
+    "semantic_hash": ""
+  },
+  "docs/captures/paysages-5-avant-apres-3.png": {
+    "mtime": 1798069748.5969043,
+    "seen": 1798070177.212856,
+    "ast_hash": "7d47e200b5fdbf9959467e21d052d5c9",
+    "semantic_hash": ""
+  },
+  "docs/captures/paysages-6-iphone-apres.png": {
+    "mtime": 1798069750.8129044,
+    "seen": 1798070177.212857,
+    "ast_hash": "f9d474a8dabd9d85dbb49e6be227ee66",
+    "semantic_hash": ""
+  },
+  "docs/captures/paysages-7-iphone-avant.png": {
+    "mtime": 1798069752.9929044,
+    "seen": 1798070177.2128582,
+    "ast_hash": "55d0d2e954f06186fbfd919f69b20fb1",
     "semantic_hash": ""
   },
   "package-lock.json": {

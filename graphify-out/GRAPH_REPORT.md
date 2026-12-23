@@ -1,17 +1,17 @@
 # Graph Report - english-odyssey  (2026-12-23)
 
 ## Corpus Check
-- 151 files · ~341,598 words
+- 151 files · ~343,028 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 3 file(s) not represented in the graph (top: (none) 2, .example 1)
 
 ## Summary
-- 1213 nodes · 4514 edges · 49 communities (44 shown, 5 thin omitted)
+- 1213 nodes · 4517 edges · 49 communities (44 shown, 5 thin omitted)
 - Extraction: 99% EXTRACTED · 1% INFERRED · 0% AMBIGUOUS · INFERRED: 42 edges (avg confidence: 0.86)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `4a3ff0d5`
+- Built from commit: `f51b8405`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -79,13 +79,13 @@
 10. `HomePage()` - 39 edges
 
 ## Surprising Connections (you probably didn't know these)
-- `Lumière des paysages (`src/components/SceneLight.tsx`)` --references--> `SkyWash()`  [INFERRED]
-  DESIGN.md → src/components/SceneLight.tsx
 - `Lumière des paysages (`src/components/SceneLight.tsx`)` --references--> `Bloom()`  [INFERRED]
+  DESIGN.md → src/components/SceneLight.tsx
+- `Lumière des paysages (`src/components/SceneLight.tsx`)` --references--> `CastShadow()`  [INFERRED]
   DESIGN.md → src/components/SceneLight.tsx
 - `Lumière des paysages (`src/components/SceneLight.tsx`)` --references--> `Grade()`  [INFERRED]
   DESIGN.md → src/components/SceneLight.tsx
-- `Lumière des paysages (`src/components/SceneLight.tsx`)` --references--> `CastShadow()`  [INFERRED]
+- `Lumière des paysages (`src/components/SceneLight.tsx`)` --references--> `SkyWash()`  [INFERRED]
   DESIGN.md → src/components/SceneLight.tsx
 - `Come Back — le compagnon` --references--> `NativeOutfit()`  [INFERRED]
   docs/compagnon/README.md → src/components/Companion.tsx
@@ -278,16 +278,16 @@ Nodes (8): dueCards(), forecast(), isDifficult(), isDue(), MASTERY_LABELS, quali
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `react` connect `useAppState` to `world/page.tsx`, `update`, `PathScenery.tsx`, `profile/page.tsx`, `app/page.tsx`, `Companion.tsx`, `exercises.tsx`, `package.json`, `WorldScene`, `AppShell.tsx`, `sync.ts`, `dependencies`, `BigCelebration.tsx`, `RunPlayer.tsx`, `speech.ts`, `event/page.tsx`, `gamification.ts`, `Icon`, `album/page.tsx`, `scenario/page.tsx`, `Button`, `framer-motion`, `adventure/page.tsx`, `profile/page.tsx`?**
-  _High betweenness centrality (0.112) - this node is a cross-community bridge._
+  _High betweenness centrality (0.086) - this node is a cross-community bridge._
 - **Are the 3 inferred relationships involving `useAppState()` (e.g. with `getServerSnapshot()` and `getState()`) actually correct?**
   _`useAppState()` has 3 INFERRED edges - model-reasoned connections that need verification._
 - **Should `update` be split into smaller, more focused modules?**
   _Cohesion score 0.14114114114114115 - nodes in this community are weakly interconnected._
 - **Why does `next` connect `useAppState` to `world/page.tsx`, `Icon`, `update`, `unlock/route.ts`, `app/page.tsx`, `scenario/page.tsx`, `framer-motion`, `adventure/page.tsx`, `package.json`, `session/page.tsx`, `AppShell.tsx`, `dependencies`, `RunPlayer.tsx`, `event/page.tsx`, `gamification.ts`?**
-  _High betweenness centrality (0.078) - this node is a cross-community bridge._
+  _High betweenness centrality (0.079) - this node is a cross-community bridge._
 - **Should `PathScenery.tsx` be split into smaller, more focused modules?**
   _Cohesion score 0.08253968253968254 - nodes in this community are weakly interconnected._
-- **Why does `Lumière des paysages (`src/components/SceneLight.tsx`)` connect `WorldScene` to `The English Odyssey`?**
-  _High betweenness centrality (0.050) - this node is a cross-community bridge._
+- **Why does `The English Odyssey — système de design` connect `The English Odyssey` to `WorldScene`?**
+  _High betweenness centrality (0.059) - this node is a cross-community bridge._
 - **Should `profile/page.tsx` be split into smaller, more focused modules?**
   _Cohesion score 0.13306451612903225 - nodes in this community are weakly interconnected._

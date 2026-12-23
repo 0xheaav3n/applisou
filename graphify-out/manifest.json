@@ -222,9 +222,9 @@
     "semantic_hash": ""
   },
   "src/components/WorldScene.tsx": {
-    "mtime": 1798064656.200623,
-    "seen": 1798065180.076899,
-    "ast_hash": "caaf481a0e24c4c5c5294377c6c26d96",
+    "mtime": 1798067711.144448,
+    "seen": 1798067782.322274,
+    "ast_hash": "fb0ddbe58752eb4273d74223132e128a",
     "semantic_hash": ""
   },
   "src/components/run/ResultScreen.tsx": {
@@ -2307,6 +2307,18 @@
     "mtime": 1798067166.3330047,
     "seen": 1798067339.0011559,
     "ast_hash": "efa7f670d6e5f529a10759d16573fcd3",
+    "semantic_hash": ""
+  },
+  "docs/captures/paysages-1-belfast-large.png": {
+    "mtime": 1798067768.6688335,
+    "seen": 1798067782.3240948,
+    "ast_hash": "cba792d2027f9f13772f20dac3592c90",
+    "semantic_hash": ""
+  },
+  "docs/captures/paysages-2-belfast-iphone.png": {
+    "mtime": 1798067769.4248335,
+    "seen": 1798067782.3240964,
+    "ast_hash": "9ec1ca84becf4046b358cf5e23eb73d0",
     "semantic_hash": ""
   },
   "package-lock.json": {

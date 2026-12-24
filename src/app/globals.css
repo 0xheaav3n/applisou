@@ -436,7 +436,7 @@ input, textarea {
 .btn-live::before { content: ""; position: absolute; z-index: -1; left: 3px; right: 3px; top: 2px; height: 46%; border-radius: inherit; background: linear-gradient(to bottom, rgba(255, 255, 255, 0.24), rgba(255, 255, 255, 0)); pointer-events: none; }
 .btn-live::after { content: ""; position: absolute; z-index: -1; top: -20%; bottom: -20%; left: 0; width: 38%; background: linear-gradient(100deg, transparent 0%, rgba(255, 255, 255, 0.38) 48%, transparent 100%); transform: translateX(-180%) skewX(-18deg); pointer-events: none; }
 @media (hover: hover) { .btn-live:hover::after { animation: btn-sheen 0.9s cubic-bezier(0.3, 0.6, 0.3, 1); } }
-.btn-shine::after { animation: btn-sheen-loop 6s cubic-bezier(0.3, 0.6, 0.3, 1) 1.2s infinite; }
+.btn-shine:not(:disabled)::after { animation: btn-sheen-loop 6s cubic-bezier(0.3, 0.6, 0.3, 1) 1.2s infinite; }
 @keyframes btn-sheen { from { transform: translateX(-180%) skewX(-18deg); } to { transform: translateX(330%) skewX(-18deg); } }
 @keyframes btn-sheen-loop { 0% { transform: translateX(-180%) skewX(-18deg); } 16%, 100% { transform: translateX(330%) skewX(-18deg); } }
 .btn-ripple { position: absolute; z-index: -1; width: 12px; height: 12px; margin: -6px 0 0 -6px; border-radius: 999px; background: rgba(255, 255, 255, 0.45); pointer-events: none; animation: btn-ripple 0.6s cubic-bezier(0.2, 0.7, 0.3, 1) forwards; }
@@ -458,6 +458,16 @@ input, textarea {
 .garden-sway { transform-box: fill-box; transform-origin: 50% 100%; animation: garden-sway 3.4s ease-in-out infinite; }
 @keyframes garden-twinkle { 0%, 100% { opacity: 0.2; transform: scale(0.7); } 50% { opacity: 1; transform: scale(1.1); } }
 .garden-twinkle { transform-box: fill-box; transform-origin: center; animation: garden-twinkle 2.4s ease-in-out infinite; }
+
+/* Come Back on the lesson lane: a trot, a gallop when the answers follow each other, dust behind. */
+@keyframes run-trot { 0%, 100% { transform: translateY(0) rotate(-2deg); } 50% { transform: translateY(-3px) rotate(2deg); } }
+.run-trot { animation: run-trot 0.9s ease-in-out infinite; transform-origin: 50% 100%; }
+.run-gallop { animation: run-trot 0.42s ease-in-out infinite; transform-origin: 50% 100%; }
+@keyframes run-dust { 0% { transform: translate(0, 0) scale(0.6); opacity: 0.9; } 100% { transform: translate(-12px, -4px) scale(1.4); opacity: 0; } }
+.run-dust { animation: run-dust 0.6s ease-out infinite; }
+/* The stable doors of the opening screen: the lantern breathing. */
+@keyframes lantern { 0%, 100% { opacity: 0.55; } 50% { opacity: 0.9; } }
+.lantern-glow { animation: lantern 3.2s ease-in-out infinite; }
 
 /* Glossy highlight on progress fills and big nodes. */
 .gloss { position: relative; overflow: hidden; }

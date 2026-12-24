@@ -3,7 +3,9 @@
 import { AnimatePresence, motion } from "framer-motion";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { LESSONS } from "@/content";
+import { LESSON_BY_ID, LESSONS } from "@/content";
+import { currentWorld } from "@/lib/engine/progression";
+import { RunCoach, RunSceneBand, TrailProgress } from "./RunDecor";
 import type { Exercise, Skill } from "@/content/schema";
 import { stopSpeaking } from "@/lib/audio/speech";
 import { getText, isGraded, type Step } from "@/lib/engine/runs";
@@ -15,7 +17,7 @@ import type { Run } from "@/lib/state/types";
 import { Companion } from "@/components/Companion";
 import { Icon } from "@/components/ui/Icon";
 import { companionStage, levelInfo } from "@/lib/engine/gamification";
-import { Button, cx, ProgressBar, Spinner } from "@/components/ui/primitives";
+import { Button, cx, Spinner } from "@/components/ui/primitives";
 import { Sheet } from "@/components/ui/Sheet";
 import { SpeakInline } from "./audio";
 import { ActionBar, ExerciseView, setQuietFeedback, type Outcome } from "./exercises";
@@ -98,6 +100,11 @@ export function RunPlayer({ runKey, exitHref, exam, level, onComplete }: RunPlay
   const hot = !exam && combo >= 3;
   const step = pending ? pending.step : run.steps[run.index];
   const total = run.steps.length;
+  const stage = s ? companionStage(levelInfo(s.xp).level) : 1;
+  const equipped = s?.inventory.equipped ?? {};
+  // the stop the lesson belongs to (or where Lisa is, for reviews and practice)
+  const lessonId = runKey.startsWith("lesson:") ? runKey.slice(7) : null;
+  const worldId = (lessonId && LESSON_BY_ID[lessonId]?.world.id) || (s ? currentWorld(s).id : null);
 
   const advance = () => {
     update((st) => {
@@ -162,12 +169,13 @@ export function RunPlayer({ runKey, exitHref, exam, level, onComplete }: RunPlay
 
   return (
     <div className="relative z-10 mx-auto flex min-h-dvh max-w-[560px] md:max-w-[680px] flex-col">
-      <header className="pt-safe sticky top-0 z-30 bg-cream/90 px-3 pb-2 backdrop-blur-xl">
-        <div className="flex items-center gap-2 pt-1">
+      <header className="pt-safe sticky top-0 z-30 overflow-hidden bg-cream/90 px-3 pb-2 backdrop-blur-xl">
+        {worldId && <RunSceneBand worldId={worldId} exam={exam} />}
+        <div className="relative flex items-center gap-2 pt-1">
           <Link href={exitHref} aria-label="Quitter (la progression est enregistrée)" className="grid h-11 w-11 shrink-0 place-items-center rounded-full text-faint transition-colors hover:bg-ink/5 active:bg-ink/10" onClick={() => stopSpeaking()}>
             <Icon name="x" size={26} strokeWidth={2.6} />
           </Link>
-          <ProgressBar value={index / total} className="h-4 flex-1" label="Progression" color={exam ? "bg-night" : hot ? "bg-orange" : "bg-forest"} />
+          <TrailProgress value={index / total} hot={hot} exam={exam} stage={stage} equipped={equipped} />
           <AnimatePresence mode="popLayout">
             {hot ? (
               <motion.span
@@ -190,7 +198,7 @@ export function RunPlayer({ runKey, exitHref, exam, level, onComplete }: RunPlay
           </AnimatePresence>
         </div>
         {step.kind === "exercise" && step.retry && !pending && (
-          <p className="mx-auto mt-2 flex w-fit items-center gap-1.5 rounded-full bg-orange-soft px-3 py-1 text-[12px] font-semibold text-orange-ink">
+          <p className="relative mx-auto mt-2 flex w-fit items-center gap-1.5 rounded-full bg-orange-soft px-3 py-1 text-[12px] font-semibold text-orange-ink">
             <Icon name="repeat" size={13} /> On y revient : deuxième chance
           </p>
         )}
@@ -217,6 +225,8 @@ export function RunPlayer({ runKey, exitHref, exam, level, onComplete }: RunPlay
           </Button>
         </ActionBar>
       )}
+
+      <RunCoach stage={stage} equipped={equipped} show={!exam && !pending && step.kind === "exercise"} />
 
       {pending && <FeedbackBar outcome={pending.outcome} step={pending.step} combo={combo} onExplain={() => setExplain(pending.step)} onContinue={() => setPending(null)} />}
 

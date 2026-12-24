@@ -113,6 +113,19 @@ Chaque étape a son fichier (`Brittany.tsx`, `Gilford.tsx`, `Belfast.tsx`…). L
 - **L'accueil à l'heure qu'il est.** L'en-tête de l'accueil suit l'heure réelle (`WorldScene clock`) : les étapes d'habitude montrées au couchant passent en plein jour la journée. À l'aube, des bancs de brume dérivent. La nuit, le ciel est plus profond et Come Back somnole, avec des « z ». La salutation suit la même heure que la lumière.
 - **Carnet du jour.** Le bilan de séance (`SessionJournal.tsx`) montre le paysage de l'étape, la date tamponnée, les vrais chiffres du jour et les mots découverts aujourd'hui (avec l'audio). Il montre aussi la série sur 7 jours, et la carte postale seulement si un examen a été réussi aujourd'hui.
 
+## Exercices vivants
+
+- **Le chemin** (`TrailProgress`, `src/components/run/RunDecor.tsx`) remplace la barre de progression des leçons, pratiques et révisions : un sentier sablé avec un drapeau à l'arrivée. Come Back y avance à chaque réponse. Il trotte, puis galope à partir de 3 bonnes réponses d'affilée, en soulevant un peu de poussière, et le sentier devient orange doré. En examen, le sentier est bleu nuit et sobre. Le chemin garde `role="progressbar"` avec sa valeur.
+- **Le paysage de l'étape** (`RunSceneBand`) apparaît en fondu derrière l'en-tête : la scène de la leçon, ou de l'étape en cours pour les révisions. En examen, il est en gris.
+- **Come Back observe** (`RunCoach`) : pendant une question (hors examen), il se penche au-dessus de la barre « Vérifier », l'air concentré. Il disparaît quand la correction monte, où il réagit déjà (content ou encourageant).
+- Animations en `transform` et `opacity` seulement. Avec « Réduire les animations », Come Back glisse sans trotter et il n'y a pas de poussière.
+
+## L'ouverture du box
+
+- `StableDoors` (`src/components/StableDoors.tsx`) : la façade du box de Come Back, avec sa plaque, une lanterne qui respire et une porte coupée en deux. Les deux volets du haut s'ouvrent sur leurs gonds, puis Come Back passe la tête au-dessus de la porte du bas.
+- Utilisé pour l'écran de chargement (`Splash`) et l'écran du code d'accès. Sur le code d'accès : volets fermés pendant la vérification, Come Back triste sur un code incorrect, joyeux pendant une demi-seconde avant d'ouvrir le carnet sur le bon code.
+- Avec « Réduire les animations », le box s'affiche directement ouvert.
+
 ## Le potager de Come Back (`/garden`)
 
 - **Le principe.** Chaque mot des révisions est une carotte qui pousse avec sa vraie maîtrise, sur la même échelle que les plantes de la page Mots. Pousse = en apprentissage, feuilles = revu de temps en temps, belle carotte = presque maîtrisé, prête = maîtrisé (`lib/engine/garden.ts`).

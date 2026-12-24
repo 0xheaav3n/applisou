@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Companion } from "@/components/Companion";
+import { StableDoors } from "@/components/StableDoors";
 import { Icon } from "@/components/ui/Icon";
 import { Button, Spinner } from "@/components/ui/primitives";
 
@@ -10,6 +10,7 @@ export default function UnlockPage() {
   const [code, setCode] = useState("");
   const [err, setErr] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  const [welcome, setWelcome] = useState(false);
 
   useEffect(() => {
     fetch("/api/unlock", { cache: "no-store" })
@@ -24,8 +25,8 @@ export default function UnlockPage() {
 
   return (
     <div className="relative z-10 mx-auto flex min-h-dvh max-w-sm flex-col items-center justify-center px-6 text-center pt-safe pb-safe">
-      <Companion size={120} mood={mode === "misconfigured" ? "sad" : "happy"} float />
-      <h1 className="mt-5 text-[34px] font-semibold leading-tight">The English Odyssey</h1>
+      <h1 className="text-[34px] font-semibold leading-tight">The English Odyssey</h1>
+      <StableDoors className="mt-4 max-w-[300px]" open={mode !== "loading"} mood={welcome ? "cheer" : mode === "misconfigured" || err ? "sad" : "happy"} />
       {mode === "loading" || mode === "open" ? (
         <Spinner className="mt-6 text-forest" />
       ) : mode === "offline" ? (
@@ -44,8 +45,11 @@ export default function UnlockPage() {
             try {
               const r = await fetch("/api/unlock", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ code }) });
               const d = (await r.json()) as { ok?: boolean; error?: string };
-              if (r.ok && d.ok) window.location.replace("/");
-              else setErr(d.error ?? "Code incorrect.");
+              if (r.ok && d.ok) {
+                // Come Back is happy to see her, then the journal opens
+                setWelcome(true);
+                setTimeout(() => window.location.replace("/"), 650);
+              } else setErr(d.error ?? "Code incorrect.");
             } catch {
               setErr("Connexion impossible.");
             } finally {

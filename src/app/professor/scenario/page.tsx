@@ -24,6 +24,7 @@ import { recognize, sttSupported } from "@/lib/audio/speech";
 import { sfx } from "@/lib/audio/sfx";
 import { recordConversation } from "@/lib/state/actions";
 import { useClientValue } from "@/lib/hooks";
+import { isWorldUnlocked } from "@/lib/engine/progression";
 import { update, useAppState } from "@/lib/state/store";
 
 export default function ScenarioPage() {
@@ -86,6 +87,19 @@ function ScenarioView() {
           title="Scénario introuvable"
           action={<LinkButton href="/professor">Retour</LinkButton>}
         />
+      </div>
+    );
+
+  if (!isWorldUnlocked(s, sc.world))
+    return (
+      <div className="pt-safe">
+        <EmptyState
+          icon="lock"
+          title="Dialogue pas encore ouvert"
+          action={<LinkButton href="/professor">Retour</LinkButton>}
+        >
+          Ce dialogue t&apos;attend à l&apos;étape {WORLD_BY_ID[sc.world]?.index} du voyage, {WORLD_BY_ID[sc.world]?.region}.
+        </EmptyState>
       </div>
     );
 

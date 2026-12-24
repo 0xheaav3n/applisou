@@ -201,3 +201,10 @@ La carte reçoit la même lumière que les paysages, vue d'en haut.
 - **Réduire les animations** : toutes les boucles s'arrêtent (`.scene-live`, règles globales) et le voyage passe directement à l'arrivée.
 - **Hors ligne** : tout est dessiné en SVG et en CSS. Aucune image ni police externe, aucune dépendance.
 - **Contraste** : un texte posé sur un paysage atteint 4,5:1 (3:1 au-delà de 24 px), mesuré sous chaque éclairage. Il repose sur un dégradé bas et une ombre douce, placée juste derrière les petits textes.
+
+## Corrections : défilement, dialogues, personnages, boutons
+
+- **Défilement sur téléphone.** Sur les écrans tactiles (`(hover: none)`), les décors ne bougent plus pendant le défilement : plus de parallaxe dans `WorldScene`, `ParallaxMedia` et `ScrollCard` (hook `useTouch`), et l'image d'accueil ne s'enfonce plus. Chaque image de défilement forçait iPhone à redessiner des scènes entières avec leurs ombres et leur brume, d'où le décor qui « avait du mal à se remettre ». Les ordinateurs gardent l'effet.
+- **Dialogues verrouillés.** Un dialogue ne s'ouvre qu'une fois son étape atteinte (`isWorldUnlocked`) : liste grisée avec un cadenas et « Se débloque à l'étape N », jeu de rôle IA limité aux dialogues ouverts, et l'adresse directe affiche « Dialogue pas encore ouvert ».
+- **Personnages.** `GuidePortrait` dessine chaque interlocuteur à la main : coiffure, tenue et accessoire liés à son métier (casquette et barbe du skipper, bonnet de randonnée, tablier rayé du fromager, gilet de l'écurie, chignon gris et lunettes de la voisine…). Les noms inconnus gardent un portrait stable tiré du nom.
+- **Boutons.** Les libellés de `Button` peuvent passer à la ligne (hauteur minimale au lieu d'une hauteur fixe, texte équilibré) ; le pied de l'accueil place les points au-dessus et le bouton principal prend toute la largeur. Vérifié à 340, 375 et 390 px sur tous les écrans.

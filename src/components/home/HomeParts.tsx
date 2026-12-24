@@ -1,6 +1,7 @@
 "use client";
 
 import { motion, useScroll, useTransform } from "framer-motion";
+import { useTouch } from "@/components/ScrollFx";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import type { World } from "@/content/schema";
@@ -21,9 +22,11 @@ export function HomeHero({ worldId, children }: { worldId: string; children: Rea
   const y = useTransform(scrollY, [0, 400], [0, 90]);
   const scale = useTransform(scrollY, [0, 400], [1, 1.08]);
   const fade = useTransform(scrollY, [0, 260], [1, 0]);
+  // on touch screens the picture scrolls with the page: scaling it at every frame makes iPhone redraw it
+  const touch = useTouch();
   return (
     <section className="relative h-[min(62vh,480px)] min-h-[400px] overflow-hidden" aria-label="Étape en cours">
-      <motion.div style={{ y, scale }} className="absolute inset-0 origin-bottom">
+      <motion.div style={touch ? undefined : { y, scale }} className="absolute inset-0 origin-bottom">
         <WorldScene worldId={worldId} enter depth parallax clock className="absolute inset-0 h-full w-full" />
         <SkyTint ambience={ambience} worldId={worldId} />
         <HourLayer phase={ambience.phase} />

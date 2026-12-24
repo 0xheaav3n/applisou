@@ -13,7 +13,7 @@ import { AiAnswer, AiCorrectButton, countWords, WritingFeedback } from "@/compon
 import { Icon } from "@/components/ui/Icon";
 import { Button, Card, PageHeader, Pill, SectionTitle, Spinner, cx } from "@/components/ui/primitives";
 import { Sheet } from "@/components/ui/Sheet";
-import { currentWorld } from "@/lib/engine/progression";
+import { currentWorld, isWorldUnlocked } from "@/lib/engine/progression";
 import { analyzeWriting, type WritingReport } from "@/lib/engine/writing";
 import { aiCallsToday, askAi, useAiStatus } from "@/lib/professor";
 import { recordConversation, recordWriting } from "@/lib/state/actions";
@@ -71,29 +71,51 @@ function Scenarios() {
           Des situations de la vie réelle. Choisis une réponse ou écris la tienne : chaque piège typique des francophones est expliqué. <span className="font-semibold text-ink">Dialogues scriptés, pas une IA.</span>
         </p>
       </Card>
+      {!SCENARIOS.some((sc) => isWorldUnlocked(s, sc.world)) && (
+        <p className="mt-4 flex items-start gap-2 rounded-2xl bg-orange-soft/70 px-4 py-3 text-[13.5px] font-semibold leading-snug text-orange-ink">
+          <Icon name="lock" size={16} className="mt-0.5 shrink-0" />
+          Les dialogues s&apos;ouvrent au fil du voyage : le premier t&apos;attend à Gilford, une fois l&apos;examen de la Bretagne réussi.
+        </p>
+      )}
       {WORLDS.map((w) => {
         const list = SCENARIOS.filter((sc) => sc.world === w.id);
         if (!list.length) return null;
+        const open = isWorldUnlocked(s, w.id);
         return (
           <ScrollCard key={w.id}>
           <section className="edge edge-line mt-5 overflow-hidden rounded-[var(--radius-card)] border-2 border-line/80 bg-paper">
             <div className="relative h-[84px] overflow-hidden">
               <ParallaxMedia className="absolute inset-0" amount={12}>
-                <WorldScene worldId={w.id} className="block h-full w-full" />
+                <WorldScene worldId={w.id} locked={!open} className="block h-full w-full" />
               </ParallaxMedia>
               <div className="absolute inset-0 bg-gradient-to-r from-[rgba(20,22,30,0.62)] via-[rgba(20,22,30,0.25)] to-transparent" />
               <p className="absolute bottom-2.5 left-4 right-4 text-paper">
-                <span className="block text-[11px] font-extrabold uppercase tracking-wider text-paper/80">Étape {w.index}</span>
+                <span className="flex items-center gap-1 text-[11px] font-extrabold uppercase tracking-wider text-paper/80">
+                  {!open && <Icon name="lock" size={12} />}
+                  Étape {w.index}
+                  {!open && " · pas encore atteinte"}
+                </span>
                 <span className="block font-display text-[21px] font-bold leading-tight">{w.region}</span>
               </p>
             </div>
             <ul className="divide-y divide-line-soft">
               {list.map((sc) => {
                 const [who, role] = sc.character.split(", ");
+                if (!open)
+                  return (
+                    <li key={sc.id} className="flex min-h-[68px] items-center gap-3 px-4 py-2.5" aria-label={`${sc.titleFr} : se débloque à l'étape ${w.index}`}>
+                      <GuidePortrait name={sc.character} accent={w.palette.accent} size={50} className="shrink-0 rounded-full opacity-45 grayscale" />
+                      <span className="min-w-0 flex-1">
+                        <span className="block text-[15px] font-extrabold leading-snug text-ink/55">{sc.titleFr}</span>
+                        <span className="mt-0.5 block text-[13px] leading-snug text-muted">Se débloque à l&apos;étape {w.index}</span>
+                      </span>
+                      <Icon name="lock" size={18} className="shrink-0 text-faint" />
+                    </li>
+                  );
                 return (
                   <li key={sc.id}>
                     <Link href={`/professor/scenario?id=${sc.id}`} className="flex min-h-[68px] items-center gap-3 px-4 py-2.5 transition-colors active:bg-cream-2/60">
-                      <GuidePortrait name={sc.character} accent={w.palette.accent} size={46} className="shrink-0 rounded-full ring-2 ring-paper" />
+                      <GuidePortrait name={sc.character} accent={w.palette.accent} size={50} className="shrink-0 rounded-full ring-2 ring-paper" />
                       <span className="min-w-0 flex-1">
                         <span className="block text-[15px] font-extrabold leading-snug text-ink">{sc.titleFr}</span>
                         <span className="mt-0.5 block truncate text-[13px] leading-snug text-muted">
@@ -297,7 +319,7 @@ function AiChat() {
           <span className="text-xs font-semibold text-muted">Jeu de rôle (facultatif)</span>
           <select value={scenario} onChange={(e) => setScenario(e.target.value)} className="mt-1 h-11 w-full rounded-xl border border-line bg-paper px-3">
             <option value="">Conversation libre avec le professeur</option>
-            {SCENARIOS.map((x) => (
+            {SCENARIOS.filter((x) => isWorldUnlocked(s, x.world)).map((x) => (
               <option key={x.id} value={x.id}>
                 {x.titleFr}
               </option>

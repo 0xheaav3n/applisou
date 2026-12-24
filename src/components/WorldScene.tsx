@@ -152,6 +152,10 @@ function useParallax(ref: React.RefObject<SVGSVGElement | null>, on: boolean) {
       px = (e.clientX / window.innerWidth - 0.5) * 2;
       queue();
     };
+    // On phones and tablets the planes stay still while scrolling: moving them redraws the whole
+    // scene (with its shadows and haze) at every frame, which makes the scenery lag behind on iPhone.
+    const touch = window.matchMedia("(hover: none)").matches;
+    if (touch) return;
     apply();
     window.addEventListener("scroll", queue, { passive: true });
     window.addEventListener("pointermove", move, { passive: true });

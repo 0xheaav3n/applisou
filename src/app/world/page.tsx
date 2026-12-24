@@ -37,6 +37,7 @@ import { SkyTint } from "@/components/Ambience";
 import { TrotIn } from "@/components/TrotIn";
 import { ArrivalPostcard } from "@/components/ArrivalPostcard";
 import { useAmbience } from "@/lib/ambience";
+import { useDive } from "@/lib/dive";
 import {
   BOSS_EARLY_PASS,
   BOSS_PASS,
@@ -111,6 +112,9 @@ function Hero({
   const scale = useTransform(scrollY, [-120, 0, 320], [1.18, 1, 1.08]);
   const fade = useTransform(scrollY, [0, 220], [1, 0]);
   const ambience = useAmbience();
+  const dive = useDive();
+  // arriving by the dive, the landscape is already in place: no cut-out entrance
+  const [enter] = useState(() => dive?.worldId !== worldId);
   return (
     <div className="relative h-[340px] overflow-hidden">
       <motion.div
@@ -120,7 +124,7 @@ function Hero({
         <WorldScene
           worldId={worldId}
           locked={locked}
-          enter
+          enter={enter}
           depth
           parallax
           className="h-full w-full"

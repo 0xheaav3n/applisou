@@ -6,10 +6,11 @@ import { useState, type ReactNode } from "react";
 import { COUNTRIES, JOURNEY, TRANSPORT_LABELS, WORLDS } from "@/content";
 import { Companion } from "@/components/Companion";
 import { Icon } from "@/components/ui/Icon";
-import { IconBadge, LinkButton, PageHeader, ProgressBar, Stamp, cx } from "@/components/ui/primitives";
+import { Button, IconBadge, PageHeader, ProgressBar, Stamp, cx } from "@/components/ui/primitives";
 import { Sheet } from "@/components/ui/Sheet";
 import { Postcard } from "@/components/Postcard";
 import { TravelMap, type StopState } from "@/components/TravelMap";
+import { StageLink, useOpenStage } from "@/components/StageDive";
 import { WorldScene } from "@/components/WorldScene";
 import { ParallaxMedia, ScrollCard } from "@/components/ScrollFx";
 import { companionStage, levelInfo } from "@/lib/engine/gamification";
@@ -40,6 +41,7 @@ function Leg({ marker, children, first, last, done }: { marker: ReactNode; child
 export default function AdventurePage() {
   const s = useAppState();
   const [card, setCard] = useState<string | null>(null);
+  const openStage = useOpenStage();
   if (!s) return null;
   const lvl = provisionalLevel(s);
   const stage = companionStage(levelInfo(s.xp).level);
@@ -135,8 +137,9 @@ export default function AdventurePage() {
                     }
                   >
                     <ScrollCard>
-                    <Link
-                      href={`/world?id=${w.id}`}
+                    <StageLink
+                      worldId={w.id}
+                      dive={unlocked}
                       className={cx("edge group block overflow-hidden rounded-[22px] border-2 bg-paper", current ? "border-forest/40 [--edge-c:var(--color-forest)]" : "border-line")}
                       aria-label={`Étape ${w.index} : ${w.region}, ${w.name}${unlocked ? "" : " (verrouillée)"}`}
                     >
@@ -182,7 +185,7 @@ export default function AdventurePage() {
                           <p className="mt-2 text-[13px] leading-snug text-faint">{req}</p>
                         )}
                       </div>
-                    </Link>
+                    </StageLink>
                     </ScrollCard>
                   </Leg>,
                 ];
@@ -224,9 +227,23 @@ export default function AdventurePage() {
                 <p className="mt-4 text-[14px] leading-snug text-ink/80">
                   <span className="font-extrabold">{TRANSPORT_LABELS[cardWorld.arrival.mode]}.</span> {cardWorld.arrival.text}
                 </p>
-                <LinkButton href={`/world?id=${cardWorld.id}`} full size="lg" className="mt-5" icon="map">
+                <Button
+                  full
+                  size="lg"
+                  className="mt-5"
+                  icon="map"
+                  onClick={() => {
+                    const id = cardWorld.id;
+                    setCard(null);
+                    // dive from the stop on the map, once the card has slid away
+                    setTimeout(() => {
+                      const r = document.querySelector(`[data-stop="${id}"]`)?.getBoundingClientRect();
+                      openStage(id, r && r.top > 0 && r.bottom < window.innerHeight ? { x: r.left + r.width / 2, y: r.top + r.height / 2 } : null);
+                    }, 280);
+                  }}
+                >
                   Ouvrir l&apos;étape
-                </LinkButton>
+                </Button>
               </>
             )}
           </div>

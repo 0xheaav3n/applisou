@@ -5,6 +5,8 @@ import { useSearchParams } from "next/navigation";
 import { Suspense, useCallback, useState } from "react";
 import { AnimatePresence } from "framer-motion";
 import { JourneyCutscene } from "@/components/JourneyCutscene";
+import { useOpenStage } from "@/components/StageDive";
+import { diveAllowed } from "@/lib/dive";
 import { JOURNEY, TAG_LABELS, WORLD_BY_ID, WORLDS } from "@/content";
 import { SKILL_LABELS, type Skill } from "@/content/schema";
 import { getWord } from "@/content/vocab";
@@ -135,6 +137,7 @@ function BossResultView({ worldId, result }: { worldId: string; result: BossResu
   const w = WORLD_BY_ID[worldId];
   const s = getState()!;
   const nextWorld = WORLDS.find((x) => x.index === w.index + 1);
+  const openStage = useOpenStage();
   const skills = Object.entries(result.skills).filter(([, v]) => v.n > 0);
   const strengths = skills.filter(([, v]) => v.c / v.n >= 0.75).map(([k]) => SKILL_LABELS[k as Skill] ?? k);
   const weaknesses = skills.filter(([, v]) => v.c / v.n < 0.6).map(([k]) => SKILL_LABELS[k as Skill] ?? k);
@@ -166,7 +169,17 @@ function BossResultView({ worldId, result }: { worldId: string; result: BossResu
       actions={
         <>
           {result.passed && nextWorld ? (
-            <LinkButton href={`/world?id=${nextWorld.id}`} size="lg" full>
+            <LinkButton
+              href={`/world?id=${nextWorld.id}`}
+              size="lg"
+              full
+              onClick={(e) => {
+                if (!diveAllowed()) return;
+                e.preventDefault();
+                const r = e.currentTarget.getBoundingClientRect();
+                openStage(nextWorld.id, { x: r.left + r.width / 2, y: r.top + r.height / 2 });
+              }}
+            >
               Voir l&apos;étape suivante
             </LinkButton>
           ) : null}

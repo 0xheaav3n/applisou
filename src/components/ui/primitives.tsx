@@ -15,12 +15,12 @@ type Size = "sm" | "md" | "lg";
 
 /** Chunky, tactile buttons: a darker bottom edge that the button sinks into when pressed. */
 const VARIANTS: Record<Variant, string> = {
-  primary: "edge edge-forest bg-forest text-paper hover:bg-forest-2",
+  primary: "btn-live edge edge-forest bg-forest text-paper hover:bg-forest-2",
   secondary: "edge edge-line bg-paper text-ink border-2 border-line hover:bg-cream",
   quiet: "edge edge-sm edge-line bg-forest/10 text-forest hover:bg-forest/15 [--edge-c:rgba(43,122,75,0.25)]",
   ghost: "bg-transparent text-forest hover:bg-forest/6 active:bg-forest/10",
-  danger: "edge edge-bad bg-bad text-paper hover:brightness-105",
-  sun: "edge edge-sun bg-sun text-ink hover:brightness-[1.04]",
+  danger: "btn-live edge edge-bad bg-bad text-paper hover:brightness-105",
+  sun: "btn-live edge edge-sun bg-sun text-ink hover:brightness-[1.04]",
 };
 
 const SIZES: Record<Size, string> = {
@@ -29,7 +29,25 @@ const SIZES: Record<Size, string> = {
   lg: "h-14 px-6 text-[17px] rounded-2xl gap-2.5",
 };
 
-const BASE = "inline-flex items-center justify-center whitespace-nowrap font-extrabold tracking-[0.005em] transition-[background-color,filter,color] duration-150 ease-out disabled:opacity-45 disabled:pointer-events-none select-none";
+/** The big call to action of a screen catches the light now and then. */
+const shine = (variant: Variant, size: Size) => size === "lg" && (variant === "primary" || variant === "sun") && "btn-shine";
+
+/** A soft ring of light that spreads from where the finger touched (transform and opacity only). */
+export function ripple(e: React.PointerEvent<HTMLElement>) {
+  const el = e.currentTarget;
+  const rm = document.documentElement.dataset.reducedMotion;
+  if (rm === "true" || (rm !== "false" && window.matchMedia("(prefers-reduced-motion: reduce)").matches)) return;
+  const r = el.getBoundingClientRect();
+  const dot = document.createElement("span");
+  dot.className = el.classList.contains("btn-live") ? "btn-ripple" : "btn-ripple on-light";
+  dot.style.left = `${e.clientX - r.left}px`;
+  dot.style.top = `${e.clientY - r.top}px`;
+  dot.style.setProperty("--ripple-s", String(Math.ceil((Math.hypot(r.width, r.height) / 12) * 1.1)));
+  el.appendChild(dot);
+  dot.addEventListener("animationend", () => dot.remove());
+}
+
+const BASE = "relative isolate overflow-hidden inline-flex items-center justify-center whitespace-nowrap font-extrabold tracking-[0.005em] transition-[background-color,filter,color] duration-150 ease-out disabled:opacity-45 disabled:pointer-events-none select-none";
 
 export function Button({
   variant = "primary",
@@ -40,11 +58,16 @@ export function Button({
   className,
   children,
   onClick,
+  onPointerDown,
   ...rest
 }: ButtonHTMLAttributes<HTMLButtonElement> & { variant?: Variant; size?: Size; icon?: IconName; iconRight?: IconName; full?: boolean }) {
   return (
     <button
-      className={cx(BASE, SIZES[size], VARIANTS[variant], full && "w-full", className)}
+      className={cx(BASE, SIZES[size], VARIANTS[variant], shine(variant, size), full && "w-full", className)}
+      onPointerDown={(e) => {
+        ripple(e);
+        onPointerDown?.(e);
+      }}
       onClick={(e) => {
         haptic("light");
         onClick?.(e);
@@ -58,9 +81,9 @@ export function Button({
   );
 }
 
-export function LinkButton({ href, variant = "primary", size = "md", icon, iconRight, full, className, children }: { href: string; variant?: Variant; size?: Size; icon?: IconName; iconRight?: IconName; full?: boolean; className?: string; children: ReactNode }) {
+export function LinkButton({ href, variant = "primary", size = "md", icon, iconRight, full, className, children, onClick }: { href: string; variant?: Variant; size?: Size; icon?: IconName; iconRight?: IconName; full?: boolean; className?: string; children: ReactNode; onClick?: React.MouseEventHandler<HTMLAnchorElement> }) {
   return (
-    <Link href={href} className={cx(BASE, SIZES[size], VARIANTS[variant], full && "w-full", className)}>
+    <Link href={href} onPointerDown={ripple} onClick={onClick} className={cx(BASE, SIZES[size], VARIANTS[variant], shine(variant, size), full && "w-full", className)}>
       {icon && <Icon name={icon} size={size === "sm" ? 18 : 20} />}
       {children}
       {iconRight && <Icon name={iconRight} size={size === "sm" ? 18 : 20} />}

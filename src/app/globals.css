@@ -430,6 +430,30 @@ input, textarea {
 .edge-lg { --edge-h: 6px; }
 .edge-sm { --edge-h: 3px; }
 
+/* Living buttons: a glaze of light on top, a ring that spreads from the finger, and on the main
+   call to action a sheen that sweeps across now and then. Transform and opacity only. */
+.btn-live { position: relative; isolation: isolate; overflow: hidden; }
+.btn-live::before { content: ""; position: absolute; z-index: -1; left: 3px; right: 3px; top: 2px; height: 46%; border-radius: inherit; background: linear-gradient(to bottom, rgba(255, 255, 255, 0.24), rgba(255, 255, 255, 0)); pointer-events: none; }
+.btn-live::after { content: ""; position: absolute; z-index: -1; top: -20%; bottom: -20%; left: 0; width: 38%; background: linear-gradient(100deg, transparent 0%, rgba(255, 255, 255, 0.38) 48%, transparent 100%); transform: translateX(-180%) skewX(-18deg); pointer-events: none; }
+@media (hover: hover) { .btn-live:hover::after { animation: btn-sheen 0.9s cubic-bezier(0.3, 0.6, 0.3, 1); } }
+.btn-shine::after { animation: btn-sheen-loop 6s cubic-bezier(0.3, 0.6, 0.3, 1) 1.2s infinite; }
+@keyframes btn-sheen { from { transform: translateX(-180%) skewX(-18deg); } to { transform: translateX(330%) skewX(-18deg); } }
+@keyframes btn-sheen-loop { 0% { transform: translateX(-180%) skewX(-18deg); } 16%, 100% { transform: translateX(330%) skewX(-18deg); } }
+.btn-ripple { position: absolute; z-index: -1; width: 12px; height: 12px; margin: -6px 0 0 -6px; border-radius: 999px; background: rgba(255, 255, 255, 0.45); pointer-events: none; animation: btn-ripple 0.6s cubic-bezier(0.2, 0.7, 0.3, 1) forwards; }
+.btn-ripple.on-light { background: rgba(43, 122, 75, 0.18); }
+@keyframes btn-ripple { from { transform: scale(0.4); opacity: 1; } to { transform: scale(var(--ripple-s, 20)); opacity: 0; } }
+/* the arrow of a "next" button leans forward when you point at it */
+@media (hover: hover) { .btn-live:hover > svg:last-child { transform: translateX(2px); } }
+.btn-live > svg { transition: transform 0.2s ease-out; }
+
+/* Home at dawn: banks of mist drifting slowly over the land. */
+@keyframes hour-mist { 0%, 100% { transform: translateX(-4%); opacity: 0.85; } 50% { transform: translateX(6%); opacity: 1; } }
+.hour-mist { animation: hour-mist 18s ease-in-out infinite; }
+.hour-mist-2 { animation-duration: 24s; animation-direction: reverse; }
+/* Come Back asleep: little z's rising from his head */
+@keyframes zzz { 0% { transform: translate(0, 0) scale(0.6); opacity: 0; } 20% { opacity: 1; } 100% { transform: translate(14px, -30px) scale(1.15); opacity: 0; } }
+.zzz { animation: zzz 3s ease-out infinite; }
+
 /* Glossy highlight on progress fills and big nodes. */
 .gloss { position: relative; overflow: hidden; }
 .gloss::before { content: ""; position: absolute; left: 6px; right: 6px; top: 3px; height: 30%; border-radius: 999px; background: rgba(255, 255, 255, 0.32); pointer-events: none; }

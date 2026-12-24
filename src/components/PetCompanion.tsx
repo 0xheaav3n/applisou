@@ -8,7 +8,7 @@ import type { CompanionStage } from "@/lib/engine/gamification";
 import { Companion } from "./Companion";
 
 /** Come Back on the home poster: tap him and he jumps and says something (simple English). */
-export function PetCompanion({ stage, equipped, name, learner, bubble, celebrate }: { stage: CompanionStage; equipped: Record<string, string>; name: string; learner: string; bubble: string; celebrate: boolean }) {
+export function PetCompanion({ stage, equipped, name, learner, bubble, celebrate, asleep = false }: { stage: CompanionStage; equipped: Record<string, string>; name: string; learner: string; bubble: string; celebrate: boolean; asleep?: boolean }) {
   const lines = [`Hi ${learner || "there"}!`, "Neigh! Let's go!", "I love carrots!", "Ready for a lesson?", "You're doing great!", "One more word?"];
   const [say, setSay] = useState<string | null>(null);
   const [jump, setJump] = useState(0);
@@ -35,8 +35,17 @@ export function PetCompanion({ stage, equipped, name, learner, bubble, celebrate
         transition={{ type: "spring", stiffness: 260, damping: 18, delay: 0.75 }}
       >
         <motion.span key={jump} className="block" animate={jump ? { y: [0, -22, 0, -8, 0], rotate: [0, -4, 3, 0] } : undefined} transition={{ duration: 0.7, ease: "easeOut" }}>
-          <Companion size={138} stage={stage} mood={say || celebrate ? "cheer" : "happy"} equipped={equipped} className="drop-shadow-[0_10px_12px_rgba(0,0,0,0.3)]" label={name} />
+          <Companion size={138} stage={stage} mood={say || celebrate ? "cheer" : asleep ? "sleepy" : "happy"} equipped={equipped} className="drop-shadow-[0_10px_12px_rgba(0,0,0,0.3)]" label={name} />
         </motion.span>
+        {asleep && !say && !celebrate && (
+          <span className="pointer-events-none absolute left-[58%] top-2 font-display font-bold text-paper drop-shadow-[0_1px_4px_rgba(0,0,0,0.6)]" aria-hidden>
+            {[0, 1, 2].map((i) => (
+              <span key={i} className="zzz absolute" style={{ animationDelay: `${i}s`, fontSize: 18 + i * 5, left: i * 9, top: -i * 12 }}>
+                z
+              </span>
+            ))}
+          </span>
+        )}
       </motion.button>
       <AnimatePresence mode="wait">
         <motion.p

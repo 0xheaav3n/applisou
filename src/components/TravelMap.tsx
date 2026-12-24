@@ -245,6 +245,7 @@ export function TravelMap({ states, stage, equipped, onStop }: { states: Record<
           <motion.button
             key={w.id}
             type="button"
+            data-stop={w.id}
             onClick={() => onStop(w.id)}
             aria-label={`Étape ${w.index} : ${w.region}${st === "done" ? ", réussie" : st === "current" ? ", tu es ici" : st === "open" ? ", ouverte" : ", verrouillée"}`}
             className={

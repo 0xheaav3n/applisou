@@ -1,11 +1,10 @@
 "use client";
 
 import Link from "next/link";
-import { Companion } from "@/components/Companion";
 import { QuestList } from "@/components/Quests";
+import { SessionJournal } from "@/components/SessionJournal";
 import { Icon } from "@/components/ui/Icon";
-import { Button, Card, LinkButton, cx } from "@/components/ui/primitives";
-import { companionStage, levelInfo } from "@/lib/engine/gamification";
+import { Button, LinkButton, cx } from "@/components/ui/primitives";
 import { nextLesson, currentWorld, bossAccess } from "@/lib/engine/progression";
 import { todayKey } from "@/lib/engine/random";
 import { dueCards } from "@/lib/engine/srs";
@@ -70,7 +69,6 @@ export default function SessionPage() {
   };
 
   const allDone = !current;
-  const stage = companionStage(levelInfo(s.xp).level);
 
   return (
     <div className="relative z-10 mx-auto min-h-dvh max-w-[560px] md:max-w-[680px] px-5 pt-safe pb-safe">
@@ -138,24 +136,17 @@ export default function SessionPage() {
 
       {(current === "recap" || allDone) && (
         <section className="mt-6">
-          <Card lifted className="rounded-[var(--radius-sheet)] p-5 text-center">
-            <Companion size={110} stage={stage} mood="cheer" equipped={s.inventory.equipped} className="mx-auto" />
-            <h2 className="mt-2 text-[26px] font-semibold">{allDone ? "Séance terminée !" : "Le bilan du jour"}</h2>
-            <div className="mt-4 grid grid-cols-3 gap-2 text-center">
-              <Mini label="minutes" value={minutes} />
-              <Mini label="exercices" value={today?.exercises ?? 0} />
-              <Mini label="réussite" value={today?.exercises ? `${Math.round((today.correct / today.exercises) * 100)} %` : "—"} />
-              <Mini label="révisions" value={today?.reviews ?? 0} />
-              <Mini label="nouveaux mots" value={today?.newWords ?? 0} />
-              <Mini label="XP gagnée" value={today?.xp ?? 0} />
-            </div>
+          <SessionJournal s={s} finished={allDone}>
             {!allDone && (
-              <Button size="lg" full className="mt-5" variant="sun" icon="gift" onClick={finish}>
-                Terminer la séance (+10 XP, +10 pièces)
-              </Button>
+              <>
+                <Button size="lg" full className="mt-5" variant="sun" icon="gift" onClick={finish}>
+                  Terminer la séance
+                </Button>
+                <p className="mt-2 text-center text-[13px] font-semibold text-muted">+10 XP et +10 pièces pour la séance complète</p>
+              </>
             )}
-            {allDone && <p className="mt-4 text-sm text-muted">À demain ! Ta série est à {s.streak.current} jour{s.streak.current > 1 ? "s" : ""}.</p>}
-          </Card>
+            {allDone && <p className="mt-4 text-center text-sm text-muted">À demain ! Come Back t&apos;attend pour la suite du voyage.</p>}
+          </SessionJournal>
           <h3 className="mb-3 mt-8 text-[20px] font-semibold">Quêtes du jour</h3>
           <QuestList scope="daily" />
           {allDone && (
@@ -166,15 +157,6 @@ export default function SessionPage() {
         </section>
       )}
       <div className="h-10" />
-    </div>
-  );
-}
-
-function Mini({ label, value }: { label: string; value: string | number }) {
-  return (
-    <div className="rounded-xl bg-cream px-2 py-3">
-      <p className="tabular font-display text-[20px] font-semibold leading-none">{value}</p>
-      <p className="mt-1 text-[12px] text-muted">{label}</p>
     </div>
   );
 }

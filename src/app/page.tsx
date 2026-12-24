@@ -20,21 +20,23 @@ import { dueCards } from "@/lib/engine/srs";
 import { SESSION_BLOCKS, type SessionBlock } from "@/lib/state/actions";
 import { useNow } from "@/lib/hooks";
 import { useAppState } from "@/lib/state/store";
+import { useAmbience, type DayPhase } from "@/lib/ambience";
+import { StageLink } from "@/components/StageDive";
 
 const STOP_LABEL: Record<SessionBlock, string> = { review: "Révision", lesson: "Leçon", practice: "Pratique", listening: "Écoute", recap: "Bilan" };
 const STOP_ICON: Record<SessionBlock, IconName> = { review: "repeat", lesson: "book", practice: "target", listening: "ear", recap: "flag" };
 
-function greeting() {
-  const h = new Date().getHours();
-  if (h < 5) return "Bonne nuit";
-  if (h < 12) return "Bonjour";
-  if (h < 18) return "Bon après-midi";
-  return "Bonsoir";
+/** The greeting follows the same hour as the light of the picture. */
+function greeting(phase: DayPhase) {
+  if (phase === "night") return "Bonne nuit";
+  if (phase === "dusk") return "Bonsoir";
+  return new Date().getHours() < 12 ? "Bonjour" : "Bon après-midi";
 }
 
 export default function HomePage() {
   const s = useAppState();
   const now = useNow();
+  const ambience = useAmbience();
   if (!s) return null;
   const lvl = levelInfo(s.xp);
   const stage = companionStage(lvl.level);
@@ -68,8 +70,8 @@ export default function HomePage() {
     <div>
       {/* Hero: a paper diorama of the stop you are at, assembling itself on arrival */}
       <HomeHero worldId={world.id}>
-        <Link href={`/world?id=${world.id}`} className="absolute inset-0" aria-label={`Ouvrir l'étape ${world.region}`} />
-        <HeroTitle greeting={greeting()} name={name} />
+        <StageLink worldId={world.id} className="absolute inset-0" aria-label={`Ouvrir l'étape ${world.region}`} />
+        <HeroTitle greeting={greeting(ambience.phase)} name={name} />
         <motion.div
           className="pointer-events-none absolute bottom-[58px] left-5 flex items-center gap-3"
           initial={{ opacity: 0, y: 10 }}
@@ -94,7 +96,7 @@ export default function HomePage() {
             <LessonTrail done={wp.done} total={wp.total} label={`Progression ${world.region}`} />
           </span>
         </motion.div>
-        <PetCompanion stage={stage} equipped={s.inventory.equipped} name={s.profile.companionName} learner={s.profile.name} bubble={bubble} celebrate={sessionDone} />
+        <PetCompanion stage={stage} equipped={s.inventory.equipped} name={s.profile.companionName} learner={s.profile.name} bubble={bubble} celebrate={sessionDone} asleep={ambience.phase === "night"} />
         <div className="pt-safe absolute left-3 top-[3.75rem]">
           <SoundToggle on={s.settings.music} />
         </div>

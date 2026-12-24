@@ -123,10 +123,11 @@ export function useLightPhase(rich: boolean): LightPhase {
   return phase;
 }
 
-export function makeLight(worldId: string, phase: LightPhase, rich: boolean, g: (k: string) => string): Light | null {
+/** `clock`: follow the real hour, even at stops that are usually shown in their evening light. */
+export function makeLight(worldId: string, phase: LightPhase, rich: boolean, g: (k: string) => string, clock = false): Light | null {
   const rig = LIGHT_RIGS[worldId];
   if (!rig) return null;
-  if (rig.evening && phase === "day") phase = "dusk";
+  if (rig.evening && phase === "day" && !clock) phase = "dusk";
   const p = PALETTES[phase];
   const src: [number, number] = phase === "night" ? rig.moon : [rig.sun[0], rig.sun[1] + p.sink];
   return { on: true, rich, phase, rig, p, src, g };

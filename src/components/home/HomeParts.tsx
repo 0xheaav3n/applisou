@@ -4,12 +4,12 @@ import { motion, useScroll, useTransform } from "framer-motion";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import type { World } from "@/content/schema";
-import { SkyTint, Weather } from "@/components/Ambience";
+import { SkyTint } from "@/components/Ambience";
 import { CountUp } from "@/components/ui/CountUp";
 import { Icon } from "@/components/ui/Icon";
 import { cx } from "@/components/ui/primitives";
 import { WorldScene } from "@/components/WorldScene";
-import { useAmbience } from "@/lib/ambience";
+import { useAmbience, type DayPhase } from "@/lib/ambience";
 import { update } from "@/lib/state/store";
 
 const EASE = [0.2, 0.8, 0.2, 1] as const;
@@ -24,11 +24,9 @@ export function HomeHero({ worldId, children }: { worldId: string; children: Rea
   return (
     <section className="relative h-[min(62vh,480px)] min-h-[400px] overflow-hidden" aria-label="Étape en cours">
       <motion.div style={{ y, scale }} className="absolute inset-0 origin-bottom">
-        <WorldScene worldId={worldId} enter depth parallax className="absolute inset-0 h-full w-full" />
+        <WorldScene worldId={worldId} enter depth parallax clock className="absolute inset-0 h-full w-full" />
         <SkyTint ambience={ambience} worldId={worldId} />
-        <div className="pointer-events-none absolute inset-0 overflow-hidden">
-          <Weather ambience={ambience} worldId={worldId} count={26} />
-        </div>
+        <HourLayer phase={ambience.phase} />
       </motion.div>
       <div className="pointer-events-none absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-[rgba(24,22,30,0.3)] to-transparent" />
       <div className="pointer-events-none absolute inset-x-0 bottom-0 h-56 bg-gradient-to-t from-[rgba(22,24,30,0.82)] via-[rgba(22,24,30,0.55)] to-transparent" />
@@ -37,6 +35,23 @@ export function HomeHero({ worldId, children }: { worldId: string; children: Rea
       </motion.div>
     </section>
   );
+}
+
+/**
+ * The hour on the home picture: morning mist that lifts off the land and a cool dawn light;
+ * at night a deeper blue. (Stars, fireflies and the sun's colour come from the scene and SkyTint.)
+ */
+function HourLayer({ phase }: { phase: DayPhase }) {
+  if (phase === "dawn")
+    return (
+      <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden>
+        <div className="absolute inset-0 bg-[linear-gradient(to_bottom,rgba(214,226,255,0.30),rgba(255,214,222,0.16)_45%,rgba(255,255,255,0)_70%)]" />
+        <div className="hour-mist absolute -left-1/4 top-[44%] h-[18%] w-[150%] bg-[radial-gradient(closest-side,rgba(250,248,255,0.72),rgba(250,248,255,0))]" />
+        <div className="hour-mist hour-mist-2 absolute -left-1/3 top-[56%] h-[16%] w-[160%] bg-[radial-gradient(closest-side,rgba(250,248,255,0.6),rgba(250,248,255,0))]" />
+      </div>
+    );
+  if (phase === "night") return <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_bottom,rgba(10,16,48,0.28),rgba(10,16,48,0.08)_60%,rgba(10,16,48,0))]" aria-hidden />;
+  return null;
 }
 
 /** Greeting, then the name written letter by letter. */

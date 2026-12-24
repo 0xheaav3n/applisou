@@ -1,6 +1,7 @@
 "use client";
 
 import { AnimatePresence, MotionConfig, motion } from "framer-motion";
+import { StageDiveLayer } from "@/components/StageDive";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState, type ReactNode } from "react";
@@ -131,6 +132,7 @@ export function AppShell({ children }: { children: ReactNode }) {
       </main>
       {!immersive && <BottomNav pathname={pathname} />}
       <Celebrations />
+      <StageDiveLayer />
       <CoinFlight />
     </div>
     </MotionConfig>

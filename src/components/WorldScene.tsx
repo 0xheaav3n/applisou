@@ -35,6 +35,7 @@ export function WorldScene({
   enter = false,
   depth = false,
   parallax = false,
+  clock = false,
 }: {
   worldId: string;
   className?: string;
@@ -46,6 +47,8 @@ export function WorldScene({
   depth?: boolean;
   /** planes move at different speeds with scroll and pointer */
   parallax?: boolean;
+  /** light of the real hour (home): no evening light forced on the stops that usually have it */
+  clock?: boolean;
 }) {
   const raw = useId().replace(/[^a-zA-Z0-9]/g, "");
   const g = (k: string) => `${k}-${raw}`;
@@ -56,7 +59,7 @@ export function WorldScene({
   const cls = [className, animated && !locked ? "scene-live" : "", enter && !locked ? "scene-enter" : "", rich ? "scene-deep" : ""].filter(Boolean).join(" ");
   const haze = WORLD_BY_ID[worldId]?.palette.sky ?? "#E8EBD5";
   const phase = useLightPhase(rich);
-  const light = locked ? null : makeLight(worldId, phase, rich, g);
+  const light = locked ? null : makeLight(worldId, phase, rich, g, clock);
   // shadows of the cut-outs fall away from the light, and their lit rim faces it
   const away = light ? Math.max(-1, Math.min(1, (160 - light.src[0]) / 40)) : 0;
   return (

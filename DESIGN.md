@@ -106,6 +106,13 @@ Chaque étape a son fichier (`Brittany.tsx`, `Gilford.tsx`, `Belfast.tsx`…). L
 - **Lisibilité** : le dégradé derrière le titre est plus court (`h-44`), et un voile radial local reste derrière l'étiquette. Quand une scène est trop claire derrière le titre, on fonce la scène, par exemple le sable de St Ives, plutôt que le voile de toutes les étapes. Il faut au moins 4,5:1 pour l'étiquette et 3:1 pour le titre, vérifiés sur les 11 étapes et dans 5 ambiances.
 - **Animation** : uniquement `transform` et `opacity`, avec les classes existantes (`sc-bob`, `sc-drive`, `sc-sway`, `sc-smoke`, `sc-spin-fast`…). Un véhicule qui roule est découpé (`clipPath`) sur sa route, par exemple le bus sur le tablier de Tower Bridge.
 
+## Finitions vivantes
+
+- **Boutons.** Les boutons pleins (`primary`, `sun`, `danger`, classe `btn-live`) ont un reflet en haut. Au toucher, un anneau de lumière part du doigt (`ripple`, dans `primitives.tsx`). Le grand bouton principal d'un écran (`lg`, vert ou jaune) est balayé par un éclat toutes les 6 s (`btn-shine`). Tout passe par transform et opacity, et rien ne bouge si les animations sont réduites.
+- **Plongée vers une étape.** Quand Lisa ouvre une étape depuis la carte, la liste de l'Aventure, l'en-tête de l'accueil ou la fin d'un examen, un cercle s'ouvre depuis l'endroit touché et révèle le paysage de l'étape. La page de l'étape prend ensuite le relais en dessous, sans coupure (`StageDive.tsx`, `lib/dive.ts`). Le calque vit dans `AppShell`, hors de la transition de page. Avec les animations réduites, la page s'ouvre directement.
+- **L'accueil à l'heure qu'il est.** L'en-tête de l'accueil suit l'heure réelle (`WorldScene clock`) : les étapes d'habitude montrées au couchant passent en plein jour la journée. À l'aube, des bancs de brume dérivent. La nuit, le ciel est plus profond et Come Back somnole, avec des « z ». La salutation suit la même heure que la lumière.
+- **Carnet du jour.** Le bilan de séance (`SessionJournal.tsx`) montre le paysage de l'étape, la date tamponnée, les vrais chiffres du jour et les mots découverts aujourd'hui (avec l'audio). Il montre aussi la série sur 7 jours, et la carte postale seulement si un examen a été réussi aujourd'hui.
+
 ## Mini-jeu « Préparer Come Back » (`/yard/groom`)
 
 - **Le principe.** Une consigne de cour d'écurie, en anglais (lue à voix haute si l'option est activée). Lisa choisit l'outil dans la boîte de pansage, puis touche la bonne partie du cheval. Elle peut aussi faire glisser l'outil sur le cheval. La traduction n'apparaît que sur demande (« Voir en français »).

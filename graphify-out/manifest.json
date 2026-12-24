@@ -102,8 +102,8 @@
     "semantic_hash": ""
   },
   "src/app/globals.css": {
-    "mtime": 1798138662.8263495,
-    "seen": 1798138998.753971,
+    "mtime": 1798140524.2891476,
+    "seen": 1798145659.7142508,
     "ast_hash": "aa712f5fe172603731dfcb10aae10d91",
     "semantic_hash": ""
   },
@@ -174,8 +174,8 @@
     "semantic_hash": ""
   },
   "src/app/unlock/page.tsx": {
-    "mtime": 1798138569.6479876,
-    "seen": 1798138998.7542195,
+    "mtime": 1798140524.2891476,
+    "seen": 1798145659.7144628,
     "ast_hash": "a096a3478129a5fffe585dc3411f4471",
     "semantic_hash": ""
   },
@@ -204,8 +204,8 @@
     "semantic_hash": ""
   },
   "src/components/AppShell.tsx": {
-    "mtime": 1798138569.647529,
-    "seen": 1798138998.7543654,
+    "mtime": 1798140524.2891476,
+    "seen": 1798145659.714619,
     "ast_hash": "51531b09cf97d8ebd7770e3c57a2eab8",
     "semantic_hash": ""
   },
@@ -240,8 +240,8 @@
     "semantic_hash": ""
   },
   "src/components/run/RunPlayer.tsx": {
-    "mtime": 1798138519.7906206,
-    "seen": 1798138998.7550414,
+    "mtime": 1798140524.2891476,
+    "seen": 1798145659.7153218,
     "ast_hash": "0a5ea2524df597d2908d90241435fe12",
     "semantic_hash": ""
   },
@@ -612,9 +612,9 @@
     "semantic_hash": ""
   },
   "DESIGN.md": {
-    "mtime": 1798138770.8357332,
-    "seen": 1798138998.757185,
-    "ast_hash": "566d7c4d1a7b0d852df44b2d3e8c1ae7",
+    "mtime": 1798145346.0250897,
+    "seen": 1798145659.7169435,
+    "ast_hash": "f26ad3b0ae1977b97b48b2553969c6a7",
     "semantic_hash": ""
   },
   "docs/compagnon/README.md": {
@@ -1272,9 +1272,9 @@
     "semantic_hash": ""
   },
   "src/components/TravelMap.tsx": {
-    "mtime": 1798137622.399475,
-    "seen": 1798138998.7547994,
-    "ast_hash": "f6382104f417b82ec281d8913fdb1045",
+    "mtime": 1798145618.5960817,
+    "seen": 1798145659.7150433,
+    "ast_hash": "39f0e6652e04f408f03e82c855d0c653",
     "semantic_hash": ""
   },
   "src/components/TrotIn.tsx": {
@@ -2358,33 +2358,51 @@
     "semantic_hash": ""
   },
   "src/components/StableDoors.tsx": {
-    "mtime": 1798138735.0848365,
-    "seen": 1798138998.7547703,
+    "mtime": 1798140524.2891476,
+    "seen": 1798145659.7150073,
     "ast_hash": "c0a3c817a60032872740066ad18490ca",
     "semantic_hash": ""
   },
   "src/components/run/RunDecor.tsx": {
-    "mtime": 1798138489.6949272,
-    "seen": 1798138998.7550137,
+    "mtime": 1798140524.2891476,
+    "seen": 1798145659.7153013,
     "ast_hash": "449a49da0ab55810badb0cb014fa41ce",
     "semantic_hash": ""
   },
   "docs/captures/exercices-chemin.png": {
-    "mtime": 1798138770.7949374,
-    "seen": 1798138998.7572758,
+    "mtime": 1798140524.2051475,
+    "seen": 1798145659.717018,
     "ast_hash": "91b38509b3cf436ef63ef443294b0b3a",
     "semantic_hash": ""
   },
   "docs/captures/exercices-vivants.png": {
-    "mtime": 1798138770.7709374,
-    "seen": 1798138998.757278,
+    "mtime": 1798140524.2051475,
+    "seen": 1798145659.7170198,
     "ast_hash": "08662bcb3d57253343445274daa26587",
     "semantic_hash": ""
   },
   "docs/captures/ouverture-box.png": {
-    "mtime": 1798138770.6629374,
-    "seen": 1798138998.757439,
+    "mtime": 1798140524.2091477,
+    "seen": 1798145659.717249,
     "ast_hash": "c0ae25548cde1971191d7885075613af",
+    "semantic_hash": ""
+  },
+  "src/components/StopPicture.tsx": {
+    "mtime": 1798145139.9658816,
+    "seen": 1798145659.7150245,
+    "ast_hash": "aa95e6d9caf08ecde33363e4ba5fd3a1",
+    "semantic_hash": ""
+  },
+  "docs/captures/carte-avant-apres.png": {
+    "mtime": 1798145657.8899002,
+    "seen": 1798145659.7169952,
+    "ast_hash": "59a7796526d23d32ecbbcacf9be9f3f0",
+    "semantic_hash": ""
+  },
+  "docs/captures/carte-complete.png": {
+    "mtime": 1798145651.7739,
+    "seen": 1798145659.716997,
+    "ast_hash": "9970252b869eb2c2c3d3fa9b5a033939",
     "semantic_hash": ""
   },
   "package-lock.json": {

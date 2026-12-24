@@ -113,6 +113,13 @@ Chaque étape a son fichier (`Brittany.tsx`, `Gilford.tsx`, `Belfast.tsx`…). L
 - **L'accueil à l'heure qu'il est.** L'en-tête de l'accueil suit l'heure réelle (`WorldScene clock`) : les étapes d'habitude montrées au couchant passent en plein jour la journée. À l'aube, des bancs de brume dérivent. La nuit, le ciel est plus profond et Come Back somnole, avec des « z ». La salutation suit la même heure que la lumière.
 - **Carnet du jour.** Le bilan de séance (`SessionJournal.tsx`) montre le paysage de l'étape, la date tamponnée, les vrais chiffres du jour et les mots découverts aujourd'hui (avec l'audio). Il montre aussi la série sur 7 jours, et la carte postale seulement si un examen a été réussi aujourd'hui.
 
+## La carte du voyage (`TravelMap`)
+
+- Côtes dessinées à la main mais justes : l'Irlande, la Grande-Bretagne avec le Pays de Galles et la Cornouailles, et la côte nord de la France à sa vraie place, avec Cherbourg au bout du Cotentin. Les États-Unis sont dans un encadré en haut à gauche, de l'autre côté de l'Atlantique. Rose des vents en mer du Nord, noms des mers en italique.
+- Le trajet suit les récits d'arrivée de chaque étape (`ROUTE`). Exemples : route jusqu'à Cherbourg, ferry par la mer jusqu'à Dublin, route jusqu'à Gilford, puis Cork → Rosslare par la route et ferry jusqu'à Fishguard, train par le tunnel sous la Severn. Le seul croisement est celui des deux ferries.
+- Une ligne par moyen de transport, sans pastille au milieu des trajets : tirets bruns pour la route, pointillés bleus pour le ferry, rails sombres pour le train, tirets fins pour l'avion. La partie à venir est au crayon gris. Seul le dernier trajet parcouru a son petit véhicule qui avance.
+- Chaque étape est un médaillon dessiné (`StopPicture`), par exemple : maison en granit, écurie rouge, grues jaunes de Belfast, falaises, maisons colorées de Cork, tour galloise, cheminée de mine, tour à horloge, Highlands, cyprès du bayou, palmier. Bordure dorée pour une étape réussie, orange qui pulse pour l'étape en cours, verte si l'étape est ouverte, grise et pâle si elle est verrouillée. Le nom n'apparaît qu'une fois l'étape atteinte, ce qui garde la carte du début légère.
+
 ## Exercices vivants
 
 - **Le chemin** (`TrailProgress`, `src/components/run/RunDecor.tsx`) remplace la barre de progression des leçons, pratiques et révisions : un sentier sablé avec un drapeau à l'arrivée. Come Back y avance à chaque réponse. Il trotte, puis galope à partir de 3 bonnes réponses d'affilée, en soulevant un peu de poussière, et le sentier devient orange doré. En examen, le sentier est bleu nuit et sobre. Le chemin garde `role="progressbar"` avec sa valeur.

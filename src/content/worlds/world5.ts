@@ -459,7 +459,7 @@ export const world5: World = {
     },
   ],
   boss: {
-    name: "The Odyssey's End",
+    name: "The Journey's End",
     intro:
       "Au bout de la route, face au Pacifique, l'épreuve finale t'attend. Elle évalue tout ce que tu as appris : style, nuance, compréhension fine et expression. Réussis-la, et ton odyssée sera accomplie. Alors Come Back, fidèle à son nom, te ramènera à Gilford, là où tout a commencé — mais l'apprentissage, lui, continue toujours.",
     reading: buildText(

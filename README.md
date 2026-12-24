@@ -1,4 +1,4 @@
-# The English Odyssey
+# Le voyage de Lisa (anciennement The English Odyssey)
 
 Application privée d'apprentissage de l'anglais sous forme de jeu de rôle (RPG), pensée pour **une seule apprenante francophone**, du niveau **A2 au C1**, à raison de **30 minutes par jour**. C'est une PWA (application web installable) conçue d'abord pour l'iPhone, qui fonctionne **hors ligne**, **sans abonnement** et **sans service payant**.
 

@@ -70,7 +70,7 @@ export default function ProfilePage() {
         <Card className="p-4 text-sm text-muted">
           Ta progression est enregistrée sur cet appareil (IndexedDB). Aucune publicité, aucun traceur, aucun profil public. Si la synchronisation est activée, une copie est stockée dans ta base Supabase privée, protégée par des règles d&apos;accès (RLS).
         </Card>
-        <p className="py-8 text-center text-xs text-muted">The English Odyssey, version 1.0</p>
+        <p className="py-8 text-center text-xs text-muted">Le voyage de Lisa, version 1.0</p>
       </div>
     </div>
   );
@@ -261,7 +261,7 @@ function Settings() {
                   </option>
                 ))}
               </select>
-              <Button variant="secondary" icon="volume" aria-label="Tester la voix" onClick={() => void speak("Hello! Welcome to your English Odyssey.", { rate: s.settings.rate, voiceURI: s.settings.voiceURI, accent: s.settings.accent })} />
+              <Button variant="secondary" icon="volume" aria-label="Tester la voix" onClick={() => void speak("Hello! Welcome to your English journey.", { rate: s.settings.rate, voiceURI: s.settings.voiceURI, accent: s.settings.accent })} />
             </div>
           )}
           {tts && <p className="mt-1.5 text-xs text-muted">Sur iPhone, tu peux télécharger des voix « améliorées » dans Réglages › Accessibilité › Contenu énoncé › Voix.</p>}
@@ -401,7 +401,7 @@ function Data() {
       await replaceState(parsed);
       setMsg("Sauvegarde importée avec succès.");
     } catch {
-      setMsg("Ce fichier n'est pas une sauvegarde valide de The English Odyssey.");
+      setMsg("Ce fichier n'est pas une sauvegarde valide du Voyage de Lisa.");
     }
   };
 

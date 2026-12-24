@@ -215,8 +215,8 @@ function Splash({ onStart }: { onStart?: () => void }) {
   const inner = (
     <>
       <div className="text-center">
-        <p className="text-[12px] font-extrabold uppercase tracking-[0.22em] text-forest/70">The</p>
-        <p className="font-display text-[34px] font-bold leading-none text-forest-dark">English Odyssey</p>
+        <p className="text-[12px] font-extrabold uppercase tracking-[0.22em] text-forest/70">An English journey</p>
+        <p className="mt-1 font-display text-[34px] font-bold leading-none text-forest-dark">Le voyage de Lisa</p>
       </div>
       <StableDoors className="mt-6 max-w-[320px]" open={ready} />
       {ready ? (
@@ -282,7 +282,7 @@ function Onboarding() {
             <motion.div key="0" {...enter} className="flex flex-col items-center text-center">
               <Companion size={156} mood="happy" float />
               <Kicker tone="orange" className="mt-6">De A2 à C1, trente minutes par jour</Kicker>
-              <h1 className="mt-2 text-[38px] font-semibold leading-[1.05]">The English Odyssey</h1>
+              <h1 className="mt-2 text-[38px] font-semibold leading-[1.05]">Le voyage de Lisa</h1>
               <p className="mt-4 text-[15px] leading-relaxed text-muted">
                 Un grand voyage à travers le monde anglophone, qui commence en Bretagne, à La Chapelle-des-Fougeretz, avec ton cheval Come Back. À chaque étape : révision espacée, grammaire expliquée en français, écoute, lecture, écriture et oral.
               </p>

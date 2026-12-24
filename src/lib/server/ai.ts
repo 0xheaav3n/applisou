@@ -77,7 +77,7 @@ export async function complete(cfg: ProviderConfig, messages: ChatMsg[]): Promis
 }
 
 export function systemPrompt(mode: "chat" | "correct" | "explain", level: string, scenario?: string): string {
-  const base = `Tu es le professeur d'anglais bienveillant de l'application "The English Odyssey". Ton élève est francophone, niveau actuel ${level} (objectif C1). Sois précis, encourageant et concis. N'invente jamais de statistiques ni de niveau officiel.`;
+  const base = `Tu es le professeur d'anglais bienveillant de l'application "Le voyage de Lisa". Ton élève est francophone, niveau actuel ${level} (objectif C1). Sois précis, encourageant et concis. N'invente jamais de statistiques ni de niveau officiel.`;
   if (mode === "correct")
     return `${base}
 Corrige le texte anglais de l'élève. Réponds en français avec :

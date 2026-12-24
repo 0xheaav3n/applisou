@@ -52,12 +52,46 @@ test("main journey: onboarding, navigation, lesson with resume, review, scenario
 
   // progress survives a full reload (IndexedDB)
   await page.goto("/profile");
+  await page.waitForTimeout(800);
+  while (await page.getByRole("button", { name: "Merci !" }).isVisible().catch(() => false)) {
+    await page.getByRole("button", { name: "Merci !" }).click();
+    await page.waitForTimeout(400);
+  }
   await expect(page.getByText("Mots rencontrés")).toBeVisible();
   const words = await page.locator("text=Mots rencontrés").locator("xpath=../..").innerText();
   expect(words).toMatch(/\b1[0-9]\b|\b[2-9][0-9]\b/);
 
-  // scripted scenario is clearly labelled and completes
+  // dialogues of stops not reached yet stay locked
   await page.goto("/professor/scenario?id=meeting");
+  await expect(page.getByText("Dialogue pas encore ouvert")).toBeVisible();
+
+  // once the Brittany exam is passed, Gilford's dialogue opens (the exam itself is covered elsewhere:
+  // here its result is written straight into the saved progress)
+  // leave the app for a plain file of the same site, so its last save cannot overwrite this one
+  await page.goto("/icons/favicon-32.png");
+  await page.evaluate(
+    () =>
+      new Promise<void>((resolve, reject) => {
+        const open = indexedDB.open("english-odyssey");
+        open.onerror = () => reject(open.error);
+        open.onsuccess = () => {
+          const tx = open.result.transaction("state", "readwrite");
+          const store = tx.objectStore("state");
+          const get = store.get("current");
+          get.onsuccess = () => {
+            const s = get.result;
+            s.bosses.bretagne = { passed: true, bestScore: 90, attempts: 1 };
+            s.updatedAt = Date.now();
+            store.put(s, "current");
+          };
+          tx.oncomplete = () => resolve();
+          tx.onerror = () => reject(tx.error);
+        };
+      }),
+  );
+
+  // scripted scenario is clearly labelled and completes
+  await page.goto("/professor/scenario?id=stable");
   await expect(page.getByText("Scénario scripté (pas une IA)")).toBeVisible();
   for (let t = 0; t < 5; t++) {
     await page.getByRole("group", { name: "Réponses proposées" }).getByRole("button").first().click();
@@ -74,6 +108,11 @@ test("main journey: onboarding, navigation, lesson with resume, review, scenario
 
   // backup export downloads a JSON file
   await page.goto("/profile");
+  await page.waitForTimeout(800);
+  while (await page.getByRole("button", { name: "Merci !" }).isVisible().catch(() => false)) {
+    await page.getByRole("button", { name: "Merci !" }).click();
+    await page.waitForTimeout(400);
+  }
   const [download] = await Promise.all([page.waitForEvent("download"), page.getByRole("button", { name: "Exporter" }).click()]);
   expect(download.suggestedFilename()).toMatch(/^english-odyssey-\d{4}-\d{2}-\d{2}\.json$/);
 

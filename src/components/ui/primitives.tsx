@@ -24,9 +24,9 @@ const VARIANTS: Record<Variant, string> = {
 };
 
 const SIZES: Record<Size, string> = {
-  sm: "h-10 px-4 text-[14.5px] rounded-xl gap-1.5",
-  md: "h-12 px-5 text-[16px] rounded-2xl gap-2",
-  lg: "h-14 px-6 text-[17px] rounded-2xl gap-2.5",
+  sm: "min-h-10 py-1.5 px-4 text-[14.5px] rounded-xl gap-1.5",
+  md: "min-h-12 py-2 px-5 text-[16px] rounded-2xl gap-2",
+  lg: "min-h-14 py-2.5 px-6 text-[17px] rounded-2xl gap-2.5",
 };
 
 /** The big call to action of a screen catches the light now and then. */
@@ -47,7 +47,7 @@ export function ripple(e: React.PointerEvent<HTMLElement>) {
   dot.addEventListener("animationend", () => dot.remove());
 }
 
-const BASE = "relative isolate overflow-hidden inline-flex items-center justify-center whitespace-nowrap font-extrabold tracking-[0.005em] transition-[background-color,filter,color] duration-150 ease-out disabled:opacity-45 disabled:pointer-events-none select-none";
+const BASE = "relative isolate overflow-hidden inline-flex items-center justify-center text-center leading-[1.15] [text-wrap:balance] font-extrabold tracking-[0.005em] transition-[background-color,filter,color] duration-150 ease-out disabled:opacity-45 disabled:pointer-events-none select-none";
 
 export function Button({
   variant = "primary",

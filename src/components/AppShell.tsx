@@ -17,23 +17,61 @@ import { useEveningTheme } from "@/lib/evening";
 import { Button, IconBadge, Kicker, ListGroup, cx } from "./ui/primitives";
 import { shortPlace, WORLDS } from "@/content";
 import { setSound, sfx } from "@/lib/audio/sfx";
-import { playAmbience, setCueSound, setMusic, stopAmbience } from "@/lib/audio/ambient";
+import {
+  playAmbience,
+  setCueSound,
+  setMusic,
+  stopAmbience,
+} from "@/lib/audio/ambient";
 import { currentWorld } from "@/lib/engine/progression";
 import { setHaptics } from "@/lib/haptics";
 import { addTime } from "@/lib/state/actions";
-import { getStatus, hydrate, resetToFresh, update, useAppState, useStoreStatus } from "@/lib/state/store";
+import {
+  getStatus,
+  hydrate,
+  resetToFresh,
+  update,
+  useAppState,
+  useStoreStatus,
+} from "@/lib/state/store";
 import { startSync } from "@/lib/sync";
 import { useOnline } from "@/lib/hooks";
 
-const NAV: { href: string; label: string; icon: NavGlyphName; also?: string[] }[] = [
+const NAV: {
+  href: string;
+  label: string;
+  icon: NavGlyphName;
+  also?: string[];
+}[] = [
   { href: "/", label: "Accueil", icon: "home" },
   { href: "/adventure", label: "Aventure", icon: "map", also: ["/world"] },
-  { href: "/vocabulary", label: "Mots", icon: "book", also: ["/yard", "/garden"] },
+  {
+    href: "/vocabulary",
+    label: "Mots",
+    icon: "book",
+    also: ["/yard", "/garden"],
+  },
   { href: "/professor", label: "Professeur", icon: "chat" },
-  { href: "/profile", label: "Profil", icon: "user", also: ["/collection", "/album"] },
+  {
+    href: "/profile",
+    label: "Profil",
+    icon: "user",
+    also: ["/collection", "/album"],
+  },
 ];
 
-const IMMERSIVE = ["/lesson", "/boss", "/vocabulary/review", "/vocabulary/discover", "/yard/play", "/yard/groom", "/practice", "/session", "/professor/scenario", "/offline"];
+const IMMERSIVE = [
+  "/lesson",
+  "/boss",
+  "/vocabulary/review",
+  "/vocabulary/discover",
+  "/yard/play",
+  "/yard/groom",
+  "/practice",
+  "/session",
+  "/professor/scenario",
+  "/offline",
+];
 
 export function AppShell({ children }: { children: ReactNode }) {
   const state = useAppState();
@@ -41,10 +79,16 @@ export function AppShell({ children }: { children: ReactNode }) {
   usePortalTaps();
   useEveningTheme();
   const pathname = usePathname();
-  const immersive = IMMERSIVE.some((p) => pathname === p || pathname.startsWith(p + "/"));
+  const immersive = IMMERSIVE.some(
+    (p) => pathname === p || pathname.startsWith(p + "/"),
+  );
   const online = useOnline();
   // the launch screen: shown once each time the app is opened, until Lisa touches it
-  const [launched, setLaunched] = useState(() => typeof window !== "undefined" && sessionStorage.getItem(LAUNCH_KEY) === "1");
+  const [launched, setLaunched] = useState(
+    () =>
+      typeof window !== "undefined" &&
+      sessionStorage.getItem(LAUNCH_KEY) === "1",
+  );
 
   useEffect(() => {
     void hydrate();
@@ -58,7 +102,9 @@ export function AppShell({ children }: { children: ReactNode }) {
         .register("/sw.js", { scope: "/" })
         .then(async (reg) => {
           await navigator.serviceWorker.ready;
-          (reg.active ?? navigator.serviceWorker.controller)?.postMessage("warm");
+          (reg.active ?? navigator.serviceWorker.controller)?.postMessage(
+            "warm",
+          );
         })
         .catch(() => {});
     }
@@ -73,8 +119,18 @@ export function AppShell({ children }: { children: ReactNode }) {
     setCueSound(state.settings.sound);
     setMusic(state.settings.music);
     setHaptics(state.settings.haptics);
-    document.documentElement.dataset.reducedMotion = state.settings.reducedMotion === "on" ? "true" : state.settings.reducedMotion === "off" ? "false" : "system";
-  }, [state?.settings.sound, state?.settings.haptics, state?.settings.reducedMotion, state]);
+    document.documentElement.dataset.reducedMotion =
+      state.settings.reducedMotion === "on"
+        ? "true"
+        : state.settings.reducedMotion === "off"
+          ? "false"
+          : "system";
+  }, [
+    state?.settings.sound,
+    state?.settings.haptics,
+    state?.settings.reducedMotion,
+    state,
+  ]);
 
   // dark theme: chosen in the profile, or following the phone when set to "Auto"
   const theme = state?.settings.theme;
@@ -84,7 +140,10 @@ export function AppShell({ children }: { children: ReactNode }) {
     const apply = () => {
       const dark = theme === "dark" || (theme === "system" && mq.matches);
       document.documentElement.dataset.theme = dark ? "dark" : "light";
-      if (dark) document.querySelector('meta[name="theme-color"]')?.setAttribute("content", "#1b1a17");
+      if (dark)
+        document
+          .querySelector('meta[name="theme-color"]')
+          ?.setAttribute("content", "#1b1a17");
       else document.documentElement.dispatchEvent(new Event("eo:theme-light"));
     };
     apply();
@@ -97,9 +156,15 @@ export function AppShell({ children }: { children: ReactNode }) {
   const hereId = state ? currentWorld(state).id : null;
   useEffect(() => {
     if (!music || !hereId) return stopAmbience();
-    const calm = pathname === "/" || ["/world", "/adventure", "/stable", "/collection"].some((p) => pathname.startsWith(p));
+    const calm =
+      pathname === "/" ||
+      ["/world", "/adventure", "/stable", "/collection"].some((p) =>
+        pathname.startsWith(p),
+      );
     if (!calm) return stopAmbience();
-    const id = pathname.startsWith("/world") ? (new URLSearchParams(window.location.search).get("id") ?? hereId) : hereId;
+    const id = pathname.startsWith("/world")
+      ? (new URLSearchParams(window.location.search).get("id") ?? hereId)
+      : hereId;
     playAmbience(id);
   }, [pathname, music, hereId]);
 
@@ -128,29 +193,47 @@ export function AppShell({ children }: { children: ReactNode }) {
   const rm = state.settings.reducedMotion;
   return (
     <LookCtx.Provider value={look}>
-    <MotionConfig reducedMotion={rm === "on" ? "always" : rm === "off" ? "never" : "user"}>
-    <div className="relative z-10 mx-auto min-h-dvh max-w-[560px] md:max-w-[820px]">
-      {!online && (
-        <div className="pt-safe sticky top-0 z-40 flex items-center justify-center gap-2 bg-night px-4 pb-2 text-[13px] font-medium text-paper" role="status">
-          <Icon name="wifiOff" size={16} /> Hors ligne : ta progression reste sur l&apos;appareil
+      <MotionConfig
+        reducedMotion={rm === "on" ? "always" : rm === "off" ? "never" : "user"}
+      >
+        <div className="relative z-10 mx-auto min-h-dvh max-w-[560px] md:max-w-[820px]">
+          {!online && (
+            <div
+              className="pt-safe sticky top-0 z-40 flex items-center justify-center gap-2 bg-night px-4 pb-2 text-[13px] font-medium text-paper"
+              role="status"
+            >
+              <Icon name="wifiOff" size={16} /> Hors ligne : ta progression
+              reste sur l&apos;appareil
+            </div>
+          )}
+          <main className={immersive ? "" : "pb-nav"}>
+            <motion.div
+              key={pathname}
+              initial={
+                immersive
+                  ? { opacity: 0, y: 10 }
+                  : { opacity: 0, y: 16, filter: "blur(6px)" }
+              }
+              animate={{
+                opacity: 1,
+                y: 0,
+                filter: "blur(0px)",
+                transitionEnd: { filter: "none" },
+              }}
+              transition={{
+                duration: immersive ? 0.32 : 0.5,
+                ease: [0.16, 1, 0.3, 1],
+              }}
+            >
+              {children}
+            </motion.div>
+          </main>
+          {!immersive && <BottomNav pathname={pathname} />}
+          <Celebrations />
+          <StageDiveLayer />
+          <CoinFlight />
         </div>
-      )}
-      <main className={immersive ? "" : "pb-nav"}>
-        <motion.div
-          key={pathname}
-          initial={immersive ? { opacity: 0, y: 10 } : { opacity: 0, y: 16, filter: "blur(6px)" }}
-          animate={{ opacity: 1, y: 0, filter: "blur(0px)", transitionEnd: { filter: "none" } }}
-          transition={{ duration: immersive ? 0.32 : 0.5, ease: [0.16, 1, 0.3, 1] }}
-        >
-          {children}
-        </motion.div>
-      </main>
-      {!immersive && <BottomNav pathname={pathname} />}
-      <Celebrations />
-      <StageDiveLayer />
-      <CoinFlight />
-    </div>
-    </MotionConfig>
+      </MotionConfig>
     </LookCtx.Provider>
   );
 }
@@ -164,7 +247,8 @@ function useActiveTime(enabled: boolean) {
     const events = ["pointerdown", "keydown", "touchstart", "scroll"] as const;
     events.forEach((e) => window.addEventListener(e, touch, { passive: true }));
     const id = setInterval(() => {
-      if (document.visibilityState === "visible" && Date.now() - last < 90_000) update((s) => addTime(s, 15));
+      if (document.visibilityState === "visible" && Date.now() - last < 90_000)
+        update((s) => addTime(s, 15));
     }, 15_000);
     return () => {
       clearInterval(id);
@@ -175,20 +259,51 @@ function useActiveTime(enabled: boolean) {
 
 function BottomNav({ pathname }: { pathname: string }) {
   return (
-    <nav aria-label="Navigation principale" className="pointer-events-none fixed inset-x-0 bottom-0 z-30 mx-auto max-w-[560px] px-3 pb-[max(var(--safe-bottom),10px)]">
+    <nav
+      aria-label="Navigation principale"
+      className="pointer-events-none fixed inset-x-0 bottom-0 z-30 mx-auto max-w-[560px] px-3 pb-[max(var(--safe-bottom),10px)]"
+    >
       <ul className="glass glass-dock pointer-events-auto grid h-[var(--nav-h)] grid-cols-5 rounded-[26px] px-1">
         {NAV.map((item) => {
-          const active = item.href === "/" ? pathname === "/" : [item.href, ...(item.also ?? [])].some((h) => pathname.startsWith(h));
+          const active =
+            item.href === "/"
+              ? pathname === "/"
+              : [item.href, ...(item.also ?? [])].some((h) =>
+                  pathname.startsWith(h),
+                );
           return (
             <li key={item.href}>
               <Link
                 href={item.href}
                 aria-current={active ? "page" : undefined}
-                className={cx("relative flex h-full flex-col items-center justify-center gap-0.5 text-[11.5px] transition-colors", active ? "font-extrabold text-forest" : "font-bold text-muted hover:text-ink")}
+                className={cx(
+                  "relative flex h-full flex-col items-center justify-center gap-0.5 text-[11.5px] transition-colors",
+                  active
+                    ? "font-extrabold text-forest"
+                    : "font-bold text-muted hover:text-ink",
+                )}
               >
                 <span className="relative grid h-9 w-14 place-items-center">
-                  {active && <motion.span layoutId="nav-pill" className="absolute inset-0 rounded-2xl border-2 border-forest/35 bg-forest/10" transition={{ type: "spring", stiffness: 520, damping: 38 }} />}
-                  <motion.span className="relative" animate={active ? { scale: [1, 1.18, 1], rotate: [0, -6, 0] } : { scale: 1 }} transition={{ duration: 0.4 }}>
+                  {active && (
+                    <motion.span
+                      layoutId="nav-pill"
+                      className="absolute inset-0 rounded-2xl border-2 border-forest/35 bg-forest/10"
+                      transition={{
+                        type: "spring",
+                        stiffness: 520,
+                        damping: 38,
+                      }}
+                    />
+                  )}
+                  <motion.span
+                    className="relative"
+                    animate={
+                      active
+                        ? { scale: [1, 1.18, 1], rotate: [0, -6, 0] }
+                        : { scale: 1 }
+                    }
+                    transition={{ duration: 0.4 }}
+                  >
                     <NavGlyph name={item.icon} active={active} />
                   </motion.span>
                 </span>
@@ -215,26 +330,51 @@ function Splash({ onStart }: { onStart?: () => void }) {
   const inner = (
     <>
       <div className="text-center">
-        <p className="text-[12px] font-extrabold uppercase tracking-[0.22em] text-forest/70">An English journey</p>
-        <p className="mt-1 font-display text-[34px] font-bold leading-none text-forest-dark">Le voyage de Lisa</p>
+        <p className="text-[12px] font-extrabold uppercase tracking-[0.22em] text-forest/70">
+          An English journey
+        </p>
+        <p className="mt-1 font-display text-[34px] font-bold leading-none text-forest-dark">
+          Le voyage de Lisa
+        </p>
       </div>
       <StableDoors className="mt-6 max-w-[320px]" open={ready} />
       {ready ? (
-        <motion.span initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.3, duration: 0.5 }} className="mt-6 block">
-          <span className="launch-blink rounded-full bg-paper/80 px-5 py-2.5 text-[16px] font-extrabold text-forest-dark shadow-[0_2px_0_rgba(0,0,0,0.08)]">Touche l&apos;écran pour commencer</span>
+        <motion.span
+          initial={{ opacity: 0, y: 6 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 1.3, duration: 0.5 }}
+          className="mt-6 block"
+        >
+          <span className="launch-blink rounded-full bg-paper/80 px-5 py-2.5 text-[16px] font-extrabold text-forest-dark shadow-[0_2px_0_rgba(0,0,0,0.08)]">
+            Touche l&apos;écran pour commencer
+          </span>
         </motion.span>
       ) : (
         <p className="mt-4 flex justify-center gap-1.5" aria-hidden="true">
           {[0, 1, 2].map((i) => (
-            <span key={i} className="h-2 w-2 animate-pulse rounded-full bg-forest/60" style={{ animationDelay: `${i * 180}ms` }} />
+            <span
+              key={i}
+              className="h-2 w-2 animate-pulse rounded-full bg-forest/60"
+              style={{ animationDelay: `${i * 180}ms` }}
+            />
           ))}
         </p>
       )}
     </>
   );
-  const cls = "fixed inset-0 z-50 flex flex-col items-center justify-center overflow-hidden bg-[radial-gradient(120%_80%_at_50%_100%,#f3e3c3,#e9dcc0_45%,#cfe2e6)] px-8";
+  const cls =
+    "fixed inset-0 z-50 flex flex-col items-center justify-center overflow-hidden bg-[radial-gradient(120%_80%_at_50%_100%,#f3e3c3,#e9dcc0_45%,#cfe2e6)] px-8";
   return ready ? (
-    <button type="button" onClick={onStart} className={cls + " w-full cursor-pointer outline-none focus-visible:ring-4 focus-visible:ring-forest/30"} aria-label="Commencer : touche l'écran pour ouvrir le carnet" autoFocus>
+    <button
+      type="button"
+      onClick={onStart}
+      className={
+        cls +
+        " w-full cursor-pointer outline-none focus-visible:ring-4 focus-visible:ring-forest/30"
+      }
+      aria-label="Commencer : touche l'écran pour ouvrir le carnet"
+      autoFocus
+    >
       {inner}
     </button>
   ) : (
@@ -250,15 +390,26 @@ function StorageError() {
     <div className="relative z-10 mx-auto grid min-h-dvh max-w-md place-items-center p-6 text-center">
       <div>
         <Companion size={120} mood="sad" />
-        <h1 className="mt-4 text-2xl font-semibold">Impossible de lire ta progression</h1>
+        <h1 className="mt-4 text-2xl font-semibold">
+          Impossible de lire ta progression
+        </h1>
         <p className="mt-2 text-sm text-muted">
-          Les données enregistrées sur cet appareil semblent endommagées ({error}). Rien n&apos;a été écrasé. Tu peux restaurer une sauvegarde depuis le profil, ou repartir de zéro.
+          Les données enregistrées sur cet appareil semblent endommagées (
+          {error}). Rien n&apos;a été écrasé. Tu peux restaurer une sauvegarde
+          depuis le profil, ou repartir de zéro.
         </p>
         <div className="mt-6 flex flex-col gap-3">
           <Link href="/profile" className="font-semibold text-forest underline">
             Ouvrir le profil pour restaurer une sauvegarde
           </Link>
-          <Button variant="secondary" onClick={() => confirm("Repartir de zéro ? Les données illisibles seront remplacées.") && resetToFresh()}>
+          <Button
+            variant="secondary"
+            onClick={() =>
+              confirm(
+                "Repartir de zéro ? Les données illisibles seront remplacées.",
+              ) && resetToFresh()
+            }
+          >
             Repartir de zéro
           </Button>
         </div>
@@ -267,30 +418,55 @@ function StorageError() {
   );
 }
 
-const STOPS = WORLDS.map((w) => (w.country === "France" ? "Bretagne" : shortPlace(w.region)));
+const STOPS = WORLDS.map((w) =>
+  w.country === "France" ? "Bretagne" : shortPlace(w.region),
+);
 
 function Onboarding() {
   const [step, setStep] = useState(0);
   const [name, setName] = useState("");
   const [companion, setCompanion] = useState("Come Back");
-  const enter = { initial: { opacity: 0, y: 12 }, animate: { opacity: 1, y: 0 }, exit: { opacity: 0, y: -12 }, transition: { duration: 0.25 } };
+  const enter = {
+    initial: { opacity: 0, y: 12 },
+    animate: { opacity: 1, y: 0 },
+    exit: { opacity: 0, y: -12 },
+    transition: { duration: 0.25 },
+  };
   return (
     <div className="relative z-10 mx-auto flex min-h-dvh max-w-md flex-col px-6 pt-safe pb-safe">
       <div className="flex flex-1 flex-col justify-center py-8">
         <AnimatePresence mode="wait">
           {step === 0 && (
-            <motion.div key="0" {...enter} className="flex flex-col items-center text-center">
+            <motion.div
+              key="0"
+              {...enter}
+              className="flex flex-col items-center text-center"
+            >
               <Companion size={156} mood="happy" float />
-              <Kicker tone="orange" className="mt-6">De A2 à C1, trente minutes par jour</Kicker>
-              <h1 className="mt-2 text-[38px] font-semibold leading-[1.05]">Le voyage de Lisa</h1>
+              <Kicker tone="orange" className="mt-6">
+                De A2 à C1, trente minutes par jour
+              </Kicker>
+              <h1 className="mt-2 text-[38px] font-semibold leading-[1.05]">
+                Le voyage de Lisa
+              </h1>
               <p className="mt-4 text-[15px] leading-relaxed text-muted">
-                Un grand voyage à travers le monde anglophone, qui commence en Bretagne, à La Chapelle-des-Fougeretz, avec ton cheval Come Back. À chaque étape : révision espacée, grammaire expliquée en français, écoute, lecture, écriture et oral.
+                Un grand voyage à travers le monde anglophone, qui commence en
+                Bretagne, à La Chapelle-des-Fougeretz, avec ton cheval Come
+                Back. À chaque étape : révision espacée, grammaire expliquée en
+                français, écoute, lecture, écriture et oral.
               </p>
-              <ol className="mt-7 flex flex-wrap justify-center gap-x-1.5 gap-y-2 text-[13px] font-semibold text-forest" aria-label={`Les ${STOPS.length} étapes du voyage`}>
+              <ol
+                className="mt-7 flex flex-wrap justify-center gap-x-1.5 gap-y-2 text-[13px] font-semibold text-forest"
+                aria-label={`Les ${STOPS.length} étapes du voyage`}
+              >
                 {STOPS.map((stop, i) => (
                   <li key={stop} className="flex items-center gap-1.5">
-                    <span className="rounded-full border border-forest/20 bg-paper px-3 py-1.5">{stop}</span>
-                    {i < STOPS.length - 1 && <span className="h-px w-2.5 bg-forest/30" aria-hidden />}
+                    <span className="rounded-full border border-forest/20 bg-paper px-3 py-1.5">
+                      {stop}
+                    </span>
+                    {i < STOPS.length - 1 && (
+                      <span className="h-px w-2.5 bg-forest/30" aria-hidden />
+                    )}
                   </li>
                 ))}
               </ol>
@@ -299,10 +475,16 @@ function Onboarding() {
           {step === 1 && (
             <motion.div key="1" {...enter} className="w-full">
               <Companion size={112} mood="think" className="mx-auto" />
-              <h2 className="mt-5 text-center text-[28px] font-semibold leading-tight">Faisons connaissance</h2>
-              <p className="mt-1.5 text-center text-[15px] text-muted">Ces informations restent uniquement sur cet appareil.</p>
+              <h2 className="mt-5 text-center text-[28px] font-semibold leading-tight">
+                Faisons connaissance
+              </h2>
+              <p className="mt-1.5 text-center text-[15px] text-muted">
+                Ces informations restent uniquement sur cet appareil.
+              </p>
               <label className="mt-7 block">
-                <span className="mb-1.5 block text-[13px] font-semibold text-ink">Ton prénom</span>
+                <span className="mb-1.5 block text-[13px] font-semibold text-ink">
+                  Ton prénom
+                </span>
                 <input
                   autoFocus
                   value={name}
@@ -314,7 +496,9 @@ function Onboarding() {
                 />
               </label>
               <label className="mt-5 block">
-                <span className="mb-1.5 block text-[13px] font-semibold text-ink">Le nom de ton compagnon de voyage</span>
+                <span className="mb-1.5 block text-[13px] font-semibold text-ink">
+                  Le nom de ton compagnon de voyage
+                </span>
                 <input
                   value={companion}
                   onChange={(e) => setCompanion(e.target.value)}
@@ -326,22 +510,50 @@ function Onboarding() {
           )}
           {step === 2 && (
             <motion.div key="2" {...enter} className="w-full">
-              <h2 className="text-[28px] font-semibold leading-tight">Comment ça marche</h2>
-              <p className="mt-1.5 text-[15px] text-muted">Quatre règles du voyage, pour avancer sans pression.</p>
+              <h2 className="text-[28px] font-semibold leading-tight">
+                Comment ça marche
+              </h2>
+              <p className="mt-1.5 text-[15px] text-muted">
+                Quatre règles du voyage, pour avancer sans pression.
+              </p>
               <ListGroup className="mt-6">
                 {(
                   [
-                    ["clock", "forest", "Une séance de 30 minutes", "Révision, leçon, pratique, écoute ou oral, puis bilan. Tu peux t'arrêter et reprendre à tout moment."],
-                    ["repeat", "teal", "La révision espacée", "Chaque mot revient au bon moment. Il n'est « maîtrisé » qu'après plusieurs rappels réussis sur plusieurs semaines."],
-                    ["flag", "orange", "Un examen par monde", "C'est l'examen — pas l'XP — qui ouvre l'étape suivante du voyage."],
-                    ["shield", "sun", "Aucune pression", "Une série manquée n'efface rien : des boucliers la protègent."],
+                    [
+                      "clock",
+                      "forest",
+                      "Une séance de 30 minutes",
+                      "Révision, leçon, pratique, écoute ou oral, puis bilan. Tu peux t'arrêter et reprendre à tout moment.",
+                    ],
+                    [
+                      "repeat",
+                      "teal",
+                      "La révision espacée",
+                      "Chaque mot revient au bon moment. Il n'est « maîtrisé » qu'après plusieurs rappels réussis sur plusieurs semaines.",
+                    ],
+                    [
+                      "flag",
+                      "orange",
+                      "Un examen par monde",
+                      "C'est l'examen — pas l'XP — qui ouvre l'étape suivante du voyage.",
+                    ],
+                    [
+                      "shield",
+                      "sun",
+                      "Aucune pression",
+                      "Une série manquée n'efface rien : des boucliers la protègent.",
+                    ],
                   ] as const
                 ).map(([icon, tone, t, d]) => (
                   <div key={t} className="flex gap-3.5 px-4 py-4">
                     <IconBadge icon={icon} tone={tone} size={38} />
                     <span>
-                      <span className="block text-[15px] font-semibold">{t}</span>
-                      <span className="mt-0.5 block text-[13.5px] leading-snug text-muted">{d}</span>
+                      <span className="block text-[15px] font-semibold">
+                        {t}
+                      </span>
+                      <span className="mt-0.5 block text-[13.5px] leading-snug text-muted">
+                        {d}
+                      </span>
                     </span>
                   </div>
                 ))}
@@ -350,32 +562,57 @@ function Onboarding() {
           )}
         </AnimatePresence>
       </div>
-      <div className="flex items-center gap-4 pb-5 pt-2">
-        <div className="flex flex-1 gap-1.5" role="progressbar" aria-label="Étapes de bienvenue" aria-valuemin={1} aria-valuemax={3} aria-valuenow={step + 1}>
+      <div className="pb-5 pt-2">
+        <div
+          className="mb-3 flex justify-center gap-1.5"
+          role="progressbar"
+          aria-label="Étapes de bienvenue"
+          aria-valuemin={1}
+          aria-valuemax={3}
+          aria-valuenow={step + 1}
+        >
           {[0, 1, 2].map((i) => (
-            <span key={i} className={cx("h-1.5 rounded-full transition-all duration-300", i === step ? "w-7 bg-forest" : i < step ? "w-1.5 bg-forest/40" : "w-1.5 bg-line")} />
+            <span
+              key={i}
+              className={cx(
+                "h-1.5 rounded-full transition-all duration-300",
+                i === step
+                  ? "w-7 bg-forest"
+                  : i < step
+                    ? "w-1.5 bg-forest/40"
+                    : "w-1.5 bg-line",
+              )}
+            />
           ))}
         </div>
-        {step > 0 && (
-          <Button variant="ghost" size="lg" onClick={() => setStep(step - 1)} className="px-4">
-            Retour
+        <div className="flex items-center gap-2">
+          {step > 0 && (
+            <Button
+              variant="ghost"
+              size="lg"
+              onClick={() => setStep(step - 1)}
+              className="shrink-0 px-3"
+            >
+              Retour
+            </Button>
+          )}
+          <Button
+            size="lg"
+            className="flex-1"
+            disabled={step === 1 && !name.trim()}
+            onClick={() => {
+              if (step < 2) setStep(step + 1);
+              else
+                update((s) => {
+                  s.profile.name = name.trim();
+                  s.profile.companionName = companion.trim() || "Come Back";
+                  s.profile.onboarded = true;
+                });
+            }}
+          >
+            {step < 2 ? "Continuer" : "Commencer l'aventure"}
           </Button>
-        )}
-        <Button
-          size="lg"
-          disabled={step === 1 && !name.trim()}
-          onClick={() => {
-            if (step < 2) setStep(step + 1);
-            else
-              update((s) => {
-                s.profile.name = name.trim();
-                s.profile.companionName = companion.trim() || "Come Back";
-                s.profile.onboarded = true;
-              });
-          }}
-        >
-          {step < 2 ? "Continuer" : "Commencer l'aventure"}
-        </Button>
+        </div>
       </div>
     </div>
   );
@@ -384,7 +621,9 @@ function Onboarding() {
 function Celebrations() {
   const state = useAppState();
   const c = state?.celebrations[0];
-  const big = c && ["boss", "level", "achievement", "evolution", "streak"].includes(c.kind);
+  const big =
+    c &&
+    ["boss", "level", "achievement", "evolution", "streak"].includes(c.kind);
   useEffect(() => {
     if (!c) return;
     if (big) sfx(c.kind === "level" ? "level" : "complete");
@@ -397,7 +636,12 @@ function Celebrations() {
   return (
     <AnimatePresence>
       {big ? (
-        <BigCelebration key={c.id} c={c} state={state} onClose={() => dismiss(c.id)} />
+        <BigCelebration
+          key={c.id}
+          c={c}
+          state={state}
+          onClose={() => dismiss(c.id)}
+        />
       ) : (
         <motion.div
           key={c.id}
@@ -408,7 +652,12 @@ function Celebrations() {
           role="status"
         >
           <div className="flex items-center gap-2.5 rounded-full bg-forest-dark py-2.5 pl-3 pr-4 text-sm font-semibold text-paper shadow-[var(--shadow-lift)]">
-            <span className="grid h-6 w-6 place-items-center rounded-full bg-sun text-ink"><Icon name={c.kind === "shield" ? "shield" : "sparkle"} size={14} /></span>
+            <span className="grid h-6 w-6 place-items-center rounded-full bg-sun text-ink">
+              <Icon
+                name={c.kind === "shield" ? "shield" : "sparkle"}
+                size={14}
+              />
+            </span>
             {c.title}
           </div>
         </motion.div>
@@ -418,7 +667,10 @@ function Celebrations() {
 }
 
 function dismiss(id: string) {
-  update((s) => {
-    s.celebrations = s.celebrations.filter((x) => x.id !== id);
-  }, { skipAchievements: true });
+  update(
+    (s) => {
+      s.celebrations = s.celebrations.filter((x) => x.id !== id);
+    },
+    { skipAchievements: true },
+  );
 }

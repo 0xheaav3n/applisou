@@ -152,6 +152,8 @@ export const appStateSchema = z.object({
   chests: z.record(z.string(), z.number()).default({}),
   /** Seasonal challenges by edition (e.g. "christmas-2026"): best score and whether it was passed. */
   events: z.record(z.string(), z.object({ passed: z.boolean(), best: z.number() })).default({}),
+  /** Come Back's carrot patch: carrots pulled up (word id → time) and how many he has eaten. */
+  garden: z.object({ harvested: z.record(z.string(), z.number()).default({}), fed: z.number().default(0) }).default({ harvested: {}, fed: 0 }),
 });
 
 export type AppState = z.infer<typeof appStateSchema>;
@@ -193,6 +195,7 @@ export function initialState(now = Date.now()): AppState {
     celebrations: [],
     chests: {},
     events: {},
+    garden: { harvested: {}, fed: 0 },
   };
 }
 

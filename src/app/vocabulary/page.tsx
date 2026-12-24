@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { motion } from "framer-motion";
 import { useDeferredValue, useMemo, useState } from "react";
 import { CEFR_LEVELS, TOPICS, TOPIC_LABELS, type Cefr, type Topic } from "@/content/schema";
@@ -7,6 +8,7 @@ import { VOCAB } from "@/content/vocab";
 import { WordCard } from "@/components/run/steps";
 import { SpeakInline } from "@/components/run/audio";
 import { Icon } from "@/components/ui/Icon";
+import { WholeCarrot } from "@/components/garden/Carrot";
 import { MasteryPlant, PLANT_ORDER } from "@/components/MasteryPlant";
 import { Button, Card, LinkButton, ListGroup, ListRow, PageHeader, cx } from "@/components/ui/primitives";
 import { Sheet } from "@/components/ui/Sheet";
@@ -117,6 +119,11 @@ export default function VocabularyPage() {
               </li>
             ))}
           </ol>
+          <Link href="/garden" className="mt-3 flex items-center gap-2 rounded-xl bg-[#FFF1DF] px-3 py-2.5 text-[14px] font-bold text-ink">
+            <WholeCarrot size={16} />
+            <span className="flex-1">Les mots maîtrisés deviennent des carottes pour {s.profile.companionName}</span>
+            <Icon name="right" size={18} className="text-muted" />
+          </Link>
           <div className="mt-4 border-t border-line-soft pt-4">
             <p className="text-[13px] font-semibold text-ink">Révisions prévues sur 7 jours</p>
             <ol className="mt-3 flex h-20 items-end gap-2" aria-label="Révisions prévues par jour">

@@ -112,6 +112,12 @@ Chaque étape a son fichier (`Brittany.tsx`, `Gilford.tsx`, `Belfast.tsx`…). L
 - **Plongée vers une étape.** Quand Lisa ouvre une étape depuis la carte, la liste de l'Aventure, l'en-tête de l'accueil ou la fin d'un examen, un cercle s'ouvre depuis l'endroit touché et révèle le paysage de l'étape. La page de l'étape prend ensuite le relais en dessous, sans coupure (`StageDive.tsx`, `lib/dive.ts`). Le calque vit dans `AppShell`, hors de la transition de page. Avec les animations réduites, la page s'ouvre directement.
 - **L'accueil à l'heure qu'il est.** L'en-tête de l'accueil suit l'heure réelle (`WorldScene clock`) : les étapes d'habitude montrées au couchant passent en plein jour la journée. À l'aube, des bancs de brume dérivent. La nuit, le ciel est plus profond et Come Back somnole, avec des « z ». La salutation suit la même heure que la lumière.
 - **Carnet du jour.** Le bilan de séance (`SessionJournal.tsx`) montre le paysage de l'étape, la date tamponnée, les vrais chiffres du jour et les mots découverts aujourd'hui (avec l'audio). Il montre aussi la série sur 7 jours, et la carte postale seulement si un examen a été réussi aujourd'hui.
+## Le potager de Come Back (`/garden`)
+
+- **Le principe.** Chaque mot des révisions est une carotte qui pousse avec sa vraie maîtrise, sur la même échelle que les plantes de la page Mots. Pousse = en apprentissage, feuilles = revu de temps en temps, belle carotte = presque maîtrisé, prête = maîtrisé (`lib/engine/garden.ts`).
+- **La récolte.** Seule la carotte d'un mot maîtrisé se récolte, une seule fois. Elle rapporte 2 pièces et va dans le panier. Le mot reste dans les révisions. Lisa peut ensuite donner les carottes du panier à Come Back, qui les croque (`garden` dans l'état : mots récoltés et nombre de carottes mangées).
+- **Le potager affiché.** Il montre les 24 carottes les plus avancées : d'abord celles qui sont prêtes. Toucher une carotte qui pousse encore ouvre la fiche du mot, avec l'audio, l'exemple et ce qu'il manque pour qu'elle soit prête.
+- **Mouvement.** Les feuilles se balancent et les carottes prêtes scintillent (transform et opacity). La carotte récoltée sort de terre. Tout reste immobile si les animations sont réduites.
 
 ## Mini-jeu « Préparer Come Back » (`/yard/groom`)
 

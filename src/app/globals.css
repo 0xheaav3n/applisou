@@ -453,6 +453,11 @@ input, textarea {
 /* Come Back asleep: little z's rising from his head */
 @keyframes zzz { 0% { transform: translate(0, 0) scale(0.6); opacity: 0; } 20% { opacity: 1; } 100% { transform: translate(14px, -30px) scale(1.15); opacity: 0; } }
 .zzz { animation: zzz 3s ease-out infinite; }
+/* Carrot patch: leaves swaying in the breeze, sparkles on the carrots ready to pull up. */
+@keyframes garden-sway { 0%, 100% { transform: rotate(-4deg); } 50% { transform: rotate(4deg); } }
+.garden-sway { transform-box: fill-box; transform-origin: 50% 100%; animation: garden-sway 3.4s ease-in-out infinite; }
+@keyframes garden-twinkle { 0%, 100% { opacity: 0.2; transform: scale(0.7); } 50% { opacity: 1; transform: scale(1.1); } }
+.garden-twinkle { transform-box: fill-box; transform-origin: center; animation: garden-twinkle 2.4s ease-in-out infinite; }
 
 /* Glossy highlight on progress fills and big nodes. */
 .gloss { position: relative; overflow: hidden; }

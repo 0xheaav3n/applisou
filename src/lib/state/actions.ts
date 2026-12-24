@@ -356,3 +356,32 @@ export function openChest(s: AppState, chapter: { id: string; lessons: { id: str
   celebrate(s, "chest", `Coffre ouvert : +${CHEST_COINS} pièces`);
   return true;
 }
+
+
+/* ------------------------------------------------------------------ */
+/* Come Back's carrot patch                                            */
+/* ------------------------------------------------------------------ */
+
+/** Coins for each carrot pulled up: a small reward for a word learned for good. */
+export const HARVEST_COINS = 2;
+
+/** Pull up the carrot of a mastered word (once per word). Returns whether it was harvested. */
+export function harvestCarrot(s: AppState, wordId: string): boolean {
+  const card = s.srs[wordId];
+  if (!card || masteryOf(card) !== "mastered" || s.garden.harvested[wordId]) return false;
+  s.garden.harvested[wordId] = Date.now();
+  s.coins += HARVEST_COINS;
+  return true;
+}
+
+/** Carrots in the basket: pulled up but not eaten yet. */
+export function basketCount(s: AppState): number {
+  return Math.max(0, Object.keys(s.garden.harvested).length - s.garden.fed);
+}
+
+/** Give one carrot from the basket to Come Back. */
+export function feedCarrot(s: AppState): boolean {
+  if (basketCount(s) <= 0) return false;
+  s.garden.fed += 1;
+  return true;
+}

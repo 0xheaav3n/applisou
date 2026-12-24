@@ -85,6 +85,9 @@ export default function StablePage() {
         <Button variant="secondary" full icon="heart" className="mt-4" onClick={() => setLooking(true)}>
           Le faire ressembler au vrai {s.profile.companionName}
         </Button>
+        <LinkButton href="/garden" variant="secondary" full icon="leaf" className="mt-3">
+          Son potager de carottes
+        </LinkButton>
         <LookEditor open={looking} onClose={() => setLooking(false)} look={s.profile.look} stage={stage} name={s.profile.companionName} />
 
         <div className="mt-5 rounded-[var(--radius-card)] border-2 border-line bg-paper p-4 shadow-[0_3px_0_var(--color-line)]">

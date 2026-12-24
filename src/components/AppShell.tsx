@@ -26,7 +26,7 @@ import { useOnline } from "@/lib/hooks";
 const NAV: { href: string; label: string; icon: NavGlyphName; also?: string[] }[] = [
   { href: "/", label: "Accueil", icon: "home" },
   { href: "/adventure", label: "Aventure", icon: "map", also: ["/world"] },
-  { href: "/vocabulary", label: "Mots", icon: "book", also: ["/yard"] },
+  { href: "/vocabulary", label: "Mots", icon: "book", also: ["/yard", "/garden"] },
   { href: "/professor", label: "Professeur", icon: "chat" },
   { href: "/profile", label: "Profil", icon: "user", also: ["/collection", "/album"] },
 ];

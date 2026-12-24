@@ -66,8 +66,8 @@
     "semantic_hash": ""
   },
   "src/app/adventure/page.tsx": {
-    "mtime": 1798073669.466682,
-    "seen": 1798074443.0020804,
+    "mtime": 1798131242.249143,
+    "seen": 1798131757.1607368,
     "ast_hash": "2a16f65a66964b039f352a988b4b5a17",
     "semantic_hash": ""
   },
@@ -90,8 +90,8 @@
     "semantic_hash": ""
   },
   "src/app/boss/page.tsx": {
-    "mtime": 1797952192.3493412,
-    "seen": 1797953749.9946423,
+    "mtime": 1798131242.249143,
+    "seen": 1798131757.1608531,
     "ast_hash": "052fe3f0767790c5754b9a38de5d66fc",
     "semantic_hash": ""
   },
@@ -102,9 +102,9 @@
     "semantic_hash": ""
   },
   "src/app/globals.css": {
-    "mtime": 1798073971.1762116,
-    "seen": 1798074443.0021966,
-    "ast_hash": "9017b517d846e616ea70a2d3ba4d65d2",
+    "mtime": 1798131328.6772292,
+    "seen": 1798131757.1609101,
+    "ast_hash": "9aa57c9c7466927efd082096a06d111a",
     "semantic_hash": ""
   },
   "src/app/layout.tsx": {
@@ -132,8 +132,8 @@
     "semantic_hash": ""
   },
   "src/app/page.tsx": {
-    "mtime": 1797952192.3493412,
-    "seen": 1797953749.9946997,
+    "mtime": 1798131242.249143,
+    "seen": 1798131757.1610081,
     "ast_hash": "e11fdc524b65eb3a5ed15242ab9dc95e",
     "semantic_hash": ""
   },
@@ -168,8 +168,8 @@
     "semantic_hash": ""
   },
   "src/app/session/page.tsx": {
-    "mtime": 1797952192.3493412,
-    "seen": 1797953749.994752,
+    "mtime": 1798131242.317143,
+    "seen": 1798131757.1611404,
     "ast_hash": "6c69d522399f33c156db202f1d1dd343",
     "semantic_hash": ""
   },
@@ -186,9 +186,9 @@
     "semantic_hash": ""
   },
   "src/app/vocabulary/page.tsx": {
-    "mtime": 1798073669.470682,
-    "seen": 1798074443.002408,
-    "ast_hash": "9e47b5f430caa2a2fa79de60fd0452da",
+    "mtime": 1798131414.1162577,
+    "seen": 1798131757.1612017,
+    "ast_hash": "fbdcdf8d3ec5e4823ea41f05b578c5a0",
     "semantic_hash": ""
   },
   "src/app/vocabulary/review/page.tsx": {
@@ -198,15 +198,15 @@
     "semantic_hash": ""
   },
   "src/app/world/page.tsx": {
-    "mtime": 1798073669.470682,
-    "seen": 1798074443.0024273,
+    "mtime": 1798131242.317143,
+    "seen": 1798131757.1612327,
     "ast_hash": "71ed8676d6af3c0cb141e1d66ca6f14b",
     "semantic_hash": ""
   },
   "src/components/AppShell.tsx": {
-    "mtime": 1798073966.4273703,
-    "seen": 1798074443.002434,
-    "ast_hash": "b464829a328e92161bd5a6dae87febbd",
+    "mtime": 1798131402.5373518,
+    "seen": 1798131757.161299,
+    "ast_hash": "4e4ad596e01504226a1b596765ab3716",
     "semantic_hash": ""
   },
   "src/components/Companion.tsx": {
@@ -222,8 +222,8 @@
     "semantic_hash": ""
   },
   "src/components/WorldScene.tsx": {
-    "mtime": 1798073669.4736156,
-    "seen": 1798074443.0027432,
+    "mtime": 1798131242.377143,
+    "seen": 1798131757.1618302,
     "ast_hash": "17a4c957811dcd70a9c5d4cbcab6e042",
     "semantic_hash": ""
   },
@@ -294,8 +294,8 @@
     "semantic_hash": ""
   },
   "src/components/ui/primitives.tsx": {
-    "mtime": 1797952192.3573413,
-    "seen": 1797953749.9951236,
+    "mtime": 1798131242.465143,
+    "seen": 1798131757.1626182,
     "ast_hash": "cc75a9fc921de072bb3c3665f9937f6b",
     "semantic_hash": ""
   },
@@ -384,9 +384,9 @@
     "semantic_hash": ""
   },
   "src/lib/audio/sfx.ts": {
-    "mtime": 1797032327.2637665,
-    "seen": 1797076349.7843237,
-    "ast_hash": "ec26daba8167e34deee273603751f92a",
+    "mtime": 1798131328.6755755,
+    "seen": 1798131757.163222,
+    "ast_hash": "f3f1e2aa7a1f77db0afc4d49c9117a48",
     "semantic_hash": ""
   },
   "src/lib/audio/speech.ts": {
@@ -480,9 +480,9 @@
     "semantic_hash": ""
   },
   "src/lib/state/actions.ts": {
-    "mtime": 1797952192.3613412,
-    "seen": 1797953749.995629,
-    "ast_hash": "3edc3b9a6ca873f55b16d08cdcfde626",
+    "mtime": 1798131292.2279596,
+    "seen": 1798131757.163827,
+    "ast_hash": "ee67dc1cb8428e3f16bdf60ab869c99e",
     "semantic_hash": ""
   },
   "src/lib/state/db.ts": {
@@ -498,9 +498,9 @@
     "semantic_hash": ""
   },
   "src/lib/state/types.ts": {
-    "mtime": 1797952192.3613412,
-    "seen": 1797953749.9956715,
-    "ast_hash": "c72e640983b595fc608169321b61f29f",
+    "mtime": 1798131292.2251446,
+    "seen": 1798131757.1638818,
+    "ast_hash": "d1988fb432475ad6a874268def93d1d0",
     "semantic_hash": ""
   },
   "src/lib/sync.ts": {
@@ -612,27 +612,9 @@
     "semantic_hash": ""
   },
   "DESIGN.md": {
-    "mtime": 1798074441.4928901,
-    "seen": 1798074443.0039155,
-    "ast_hash": "f5952fbf0775b32ad91464f89112d08e",
-    "semantic_hash": ""
-  },
-  "docs/captures/refonte-1-accueil.png": {
-    "mtime": 1798073667.894682,
-    "seen": 1798074443.0041404,
-    "ast_hash": "20f5bc8d160ffb3b8b136fc802d081d9",
-    "semantic_hash": ""
-  },
-  "docs/captures/refonte-2-voyage.png": {
-    "mtime": 1798073667.8986819,
-    "seen": 1798074443.0041416,
-    "ast_hash": "cc1f9a8a40dbfd26be414d5d269cafe2",
-    "semantic_hash": ""
-  },
-  "docs/captures/refonte-3-outils.png": {
-    "mtime": 1798073667.9026818,
-    "seen": 1798074443.0041428,
-    "ast_hash": "4594d105f5fcf1d64ff100777a45b3cf",
+    "mtime": 1798131752.7460337,
+    "seen": 1798131757.1641798,
+    "ast_hash": "0793767122713a702b6a6f75bf98733b",
     "semantic_hash": ""
   },
   "docs/compagnon/README.md": {
@@ -1133,18 +1115,6 @@
     "ast_hash": "0c48bd602720e5c7818db357cf1967dd",
     "semantic_hash": ""
   },
-  "docs/captures/voyage-1-itineraire.png": {
-    "mtime": 1798073667.930682,
-    "seen": 1798074443.0041513,
-    "ast_hash": "e4e3b97316d872f6a3b476bdd5ffee69",
-    "semantic_hash": ""
-  },
-  "docs/captures/voyage-2-etape.png": {
-    "mtime": 1798073667.934682,
-    "seen": 1798074443.0041523,
-    "ast_hash": "47edf18158b5299271530052faac6f0f",
-    "semantic_hash": ""
-  },
   "docs/compagnon/come-back-fiche-apercu.png": {
     "mtime": 1797084525.2785845,
     "seen": 1797084545.9007478,
@@ -1205,54 +1175,6 @@
     "ast_hash": "f7e23585d6e2a0096cbf0c30e66d646b",
     "semantic_hash": ""
   },
-  "docs/captures/style-0-affiches.png": {
-    "mtime": 1798073667.910682,
-    "seen": 1798074443.0041451,
-    "ast_hash": "f9c050178244e86257eb555178c1f21f",
-    "semantic_hash": ""
-  },
-  "docs/captures/style-1-accueil.png": {
-    "mtime": 1798073667.914682,
-    "seen": 1798074443.0041463,
-    "ast_hash": "fe32cda0ca12c93a4b757bc24a5008b6",
-    "semantic_hash": ""
-  },
-  "docs/captures/style-2-itineraire.png": {
-    "mtime": 1798073667.914682,
-    "seen": 1798074443.0041473,
-    "ast_hash": "8751459b6895f49622112974b1c2ddb8",
-    "semantic_hash": ""
-  },
-  "docs/captures/style-3-etape.png": {
-    "mtime": 1798073667.9186819,
-    "seen": 1798074443.0041485,
-    "ast_hash": "fb4e4a20bc171016f321049a977226d5",
-    "semantic_hash": ""
-  },
-  "docs/captures/style-4-collection.png": {
-    "mtime": 1798073667.9186819,
-    "seen": 1798074443.0041492,
-    "ast_hash": "20e31896254ba35642c6f93742e85063",
-    "semantic_hash": ""
-  },
-  "docs/captures/style-5-nouvel-objet.png": {
-    "mtime": 1798073667.9226818,
-    "seen": 1798074443.0041504,
-    "ast_hash": "8458633756d2449663a9697d3667b02b",
-    "semantic_hash": ""
-  },
-  "docs/captures/voyage-3-gilford.png": {
-    "mtime": 1798073667.9426818,
-    "seen": 1798074443.004153,
-    "ast_hash": "51514999d1d18bf013de79440914ce50",
-    "semantic_hash": ""
-  },
-  "docs/captures/voyage-4-ecosse.png": {
-    "mtime": 1798073667.9426818,
-    "seen": 1798074443.0041542,
-    "ast_hash": "60086140aeaa7aae9efdc63e420523a6",
-    "semantic_hash": ""
-  },
   "docs/compagnon/come-back-objets.png": {
     "mtime": 1797952192.1973412,
     "seen": 1797953749.99619,
@@ -1260,9 +1182,9 @@
     "semantic_hash": ""
   },
   "src/app/stable/page.tsx": {
-    "mtime": 1797952192.3493412,
-    "seen": 1797953749.9947548,
-    "ast_hash": "6d4595ce2d2421c61166ce68905cf2d0",
+    "mtime": 1798131402.5384605,
+    "seen": 1798131757.1611443,
+    "ast_hash": "d202f1e994a9e51b15ceafa0347ad83f",
     "semantic_hash": ""
   },
   "src/components/Ambience.tsx": {
@@ -1320,8 +1242,8 @@
     "semantic_hash": ""
   },
   "src/components/PetCompanion.tsx": {
-    "mtime": 1797952192.3533413,
-    "seen": 1797953749.994862,
+    "mtime": 1798131242.377143,
+    "seen": 1798131757.1616323,
     "ast_hash": "1be18cf6a570985d31a3ddef25971df4",
     "semantic_hash": ""
   },
@@ -1350,8 +1272,8 @@
     "semantic_hash": ""
   },
   "src/components/TravelMap.tsx": {
-    "mtime": 1798073669.4736156,
-    "seen": 1798074443.0027132,
+    "mtime": 1798131242.377143,
+    "seen": 1798131757.1617815,
     "ast_hash": "98d4ab96352c6ee503bd802b0c978065",
     "semantic_hash": ""
   },
@@ -1368,8 +1290,8 @@
     "semantic_hash": ""
   },
   "src/components/home/HomeParts.tsx": {
-    "mtime": 1798073669.4736156,
-    "seen": 1798074443.0027473,
+    "mtime": 1798131242.377143,
+    "seen": 1798131757.1618416,
     "ast_hash": "ab394f218c768adaee9c0de01fbf0489",
     "semantic_hash": ""
   },
@@ -1415,88 +1337,16 @@
     "ast_hash": "f694c99433e1cf6113d2d52a072c18b1",
     "semantic_hash": ""
   },
-  "docs/captures/accueil-diorama.png": {
-    "mtime": 1798073667.838682,
-    "seen": 1798074443.0039437,
-    "ast_hash": "84c3c673dd6f02a4c5bcc521305624f4",
-    "semantic_hash": ""
-  },
-  "docs/captures/ambiances.png": {
-    "mtime": 1798073667.842682,
-    "seen": 1798074443.003945,
-    "ast_hash": "c036e950e146d62af044cf0ec4b65e40",
-    "semantic_hash": ""
-  },
-  "docs/captures/boutique-du-jour.png": {
-    "mtime": 1798073667.8466818,
-    "seen": 1798074443.0039465,
-    "ast_hash": "3edef581fa235fb7b574cdf75a8d073f",
-    "semantic_hash": ""
-  },
   "docs/captures/box-come-back.png": {
     "mtime": 1797952190.741341,
     "seen": 1797953749.995845,
     "ast_hash": "11219c273ba2bfa7b0666bf62b9b462f",
     "semantic_hash": ""
   },
-  "docs/captures/carte-voyage.png": {
-    "mtime": 1798073667.8666818,
-    "seen": 1798074443.0039637,
-    "ast_hash": "eccdb29b186a3352b74719fd093678f9",
-    "semantic_hash": ""
-  },
-  "docs/captures/chemins-decor.png": {
-    "mtime": 1798073667.8706818,
-    "seen": 1798074443.0039651,
-    "ast_hash": "d5b22348361d20c976b49107af0af061",
-    "semantic_hash": ""
-  },
   "docs/captures/come-back-trot.png": {
     "mtime": 1797952190.9053411,
     "seen": 1797953749.9958494,
     "ast_hash": "3420550d08150c7f6503cad4066d68e5",
-    "semantic_hash": ""
-  },
-  "docs/captures/ecrans-vivants.png": {
-    "mtime": 1798073667.874682,
-    "seen": 1798074443.0039814,
-    "ast_hash": "1fb77b9f027d42c85dd77dbaeed3ede5",
-    "semantic_hash": ""
-  },
-  "docs/captures/effets-motion.png": {
-    "mtime": 1798073667.8826818,
-    "seen": 1798074443.0039825,
-    "ast_hash": "4ea5f0eba5005fb3d8e7d02004ea7b51",
-    "semantic_hash": ""
-  },
-  "docs/captures/finitions.png": {
-    "mtime": 1798073667.8866818,
-    "seen": 1798074443.0039833,
-    "ast_hash": "41c416d4c87ae5edc137043ef4101d82",
-    "semantic_hash": ""
-  },
-  "docs/captures/paysage-avant-apres.png": {
-    "mtime": 1798073667.890682,
-    "seen": 1798074443.0040011,
-    "ast_hash": "1814ccc212654ce31311010dd49848a2",
-    "semantic_hash": ""
-  },
-  "docs/captures/recompenses.png": {
-    "mtime": 1798073667.890682,
-    "seen": 1798074443.0041385,
-    "ast_hash": "25a8714f62081cafd4ba79a2fe13fc4f",
-    "semantic_hash": ""
-  },
-  "docs/captures/refonte-ui.png": {
-    "mtime": 1798073667.9066818,
-    "seen": 1798074443.004144,
-    "ast_hash": "92b624f35efcbc857557baf354411ce4",
-    "semantic_hash": ""
-  },
-  "docs/captures/voyage-bretagne-cork.png": {
-    "mtime": 1798073667.950682,
-    "seen": 1798074443.004155,
-    "ast_hash": "b8d6ca1073f30716db2976aa27db489c",
     "semantic_hash": ""
   },
   "docs/compagnon/svg/accessoires/hat-antenna-porte.svg": {
@@ -2154,8 +2004,8 @@
     "semantic_hash": ""
   },
   "src/components/SceneLight.tsx": {
-    "mtime": 1798073669.4736156,
-    "seen": 1798074443.0026815,
+    "mtime": 1798131242.377143,
+    "seen": 1798131757.1617105,
     "ast_hash": "27f2e48bd3f4fd975054dbec93002307",
     "semantic_hash": ""
   },
@@ -2169,18 +2019,6 @@
     "mtime": 1798073669.478682,
     "seen": 1798074443.0037775,
     "ast_hash": "54f806fb127a87e1608471605bbb17d4",
-    "semantic_hash": ""
-  },
-  "docs/captures/lumiere-1-gilford.png": {
-    "mtime": 1798073668.778682,
-    "seen": 1798074443.0039892,
-    "ast_hash": "acfa1078ece7c5cde2ce0c80bc0f23fe",
-    "semantic_hash": ""
-  },
-  "docs/captures/lumiere-2-accueil.png": {
-    "mtime": 1798073668.782682,
-    "seen": 1798074443.0039902,
-    "ast_hash": "f9231e17be1afd56b68e6ee5fb7d56ff",
     "semantic_hash": ""
   },
   "docs/captures/lumiere-3-ferry.png": {
@@ -2207,24 +2045,6 @@
     "ast_hash": "f14863068ab98a5373a0eaec0e3e41ca",
     "semantic_hash": ""
   },
-  "docs/captures/lumiere-4-etapes-a.png": {
-    "mtime": 1798073668.7906818,
-    "seen": 1798074443.0039926,
-    "ast_hash": "ba80e360af86aa6e9e8048a8f1f9e33d",
-    "semantic_hash": ""
-  },
-  "docs/captures/lumiere-4-etapes-b.png": {
-    "mtime": 1798073668.7906818,
-    "seen": 1798074443.0039937,
-    "ast_hash": "1f9e37e8780587929f9c2f6e6514e4a0",
-    "semantic_hash": ""
-  },
-  "docs/captures/lumiere-4-etapes-c.png": {
-    "mtime": 1798073668.794682,
-    "seen": 1798074443.0039952,
-    "ast_hash": "a93c6a270ed90da4fb5e6afe82511628",
-    "semantic_hash": ""
-  },
   "docs/captures/lumiere-5-avion.png": {
     "mtime": 1798073668.798682,
     "seen": 1798074443.0039964,
@@ -2244,8 +2064,8 @@
     "semantic_hash": ""
   },
   "src/app/yard/page.tsx": {
-    "mtime": 1798073971.175287,
-    "seen": 1798074443.0024302,
+    "mtime": 1798110794.52357,
+    "seen": 1798131757.1612394,
     "ast_hash": "cc65e12868d75e7b7467b7a59b538162",
     "semantic_hash": ""
   },
@@ -2262,8 +2082,8 @@
     "semantic_hash": ""
   },
   "src/content/vocab/yard.ts": {
-    "mtime": 1798073769.1764972,
-    "seen": 1798074443.0031128,
+    "mtime": 1798110794.524867,
+    "seen": 1798131757.16287,
     "ast_hash": "ee82e9b3192050b4465450eab52ba1c7",
     "semantic_hash": ""
   },
@@ -2301,12 +2121,6 @@
     "mtime": 1798073668.766682,
     "seen": 1798074443.0039873,
     "ast_hash": "bf52d03ed14dc0c39b74183a6be4c548",
-    "semantic_hash": ""
-  },
-  "docs/captures/heure-doree-3-carte-postale.png": {
-    "mtime": 1798073668.7746818,
-    "seen": 1798074443.0039883,
-    "ast_hash": "efa7f670d6e5f529a10759d16573fcd3",
     "semantic_hash": ""
   },
   "docs/captures/paysages-1-belfast-large.png": {
@@ -2424,51 +2238,81 @@
     "semantic_hash": ""
   },
   "src/app/yard/groom/page.tsx": {
-    "mtime": 1798074195.973153,
-    "seen": 1798074443.0024288,
+    "mtime": 1798110794.5229454,
+    "seen": 1798131757.1612368,
     "ast_hash": "ae5499b9f6a1e77485937f5d1562a837",
     "semantic_hash": ""
   },
   "src/components/groom/GroomHorse.tsx": {
-    "mtime": 1798073883.6257727,
-    "seen": 1798074443.002745,
+    "mtime": 1798110794.523921,
+    "seen": 1798131757.1618357,
     "ast_hash": "6c0220e7ebd4da1e10c47630c2454778",
     "semantic_hash": ""
   },
   "src/components/groom/ToolIcon.tsx": {
-    "mtime": 1798073902.8066902,
-    "seen": 1798074443.0027459,
+    "mtime": 1798110794.5244172,
+    "seen": 1798131757.1618388,
     "ast_hash": "68b805d3f5d01fea2d929fc6d415f299",
     "semantic_hash": ""
   },
   "src/content/grooming.ts": {
-    "mtime": 1798073793.8546865,
-    "seen": 1798074443.0030015,
+    "mtime": 1798110794.524867,
+    "seen": 1798131757.1626544,
     "ast_hash": "0bf19ebe70a924470859cde6ae7a524d",
     "semantic_hash": ""
   },
   "tests/grooming.test.ts": {
-    "mtime": 1798074166.8146996,
-    "seen": 1798074443.0038211,
+    "mtime": 1798110794.524867,
+    "seen": 1798131757.1640062,
     "ast_hash": "3bd07bee08b00c95430835cd4088be93",
     "semantic_hash": ""
   },
   "docs/captures/pansage-1-partie.png": {
-    "mtime": 1798074441.4800887,
-    "seen": 1798074443.0039985,
+    "mtime": 1798110794.5076358,
+    "seen": 1798131757.1644897,
     "ast_hash": "269c1ecbc5d6dcfb60763ea46ff96e31",
     "semantic_hash": ""
   },
   "docs/captures/pansage-2-clair-sombre.png": {
-    "mtime": 1798074441.481461,
-    "seen": 1798074443.0039992,
+    "mtime": 1798110794.5103726,
+    "seen": 1798131757.1644936,
     "ast_hash": "b51f8c4f422e59d9173bc05930c8fdb1",
     "semantic_hash": ""
   },
   "docs/captures/pansage-3-ecurie.png": {
-    "mtime": 1798074441.4827933,
-    "seen": 1798074443.0040002,
+    "mtime": 1798110794.5118678,
+    "seen": 1798131757.1644962,
     "ast_hash": "455c181426a2e929fd760a742e319df4",
+    "semantic_hash": ""
+  },
+  "src/app/garden/page.tsx": {
+    "mtime": 1798131402.5380137,
+    "seen": 1798131757.1609066,
+    "ast_hash": "cc2694b1caeba7e43a65b9dc76957b36",
+    "semantic_hash": ""
+  },
+  "src/components/garden/Carrot.tsx": {
+    "mtime": 1798131328.6614025,
+    "seen": 1798131757.161833,
+    "ast_hash": "3e4c944129fc08162986de37f65b61a6",
+    "semantic_hash": ""
+  },
+  "src/lib/engine/garden.ts": {
+    "mtime": 1798131300.657145,
+    "seen": 1798131757.1632986,
+    "ast_hash": "52cb17a03f563b9fb927d08c4b4f9b9d",
+    "semantic_hash": ""
+  },
+  "tests/garden.test.ts": {
+    "mtime": 1798131414.121149,
+    "seen": 1798131757.1640027,
+    "ast_hash": "8a36ba37081e15ab03580546e421573d",
+    "semantic_hash": ""
+  },
+  "docs/captures/potager-1.png": {
+    "mtime": 1798131752.730633,
+    "seen": 1798131757.164828,
+    "ast_hash": "ecd48a1662dfdc05baed88b00b4897d8",
     "semantic_hash": ""
   },
   "package-lock.json": {

@@ -30,7 +30,7 @@ function tone(freq: number, start: number, dur: number, type: OscillatorType = "
   o.stop(c.currentTime + start + dur + 0.05);
 }
 
-export function sfx(kind: "correct" | "wrong" | "complete" | "level" | "tap") {
+export function sfx(kind: "correct" | "wrong" | "complete" | "level" | "tap" | "crunch" | "pop") {
   if (!enabled) return;
   try {
     if (kind === "correct") {
@@ -43,6 +43,13 @@ export function sfx(kind: "correct" | "wrong" | "complete" | "level" | "tap") {
       [523, 659, 784, 1046].forEach((f, i) => tone(f, i * 0.09, 0.25, "triangle", 0.07));
     } else if (kind === "level") {
       [392, 523, 659, 784, 1046].forEach((f, i) => tone(f, i * 0.07, 0.3, "triangle", 0.07));
+    } else if (kind === "crunch") {
+      // a horse munching a carrot: a few short, dry bites
+      [0, 0.16, 0.3, 0.46].forEach((t, i) => tone(150 + (i % 2) * 40, t, 0.05, "square", 0.025));
+    } else if (kind === "pop") {
+      // a carrot coming out of the ground
+      tone(320, 0, 0.08, "sine", 0.06);
+      tone(640, 0.06, 0.12, "triangle", 0.05);
     } else tone(880, 0, 0.04, "sine", 0.03);
   } catch {
     /* ignore */

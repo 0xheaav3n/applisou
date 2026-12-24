@@ -106,6 +106,13 @@ Chaque étape a son fichier (`Brittany.tsx`, `Gilford.tsx`, `Belfast.tsx`…). L
 - **Lisibilité** : le dégradé derrière le titre est plus court (`h-44`), et un voile radial local reste derrière l'étiquette. Quand une scène est trop claire derrière le titre, on fonce la scène, par exemple le sable de St Ives, plutôt que le voile de toutes les étapes. Il faut au moins 4,5:1 pour l'étiquette et 3:1 pour le titre, vérifiés sur les 11 étapes et dans 5 ambiances.
 - **Animation** : uniquement `transform` et `opacity`, avec les classes existantes (`sc-bob`, `sc-drive`, `sc-sway`, `sc-smoke`, `sc-spin-fast`…). Un véhicule qui roule est découpé (`clipPath`) sur sa route, par exemple le bus sur le tablier de Tower Bridge.
 
+## Le potager de Come Back (`/garden`)
+
+- **Le principe.** Chaque mot des révisions est une carotte qui pousse avec sa vraie maîtrise, sur la même échelle que les plantes de la page Mots. Pousse = en apprentissage, feuilles = revu de temps en temps, belle carotte = presque maîtrisé, prête = maîtrisé (`lib/engine/garden.ts`).
+- **La récolte.** Seule la carotte d'un mot maîtrisé se récolte, une seule fois. Elle rapporte 2 pièces et va dans le panier. Le mot reste dans les révisions. Lisa peut ensuite donner les carottes du panier à Come Back, qui les croque (`garden` dans l'état : mots récoltés et nombre de carottes mangées).
+- **Le potager affiché.** Il montre les 24 carottes les plus avancées : d'abord celles qui sont prêtes. Toucher une carotte qui pousse encore ouvre la fiche du mot, avec l'audio, l'exemple et ce qu'il manque pour qu'elle soit prête.
+- **Mouvement.** Les feuilles se balancent et les carottes prêtes scintillent (transform et opacity). La carotte récoltée sort de terre. Tout reste immobile si les animations sont réduites.
+
 ## Mini-jeu « Préparer Come Back » (`/yard/groom`)
 
 - **Le principe.** Une consigne de cour d'écurie, en anglais (lue à voix haute si l'option est activée). Lisa choisit l'outil dans la boîte de pansage, puis touche la bonne partie du cheval. Elle peut aussi faire glisser l'outil sur le cheval. La traduction n'apparaît que sur demande (« Voir en français »).

@@ -43,6 +43,8 @@ export function AppShell({ children }: { children: ReactNode }) {
   const pathname = usePathname();
   const immersive = IMMERSIVE.some((p) => pathname === p || pathname.startsWith(p + "/"));
   const online = useOnline();
+  // the launch screen: shown once each time the app is opened, until Lisa touches it
+  const [launched, setLaunched] = useState(() => typeof window !== "undefined" && sessionStorage.getItem(LAUNCH_KEY) === "1");
 
   useEffect(() => {
     void hydrate();
@@ -103,6 +105,18 @@ export function AppShell({ children }: { children: ReactNode }) {
 
   if (status === "error") return <StorageError />;
   if (!state) return <Splash />;
+  if (!launched)
+    return (
+      <LookCtx.Provider value={state.profile.look ?? DEFAULT_LOOK}>
+        <Splash
+          onStart={() => {
+            sessionStorage.setItem(LAUNCH_KEY, "1");
+            sfx("tap");
+            setLaunched(true);
+          }}
+        />
+      </LookCtx.Provider>
+    );
   const look = state.profile.look ?? DEFAULT_LOOK;
   if (!state.profile.onboarded)
     return (
@@ -189,19 +203,43 @@ function BottomNav({ pathname }: { pathname: string }) {
 }
 
 /** Shown while the saved progress is read from the device: Come Back waiting on the meadow. */
-function Splash() {
-  return (
-    <div className="fixed inset-0 z-50 flex flex-col items-center justify-center overflow-hidden bg-[radial-gradient(120%_80%_at_50%_100%,#f3e3c3,#e9dcc0_45%,#cfe2e6)] px-8" role="status" aria-label="Chargement">
+/** Remembers, for this visit, that the launch screen has been passed. */
+const LAUNCH_KEY = "eo-launched";
+
+/**
+ * The launch screen: the front of Come Back's box. While the journal loads, the doors stay shut;
+ * once it is ready, they open, Come Back looks out, and a touch anywhere starts the game.
+ */
+function Splash({ onStart }: { onStart?: () => void }) {
+  const ready = !!onStart;
+  const inner = (
+    <>
       <div className="text-center">
         <p className="text-[12px] font-extrabold uppercase tracking-[0.22em] text-forest/70">The</p>
         <p className="font-display text-[34px] font-bold leading-none text-forest-dark">English Odyssey</p>
       </div>
-      <StableDoors className="mt-6 max-w-[320px]" />
-      <p className="mt-4 flex justify-center gap-1.5" aria-hidden="true">
-        {[0, 1, 2].map((i) => (
-          <span key={i} className="h-2 w-2 animate-pulse rounded-full bg-forest/60" style={{ animationDelay: `${i * 180}ms` }} />
-        ))}
-      </p>
+      <StableDoors className="mt-6 max-w-[320px]" open={ready} />
+      {ready ? (
+        <motion.span initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.3, duration: 0.5 }} className="mt-6 block">
+          <span className="launch-blink rounded-full bg-paper/80 px-5 py-2.5 text-[16px] font-extrabold text-forest-dark shadow-[0_2px_0_rgba(0,0,0,0.08)]">Touche l&apos;écran pour commencer</span>
+        </motion.span>
+      ) : (
+        <p className="mt-4 flex justify-center gap-1.5" aria-hidden="true">
+          {[0, 1, 2].map((i) => (
+            <span key={i} className="h-2 w-2 animate-pulse rounded-full bg-forest/60" style={{ animationDelay: `${i * 180}ms` }} />
+          ))}
+        </p>
+      )}
+    </>
+  );
+  const cls = "fixed inset-0 z-50 flex flex-col items-center justify-center overflow-hidden bg-[radial-gradient(120%_80%_at_50%_100%,#f3e3c3,#e9dcc0_45%,#cfe2e6)] px-8";
+  return ready ? (
+    <button type="button" onClick={onStart} className={cls + " w-full cursor-pointer outline-none focus-visible:ring-4 focus-visible:ring-forest/30"} aria-label="Commencer : touche l'écran pour ouvrir le carnet" autoFocus>
+      {inner}
+    </button>
+  ) : (
+    <div className={cls} role="status" aria-label="Chargement">
+      {inner}
     </div>
   );
 }

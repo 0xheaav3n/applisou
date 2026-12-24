@@ -1,9 +1,10 @@
 import { expect, type Page } from "@playwright/test";
 
-/** Opens the app (there is no access code any more). */
+/** Opens the app and touches the launch screen (there is no access code any more). */
 export async function unlock(page: Page) {
   await page.goto("/");
   await expect(page).toHaveURL(/\/$/);
+  await page.getByRole("button", { name: /touche l'écran/i }).click();
 }
 
 export async function onboard(page: Page, name = "Camille") {

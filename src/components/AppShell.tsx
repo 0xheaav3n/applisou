@@ -2,6 +2,7 @@
 
 import { AnimatePresence, MotionConfig, motion } from "framer-motion";
 import { StageDiveLayer } from "@/components/StageDive";
+import { StableDoors } from "@/components/StableDoors";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState, type ReactNode } from "react";
@@ -190,29 +191,17 @@ function BottomNav({ pathname }: { pathname: string }) {
 /** Shown while the saved progress is read from the device: Come Back waiting on the meadow. */
 function Splash() {
   return (
-    <div className="fixed inset-0 z-50 overflow-hidden bg-[linear-gradient(#cfe6ec,#eef3e2_62%)]" role="status" aria-label="Chargement">
-      <span aria-hidden="true" className="absolute left-[12%] top-[16%] h-6 w-20 rounded-full bg-paper/80 blur-[1px]" />
-      <span aria-hidden="true" className="absolute right-[14%] top-[24%] h-5 w-14 rounded-full bg-paper/70 blur-[1px]" />
-      <svg aria-hidden="true" viewBox="0 0 400 220" preserveAspectRatio="none" className="absolute inset-x-0 bottom-0 h-[42%] w-full">
-        <path d="M0 70 C80 30 150 40 220 64 S340 46 400 58 V220 H0z" fill="#9fcb8c" />
-        <path d="M0 110 C90 80 170 96 250 104 S360 90 400 100 V220 H0z" fill="#7fb872" />
-        <path d="M0 160 C110 140 230 150 400 142 V220 H0z" fill="#69a35f" />
-      </svg>
-      <div className="absolute inset-x-0 bottom-[30%] flex flex-col items-center">
-        <div className="bob">
-          <Companion size={132} mood="happy" float={false} />
-        </div>
-        <span aria-hidden="true" className="-mt-2 h-3 w-24 rounded-full bg-[#3f7a45]/30 blur-[2px]" />
-      </div>
-      <div className="absolute inset-x-0 top-[22%] text-center">
+    <div className="fixed inset-0 z-50 flex flex-col items-center justify-center overflow-hidden bg-[radial-gradient(120%_80%_at_50%_100%,#f3e3c3,#e9dcc0_45%,#cfe2e6)] px-8" role="status" aria-label="Chargement">
+      <div className="text-center">
         <p className="text-[12px] font-extrabold uppercase tracking-[0.22em] text-forest/70">The</p>
         <p className="font-display text-[34px] font-bold leading-none text-forest-dark">English Odyssey</p>
-        <p className="mt-3 flex justify-center gap-1.5" aria-hidden="true">
-          {[0, 1, 2].map((i) => (
-            <span key={i} className="h-2 w-2 animate-pulse rounded-full bg-forest/60" style={{ animationDelay: `${i * 180}ms` }} />
-          ))}
-        </p>
       </div>
+      <StableDoors className="mt-6 max-w-[320px]" />
+      <p className="mt-4 flex justify-center gap-1.5" aria-hidden="true">
+        {[0, 1, 2].map((i) => (
+          <span key={i} className="h-2 w-2 animate-pulse rounded-full bg-forest/60" style={{ animationDelay: `${i * 180}ms` }} />
+        ))}
+      </p>
     </div>
   );
 }

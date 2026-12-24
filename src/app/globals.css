@@ -341,6 +341,9 @@ input, textarea {
 .scene-live .sc-sway { transform-box: fill-box; transform-origin: 50% 100%; animation: sc-sway 3.6s ease-in-out infinite; }
 .scene-live .sc-mist { animation: sc-mist 16s ease-in-out infinite; }
 .scene-live .sc-fog { animation: sc-fog 22s ease-in-out infinite; }
+/* grooming mini-game: the part to touch, after a few misses (opacity only) */
+@keyframes groom-hint { 0%, 100% { opacity: 1; } 50% { opacity: 0.25; } }
+.groom-hint { animation: groom-hint 1.2s ease-in-out infinite; }
 .scene-live .sc-drive { animation: sc-drive 16s linear infinite; }
 .scene-live .sc-firefly { animation: sc-firefly 3.2s ease-in-out infinite; }
 /* low-sun light (src/components/SceneLight.tsx): glints, mist banks, light streaks; opacity and transform only */

@@ -106,6 +106,14 @@ Chaque étape a son fichier (`Brittany.tsx`, `Gilford.tsx`, `Belfast.tsx`…). L
 - **Lisibilité** : le dégradé derrière le titre est plus court (`h-44`), et un voile radial local reste derrière l'étiquette. Quand une scène est trop claire derrière le titre, on fonce la scène, par exemple le sable de St Ives, plutôt que le voile de toutes les étapes. Il faut au moins 4,5:1 pour l'étiquette et 3:1 pour le titre, vérifiés sur les 11 étapes et dans 5 ambiances.
 - **Animation** : uniquement `transform` et `opacity`, avec les classes existantes (`sc-bob`, `sc-drive`, `sc-sway`, `sc-smoke`, `sc-spin-fast`…). Un véhicule qui roule est découpé (`clipPath`) sur sa route, par exemple le bus sur le tablier de Tower Bridge.
 
+## Mini-jeu « Préparer Come Back » (`/yard/groom`)
+
+- **Le principe.** Une consigne de cour d'écurie, en anglais (lue à voix haute si l'option est activée). Lisa choisit l'outil dans la boîte de pansage, puis touche la bonne partie du cheval. Elle peut aussi faire glisser l'outil sur le cheval. La traduction n'apparaît que sur demande (« Voir en français »).
+- **La routine est réelle.** On attache le cheval, on cure les pieds, on passe l'étrille, le bouchon sur les jambes, puis la brosse douce. Ensuite viennent deux finitions tirées au hasard (tête, crinière, queue ou yeux). La séance se termine par le spray anti-mouches le jour, ou la couverture le soir. Après chaque étape, une phrase en français explique pourquoi on fait ainsi. Le contenu est dans `src/content/grooming.ts`.
+- **Les erreurs.** Un mauvais outil ou une mauvaise partie donne un retour qui nomme ce qu'elle a touché, en anglais et en français. Après 2 erreurs, l'outil attendu est entouré. Après 3, la partie du cheval clignote (opacité seulement).
+- **Le cheval.** `GroomHorse` dessine Come Back de profil avec `paints(look)` : sa robe, ses marques et ses balzanes. La boue, la poussière et les crins emmêlés disparaissent à chaque étape. Le cheval est posé sur un fond sable fixe pour rester lisible en mode sombre, même avec une robe noire.
+- **Les révisions.** Chaque étape enregistre le mot de l'outil dans les révisions (`recordAnswer`, 3 XP). Elle ne compte comme réussie que du premier coup. L'écran de fin affiche les vrais comptes.
+
 ## Profondeur
 
 Au moins quatre plans : **ciel**, **lointain**, **milieu** et **premier plan** sombre. Les herbes du bas forment un plan de plus.

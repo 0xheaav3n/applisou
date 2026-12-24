@@ -22,6 +22,15 @@ body brush | brosse douce | n | Finish with the body brush to make his coat shin
 hoof pick | cure-pied | n | Where is the hoof pick? | Où est le cure-pied ? | | |
 pick out a horse's feet | curer les pieds d'un cheval | phr | Always pick out his feet before you ride. | Cure toujours ses pieds avant de monter. | | |
 mane comb | peigne à crinière | n | I need the mane comb for his forelock. | J'ai besoin du peigne à crinière pour son toupet. | | |
+sponge | éponge | n | Use a damp sponge to clean his eyes. | Utilise une éponge humide pour nettoyer ses yeux. | | |
+head | tête | n | Be gentle when you brush his head. | Sois douce quand tu brosses sa tête. | | |
+ear | oreille | n | He puts his ears back when he's cross. | Il couche les oreilles quand il est fâché. | | |
+forelock | toupet | n | His forelock is full of hay. | Son toupet est plein de foin. | | |
+muzzle | bout du nez | n | He has a soft grey muzzle. | Il a le bout du nez tout doux et gris. | | |
+neck | encolure | n | Pat him on the neck. | Donne-lui une petite tape sur l'encolure. | | |
+back | dos | n | Put the saddle pad on his back. | Mets le tapis de selle sur son dos. | | |
+belly | ventre | n | There's mud all over his belly. | Il a de la boue partout sous le ventre. | | |
+leg | jambe (du cheval) | n | Run your hand down his leg before you pick up the foot. | Passe la main le long de sa jambe avant de lever le pied. | | |
 fly spray | spray anti-mouches | n | Put some fly spray on him before he goes out. | Mets-lui du spray anti-mouches avant qu'il sorte. | | |
 rug | couverture (de cheval) | n | It's cold tonight, he needs his heavy rug. | Il fait froid ce soir, il lui faut sa couverture épaisse. | | | a turnout rug;a stable rug
 rug up | couvrir (un cheval) | pv | We rug up the clipped horses in winter. | On couvre les chevaux tondus en hiver. | | |

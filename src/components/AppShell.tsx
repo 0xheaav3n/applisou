@@ -31,7 +31,7 @@ const NAV: { href: string; label: string; icon: NavGlyphName; also?: string[] }[
   { href: "/profile", label: "Profil", icon: "user", also: ["/collection", "/album"] },
 ];
 
-const IMMERSIVE = ["/lesson", "/boss", "/vocabulary/review", "/vocabulary/discover", "/yard/play", "/practice", "/session", "/professor/scenario", "/unlock", "/offline"];
+const IMMERSIVE = ["/lesson", "/boss", "/vocabulary/review", "/vocabulary/discover", "/yard/play", "/yard/groom", "/practice", "/session", "/professor/scenario", "/unlock", "/offline"];
 
 export function AppShell({ children }: { children: ReactNode }) {
   const state = useAppState();

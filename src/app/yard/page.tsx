@@ -5,6 +5,7 @@ import { useSearchParams } from "next/navigation";
 import { Suspense } from "react";
 import { getWord } from "@/content/vocab";
 import { YARD_THEMES, YARD_THEME_BY_ID, type YardTheme } from "@/content/yard";
+import { ToolIcon } from "@/components/groom/ToolIcon";
 import { SpeakInline } from "@/components/run/audio";
 import { Icon, type IconName } from "@/components/ui/Icon";
 import { Card, IconBadge, LinkButton, ListGroup, ListRow, PageHeader, SectionTitle } from "@/components/ui/primitives";
@@ -37,6 +38,16 @@ function Hub() {
     <div className="pb-nav">
       <PageHeader title="Anglais de l'écurie" subtitle="Les mots et les consignes du travail avec les chevaux" back="/vocabulary" />
       <div className="px-5">
+        <Link href="/yard/groom" className="edge edge-line press mb-4 flex items-center gap-4 rounded-[var(--radius-card)] border-2 border-line bg-paper p-4">
+          <span className="grid h-16 w-16 shrink-0 place-items-center rounded-2xl bg-forest/10">
+            <ToolIcon id="body-brush" size={44} />
+          </span>
+          <span className="flex-1">
+            <span className="block font-display text-[19px] leading-tight text-ink">Préparer {s.profile.companionName}</span>
+            <span className="mt-0.5 block text-[13px] leading-snug text-muted">Mini-jeu : suis les consignes en anglais et fais son pansage, outil par outil.</span>
+          </span>
+          <Icon name="right" size={20} className="text-muted" />
+        </Link>
         <ListGroup>
           {YARD_THEMES.map((t) => (
             <ListRow

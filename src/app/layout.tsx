@@ -5,12 +5,12 @@ import "./globals.css";
 import { AppShell } from "@/components/AppShell";
 
 export const metadata: Metadata = {
-  title: { default: "The English Odyssey", template: "%s · The English Odyssey" },
+  title: { default: "Le voyage de Lisa", template: "%s · Le voyage de Lisa" },
   description: "Ton aventure privée pour passer de l'anglais A2 au C1, trente minutes par jour.",
-  applicationName: "English Odyssey",
+  applicationName: "Le voyage de Lisa",
   manifest: "/manifest.webmanifest",
   robots: { index: false, follow: false },
-  appleWebApp: { capable: true, title: "Odyssey", statusBarStyle: "default" },
+  appleWebApp: { capable: true, title: "Le voyage", statusBarStyle: "default" },
   formatDetection: { telephone: false },
   icons: {
     icon: [

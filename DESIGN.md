@@ -1,4 +1,4 @@
-# The English Odyssey — système de design
+# Le voyage de Lisa — système de design
 
 Direction : **carnet de voyage**. L'app est un carnet qu'on emporte de Bretagne jusqu'en Californie, et retour : papier crème, encre verte, tampons de passeport, paysages en papier découpé. Le style de base du projet (cosy, crème, vert forêt, sarcelle, orange, soleil) est conservé : on le rend plus précis, plus calme et plus cohérent.
 

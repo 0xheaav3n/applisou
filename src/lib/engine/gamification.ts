@@ -100,7 +100,7 @@ export const ITEMS: Item[] = [
   { id: "outfit-sheriff", slot: "outfit", name: "Tenue de shérif", description: "Chemise à carreaux, gilet de cuir et étoile dorée.", unlock: { type: "coins", cost: 180 } },
   { id: "outfit-hero", slot: "outfit", name: "Costume de super-héros", description: "Cape rouge et emblème « CB ». Super-pouvoir : ne jamais abandonner.", unlock: { type: "level", level: 10 } },
   { id: "outfit-corsair", slot: "outfit", name: "Manteau de capitaine corsaire", description: "Long manteau, ceinture rouge et quelques perles. Un peu désordonné, très élégant.", unlock: { type: "coins", cost: 240 } },
-  { id: "outfit-wizard", slot: "outfit", name: "Robe d'élève sorcier", description: "Robe noire et cravate aux couleurs de l'Odyssée.", unlock: { type: "coins", cost: 220 } },
+  { id: "outfit-wizard", slot: "outfit", name: "Robe d'élève sorcier", description: "Robe noire et cravate aux couleurs du voyage.", unlock: { type: "coins", cost: 220 } },
   { id: "outfit-robot", slot: "outfit", name: "Carcasse de petit robot", description: "Un peu rouillée, mais le cœur brille toujours.", unlock: { type: "coins", cost: 200 } },
   { id: "outfit-mermaid", slot: "outfit", name: "Queue de sirène", description: "Écailles turquoise et coquillages. Parfait pour la mer d'Irlande.", unlock: { type: "coins", cost: 260 } },
   { id: "outfit-pumpkin", slot: "outfit", name: "Costume de citrouille", description: "Disponible en octobre.", unlock: { type: "seasonal", months: [10], label: "Halloween" } },
@@ -113,7 +113,7 @@ export const ITEMS: Item[] = [
   { id: "hat-wizard", slot: "hat", name: "Chapeau de mage", description: "Un peu de magie linguistique.", unlock: { type: "coins", cost: 250 } },
   { id: "hat-ranger", slot: "hat", name: "Capuche de pluie", description: "Indispensable sous la bruine de Londres.", unlock: { type: "achievement", id: "boss-w3" } },
   { id: "hat-crown", slot: "hat", name: "Couronne de Mardi Gras", description: "Réservée aux grands orateurs.", unlock: { type: "achievement", id: "lessons-all" } },
-  { id: "hat-graduate", slot: "hat", name: "Toque de diplômé", description: "L'Odyssée accomplie.", unlock: { type: "achievement", id: "boss-w5" } },
+  { id: "hat-graduate", slot: "hat", name: "Toque de diplômé", description: "Le voyage accompli.", unlock: { type: "achievement", id: "boss-w5" } },
   { id: "hat-snow", slot: "hat", name: "Bonnet à pompon", description: "Disponible en hiver.", unlock: { type: "seasonal", months: [12, 1, 2], label: "Hiver" } },
   { id: "hat-santa", slot: "hat", name: "Bonnet de Père Noël", description: "Gagné au défi de Noël.", unlock: { type: "event", label: "Défi de Noël" } },
   { id: "hat-shamrock", slot: "hat", name: "Chapeau de la Saint-Patrick", description: "Vert, avec un trèfle à la boucle. Gagné au défi de la Saint-Patrick.", unlock: { type: "event", label: "Défi de la Saint-Patrick" } },
@@ -281,7 +281,7 @@ export const ACHIEVEMENTS: Achievement[] = [
   { id: "first-lesson", title: "Premier pas", description: "Terminer ta première leçon.", icon: "footprint", coins: 20, check: (s) => completedLessons(s) >= 1 },
   { id: "lessons-5", title: "Apprentie voyageuse", description: "Terminer 5 leçons.", icon: "map", coins: 40, check: (s) => completedLessons(s) >= 5 },
   { id: "lessons-10", title: "Exploratrice", description: "Terminer 10 leçons.", icon: "compass", coins: 60, check: (s) => completedLessons(s) >= 10 },
-  { id: "lessons-all", title: "Cartographe", description: "Terminer toutes les leçons de l'Odyssée.", icon: "crown", coins: 300, check: (s) => completedLessons(s) >= LESSONS.length },
+  { id: "lessons-all", title: "Cartographe", description: "Terminer toutes les leçons du voyage.", icon: "crown", coins: 300, check: (s) => completedLessons(s) >= LESSONS.length },
   { id: "perfect-lesson", title: "Sans faute", description: "Obtenir 3 étoiles à une leçon.", icon: "star", coins: 30, check: (s) => Object.values(s.lessons).some((l) => l.stars >= 3) },
   { id: "words-10", title: "Premiers mots", description: "Découvrir 10 mots.", icon: "leaf", coins: 10, check: (s) => Object.keys(s.srs).length >= 10 },
   { id: "words-50", title: "Collectionneuse", description: "Découvrir 50 mots.", icon: "book", coins: 30, check: (s) => Object.keys(s.srs).length >= 50 },
@@ -313,7 +313,7 @@ export const ACHIEVEMENTS: Achievement[] = [
   { id: "boss-w3", title: "Les clés de la Tour", description: "Réussir l'examen du Yeoman Warder de la Tour de Londres.", icon: "storm", coins: 150, check: (s) => !!s.bosses.w3?.passed },
   { id: "boss-scotland", title: "L'air de cornemuse", description: "Réussir l'examen du joueur de cornemuse de Skye.", icon: "peak", coins: 170, check: (s) => !!s.bosses.scotland?.passed },
   { id: "boss-w4", title: "En route vers l'Ouest", description: "Convaincre le capitaine du bateau à aubes de La Nouvelle-Orléans.", icon: "flag", coins: 200, check: (s) => !!s.bosses.w4?.passed },
-  { id: "boss-w5", title: "L'Odyssée accomplie", description: "Réussir l'épreuve finale, face au Pacifique.", icon: "peak", coins: 400, check: (s) => !!s.bosses.w5?.passed },
+  { id: "boss-w5", title: "Le voyage accompli", description: "Réussir l'épreuve finale, face au Pacifique.", icon: "peak", coins: 400, check: (s) => !!s.bosses.w5?.passed },
 ];
 export const ACHIEVEMENT_BY_ID: Record<string, Achievement> = Object.fromEntries(ACHIEVEMENTS.map((a) => [a.id, a]));
 

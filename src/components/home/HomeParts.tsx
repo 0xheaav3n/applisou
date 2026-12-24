@@ -219,8 +219,8 @@ export function Wordmark() {
         </motion.g>
       </svg>
       <span className="leading-none drop-shadow-[0_1px_3px_rgba(0,0,0,0.35)]">
-        <span className="block text-[8.5px] font-extrabold uppercase tracking-[0.24em] opacity-85">The English</span>
-        <span className="block font-display text-[17px] font-bold italic">Odyssey</span>
+        <span className="block text-[8.5px] font-extrabold uppercase tracking-[0.24em] opacity-85">Le voyage de</span>
+        <span className="block font-display text-[17px] font-bold italic">Lisa</span>
       </span>
     </motion.div>
   );

@@ -163,7 +163,7 @@ function BossResultView({ worldId, result }: { worldId: string; result: BossResu
     </AnimatePresence>
     <ResultScreen
       title={result.passed ? "Examen réussi !" : "Pas encore…"}
-      subtitle={result.passed ? (nextWorld ? `Étape suivante ouverte : ${nextWorld.region}. ${nextWorld.arrival.text}` : `Tu as terminé l'Odyssée ! ${JOURNEY.epilogue}`) : `Il fallait ${threshold} % et au moins ${BOSS_SKILL_MIN} % par compétence. Tu peux réessayer quand tu veux.`}
+      subtitle={result.passed ? (nextWorld ? `Étape suivante ouverte : ${nextWorld.region}. ${nextWorld.arrival.text}` : `Tu as terminé le voyage ! ${JOURNEY.epilogue}`) : `Il fallait ${threshold} % et au moins ${BOSS_SKILL_MIN} % par compétence. Tu peux réessayer quand tu veux.`}
       score={result.score}
       good={result.passed}
       actions={

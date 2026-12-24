@@ -1,7 +1,7 @@
 # Graph Report - english-odyssey  (2026-12-24)
 
 ## Corpus Check
-- 174 files · ~367,059 words
+- 174 files · ~366,672 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 3 file(s) not represented in the graph (top: (none) 2, .example 1)
 
@@ -11,7 +11,7 @@
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `b65739d4`
+- Built from commit: `31d89de8`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -293,16 +293,16 @@ Nodes (9): cap(), End(), Game(), apply(), onUp(), pickTool(), say(), GroomPage()
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `react` connect `actions.ts` to `GroomHorse.tsx`, `professor/page.tsx`, `app/page.tsx`, `store.ts`, `TravelMap.tsx`, `Companion.tsx`, `schema.ts`, `package.json`, `WorldScene.tsx`, `AppShell.tsx`, `groom/page.tsx`, `dependencies`, `BigCelebration.tsx`, `world/page.tsx`, `PathScenery.tsx`, `event/page.tsx`, `cx`, `vocabulary/page.tsx`, `steps.tsx`, `framer-motion`, `Icon.tsx`, `profile/page.tsx`, `StageDive.tsx`, `levelInfo`, `ambience.ts`, `RunPlayer.tsx`, `scenario/page.tsx`, `souvenirImage.ts`, `collection/page.tsx`, `WeekStrip.tsx`?**
-  _High betweenness centrality (0.108) - this node is a cross-community bridge._
+  _High betweenness centrality (0.107) - this node is a cross-community bridge._
 - **Are the 3 inferred relationships involving `useAppState()` (e.g. with `getServerSnapshot()` and `getState()`) actually correct?**
   _`useAppState()` has 3 INFERRED edges - model-reasoned connections that need verification._
 - **Should `store.ts` be split into smaller, more focused modules?**
   _Cohesion score 0.06666666666666667 - nodes in this community are weakly interconnected._
 - **Why does `next` connect `actions.ts` to `vocabulary/page.tsx`, `professor/page.tsx`, `app/page.tsx`, `framer-motion`, `professor/route.ts`, `StageDive.tsx`, `package.json`, `RunPlayer.tsx`, `scenario/page.tsx`, `AppShell.tsx`, `groom/page.tsx`, `dependencies`, `collection/page.tsx`, `WeekStrip.tsx`, `world/page.tsx`, `layout.tsx`, `event/page.tsx`?**
-  _High betweenness centrality (0.073) - this node is a cross-community bridge._
+  _High betweenness centrality (0.058) - this node is a cross-community bridge._
 - **Should `TravelMap.tsx` be split into smaller, more focused modules?**
   _Cohesion score 0.07899159663865546 - nodes in this community are weakly interconnected._
-- **Why does `framer-motion` connect `framer-motion` to `GroomHorse.tsx`, `professor/page.tsx`, `app/page.tsx`, `TravelMap.tsx`, `Companion.tsx`, `LookEditor.tsx`, `schema.ts`, `package.json`, `AppShell.tsx`, `groom/page.tsx`, `dependencies`, `BigCelebration.tsx`, `world/page.tsx`, `cx`, `vocabulary/page.tsx`, `actions.ts`, `Icon.tsx`, `profile/page.tsx`, `StageDive.tsx`, `levelInfo`, `RunPlayer.tsx`, `collection/page.tsx`, `WeekStrip.tsx`?**
-  _High betweenness centrality (0.042) - this node is a cross-community bridge._
+- **Why does `Icon()` connect `collection/page.tsx` to `professor/page.tsx`, `app/page.tsx`, `TravelMap.tsx`, `AppShell.tsx`, `groom/page.tsx`, `BigCelebration.tsx`, `world/page.tsx`, `event/page.tsx`, `cx`, `vocabulary/page.tsx`, `actions.ts`, `steps.tsx`, `Icon.tsx`, `profile/page.tsx`, `levelInfo`, `RunPlayer.tsx`, `scenario/page.tsx`, `WeekStrip.tsx`, `Game`?**
+  _High betweenness centrality (0.036) - this node is a cross-community bridge._
 - **Should `Companion.tsx` be split into smaller, more focused modules?**
   _Cohesion score 0.08547008547008547 - nodes in this community are weakly interconnected._

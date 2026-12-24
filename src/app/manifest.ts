@@ -3,8 +3,8 @@ import type { MetadataRoute } from "next";
 export default function manifest(): MetadataRoute.Manifest {
   return {
     id: "/",
-    name: "The English Odyssey",
-    short_name: "Odyssey",
+    name: "Le voyage de Lisa",
+    short_name: "Le voyage",
     description: "Ton aventure privée pour passer de l'anglais A2 au C1.",
     start_url: "/",
     scope: "/",

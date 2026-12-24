@@ -1,4 +1,4 @@
-/* The English Odyssey — service worker (offline-first shell). */
+/* Le voyage de Lisa — service worker (offline-first shell). */
 const VERSION = "eo-v3";
 const PAGES = `${VERSION}-pages`;
 const ASSETS = `${VERSION}-assets`;

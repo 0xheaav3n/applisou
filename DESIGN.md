@@ -130,7 +130,7 @@ Chaque étape a son fichier (`Brittany.tsx`, `Gilford.tsx`, `Belfast.tsx`…). L
 ## L'ouverture du box
 
 - `StableDoors` (`src/components/StableDoors.tsx`) : la façade du box de Come Back, avec sa plaque, une lanterne qui respire et une porte coupée en deux. Les deux volets du haut s'ouvrent sur leurs gonds, puis Come Back passe la tête au-dessus de la porte du bas.
-- Utilisé pour l'écran de chargement (`Splash`) et l'écran du code d'accès. Sur le code d'accès : volets fermés pendant la vérification, Come Back triste sur un code incorrect, joyeux pendant une demi-seconde avant d'ouvrir le carnet sur le bon code.
+- Utilisé pour l'écran de chargement (`Splash`). L'appli n'a plus de code d'accès : elle s'ouvre directement.
 - Avec « Réduire les animations », le box s'affiche directement ouvert.
 
 ## Le potager de Come Back (`/garden`)

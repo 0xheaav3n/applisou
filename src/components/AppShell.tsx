@@ -33,7 +33,7 @@ const NAV: { href: string; label: string; icon: NavGlyphName; also?: string[] }[
   { href: "/profile", label: "Profil", icon: "user", also: ["/collection", "/album"] },
 ];
 
-const IMMERSIVE = ["/lesson", "/boss", "/vocabulary/review", "/vocabulary/discover", "/yard/play", "/yard/groom", "/practice", "/session", "/professor/scenario", "/unlock", "/offline"];
+const IMMERSIVE = ["/lesson", "/boss", "/vocabulary/review", "/vocabulary/discover", "/yard/play", "/yard/groom", "/practice", "/session", "/professor/scenario", "/offline"];
 
 export function AppShell({ children }: { children: ReactNode }) {
   const state = useAppState();
@@ -50,7 +50,7 @@ export function AppShell({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     if (status !== "ready") return;
-    // the service worker is registered once the app is unlocked, then warms its offline cache
+    // the service worker is registered once the app has loaded, then warms its offline cache
     if ("serviceWorker" in navigator && process.env.NODE_ENV === "production") {
       navigator.serviceWorker
         .register("/sw.js", { scope: "/" })
@@ -104,7 +104,7 @@ export function AppShell({ children }: { children: ReactNode }) {
   if (status === "error") return <StorageError />;
   if (!state) return <Splash />;
   const look = state.profile.look ?? DEFAULT_LOOK;
-  if (!state.profile.onboarded && !pathname.startsWith("/unlock"))
+  if (!state.profile.onboarded)
     return (
       <LookCtx.Provider value={look}>
         <Onboarding />

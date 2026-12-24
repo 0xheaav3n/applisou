@@ -1,10 +1,8 @@
 import { expect, type Page } from "@playwright/test";
 
+/** Opens the app (there is no access code any more). */
 export async function unlock(page: Page) {
   await page.goto("/");
-  await expect(page).toHaveURL(/\/unlock$/);
-  await page.getByLabel("Code d'accès").fill("e2e-code");
-  await page.getByRole("button", { name: "Entrer" }).click();
   await expect(page).toHaveURL(/\/$/);
 }
 

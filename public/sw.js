@@ -51,7 +51,7 @@ async function warm() {
   for (const route of ROUTES) {
     try {
       const res = await fetch(route, { credentials: "same-origin", cache: "no-cache" });
-      // redirected = not unlocked yet (access gate): do not cache
+      // a redirected page is not the route itself: do not cache it
       if (!res.ok || res.redirected) continue;
       const html = await res.clone().text();
       await pages.put(route, res);

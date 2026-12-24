@@ -50,18 +50,13 @@ Commandes utiles :
 
 > Le service worker (mode hors ligne) n'est actif qu'en production (`npm run build && npm start`), pas avec `npm run dev`.
 
-Pour tester l'accès privé en local, crée un fichier `.env.local` à partir de `.env.example` et renseigne `APP_ACCESS_CODE`.
-
 ---
 
-## 2. Accès privé
+## 2. Accès
 
-L'application n'a **pas d'inscription publique**. En production :
+L'application s'ouvre directement, sans code d'accès ni inscription : la progression reste enregistrée sur l'appareil de Lisa (IndexedDB), et une personne qui ouvrirait le lien commencerait sa propre partie, vide.
 
-- `APP_ACCESS_CODE` est le code demandé une fois sur chaque appareil. Le serveur pose ensuite un cookie `httpOnly` signé (HMAC), valable 180 jours.
-- Sans `APP_ACCESS_CODE`, la production **refuse l'accès** et affiche un message de configuration, sauf si `ALLOW_PUBLIC=true`, ce qui est déconseillé.
-- Pour déconnecter tous les appareils, change le code (ou `ACCESS_SECRET`), puis redéploie.
-- Les essais de code sont limités (8 par tranche de 15 minutes et par adresse IP).
+- Les demandes au Professeur IA (si une clé est configurée) restent limitées côté serveur, par jour et par adresse IP.
 - Les pages ne sont pas indexées (`X-Robots-Tag: noindex`), et des en-têtes de sécurité sont envoyés (anti‑iframe, `nosniff`…).
 
 Choisis un code long, par exemple 4 mots aléatoires.
@@ -122,7 +117,7 @@ Garanties :
 
 1. Pousse le projet sur un dépôt GitHub **privé**.
 2. Sur <https://vercel.com> : **Add New → Project**, puis importe le dépôt. Le framework Next.js est détecté automatiquement.
-3. **Settings → Environment Variables** : ajoute au minimum `APP_ACCESS_CODE`, puis si tu le souhaites les variables Supabase et IA (voir `.env.example`).
+3. **Settings → Environment Variables** : ajoute si tu le souhaites les variables Supabase et IA (voir `.env.example`).
 4. Clique sur **Deploy**. Vercel fournit une URL en `https://…vercel.app` (HTTPS obligatoire pour la PWA et le micro).
 5. Après chaque changement de variable : **Deployments → Redeploy**.
 
@@ -170,7 +165,7 @@ Astuces :
 
 ```
 src/
-  app/                 pages (App Router), API (/api/unlock, /api/professor, /api/health), manifest
+  app/                 pages (App Router), API (/api/professor, /api/health), manifest
   proxy.ts             contrôle d'accès (code + cookie signé)
   components/          interface (shell, compagnon, scènes, lecteur d'exercices…)
   content/             programme : mondes, leçons, vocabulaire, scénarios (validés par Zod)

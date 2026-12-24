@@ -6,23 +6,133 @@ import { WORLDS } from "@/content";
 import type { CompanionStage } from "@/lib/engine/gamification";
 import { Companion } from "./Companion";
 import { PALETTES, mix, useLightPhase, type Palette } from "./SceneLight";
+import { StopPicture } from "./StopPicture";
 import { Icon } from "./ui/Icon";
 
 /**
- * The journey as a hand-drawn travel map: Ireland and Great Britain (simplified coastlines),
- * Brittany and the United States in insets, the eleven stops joined by the route. The part already travelled
- * is drawn in gold, the vehicle of the latest leg rides along it, Come Back stands where you are.
+ * The journey as a hand-drawn travel map: Ireland, Great Britain and the north coast of France
+ * (simplified coastlines), the United States in an inset across the Atlantic. The route follows the real
+ * crossings of the story (road, ferry, train, plane), each drawn in its own line; the part already
+ * travelled is inked, the rest pencilled. Each stop is a little drawn medallion.
  */
 
-const VB = { w: 360, h: 344 };
+const VB = { w: 360, h: 400 };
 /** lon/lat → map units (an equirectangular sketch, stretched for latitude ~54°N). */
-const P = (lon: number, lat: number): [number, number] => [30 + (lon + 11) * 20, 12 + (59 - lat) * 34];
+const P = (lon: number, lat: number): [number, number] => [
+  40 + (lon + 11) * 21,
+  10 + (59.2 - lat) * 32,
+];
 
 const GB: [number, number][] = [
-  [-5, 58.6], [-3, 58.65], [-1.8, 57.5], [-2.1, 56.9], [-2.6, 56.3], [-3.1, 56.05], [-2, 55.85], [-1.6, 55.6], [-1.4, 54.9], [-0.6, 54.5], [0.1, 53.6], [0.3, 53.1], [1.7, 52.7], [1.6, 52.1], [0.9, 51.6], [1.4, 51.2], [0.3, 50.8], [-1.1, 50.8], [-2, 50.6], [-3.4, 50.6], [-4.2, 50.35], [-5.7, 50.05], [-5, 50.6], [-4.2, 51.15], [-3, 51.25], [-3.2, 51.5], [-4.3, 51.6], [-5.3, 51.75], [-4.4, 52.2], [-4.1, 52.9], [-4.7, 52.8], [-4.4, 53.4], [-3.1, 53.4], [-3, 53.9], [-3.4, 54.5], [-3.6, 54.9], [-4.4, 54.7], [-5, 54.7], [-5.1, 55.4], [-4.9, 55.9], [-5.6, 56.1], [-5.7, 56.7], [-6.2, 57.4], [-5.6, 57.9],
+  [-5, 58.62],
+  [-3.4, 58.65],
+  [-3.05, 58.4],
+  [-4.0, 57.9],
+  [-3.6, 57.65],
+  [-1.8, 57.6],
+  [-2.1, 56.9],
+  [-2.6, 56.35],
+  [-3.1, 56.0],
+  [-2, 55.9],
+  [-1.6, 55.6],
+  [-1.3, 54.8],
+  [-0.4, 54.3],
+  [0.1, 53.6],
+  [0.3, 53.1],
+  [1.7, 52.7],
+  [1.6, 52.1],
+  [0.9, 51.65],
+  [1.4, 51.25],
+  [0.9, 50.95],
+  [0.3, 50.78],
+  [-1.1, 50.8],
+  [-2, 50.62],
+  [-3.0, 50.68],
+  [-3.5, 50.4],
+  [-4.2, 50.35],
+  [-5.1, 50.0],
+  [-5.7, 50.07],
+  [-5.2, 50.45],
+  [-4.5, 50.95],
+  [-4.2, 51.2],
+  [-3.0, 51.2],
+  [-2.7, 51.5],
+  [-3.2, 51.42],
+  [-4.3, 51.58],
+  [-5.3, 51.75],
+  [-5.1, 52.05],
+  [-4.2, 52.4],
+  [-4.1, 52.9],
+  [-4.7, 52.82],
+  [-4.4, 53.4],
+  [-3.1, 53.35],
+  [-2.95, 53.9],
+  [-3.4, 54.5],
+  [-3.6, 54.95],
+  [-4.4, 54.72],
+  [-4.95, 54.65],
+  [-5.1, 55.0],
+  [-4.7, 55.5],
+  [-4.9, 55.9],
+  [-5.6, 55.4],
+  [-5.5, 56.1],
+  [-5.7, 56.7],
+  [-6.2, 57.35],
+  [-5.7, 57.9],
+  [-5.1, 58.3],
 ];
 const IE: [number, number][] = [
-  [-6.2, 55.2], [-5.5, 54.6], [-6.1, 54], [-6.1, 53.3], [-6, 52.4], [-6.4, 52.2], [-7.5, 52], [-8.5, 51.6], [-9.8, 51.5], [-10.4, 52.1], [-9.5, 52.6], [-9.5, 53.1], [-10.1, 53.5], [-9.9, 54.2], [-8.6, 54.3], [-8.6, 54.7], [-8.4, 55.2], [-7.3, 55.4],
+  [-6.2, 55.2],
+  [-5.5, 54.6],
+  [-6.1, 54],
+  [-6.1, 53.3],
+  [-6.0, 52.6],
+  [-6.35, 52.2],
+  [-7.5, 52.0],
+  [-8.4, 51.65],
+  [-9.8, 51.5],
+  [-10.4, 52.1],
+  [-9.5, 52.6],
+  [-9.4, 53.1],
+  [-10.1, 53.5],
+  [-9.9, 54.2],
+  [-8.6, 54.3],
+  [-8.6, 54.7],
+  [-8.3, 55.2],
+  [-7.3, 55.35],
+];
+/** The north coast of France, from the tip of Brittany to Calais, closed off the edges of the map. */
+const FR: [number, number][] = [
+  [-4.75, 48.35],
+  [-4.6, 48.62],
+  [-3.9, 48.72],
+  [-3.2, 48.84],
+  [-2.65, 48.53],
+  [-2.3, 48.68],
+  [-1.95, 48.66],
+  [-1.55, 48.66],
+  [-1.58, 48.95],
+  [-1.7, 49.35],
+  [-1.95, 49.72],
+  [-1.6, 49.66],
+  [-1.25, 49.7],
+  [-1.15, 49.4],
+  [-0.5, 49.33],
+  [0.15, 49.45],
+  [0.5, 49.82],
+  [1.4, 50.1],
+  [1.62, 50.65],
+  [1.85, 50.97],
+  [2.6, 51.1],
+  [6, 51.4],
+  [6, 46],
+  [-2.2, 46],
+  [-2.25, 47.15],
+  [-3.1, 47.5],
+  [-4.1, 47.82],
+  [-4.4, 47.83],
+  [-4.6, 48.05],
+  [-4.75, 48.15],
 ];
 
 /** A smooth closed outline through the points (Catmull-Rom → Bézier), for a hand-drawn look. */
@@ -31,7 +141,10 @@ function blob(points: [number, number][]) {
   const n = p.length;
   let d = `M${p[0][0]} ${p[0][1]}`;
   for (let i = 0; i < n; i++) {
-    const p0 = p[(i - 1 + n) % n], p1 = p[i], p2 = p[(i + 1) % n], p3 = p[(i + 2) % n];
+    const p0 = p[(i - 1 + n) % n],
+      p1 = p[i],
+      p2 = p[(i + 1) % n],
+      p3 = p[(i + 2) % n];
     const c1 = [p1[0] + (p2[0] - p0[0]) / 6, p1[1] + (p2[1] - p0[1]) / 6];
     const c2 = [p2[0] - (p3[0] - p1[0]) / 6, p2[1] - (p3[1] - p1[1]) / 6];
     d += ` C${c1[0].toFixed(1)} ${c1[1].toFixed(1)} ${c2[0].toFixed(1)} ${c2[1].toFixed(1)} ${p2[0].toFixed(1)} ${p2[1].toFixed(1)}`;
@@ -39,42 +152,229 @@ function blob(points: [number, number][]) {
   return d + "Z";
 }
 
-/** Map position of each stop, by world id. The two American stops sit in the inset. */
-const STOP: Record<string, [number, number]> = {
-  bretagne: [290, 310], // in the Brittany inset, bottom right
-  gilford: P(-7.0, 54.15), // drawn a little south-west of its real place, so Belfast stays readable
-  belfast: P(-5.93, 54.6),
-  w1: P(-9.38, 53.02),
-  cork: P(-8.3, 51.86),
-  wales: P(-4.98, 52.0),
-  w2: P(-5.48, 50.25),
-  w3: P(-0.12, 51.5),
-  scotland: P(-4.22, 57.48),
-  w4: [112, 318],
-  w5: [36, 306],
-};
-
-/** A gentle curve between two stops (bulging to one side), and its midpoint. */
-function leg(a: [number, number], b: [number, number], bend = 0.22) {
-  const mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2;
-  const dx = b[0] - a[0], dy = b[1] - a[1];
-  const cx = mx - dy * bend, cy = my + dx * bend;
-  return {
-    d: `M${a[0]} ${a[1]} Q${cx} ${cy} ${b[0]} ${b[1]}`,
-    mid: [0.25 * a[0] + 0.5 * cx + 0.25 * b[0], 0.25 * a[1] + 0.5 * cy + 0.25 * b[1]] as [number, number],
-    /** points along the curve, for Come Back's walk */
-    at: (t: number): [number, number] => [(1 - t) ** 2 * a[0] + 2 * (1 - t) * t * cx + t * t * b[0], (1 - t) ** 2 * a[1] + 2 * (1 - t) * t * cy + t * t * b[1]],
-  };
+/** A smooth open line through map points: its path, and points along it (for Come Back's walk). */
+function line(p: [number, number][]) {
+  const n = p.length;
+  const at = (i: number) => p[Math.max(0, Math.min(n - 1, i))];
+  let d = `M${p[0][0].toFixed(1)} ${p[0][1].toFixed(1)}`;
+  const pts: [number, number][] = [p[0]];
+  for (let i = 0; i < n - 1; i++) {
+    const p0 = at(i - 1),
+      p1 = at(i),
+      p2 = at(i + 1),
+      p3 = at(i + 2);
+    const c1: [number, number] = [
+      p1[0] + (p2[0] - p0[0]) / 6,
+      p1[1] + (p2[1] - p0[1]) / 6,
+    ];
+    const c2: [number, number] = [
+      p2[0] - (p3[0] - p1[0]) / 6,
+      p2[1] - (p3[1] - p1[1]) / 6,
+    ];
+    d += ` C${c1[0].toFixed(1)} ${c1[1].toFixed(1)} ${c2[0].toFixed(1)} ${c2[1].toFixed(1)} ${p2[0].toFixed(1)} ${p2[1].toFixed(1)}`;
+    for (let k = 1; k <= 6; k++) {
+      const t = k / 6,
+        u = 1 - t;
+      pts.push([
+        u * u * u * p1[0] +
+          3 * u * u * t * c1[0] +
+          3 * u * t * t * c2[0] +
+          t * t * t * p2[0],
+        u * u * u * p1[1] +
+          3 * u * u * t * c1[1] +
+          3 * u * t * t * c2[1] +
+          t * t * t * p2[1],
+      ]);
+    }
+  }
+  return { d, pts };
 }
 
+/** The United States inset, top left, over the Atlantic. Inside it, a small sketch of the country. */
+const US = { x: 8, y: 8, w: 120, h: 76 };
+const U = (lon: number, lat: number): [number, number] => [
+  US.x + 10 + (lon + 125) * 1.72,
+  US.y + 7 + (49.5 - lat) * 2.05,
+];
+const US_SHAPE: [number, number][] = [
+  [-124.7, 48.4],
+  [-124, 46],
+  [-124.3, 42],
+  [-122.4, 37.8],
+  [-120.6, 34.5],
+  [-117.1, 32.5],
+  [-111, 31.3],
+  [-106.5, 31.8],
+  [-104, 29.5],
+  [-101.5, 29.8],
+  [-99.5, 27],
+  [-97.2, 25.9],
+  [-97.4, 27.8],
+  [-94.7, 29.4],
+  [-90, 29.1],
+  [-89.2, 30.2],
+  [-85, 29.7],
+  [-82.7, 27.5],
+  [-81.2, 25.3],
+  [-80.1, 26.5],
+  [-81.2, 30],
+  [-80.5, 32.5],
+  [-76, 35],
+  [-76, 37],
+  [-74, 40.5],
+  [-70, 41.6],
+  [-70.6, 43],
+  [-67, 44.8],
+  [-68.8, 47.3],
+  [-71.5, 45],
+  [-75, 45],
+  [-79, 43.4],
+  [-83, 42],
+  [-82.5, 45.5],
+  [-84.5, 46.5],
+  [-89, 48],
+  [-95.2, 49],
+  [-123, 49],
+];
+function usPath() {
+  const p = US_SHAPE.map(([lon, lat]) => U(lon, lat));
+  return (
+    "M" + p.map(([x, y]) => `${x.toFixed(1)} ${y.toFixed(1)}`).join(" L") + "Z"
+  );
+}
+
+/** Where each stop is drawn. Gilford and Belfast are pulled a little apart so both stay easy to touch. */
+const STOP: Record<string, [number, number]> = {
+  bretagne: P(-1.73, 48.18),
+  gilford: P(-6.95, 54.05),
+  belfast: P(-5.7, 54.78),
+  w1: P(-9.3, 53.05),
+  cork: P(-8.47, 51.9),
+  wales: P(-4.8, 51.92),
+  w2: P(-5.3, 50.22),
+  w3: P(-0.12, 51.5),
+  scotland: P(-4.22, 57.48),
+  w4: U(-90.07, 29.95),
+  w5: U(-120, 35.4),
+};
+const CHERBOURG = P(-1.62, 49.64);
+
+type Mode = "road" | "ferry" | "train" | "plane";
+/** How Lisa and Come Back reach each stop, piece by piece, following the arrival stories. */
+const ROUTE: Record<string, { mode: Mode; via: [number, number][] }[]> = {
+  gilford: [
+    { mode: "road", via: [STOP.bretagne, P(-1.35, 48.9), CHERBOURG] },
+    {
+      mode: "ferry",
+      via: [
+        CHERBOURG,
+        P(-3.4, 49.85),
+        P(-6.0, 49.55),
+        P(-6.6, 50.9),
+        P(-6.0, 52.2),
+        P(-5.75, 52.95),
+        P(-6.1, 53.35),
+      ],
+    },
+    { mode: "road", via: [P(-6.1, 53.35), P(-6.4, 53.85), STOP.gilford] },
+  ],
+  belfast: [
+    { mode: "train", via: [STOP.gilford, P(-6.25, 54.55), STOP.belfast] },
+  ],
+  w1: [
+    {
+      mode: "train",
+      via: [STOP.belfast, P(-6.9, 54.75), P(-8.2, 54.0), STOP.w1],
+    },
+  ],
+  cork: [{ mode: "train", via: [STOP.w1, P(-8.95, 52.5), STOP.cork] }],
+  wales: [
+    { mode: "road", via: [STOP.cork, P(-7.5, 52.05), P(-6.4, 52.25)] },
+    { mode: "ferry", via: [P(-6.4, 52.25), P(-5.6, 52.12), STOP.wales] },
+  ],
+  w2: [
+    {
+      mode: "train",
+      via: [
+        STOP.wales,
+        P(-3.9, 51.75),
+        P(-3.1, 51.55),
+        P(-2.6, 51.45),
+        P(-3.3, 51.05),
+        P(-4.4, 50.75),
+        STOP.w2,
+      ],
+    },
+  ],
+  w3: [
+    {
+      mode: "train",
+      via: [STOP.w2, P(-4.1, 50.5), P(-2.9, 50.8), P(-1.3, 51.25), STOP.w3],
+    },
+  ],
+  scotland: [
+    {
+      mode: "train",
+      via: [
+        STOP.w3,
+        P(-1.5, 53.2),
+        P(-2.2, 55.0),
+        P(-3.2, 55.9),
+        P(-3.9, 56.8),
+        STOP.scotland,
+      ],
+    },
+  ],
+  w4: [{ mode: "plane", via: [STOP.scotland, [150, 30], [112, 40], STOP.w4] }],
+  w5: [
+    { mode: "train", via: [STOP.w4, U(-97, 30.4), U(-106.5, 32.2), STOP.w5] },
+  ],
+};
+
+/** Ink of each kind of line, once travelled. */
+const INK: Record<Mode, { stroke: string; width: number; dash?: string }> = {
+  road: { stroke: "#9a6a36", width: 2.2, dash: "5 3.5" },
+  ferry: { stroke: "#2c7d95", width: 2.4, dash: "0.1 4.4" },
+  train: { stroke: "#4a3b2c", width: 2.2 },
+  plane: { stroke: "#5d6f9c", width: 1.6, dash: "6 4" },
+};
+
+/** Which side of its medallion each stop's name sits on. */
+const LABEL: Record<string, "l" | "r" | "t" | "b"> = {
+  bretagne: "b",
+  gilford: "l",
+  belfast: "r",
+  w1: "l",
+  cork: "b",
+  wales: "t",
+  w2: "b",
+  w3: "b",
+  scotland: "r",
+  w4: "t",
+  w5: "t",
+};
+const SHORT: Record<string, string> = {
+  bretagne: "La Chapelle",
+  w1: "Ouest irlandais",
+  wales: "Pembrokeshire",
+  w2: "Cornouailles",
+  scotland: "Highlands",
+  w4: "Louisiane",
+  w5: "Californie",
+};
+
 /** Where the sun goes down on the map: low over the Atlantic, west of Ireland. The moon rises in the east. */
-const SUN: [number, number] = [30, 96];
-const MOON: [number, number] = [322, 40];
+const SUN: [number, number] = [12, 262];
+const MOON: [number, number] = [330, 34];
 /** Light comes from the west-north-west: shadows fall to the east-south-east. */
 const SHADOW: [number, number] = [5, 4];
 
 /** The map's light for this hour: a golden hour by day, the full sunset at dusk, moonlight at night. */
-function mapLight(phase: ReturnType<typeof useLightPhase>): { p: Palette; k: number; night: boolean } {
+function mapLight(phase: ReturnType<typeof useLightPhase>): {
+  p: Palette;
+  k: number;
+  night: boolean;
+} {
   if (phase === "night") return { p: PALETTES.night, k: 0.55, night: true };
   if (phase === "dawn") return { p: PALETTES.dawn, k: 0.8, night: false };
   return { p: PALETTES.dusk, k: phase === "day" ? 0.6 : 0.9, night: false };
@@ -85,35 +385,83 @@ const HERE_KEY = "eo-map-here";
 
 export type StopState = "done" | "current" | "open" | "locked";
 
-export function TravelMap({ states, stage, equipped, onStop }: { states: Record<string, StopState>; stage: CompanionStage; equipped: Record<string, string>; onStop: (worldId: string) => void }) {
+export function TravelMap({
+  states,
+  stage,
+  equipped,
+  onStop,
+}: {
+  states: Record<string, StopState>;
+  stage: CompanionStage;
+  equipped: Record<string, string>;
+  onStop: (worldId: string) => void;
+}) {
   const reduce = useReducedMotion();
-  const legs = WORLDS.slice(1).map((w, i) => {
-    const from = WORLDS[i];
-    const l = leg(STOP[from.id], STOP[w.id], w.arrival.mode === "plane" ? 0.55 : i % 2 ? 0.2 : -0.2);
-    return { ...l, to: w, travelled: states[w.id] !== "locked" };
+  const legs = WORLDS.slice(1).map((w) => {
+    const parts = ROUTE[w.id].map((r) => ({ mode: r.mode, ...line(r.via) }));
+    const all = line(
+      ROUTE[w.id].flatMap((r, i) => (i ? r.via.slice(1) : r.via)),
+    );
+    return {
+      parts,
+      d: all.d,
+      pts: all.pts,
+      to: w,
+      travelled: states[w.id] !== "locked",
+    };
   });
   const latest = [...legs].reverse().find((l) => l.travelled);
-  const here = WORLDS.find((w) => states[w.id] === "current") ?? WORLDS[WORLDS.length - 1];
+  const here =
+    WORLDS.find((w) => states[w.id] === "current") ?? WORLDS[WORLDS.length - 1];
   const [hx, hy] = STOP[here.id];
   const { p, k, night } = mapLight(useLightPhase(true));
   const [lx, ly] = night ? MOON : SUN;
   const walk = useWalk(here.id, legs, !!reduce);
+  const water = night ? "#e6ecff" : "#3f7884";
 
   return (
     <div className="relative">
-      <svg viewBox={`0 0 ${VB.w} ${VB.h}`} className={"block w-full" + (reduce ? "" : " scene-live")} role="img" aria-label="Carte du voyage">
+      <svg
+        viewBox={`0 0 ${VB.w} ${VB.h}`}
+        className={"block w-full" + (reduce ? "" : " scene-live")}
+        role="img"
+        aria-label="Carte du voyage, de la Bretagne à la Californie"
+      >
         <defs>
-          <pattern id="tm-waves" width="22" height="12" patternUnits="userSpaceOnUse">
-            <path d="M1 8 q5 -5 10 0 t10 0" fill="none" stroke="#9fcfd8" strokeWidth="1.3" strokeLinecap="round" />
+          <pattern
+            id="tm-waves"
+            width="22"
+            height="12"
+            patternUnits="userSpaceOnUse"
+          >
+            <path
+              d="M1 8 q5 -5 10 0 t10 0"
+              fill="none"
+              stroke="#9fcfd8"
+              strokeWidth="1.1"
+              strokeLinecap="round"
+            />
           </pattern>
-          <linearGradient id="tm-sky" x1="0" y1="0" x2="1" y2="0.35">
-            <stop offset="0" stopColor={p.wash ? p.wash[1] : p.glow} stopOpacity={0.55 * k} />
-            <stop offset="0.45" stopColor={p.wash ? p.wash[1] : p.glow} stopOpacity={0.14 * k} />
-            <stop offset="1" stopColor={p.wash ? p.wash[0] : p.glow} stopOpacity={0.22 * k} />
+          <linearGradient id="tm-sky" x1="0" y1="0.6" x2="1" y2="0.2">
+            <stop
+              offset="0"
+              stopColor={p.wash ? p.wash[1] : p.glow}
+              stopOpacity={0.5 * k}
+            />
+            <stop
+              offset="0.45"
+              stopColor={p.wash ? p.wash[1] : p.glow}
+              stopOpacity={0.12 * k}
+            />
+            <stop
+              offset="1"
+              stopColor={p.wash ? p.wash[0] : p.glow}
+              stopOpacity={0.2 * k}
+            />
           </linearGradient>
           <radialGradient id="tm-bloom">
-            <stop offset="0" stopColor={p.glow} stopOpacity={0.75 * k} />
-            <stop offset="0.3" stopColor={p.glow} stopOpacity={0.3 * k} />
+            <stop offset="0" stopColor={p.glow} stopOpacity={0.7 * k} />
+            <stop offset="0.3" stopColor={p.glow} stopOpacity={0.28 * k} />
             <stop offset="1" stopColor={p.glow} stopOpacity="0" />
           </radialGradient>
           <radialGradient id="tm-halo">
@@ -137,158 +485,487 @@ export function TravelMap({ states, stage, equipped, onStop }: { states: Record<
           </filter>
         </defs>
         {/* sea, warmed from the west by the low sun (or cooled by the moon) */}
-        <rect width={VB.w} height={VB.h} fill={night ? mix("#cfe9ee", "#2a3a6a", 0.55) : "#cfe9ee"} />
-        <rect width={VB.w} height={VB.h} fill="url(#tm-waves)" opacity="0.55" />
+        <rect
+          width={VB.w}
+          height={VB.h}
+          fill={night ? mix("#cfe9ee", "#2a3a6a", 0.55) : "#cfe9ee"}
+        />
+        <rect width={VB.w} height={VB.h} fill="url(#tm-waves)" opacity="0.4" />
         <rect width={VB.w} height={VB.h} fill="url(#tm-sky)" />
         <circle cx={lx} cy={ly} r="190" fill="url(#tm-bloom)" />
         {/* the sun's path on the water, glinting */}
-        <g className={night ? "opacity-70" : undefined}>
+        <g
+          className={night ? "opacity-70" : undefined}
+          transform={`translate(${lx - 30} ${ly - 130})`}
+        >
           {GLINTS.map(([x, y, w], i) => (
-            <rect key={i} className="sc-glint" x={(night ? MOON[0] - (x - SUN[0]) : x) - w / 2} y={y + (night ? MOON[1] - SUN[1] : 0)} width={w} height="1.6" rx="0.8" fill={p.glint} style={{ animationDelay: `${(i * 0.37) % 2.3}s` }} />
+            <rect
+              key={i}
+              className="sc-glint"
+              x={x - w / 2}
+              y={y}
+              width={w}
+              height="1.6"
+              rx="0.8"
+              fill={p.glint}
+              style={{ animationDelay: `${(i * 0.37) % 2.3}s` }}
+            />
           ))}
         </g>
         {/* land: cast shadow, warm rim on the side facing the light, pale shore, then the land itself */}
-        {[IE, GB].map((pts, i) => (
+        {[IE, GB, FR].map((pts, i) => (
           <g key={i}>
-            <path d={blob(pts)} transform={`translate(${night ? -SHADOW[0] * 0.5 : SHADOW[0]} ${SHADOW[1]})`} fill={p.shadow} opacity={p.shadowOpacity * 1.1} />
-            <path d={blob(pts)} transform={night ? "translate(1.4 -1.2)" : "translate(-1.6 -1.3)"} fill="none" stroke={p.rim} strokeWidth="8" strokeLinejoin="round" opacity={p.rimOpacity * k} />
-            <path d={blob(pts)} fill="#bfe0c6" stroke="#f6f1e2" strokeWidth="7" strokeLinejoin="round" />
-            <path d={blob(pts)} fill={i === 0 ? "#9fcf8d" : "#b4d68f"} stroke="#7a9d6a" strokeWidth="1.4" />
+            <path
+              d={blob(pts)}
+              transform={`translate(${night ? -SHADOW[0] * 0.5 : SHADOW[0]} ${SHADOW[1]})`}
+              fill={p.shadow}
+              opacity={p.shadowOpacity * 1.1}
+            />
+            <path
+              d={blob(pts)}
+              transform={night ? "translate(1.4 -1.2)" : "translate(-1.6 -1.3)"}
+              fill="none"
+              stroke={p.rim}
+              strokeWidth="8"
+              strokeLinejoin="round"
+              opacity={p.rimOpacity * k}
+            />
+            <path
+              d={blob(pts)}
+              fill="#bfe0c6"
+              stroke="#f6f1e2"
+              strokeWidth="6"
+              strokeLinejoin="round"
+            />
+            <path
+              d={blob(pts)}
+              fill={["#9fcf8d", "#b4d68f", "#c6dc98"][i]}
+              stroke="#7a9d6a"
+              strokeWidth="1.3"
+            />
           </g>
         ))}
-        {/* hills and a few trees for texture, each with its shadow and a lit western slope */}
+        {/* hills for texture, each with its shadow and a lit western slope */}
         {[
-          [-4.5, 57.1], [-3.6, 56.8], [-5.1, 56.4], [-3.8, 52.6], [-3.4, 54.4], [-8.2, 53.6], [-9.4, 52.1], [-2.1, 54.2],
+          [-4.9, 57.0],
+          [-3.7, 56.75],
+          [-5.0, 56.3],
+          [-3.6, 52.5],
+          [-3.1, 54.45],
+          [-8.3, 53.5],
+          [-9.7, 51.9],
+          [-2.2, 54.1],
+          [-3.9, 50.6],
+          [-3.6, 48.4],
         ].map(([lon, lat], i) => {
           const [x, y] = P(lon, lat);
           return (
             <g key={i}>
-              <path d={`M${x} ${y - 10} L${x + 9} ${y + 4} L${x + 16} ${y + 6} Z`} fill={p.shadow} opacity={p.shadowOpacity * 0.9} />
-              <path d={`M${x - 9} ${y + 4} q9 -14 18 0 Z`} fill="#86b673" opacity="0.85" />
-              <path d={`M${x - 9} ${y + 4} q4.5 -12 9 -10 Z`} fill={p.rim} opacity={p.rimOpacity * k * 0.8} />
+              <path
+                d={`M${x} ${y - 8} L${x + 8} ${y + 3} L${x + 13} ${y + 5} Z`}
+                fill={p.shadow}
+                opacity={p.shadowOpacity * 0.8}
+              />
+              <path
+                d={`M${x - 7} ${y + 3} q7 -11 14 0 Z`}
+                fill="#86b673"
+                opacity="0.8"
+              />
+              <path
+                d={`M${x - 7} ${y + 3} q3.5 -9.5 7 -8 Z`}
+                fill={p.rim}
+                opacity={p.rimOpacity * k * 0.8}
+              />
             </g>
           );
         })}
-        {/* mist banks drifting over the Irish Sea and the Atlantic */}
+        {/* mist banks drifting over the Irish Sea, the Atlantic and the Channel */}
         <g className="pointer-events-none">
-          <ellipse className="sc-mist" cx="150" cy="208" rx="70" ry="9" fill="url(#tm-mist)" opacity={p.mistOpacity * k} />
-          <ellipse className="sc-mist" cx="60" cy="150" rx="56" ry="7" fill="url(#tm-mist)" opacity={p.mistOpacity * k * 0.9} style={{ animationDelay: "-6s" }} />
-          <ellipse className="sc-mist" cx="230" cy="250" rx="80" ry="8" fill="url(#tm-mist)" opacity={p.mistOpacity * k * 0.8} style={{ animationDelay: "-11s" }} />
+          <ellipse
+            className="sc-mist"
+            cx="190"
+            cy="190"
+            rx="44"
+            ry="7"
+            fill="url(#tm-mist)"
+            opacity={p.mistOpacity * k}
+          />
+          <ellipse
+            className="sc-mist"
+            cx="60"
+            cy="300"
+            rx="56"
+            ry="7"
+            fill="url(#tm-mist)"
+            opacity={p.mistOpacity * k * 0.9}
+            style={{ animationDelay: "-6s" }}
+          />
+          <ellipse
+            className="sc-mist"
+            cx="250"
+            cy="318"
+            rx="60"
+            ry="6"
+            fill="url(#tm-mist)"
+            opacity={p.mistOpacity * k * 0.8}
+            style={{ animationDelay: "-11s" }}
+          />
         </g>
-        {/* the United States, as a separate inset across the Atlantic */}
+        {/* sea names, faint */}
+        <g
+          fontStyle="italic"
+          fill={water}
+          fontFamily="var(--font-display)"
+          opacity="0.85"
+        >
+          <text x="62" y="352" textAnchor="middle" fontSize="10">
+            Océan
+          </text>
+          <text x="62" y="364" textAnchor="middle" fontSize="10">
+            Atlantique
+          </text>
+          <text x="224" y="339" textAnchor="middle" fontSize="8.5">
+            La Manche
+          </text>
+          <text x="306" y="150" textAnchor="middle" fontSize="9">
+            Mer du Nord
+          </text>
+        </g>
+        {/* a compass rose in the North Sea */}
+        <g transform="translate(318 74)" opacity="0.8">
+          <circle r="13" fill="none" stroke={water} strokeWidth="0.8" />
+          <path d="M0 -15 L3 0 L0 15 L-3 0Z" fill={water} />
+          <path d="M-15 0 L0 -2.4 L15 0 L0 2.4Z" fill={water} opacity="0.55" />
+          <text
+            y="-18.5"
+            textAnchor="middle"
+            fontSize="8"
+            fontWeight="800"
+            fill={water}
+          >
+            N
+          </text>
+        </g>
+        {/* the United States, as an inset across the Atlantic */}
         <g>
-          <rect x={8 + SHADOW[0]} y={276 + SHADOW[1]} width="128" height="60" rx="12" fill={p.shadow} opacity={p.shadowOpacity} />
-          <rect x="8" y="276" width="128" height="60" rx="12" fill="#f6efdc" stroke="#d9c7a6" strokeWidth="2" />
-          <path d="M18 292 Q30 284 58 286 L96 284 Q118 286 124 292 L126 312 Q118 316 112 324 L100 318 Q84 322 70 318 Q50 326 36 318 Q20 312 18 300 Z" fill="#e8c98d" stroke="#c49a5a" strokeWidth="1.4" />
-          <text x="72" y="332" textAnchor="middle" fontSize="8.5" fontWeight="800" fill="#7a5512" letterSpacing="1.2">
+          <rect
+            x={US.x + SHADOW[0]}
+            y={US.y + SHADOW[1]}
+            width={US.w}
+            height={US.h}
+            rx="10"
+            fill={p.shadow}
+            opacity={p.shadowOpacity}
+          />
+          <rect
+            x={US.x}
+            y={US.y}
+            width={US.w}
+            height={US.h}
+            rx="10"
+            fill="#f6efdc"
+            stroke="#d9c7a6"
+            strokeWidth="2"
+            strokeDasharray="0"
+          />
+          <path
+            d={usPath()}
+            fill="#e8cf96"
+            stroke="#c49a5a"
+            strokeWidth="1.2"
+            strokeLinejoin="round"
+          />
+          <text
+            x={US.x + US.w - 8}
+            y={US.y + US.h - 7}
+            textAnchor="end"
+            fontSize="7.5"
+            fontWeight="800"
+            fill="#7a5512"
+            letterSpacing="1.1"
+          >
             ÉTATS-UNIS
           </text>
         </g>
-        {/* Brittany, where the journey starts and ends, as an inset (the ferry leaves from Cherbourg) */}
-        <g>
-          <rect x={222 + SHADOW[0]} y={270 + SHADOW[1]} width="130" height="66" rx="12" fill={p.shadow} opacity={p.shadowOpacity} />
-          <rect x="222" y="270" width="130" height="66" rx="12" fill="#f6efdc" stroke="#d9c7a6" strokeWidth="2" />
-          <path d="M232 300 Q238 290 252 292 L266 288 Q278 286 286 292 L300 294 Q306 290 312 292 L318 286 Q320 280 326 280 L332 282 Q334 290 336 296 L344 298 Q346 312 340 324 L300 328 Q284 330 270 326 Q254 324 244 318 Q232 312 232 300 Z" fill="#c9df9f" stroke="#8fae6a" strokeWidth="1.4" />
-          <circle cx="328" cy="283" r="2.6" fill="#3e6fa0" stroke="#fff" strokeWidth="1" />
-          <text x="328" y="278" textAnchor="middle" fontSize="7" fontWeight="700" fill="#3e6fa0">Cherbourg</text>
-          <text x="262" y="332" textAnchor="middle" fontSize="8.5" fontWeight="800" fill="#5b7a3a" letterSpacing="1.2">
-            BRETAGNE
-          </text>
-        </g>
-        <text x="179" y="331" textAnchor="middle" fontSize="9" fontStyle="italic" fill={night ? "#e6ecff" : "#3f7884"} fontFamily="var(--font-display)">
-          Océan Atlantique
-        </text>
-        <text x="104" y="58" textAnchor="middle" fontSize="8" fontStyle="italic" fill={night ? "#e6ecff" : "#3f7884"} fontFamily="var(--font-display)">
-          Atlantique Nord
-        </text>
         {/* the low sun itself, half set on the western edge (the moon at night) */}
         <circle cx={lx} cy={ly} r={night ? 34 : 44} fill="url(#tm-halo)" />
         <circle cx={lx} cy={ly} r={night ? 9 : 13} fill="url(#tm-disc)" />
         {/* the colour of the hour over everything drawn so far */}
-        <rect width={VB.w} height={VB.h} fill={p.grade ?? "transparent"} opacity={(p.gradeOpacity ?? 0) * k * 0.6} style={{ mixBlendMode: "multiply" }} />
+        <rect
+          width={VB.w}
+          height={VB.h}
+          fill={p.grade ?? "transparent"}
+          opacity={(p.gradeOpacity ?? 0) * k * 0.6}
+          style={{ mixBlendMode: "multiply" }}
+        />
         <rect width={VB.w} height={VB.h} filter="url(#tm-paper)" />
 
-        {/* the route */}
-        {legs.map((l, i) => (
-          <g key={i}>
-            {l.travelled && <path d={l.d} fill="none" stroke={p.glow} strokeWidth="9" strokeLinecap="round" opacity={0.35 * k} />}
-            <path d={l.d} fill="none" stroke="#fffaf0" strokeWidth="5" strokeLinecap="round" opacity="0.8" />
-            <path d={l.d} fill="none" stroke={l.travelled ? "#e9a72b" : "#8f8a7d"} strokeWidth={l.travelled ? 3 : 2} strokeDasharray={l.travelled ? "6 5" : "3 6"} strokeLinecap="round" />
-          </g>
-        ))}
-        {/* vehicle badges at the middle of each leg */}
-        {legs.map((l, i) => (
-          <g key={`v${i}`} transform={`translate(${l.mid[0]} ${l.mid[1]})`} opacity={l.travelled ? 1 : 0.55}>
-            <circle r="8.5" fill={l.travelled ? "#fffdf8" : "#efe8d8"} stroke={l.travelled ? "#e9a72b" : "#b9b2a2"} strokeWidth="1.6" />
-            <Icon name={l.to.arrival.mode} size={11} x={-5.5} y={-5.5} className={l.travelled ? "text-teal-ink" : "text-faint"} strokeWidth={2.2} />
-          </g>
-        ))}
-        {/* the latest leg's vehicle rides along the route */}
+        {/* the route: drawn in ink only once travelled, each crossing in its own line (nothing ahead, to keep the map light) */}
+        {legs.map((l, i) =>
+          l.parts.map((part, j) =>
+            l.travelled ? (
+              <g key={`${i}-${j}`}>
+                <path
+                  d={part.d}
+                  fill="none"
+                  stroke="#fffaf0"
+                  strokeWidth={INK[part.mode].width + 3}
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  opacity="0.75"
+                />
+                <path
+                  d={part.d}
+                  fill="none"
+                  stroke={INK[part.mode].stroke}
+                  strokeWidth={INK[part.mode].width}
+                  strokeDasharray={INK[part.mode].dash}
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+                {part.mode === "train" && (
+                  <path
+                    d={part.d}
+                    fill="none"
+                    stroke={INK.train.stroke}
+                    strokeWidth="5"
+                    strokeDasharray="0.9 4.2"
+                    opacity="0.7"
+                  />
+                )}
+              </g>
+            ) : null,
+          ),
+        )}
+        {/* Cherbourg, where the ferry leaves */}
+        <g>
+          <circle
+            cx={CHERBOURG[0]}
+            cy={CHERBOURG[1]}
+            r="2.6"
+            fill="#2c7d95"
+            stroke="#fff"
+            strokeWidth="1"
+          />
+          <text
+            x={CHERBOURG[0] + 5}
+            y={CHERBOURG[1] - 3}
+            fontSize="7.5"
+            fontWeight="700"
+            fill="#245f72"
+          >
+            Cherbourg
+          </text>
+        </g>
+        {/* the latest crossing's vehicle rides along the route */}
         {latest && !reduce && (
           <g>
-            <circle r="7" fill="#2f9a92" stroke="#fff" strokeWidth="2">
-              <animateMotion dur="5s" repeatCount="indefinite" path={latest.d} keyPoints="0;1" keyTimes="0;1" calcMode="linear" />
+            <circle r="6.5" fill="#2f9a92" stroke="#fff" strokeWidth="1.8">
+              <animateMotion
+                dur="6s"
+                repeatCount="indefinite"
+                path={latest.d}
+                keyPoints="0;1"
+                keyTimes="0;1"
+                calcMode="linear"
+              />
             </circle>
             <g>
-              <animateMotion dur="5s" repeatCount="indefinite" path={latest.d} keyPoints="0;1" keyTimes="0;1" calcMode="linear" />
-              <Icon name={latest.to.arrival.mode} size={9} x={-4.5} y={-4.5} className="text-paper" strokeWidth={2.4} />
+              <animateMotion
+                dur="6s"
+                repeatCount="indefinite"
+                path={latest.d}
+                keyPoints="0;1"
+                keyTimes="0;1"
+                calcMode="linear"
+              />
+              <Icon
+                name={latest.to.arrival.mode}
+                size={8.5}
+                x={-4.25}
+                y={-4.25}
+                className="text-paper"
+                strokeWidth={2.4}
+              />
             </g>
           </g>
         )}
       </svg>
 
-      {/* stops: real buttons over the drawing */}
+      {/* stops: drawn medallions, real buttons over the map, each with its name (pale until reached) */}
       {WORLDS.map((w) => {
         const [x, y] = STOP[w.id];
         const st = states[w.id];
+        const side = LABEL[w.id];
         return (
-          <motion.button
+          <div
             key={w.id}
-            type="button"
-            data-stop={w.id}
-            onClick={() => onStop(w.id)}
-            aria-label={`Étape ${w.index} : ${w.region}${st === "done" ? ", réussie" : st === "current" ? ", tu es ici" : st === "open" ? ", ouverte" : ", verrouillée"}`}
-            className={
-              "absolute grid -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border-2 text-[11px] font-black " +
-              (st === "done"
-                ? "h-7 w-7 border-paper bg-forest text-paper shadow-[0_2px_0_var(--color-forest-edge)]"
-                : st === "current"
-                  ? "h-8 w-8 border-paper bg-orange text-paper shadow-[0_3px_0_var(--color-orange-edge)]"
-                  : st === "open"
-                    ? "h-7 w-7 border-forest bg-paper text-forest shadow-[0_2px_0_var(--color-forest-edge)]"
-                    : "h-6 w-6 border-paper bg-locked text-faint shadow-[0_2px_0_var(--color-locked-edge)]")
-            }
-            style={{ left: `${(x / VB.w) * 100}%`, top: `${(y / VB.h) * 100}%` }}
-            initial={{ scale: 0 }}
-            animate={{ scale: 1 }}
-            transition={{ type: "spring", stiffness: 380, damping: 16, delay: 0.1 + w.index * 0.05 }}
-            whileTap={{ scale: 0.88 }}
+            className="absolute -translate-x-1/2 -translate-y-1/2"
+            style={{
+              left: `${(x / VB.w) * 100}%`,
+              top: `${(y / VB.h) * 100}%`,
+            }}
           >
-            {st === "current" && <span className="ping-soft absolute inset-0 rounded-full bg-orange/50" aria-hidden />}
-            {st === "done" ? <Icon name="check" size={14} strokeWidth={3} /> : <span className="relative">{w.index}</span>}
-          </motion.button>
+            <motion.button
+              type="button"
+              data-stop={w.id}
+              onClick={() => onStop(w.id)}
+              aria-label={`Étape ${w.index} : ${w.region}${st === "done" ? ", réussie" : st === "current" ? ", tu es ici" : st === "open" ? ", ouverte" : ", verrouillée"}`}
+              className={
+                "relative block h-[30px] w-[30px] rounded-full border-[2.5px] bg-paper p-0 " +
+                (st === "done"
+                  ? "border-[#e2a93b] shadow-[0_2px_0_#b98325]"
+                  : st === "current"
+                    ? "border-orange shadow-[0_2px_0_var(--color-orange-edge)]"
+                    : st === "open"
+                      ? "border-forest shadow-[0_2px_0_var(--color-forest-edge)]"
+                      : "border-[#d7cfbd] shadow-[0_1.5px_0_#bdb4a0]")
+              }
+              initial={{ scale: 0 }}
+              animate={{ scale: 1 }}
+              transition={{
+                type: "spring",
+                stiffness: 380,
+                damping: 16,
+                delay: 0.1 + w.index * 0.05,
+              }}
+              whileTap={{ scale: 0.88 }}
+            >
+              {st === "current" && (
+                <span
+                  className="ping-soft absolute -inset-[3px] rounded-full bg-orange/45"
+                  aria-hidden
+                />
+              )}
+              <svg
+                viewBox="0 0 24 24"
+                className={
+                  "relative h-full w-full overflow-hidden rounded-full" +
+                  (st === "locked" ? " opacity-55 grayscale" : "")
+                }
+                aria-hidden
+              >
+                <defs>
+                  <clipPath id={`sp-${w.id}`}>
+                    <circle cx="12" cy="12" r="12" />
+                  </clipPath>
+                </defs>
+                <rect width="24" height="24" fill="#eaf4f2" />
+                <g clipPath={`url(#sp-${w.id})`}>
+                  <StopPicture id={w.id} />
+                </g>
+              </svg>
+              <span
+                aria-hidden
+                className={
+                  "absolute -bottom-1 -right-1.5 grid h-[15px] min-w-[15px] place-items-center rounded-full border-[1.5px] border-paper px-0.5 text-[9px] font-black leading-none " +
+                  (st === "done"
+                    ? "bg-[#e2a93b] text-paper"
+                    : st === "current"
+                      ? "bg-orange text-paper"
+                      : st === "open"
+                        ? "bg-forest text-paper"
+                        : "bg-[#d7cfbd] text-[#6b6455]")
+                }
+              >
+                {st === "done" ? (
+                  <Icon name="check" size={9} strokeWidth={3.4} />
+                ) : (
+                  w.index
+                )}
+              </span>
+            </motion.button>
+            {
+              <span
+                aria-hidden
+                className={
+                  "pointer-events-none absolute whitespace-nowrap rounded-md bg-paper/90 px-1.5 py-px text-[10.5px] font-extrabold leading-tight shadow-[0_1px_0_rgba(0,0,0,0.08)] " +
+                  (st === "current"
+                    ? "text-orange-ink"
+                    : st === "locked"
+                      ? "bg-paper/75 font-bold text-muted"
+                      : "text-ink/80") +
+                  " " +
+                  (w.id === "w1" ? "text-right " : "") +
+                  (side === "b"
+                    ? "left-1/2 top-full mt-1.5 -translate-x-1/2"
+                    : side === "t"
+                      ? "bottom-full left-1/2 mb-1 -translate-x-1/2"
+                      : side === "l"
+                        ? "right-full top-1/2 mr-1.5 -translate-y-1/2"
+                        : "left-full top-1/2 ml-2 -translate-y-1/2")
+                }
+              >
+                {w.id === "w1" ? (
+                  <>
+                    Ouest
+                    <br />
+                    irlandais
+                  </>
+                ) : (
+                  (SHORT[w.id] ?? w.region)
+                )}
+              </span>
+            }
+          </div>
         );
       })}
       {/* Come Back walks along the route to the new stop (once), then waits there */}
       <motion.div
         className="pointer-events-none absolute inset-0"
         initial={false}
-        animate={walk ? { x: [walk[0], ...walk].map(([x]) => `${(x / VB.w) * 100}%`), y: [walk[0], ...walk].map(([, y]) => `${(y / VB.h) * 100}%`) } : { x: `${(hx / VB.w) * 100}%`, y: `${(hy / VB.h) * 100}%` }}
-        transition={walk ? { duration: WALK_HOLD + walkTime(walk), ease: "linear", times: walkTimes(walk.length + 1, walk) } : { duration: 0 }}
+        animate={
+          walk
+            ? {
+                x: [walk[0], ...walk].map(([x]) => `${(x / VB.w) * 100}%`),
+                y: [walk[0], ...walk].map(([, y]) => `${(y / VB.h) * 100}%`),
+              }
+            : { x: `${(hx / VB.w) * 100}%`, y: `${(hy / VB.h) * 100}%` }
+        }
+        transition={
+          walk
+            ? {
+                duration: WALK_HOLD + walkTime(walk),
+                ease: "linear",
+                times: walkTimes(walk.length + 1, walk),
+              }
+            : { duration: 0 }
+        }
         aria-hidden
       >
         <motion.div
           className="absolute left-0 top-0 -translate-x-1/2"
-          style={{ marginTop: -78 }}
+          style={
+            here.id === "bretagne"
+              ? { marginTop: -50, marginLeft: 44 }
+              : { marginTop: hy < 110 ? 18 : -70 }
+          }
           initial={{ y: -20, opacity: 0 }}
-          animate={walk ? { y: [0, 0, ...HOPS], opacity: 1 } : { y: 0, opacity: 1 }}
+          animate={
+            walk ? { y: [0, 0, ...HOPS], opacity: 1 } : { y: 0, opacity: 1 }
+          }
           transition={
             walk
-              ? { y: { duration: WALK_HOLD + walkTime(walk), times: [0, WALK_HOLD / (WALK_HOLD + walkTime(walk)), ...HOPS.map((_, i) => (WALK_HOLD + ((i + 1) / HOPS.length) * walkTime(walk)) / (WALK_HOLD + walkTime(walk)))] }, opacity: { duration: 0.4, delay: 0.3 } }
+              ? {
+                  y: {
+                    duration: WALK_HOLD + walkTime(walk),
+                    times: [
+                      0,
+                      WALK_HOLD / (WALK_HOLD + walkTime(walk)),
+                      ...HOPS.map(
+                        (_, i) =>
+                          (WALK_HOLD +
+                            ((i + 1) / HOPS.length) * walkTime(walk)) /
+                          (WALK_HOLD + walkTime(walk)),
+                      ),
+                    ],
+                  },
+                  opacity: { duration: 0.4, delay: 0.3 },
+                }
               : { type: "spring", stiffness: 260, damping: 14, delay: 0.7 }
           }
         >
-          <Companion size={62} stage={stage} equipped={equipped} mood="happy" />
+          <Companion size={54} stage={stage} equipped={equipped} mood="happy" />
         </motion.div>
       </motion.div>
     </div>
@@ -297,25 +974,43 @@ export function TravelMap({ states, stage, equipped, onStop }: { states: Record<
 
 /** Short glints on the water, in the sun's path west of Ireland (x, y, width). */
 const GLINTS: [number, number, number][] = [
-  [44, 104, 16], [58, 110, 10], [40, 116, 22], [66, 122, 12], [50, 128, 18], [78, 134, 9], [42, 140, 14], [62, 146, 20], [36, 154, 10], [74, 160, 13], [52, 168, 16], [68, 178, 9],
+  [44, 104, 16],
+  [58, 110, 10],
+  [40, 116, 22],
+  [66, 122, 12],
+  [50, 128, 18],
+  [78, 134, 9],
+  [42, 140, 14],
+  [62, 146, 20],
+  [36, 154, 10],
+  [74, 160, 13],
+  [52, 168, 16],
+  [68, 178, 9],
 ];
 
 /** Come Back waits this long at the old stop before setting off (seconds). */
 const WALK_HOLD = 1;
-const walkTime = (pts: [number, number][]) => Math.min(4.5, 1.2 + pts.length * 0.07);
+const walkTime = (pts: [number, number][]) =>
+  Math.min(4.5, 1.2 + pts.length * 0.07);
 /** Hops while walking: up and down, ending on the ground. */
 const HOPS = [-7, 0, -7, 0, -7, 0, -7, 0, -7, 0];
 /** Keyframe times: the hold at the start, then the points spread evenly over the walk. */
 function walkTimes(n: number, pts: [number, number][]) {
   const hold = WALK_HOLD / (WALK_HOLD + walkTime(pts));
-  return Array.from({ length: n }, (_, i) => (i === 0 ? 0 : hold + ((i - 1) / (n - 2)) * (1 - hold)));
+  return Array.from({ length: n }, (_, i) =>
+    i === 0 ? 0 : hold + ((i - 1) / (n - 2)) * (1 - hold),
+  );
 }
 
 /**
  * The points Come Back walks through when the current stop has changed since he was last seen on the map
  * (only forwards, along the travelled legs). Null when there is nothing to walk, or with reduced motion.
  */
-function useWalk(hereId: string, legs: { to: { id: string }; at: (t: number) => [number, number] }[], reduce: boolean): [number, number][] | null {
+function useWalk(
+  hereId: string,
+  legs: { to: { id: string }; pts: [number, number][] }[],
+  reduce: boolean,
+): [number, number][] | null {
   const [walk, setWalk] = useState<[number, number][] | null>(null);
   useEffect(() => {
     const prev = localStorage.getItem(HERE_KEY);
@@ -325,7 +1020,10 @@ function useWalk(hereId: string, legs: { to: { id: string }; at: (t: number) => 
     const to = WORLDS.findIndex((w) => w.id === hereId);
     if (from < 0 || to <= from) return;
     const pts: [number, number][] = [];
-    for (const l of legs.slice(from, to)) for (let i = 0; i <= 12; i++) pts.push(l.at(i / 12));
+    for (const l of legs.slice(from, to))
+      pts.push(
+        ...l.pts.filter((_, i) => i % 2 === 0 || i === l.pts.length - 1),
+      );
     // the reveal happens once, after mount: the stored stop has just been read
     // eslint-disable-next-line react-hooks/set-state-in-effect
     setWalk(pts);

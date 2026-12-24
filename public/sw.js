@@ -1,5 +1,5 @@
 /* The English Odyssey — service worker (offline-first shell). */
-const VERSION = "eo-v2";
+const VERSION = "eo-v3";
 const PAGES = `${VERSION}-pages`;
 const ASSETS = `${VERSION}-assets`;
 
@@ -20,7 +20,7 @@ const ROUTES = [
   "/profile",
   "/offline",
 ];
-const STATIC = ["/manifest.webmanifest", "/icons/icon-192.png", "/icons/icon-512.png", "/icons/apple-touch-icon.png", "/icons/icon.svg"];
+const STATIC = ["/manifest.webmanifest", "/icons/icon-192.png", "/icons/icon-512.png", "/icons/apple-touch-icon.png", "/icons/favicon-32.png"];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(

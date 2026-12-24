@@ -1,7 +1,7 @@
 # Graph Report - english-odyssey  (2026-12-24)
 
 ## Corpus Check
-- 178 files · ~367,936 words
+- 178 files · ~368,031 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 3 file(s) not represented in the graph (top: (none) 2, .example 1)
 
@@ -11,7 +11,7 @@
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `45927d95`
+- Built from commit: `e9f02c30`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -325,17 +325,17 @@ Nodes (16): expectedAnswer(), feedbackFx(), submit(), fillBlank(), submit(), sub
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `react` connect `primitives.tsx` to `update`, `app/page.tsx`, `store.ts`, `TravelMap.tsx`, `Companion.tsx`, `sfx`, `package.json`, `runs.ts`, `WorldScene.tsx`, `AppShell.tsx`, `groom/page.tsx`, `dependencies`, `ambience.ts`, `BigCelebration.tsx`, `world/page.tsx`, `Companion`, `adventure/page.tsx`, `PathScenery.tsx`, `gamification.ts`, `cx`, `vocabulary/page.tsx`, `sync.ts`, `JourneyCutscene.tsx`, `audio.tsx`, `StageDive.tsx`, `album/page.tsx`, `ambience.ts`, `useAmbience`, `hooks.ts`, `useAppState`, `lesson/page.tsx`, `garden.test.ts`?**
-  _High betweenness centrality (0.088) - this node is a cross-community bridge._
+- **Why does `next` connect `next` to `update`, `app/page.tsx`, `unlock/route.ts`, `package.json`, `runs.ts`, `AppShell.tsx`, `groom/page.tsx`, `dependencies`, `world/page.tsx`, `Companion`, `adventure/page.tsx`, `gamification.ts`, `vocabulary/page.tsx`, `JourneyCutscene.tsx`, `session/page.tsx`, `StageDive.tsx`, `primitives.tsx`, `useAppState`, `lesson/page.tsx`, `WeekStrip.tsx`?**
+  _High betweenness centrality (0.114) - this node is a cross-community bridge._
 - **Are the 3 inferred relationships involving `useAppState()` (e.g. with `getServerSnapshot()` and `getState()`) actually correct?**
   _`useAppState()` has 3 INFERRED edges - model-reasoned connections that need verification._
 - **Should `update` be split into smaller, more focused modules?**
   _Cohesion score 0.09224318658280922 - nodes in this community are weakly interconnected._
-- **Why does `next` connect `next` to `update`, `app/page.tsx`, `unlock/route.ts`, `package.json`, `runs.ts`, `AppShell.tsx`, `groom/page.tsx`, `dependencies`, `world/page.tsx`, `Companion`, `adventure/page.tsx`, `gamification.ts`, `vocabulary/page.tsx`, `JourneyCutscene.tsx`, `session/page.tsx`, `StageDive.tsx`, `primitives.tsx`, `useAppState`, `lesson/page.tsx`, `WeekStrip.tsx`?**
-  _High betweenness centrality (0.083) - this node is a cross-community bridge._
+- **Why does `react` connect `primitives.tsx` to `update`, `app/page.tsx`, `store.ts`, `TravelMap.tsx`, `Companion.tsx`, `sfx`, `package.json`, `runs.ts`, `WorldScene.tsx`, `AppShell.tsx`, `groom/page.tsx`, `dependencies`, `ambience.ts`, `BigCelebration.tsx`, `world/page.tsx`, `Companion`, `adventure/page.tsx`, `PathScenery.tsx`, `gamification.ts`, `cx`, `vocabulary/page.tsx`, `sync.ts`, `JourneyCutscene.tsx`, `audio.tsx`, `StageDive.tsx`, `album/page.tsx`, `ambience.ts`, `useAmbience`, `hooks.ts`, `useAppState`, `lesson/page.tsx`, `garden.test.ts`?**
+  _High betweenness centrality (0.100) - this node is a cross-community bridge._
 - **Should `store.ts` be split into smaller, more focused modules?**
   _Cohesion score 0.1477832512315271 - nodes in this community are weakly interconnected._
-- **Why does `The English Odyssey — système de design` connect `The English Odyssey` to `Companion`, `WorldScene.tsx`?**
-  _High betweenness centrality (0.041) - this node is a cross-community bridge._
+- **Why does `cx()` connect `cx` to `update`, `app/page.tsx`, `Companion.tsx`, `sfx`, `runs.ts`, `AppShell.tsx`, `groom/page.tsx`, `BigCelebration.tsx`, `world/page.tsx`, `Companion`, `adventure/page.tsx`, `gamification.ts`, `cx`, `vocabulary/page.tsx`, `sync.ts`, `session/page.tsx`, `audio.tsx`, `album/page.tsx`, `primitives.tsx`, `useAppState`, `lesson/page.tsx`, `CollectionPage`, `WeekStrip.tsx`, `garden.test.ts`, `Game`?**
+  _High betweenness centrality (0.037) - this node is a cross-community bridge._
 - **Should `unlock/route.ts` be split into smaller, more focused modules?**
   _Cohesion score 0.10801393728222997 - nodes in this community are weakly interconnected._

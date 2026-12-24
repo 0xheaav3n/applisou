@@ -612,9 +612,9 @@
     "semantic_hash": ""
   },
   "DESIGN.md": {
-    "mtime": 1798145346.0250897,
-    "seen": 1798145659.7169435,
-    "ast_hash": "f26ad3b0ae1977b97b48b2553969c6a7",
+    "mtime": 1798146003.556693,
+    "seen": 1798146083.5037396,
+    "ast_hash": "9d22c09999d2f7c4e0d100ca28756f56",
     "semantic_hash": ""
   },
   "docs/compagnon/README.md": {
@@ -1272,9 +1272,9 @@
     "semantic_hash": ""
   },
   "src/components/TravelMap.tsx": {
-    "mtime": 1798145618.5960817,
-    "seen": 1798145659.7150433,
-    "ast_hash": "39f0e6652e04f408f03e82c855d0c653",
+    "mtime": 1798146054.9579144,
+    "seen": 1798146083.4986787,
+    "ast_hash": "b9a04c2a41363dd29d97ed4b22d194e2",
     "semantic_hash": ""
   },
   "src/components/TrotIn.tsx": {
@@ -2394,15 +2394,21 @@
     "semantic_hash": ""
   },
   "docs/captures/carte-avant-apres.png": {
-    "mtime": 1798145657.8899002,
-    "seen": 1798145659.7169952,
-    "ast_hash": "59a7796526d23d32ecbbcacf9be9f3f0",
+    "mtime": 1798146055.4019144,
+    "seen": 1798146083.5038028,
+    "ast_hash": "ac2a06dfb2dee529d6065a9e82f57a54",
     "semantic_hash": ""
   },
   "docs/captures/carte-complete.png": {
-    "mtime": 1798145651.7739,
-    "seen": 1798145659.716997,
-    "ast_hash": "9970252b869eb2c2c3d3fa9b5a033939",
+    "mtime": 1798146055.8219144,
+    "seen": 1798146083.5038056,
+    "ast_hash": "b86c4b6e952d21d6092d1dbf051fd47b",
+    "semantic_hash": ""
+  },
+  "docs/captures/carte-depart.png": {
+    "mtime": 1798146055.6139145,
+    "seen": 1798146083.5038085,
+    "ast_hash": "1e9dc32117681487d4146fa178d5124d",
     "semantic_hash": ""
   },
   "package-lock.json": {

@@ -11,7 +11,6 @@ import { Button, Card, PageHeader, ProgressBar, Stamp, cx } from "@/components/u
 import { currentWorld, isWorldUnlocked } from "@/lib/engine/progression";
 import { ACHIEVEMENTS, companionStage, DEAL_DISCOUNT, ensureDailyShop, ITEM_BY_ID, ITEMS, itemAvailability, levelInfo, nextStageLevel, shopPrice, SLOT_LABELS, STAGE_NAMES, type Item, type Slot } from "@/lib/engine/gamification";
 import { todayKey } from "@/lib/engine/random";
-import { sfx } from "@/lib/audio/sfx";
 import { acquireItem, equipItem } from "@/lib/state/actions";
 import { update, useAppState } from "@/lib/state/store";
 
@@ -66,7 +65,6 @@ function CollectionPage() {
     update((st) => {
       if (acquireItem(st, item.id)) equipItem(st, item.id, item.slot);
     });
-    sfx("complete");
     setPreview(null);
     setRevealed(item);
   };

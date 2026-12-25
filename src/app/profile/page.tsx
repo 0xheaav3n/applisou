@@ -275,8 +275,6 @@ function Settings() {
         </div>
         <Toggle label="Lecture audio automatique" description="Les mots et dictées sont lus à l'affichage" checked={s.settings.autoplayAudio} onChange={(v) => set((st) => void (st.settings.autoplayAudio = v))} />
         <Toggle label="Afficher les traductions" description="Aides en français dans les exercices" checked={s.settings.showTranslations} onChange={(v) => set((st) => void (st.settings.showTranslations = v))} />
-        <Toggle label="Effets sonores" description="Bonnes réponses, sabots, ferry, mouettes…" checked={s.settings.sound} onChange={(v) => set((st) => void (st.settings.sound = v))} />
-        <Toggle label="Musique et ambiance" description="Une petite musique et les bruits de la nature de chaque étape, coupés pendant les leçons" checked={s.settings.music} onChange={(v) => set((st) => void (st.settings.music = v))} />
         <div className="py-3">
           <p className="text-[15px] font-medium">Thème</p>
           <div className="mt-2 grid grid-cols-3 gap-2">

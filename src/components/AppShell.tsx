@@ -16,14 +16,6 @@ import { usePortalTaps } from "./PortalIn";
 import { useEveningTheme } from "@/lib/evening";
 import { Button, IconBadge, Kicker, ListGroup, cx } from "./ui/primitives";
 import { shortPlace, WORLDS } from "@/content";
-import { setSound, sfx } from "@/lib/audio/sfx";
-import {
-  playAmbience,
-  setCueSound,
-  setMusic,
-  stopAmbience,
-} from "@/lib/audio/ambient";
-import { currentWorld } from "@/lib/engine/progression";
 import { setHaptics } from "@/lib/haptics";
 import { addTime } from "@/lib/state/actions";
 import {
@@ -115,9 +107,6 @@ export function AppShell({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     if (!state) return;
-    setSound(state.settings.sound);
-    setCueSound(state.settings.sound);
-    setMusic(state.settings.music);
     setHaptics(state.settings.haptics);
     document.documentElement.dataset.reducedMotion =
       state.settings.reducedMotion === "on"
@@ -126,7 +115,6 @@ export function AppShell({ children }: { children: ReactNode }) {
           ? "false"
           : "system";
   }, [
-    state?.settings.sound,
     state?.settings.haptics,
     state?.settings.reducedMotion,
     state,
@@ -151,22 +139,6 @@ export function AppShell({ children }: { children: ReactNode }) {
     return () => mq.removeEventListener("change", apply);
   }, [theme]);
 
-  // music and nature sounds of the stop on the calm screens; silence where English is spoken
-  const music = state?.settings.music;
-  const hereId = state ? currentWorld(state).id : null;
-  useEffect(() => {
-    if (!music || !hereId) return stopAmbience();
-    const calm =
-      pathname === "/" ||
-      ["/world", "/adventure", "/stable", "/collection"].some((p) =>
-        pathname.startsWith(p),
-      );
-    if (!calm) return stopAmbience();
-    const id = pathname.startsWith("/world")
-      ? (new URLSearchParams(window.location.search).get("id") ?? hereId)
-      : hereId;
-    playAmbience(id);
-  }, [pathname, music, hereId]);
 
   if (status === "error") return <StorageError />;
   if (!state) return <Splash />;
@@ -176,7 +148,6 @@ export function AppShell({ children }: { children: ReactNode }) {
         <Splash
           onStart={() => {
             sessionStorage.setItem(LAUNCH_KEY, "1");
-            sfx("tap");
             setLaunched(true);
           }}
         />
@@ -626,7 +597,6 @@ function Celebrations() {
     ["boss", "level", "achievement", "evolution", "streak"].includes(c.kind);
   useEffect(() => {
     if (!c) return;
-    if (big) sfx(c.kind === "level" ? "level" : "complete");
     if (!big) {
       const t = setTimeout(() => dismiss(c.id), 2600);
       return () => clearTimeout(t);

@@ -5,7 +5,6 @@ import { useMemo, useState, type ReactNode } from "react";
 import type { Exercise } from "@/content/schema";
 import { checkAnswer } from "@/lib/engine/answer";
 import { hashString, rng, shuffle } from "@/lib/engine/random";
-import { sfx } from "@/lib/audio/sfx";
 import { haptic } from "@/lib/haptics";
 import { useAppState } from "@/lib/state/store";
 import { Icon } from "@/components/ui/Icon";
@@ -100,8 +99,7 @@ export function setQuietFeedback(v: boolean) {
 }
 
 function feedbackFx(correct: boolean) {
-  if (quiet) return sfx("tap");
-  sfx(correct ? "correct" : "wrong");
+  if (quiet) return;
   haptic(correct ? "success" : "error");
 }
 
@@ -136,7 +134,6 @@ function Mcq({ e, locked, answered, onAnswer }: { e: Extract<Exercise, { type: "
               disabled={locked}
               onClick={() => {
                 setSel(i);
-                sfx("tap");
               }}
               className={cx(
                 "edge flex min-h-[60px] w-full items-center gap-3 rounded-2xl border-2 px-4 py-3 text-left text-[16.5px] font-semibold leading-snug transition-[border-color,background-color] duration-150",
@@ -212,7 +209,6 @@ function Fill({ e, locked, answered, onAnswer }: { e: Extract<Exercise, { type: 
               disabled={locked}
               onClick={() => {
                 setVal(val === w ? "" : w);
-                sfx("tap");
               }}
               className={cx("edge edge-sm min-h-12 rounded-xl border-2 px-4 py-2 text-[16px] font-bold transition-[border-color,background-color]", val === w ? "border-forest bg-forest/10 text-forest [--edge-c:var(--color-forest)]" : "border-line bg-paper [--edge-c:var(--color-line)]")}
             >
@@ -271,7 +267,6 @@ function Order({ e, tiles, locked, onAnswer }: { e: Extract<Exercise, { type: "o
               disabled={locked || used}
               onClick={() => {
                 setPicked([...picked, i]);
-                sfx("tap");
               }}
               className={cx("min-h-12 rounded-xl border-2 px-3.5 py-2 text-[16px] font-bold transition-[background-color,border-color]", used ? "border-transparent bg-cream-2 text-transparent" : "edge edge-sm border-line bg-paper [--edge-c:var(--color-line)]")}
             >
@@ -374,7 +369,6 @@ function Match({ e, locked, onAnswer, seed }: { e: Extract<Exercise, { type: "ma
     if (l === r) {
       const nd = [...done, l];
       setDone(nd);
-      sfx("tap");
       setSelL(null);
       setSelR(null);
       if (nd.length === e.pairs.length) {

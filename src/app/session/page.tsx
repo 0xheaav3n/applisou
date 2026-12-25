@@ -11,7 +11,6 @@ import { dueCards } from "@/lib/engine/srs";
 import { addXp, markSessionBlock, SESSION_BLOCKS, type SessionBlock } from "@/lib/state/actions";
 import { useNow } from "@/lib/hooks";
 import { update, useAppState } from "@/lib/state/store";
-import { sfx } from "@/lib/audio/sfx";
 
 const META: Record<SessionBlock, { title: string; min: number; icon: string; detail: string }> = {
   review: { title: "Révision", min: 5, icon: "repeat", detail: "Les mots qui arrivent à échéance" },
@@ -65,7 +64,6 @@ export default function SessionPage() {
       addXp(st, 10);
       st.coins += 10;
     });
-    sfx("complete");
   };
 
   const allDone = !current;

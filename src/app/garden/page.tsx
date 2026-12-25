@@ -9,7 +9,6 @@ import { SpeakInline } from "@/components/run/audio";
 import { Icon } from "@/components/ui/Icon";
 import { Button, Kicker, LinkButton, PageHeader, cx } from "@/components/ui/primitives";
 import { Sheet } from "@/components/ui/Sheet";
-import { sfx } from "@/lib/audio/sfx";
 import { CARROT_STAGES, PLOTS, gardenCounts, gardenPlots, type Plot } from "@/lib/engine/garden";
 import { companionStage, levelInfo } from "@/lib/engine/gamification";
 import { flyCoins } from "@/lib/fx";
@@ -41,7 +40,6 @@ export default function GardenPage() {
     let ok = false;
     update((st) => void (ok = harvestCarrot(st, p.wordId)));
     if (!ok) return;
-    sfx("pop");
     haptic("success");
     flyCoins(el, HARVEST_COINS);
     setPulled({ id: p.wordId, x: r.left + r.width / 2, y: r.top + r.height / 2, key: munch * 1000 + harvestedTotal });
@@ -52,7 +50,6 @@ export default function GardenPage() {
     let ok = false;
     update((st) => void (ok = feedCarrot(st)));
     if (!ok) return;
-    sfx("crunch");
     haptic("light");
     setMunch((m) => m + 1);
   };

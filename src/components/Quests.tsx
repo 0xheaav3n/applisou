@@ -3,7 +3,6 @@
 import { dailyQuests, questKey, questProgress, weeklyQuests, type QuestDef } from "@/lib/engine/gamification";
 import { claimQuest } from "@/lib/state/actions";
 import { update, useAppState } from "@/lib/state/store";
-import { sfx } from "@/lib/audio/sfx";
 import { flyCoins } from "@/lib/fx";
 import { Icon, type IconName } from "./ui/Icon";
 import { Button, Card, cx, ProgressBar } from "./ui/primitives";
@@ -58,7 +57,6 @@ function QuestRow({ q, scope }: { q: QuestDef; scope: "daily" | "weekly" }) {
           onClick={(e) => {
             flyCoins(e.currentTarget, q.coins);
             update((st) => void claimQuest(st, q, scope));
-            sfx("complete");
           }}
         >
           +{q.coins}

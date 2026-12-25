@@ -1,169 +1,162 @@
 # Graph Report - english-odyssey  (2026-12-25)
 
 ## Corpus Check
-- 174 files · ~369,445 words
+- 172 files · ~366,892 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 3 file(s) not represented in the graph (top: (none) 2, .example 1)
 
 ## Summary
-- 1345 nodes · 5207 edges · 55 communities (50 shown, 5 thin omitted)
+- 1315 nodes · 5087 edges · 48 communities (41 shown, 7 thin omitted)
 - Extraction: 99% EXTRACTED · 1% INFERRED · 0% AMBIGUOUS · INFERRED: 54 edges (avg confidence: 0.88)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `291db785`
+- Built from commit: `9ce37834`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
 ## Community Hubs (Navigation)
 - react
-- ambient.ts
-- professor/page.tsx
-- app/page.tsx
+- LookEditor.tsx
+- RunPlayer.tsx
+- useAppState
 - store.ts
 - professor/route.ts
 - TravelMap.tsx
 - Companion.tsx
-- boss/page.tsx
+- world/page.tsx
 - schema.ts
 - package.json
 - compilerOptions
 - runs.ts
 - WorldScene.tsx
 - AppShell.tsx
-- groom/page.tsx
+- GroomHorse.tsx
 - helpers.ts
 - dependencies
 - The English Odyssey
 - scripts
 - actions.ts
-- framer-motion
+- boss/page.tsx
 - generate-icons.mjs
 - AGENTS.md
 - sw.js
-- world/page.tsx
+- Icon
 - postcss.config.mjs
 - sync.ts
-- StageDive.tsx
-- PathScenery.tsx
-- answer.ts
-- event/page.tsx
-- cx
-- vocabulary/page.tsx
+- db.ts
+- app/page.tsx
+- vitest
+- health/route.ts
+- offline/page.tsx
+- garden/page.tsx
 - useAppState
-- steps.tsx
+- groom/page.tsx
 - framer-motion
 - gamification.ts
 - Companion
 - profile/page.tsx
-- GuidePortrait.tsx
-- ScrollFx.tsx
-- hooks.ts
+- SessionJournal.tsx
 - evening.ts
-- RunPlayer.tsx
-- update
+- vocabulary/page.tsx
 - types.ts
 - souvenirImage.ts
-- next
-- eslint
-- Icon
-- ShopProps
-- CoinFlight.tsx
-- StableDoors.tsx
+- next.config.ts
+- scenario/page.tsx
 - RecognitionLike
 
 ## God Nodes (most connected - your core abstractions)
-1. `Icon()` - 100 edges
+1. `Icon()` - 99 edges
 2. `cx()` - 96 edges
 3. `useAppState()` - 87 edges
 4. `Button()` - 74 edges
 5. `Companion()` - 71 edges
 6. `react` - 66 edges
 7. `Card()` - 51 edges
-8. `update()` - 50 edges
+8. `update()` - 48 edges
 9. `framer-motion` - 43 edges
 10. `LinkButton()` - 42 edges
 
 ## Surprising Connections (you probably didn't know these)
-- `L'ouverture du box` --references--> `StableDoors()`  [INFERRED]
-  DESIGN.md → src/components/StableDoors.tsx
 - `Mini-jeu « Préparer Come Back » (`/yard/groom`)` --references--> `recordAnswer()`  [INFERRED]
   DESIGN.md → src/lib/state/actions.ts
-- `Corrections : défilement, dialogues, personnages, boutons` --references--> `isWorldUnlocked()`  [INFERRED]
-  DESIGN.md → src/lib/engine/progression.ts
-- `Come Back — le compagnon` --references--> `NativeOutfit()`  [INFERRED]
-  docs/compagnon/README.md → src/components/Companion.tsx
-- `Come Back — le compagnon` --references--> `OutfitBack()`  [INFERRED]
-  docs/compagnon/README.md → src/components/Companion.tsx
+- `Finitions vivantes` --references--> `ripple()`  [INFERRED]
+  DESIGN.md → src/components/ui/primitives.tsx
+- `L'ouverture du box` --references--> `StableDoors()`  [INFERRED]
+  DESIGN.md → src/components/StableDoors.tsx
+- `Lumière des paysages (`src/components/SceneLight.tsx`)` --references--> `Bloom()`  [INFERRED]
+  DESIGN.md → src/components/SceneLight.tsx
+- `Lumière des paysages (`src/components/SceneLight.tsx`)` --references--> `CastShadow()`  [INFERRED]
+  DESIGN.md → src/components/SceneLight.tsx
 
 ## Import Cycles
 - None detected.
 
-## Communities (55 total, 5 thin omitted)
+## Communities (48 total, 7 thin omitted)
 
 ### Community 0 - "react"
-Cohesion: 0.19
-Nodes (18): react, Lesson(), LessonPage(), LessonBackdrop(), expectedAnswer(), BOX, Box(), Mistakes() (+10 more)
+Cohesion: 0.21
+Nodes (15): Lesson(), LessonPage(), finish(), expectedAnswer(), BOX, Box(), Mistakes(), promptOf() (+7 more)
 
-### Community 1 - "ambient.ts"
-Cohesion: 0.16
-Nodes (20): ac(), away(), Bed, BLUES, chirp(), cricket(), cue(), DORIAN (+12 more)
-
-### Community 2 - "professor/page.tsx"
-Cohesion: 0.13
-Nodes (34): AiChat(), send(), Grammar(), ProfessorPage(), PROMPTS, Scenarios(), Tab, TABS (+26 more)
-
-### Community 3 - "app/page.tsx"
+### Community 1 - "LookEditor.tsx"
 Cohesion: 0.15
-Nodes (27): greeting(), HomePage(), STOP_ICON, STOP_LABEL, EASE, HeroTitle(), HomeHero(), HourLayer() (+19 more)
+Nodes (17): Choice(), Group(), LookEditor(), set(), CoatId, COATS, darken(), DEFAULT_LOOK (+9 more)
+
+### Community 2 - "RunPlayer.tsx"
+Cohesion: 0.05
+Nodes (84): Exercices vivants, AiChat(), send(), ProfessorPage(), PROMPTS, Scenarios(), Tab, TABS (+76 more)
+
+### Community 3 - "useAppState"
+Cohesion: 0.22
+Nodes (17): Hub(), seen(), ThemeSheet(), Yard(), YardPage(), BlurWords(), IconBadge(), ListGroup() (+9 more)
 
 ### Community 4 - "store.ts"
-Cohesion: 0.14
-Nodes (28): Data(), exportJson(), importJson(), clearPending(), getBackup(), getDb(), listBackups(), loadState() (+20 more)
+Cohesion: 0.15
+Nodes (22): importJson(), StorageError(), requestPersistentStorage(), saveStateSync(), afterSaveHooks, emit(), flush(), getServerSnapshot() (+14 more)
 
 ### Community 5 - "professor/route.ts"
 Cohesion: 0.20
 Nodes (16): body, dynamic, GET(), msg, POST(), aiConfig(), aiDailyLimit(), ChatMsg (+8 more)
 
 ### Community 6 - "TravelMap.tsx"
-Cohesion: 0.08
-Nodes (31): useLightPhase(), StopPicture(), blob(), CHERBOURG, FR, GB, GLINTS, HOPS (+23 more)
+Cohesion: 0.06
+Nodes (46): Corrections : défilement, dialogues, personnages, boutons, AdventurePage(), CountryBlock(), JourneyStrip(), Leg(), ArrivalPostcard(), Postcard(), Palette (+38 more)
 
 ### Community 7 - "Companion.tsx"
-Cohesion: 0.11
-Nodes (33): Come Back — le compagnon, Accessory(), ACCESSORY_AT, Backpack(), Body(), Buttons(), Coat, FaceMark() (+25 more)
+Cohesion: 0.09
+Nodes (41): Come Back — le compagnon, Accessory(), ACCESSORY_AT, Backpack(), Body(), Buttons(), Coat, Companion() (+33 more)
 
-### Community 8 - "boss/page.tsx"
-Cohesion: 0.18
-Nodes (17): Boss(), BossPage(), BossResultView(), PortalIn(), takeOrigin(), JOURNEY, TAG_LABELS, WORLD_BY_ID (+9 more)
+### Community 8 - "world/page.tsx"
+Cohesion: 0.10
+Nodes (27): NodeKind, Tone, TONES, WIND, WorldPage(), TrotIn(), LESSON_BY_ID, TAG_LABELS (+19 more)
 
 ### Community 9 - "schema.ts"
-Cohesion: 0.08
-Nodes (65): buildText(), dict(), DistributiveOmit, Extra, fill(), fix(), lesson(), LessonDraft (+57 more)
+Cohesion: 0.05
+Nodes (85): buildText(), dict(), DistributiveOmit, Extra, fill(), fix(), lesson(), LessonDraft (+77 more)
 
 ### Community 10 - "package.json"
-Cohesion: 0.12
-Nodes (22): devDependencies, fake-indexeddb@^6.2.9, @playwright/test@^1.63.0, postcss@^8.5.35, tailwindcss@^4.3.5, @tailwindcss/postcss@^4.3.5, @types/node@^26.6.12, @types/react@^19.3.3 (+14 more)
+Cohesion: 0.10
+Nodes (26): devDependencies, eslint@^9.39.5, eslint-config-next@^16.5.1, fake-indexeddb@^6.2.9, @playwright/test@^1.63.0, postcss@^8.5.35, tailwindcss@^4.3.5, @tailwindcss/postcss@^4.3.5 (+18 more)
 
 ### Community 11 - "compilerOptions"
 Cohesion: 0.11
 Nodes (18): compilerOptions, allowJs, esModuleInterop, incremental, isolatedModules, jsx, lib, module (+10 more)
 
 ### Community 12 - "runs.ts"
-Cohesion: 0.05
-Nodes (73): vitest@^3.2.7, vitest, METRIC_ICON, METRIC_TONE, QuestList(), QuestRow(), COUNTRIES, EXERCISE_BY_ID (+65 more)
+Cohesion: 0.08
+Nodes (56): BackHair(), Clothes(), Collar(), FrontHair(), GuidePortrait(), Hair, HAIRS, Hat() (+48 more)
 
 ### Community 13 - "WorldScene.tsx"
-Cohesion: 0.13
-Nodes (69): Lumière des paysages (`src/components/SceneLight.tsx`), Paysages des étapes (`src/components/scenes/`), Air(), BACKLIGHT, Bloom(), CastShadow(), Glitter(), Grade() (+61 more)
+Cohesion: 0.12
+Nodes (70): Lumière des paysages (`src/components/SceneLight.tsx`), Paysages des étapes (`src/components/scenes/`), LessonBackdrop(), Air(), BACKLIGHT, Bloom(), CastShadow(), Glitter() (+62 more)
 
 ### Community 14 - "AppShell.tsx"
-Cohesion: 0.11
-Nodes (27): metadata, RootLayout(), viewport, AppShell(), BottomNav(), Celebrations(), dismiss(), IMMERSIVE (+19 more)
+Cohesion: 0.10
+Nodes (24): L'ouverture du box, metadata, RootLayout(), viewport, AppShell(), BottomNav(), Celebrations(), dismiss() (+16 more)
 
-### Community 15 - "groom/page.tsx"
-Cohesion: 0.06
-Nodes (45): cap(), End(), Game(), apply(), onUp(), pickTool(), say(), GroomPage() (+37 more)
+### Community 15 - "GroomHorse.tsx"
+Cohesion: 0.14
+Nodes (16): LookCtx, FRONT(), GroomHorse(), HIND(), HOOF_AT(), HOOVES, LEGS, SPARK (+8 more)
 
 ### Community 16 - "helpers.ts"
 Cohesion: 0.33
@@ -175,19 +168,19 @@ Nodes (17): dependencies, @fontsource-variable/fraunces@^5.3.1, @fontsource-vari
 
 ### Community 18 - "The English Odyssey"
 Cohesion: 0.06
-Nodes (32): Album souvenir (`/album`), Anglais de l'écurie (`/yard`), Carte du voyage (`src/components/TravelMap.tsx`), Couleurs, Finitions vivantes, Formes et profondeur, L'ouverture du box, La carte du voyage (`TravelMap`) (+24 more)
+Nodes (31): Album souvenir (`/album`), Anglais de l'écurie (`/yard`), Carte du voyage (`src/components/TravelMap.tsx`), Couleurs, Finitions vivantes, Formes et profondeur, La carte du voyage (`TravelMap`), Le moment fort (un seul par écran) (+23 more)
 
 ### Community 19 - "scripts"
 Cohesion: 0.20
 Nodes (10): scripts, build, check, dev, icons, lint, start, test (+2 more)
 
 ### Community 20 - "actions.ts"
-Cohesion: 0.15
-Nodes (28): META, starsFor(), daysBetween(), isGraded(), runScore(), newCard(), ReviewKind, addXp() (+20 more)
+Cohesion: 0.16
+Nodes (29): advance(), answer(), Skill, starsFor(), daysBetween(), isGraded(), runScore(), newCard() (+21 more)
 
-### Community 21 - "framer-motion"
-Cohesion: 0.28
-Nodes (8): framer-motion, ArrivalPostcard(), Postcard(), Fig(), LETTERS, MONTHS, SessionJournal(), WorldScene()
+### Community 21 - "boss/page.tsx"
+Cohesion: 0.36
+Nodes (9): Boss(), BossPage(), BossResultView(), PortalIn(), takeOrigin(), bossAccess(), provisionalLevel(), worldProgress() (+1 more)
 
 ### Community 22 - "generate-icons.mjs"
 Cohesion: 0.33
@@ -197,127 +190,91 @@ Nodes (3): sharp@^0.35.6, sharp, out
 Cohesion: 0.40
 Nodes (4): graphify, graphify, Next.js upgrade reminders, This is NOT the Next.js you know
 
-### Community 25 - "world/page.tsx"
-Cohesion: 0.10
-Nodes (43): AdventurePage(), CountryBlock(), JourneyStrip(), Leg(), SKY, SLOTS, StableArt(), StablePage() (+35 more)
+### Community 25 - "Icon"
+Cohesion: 0.16
+Nodes (28): Hub(), HubCard(), Grammar(), SKY, SLOTS, StableArt(), StablePage(), BossNode() (+20 more)
 
 ### Community 27 - "sync.ts"
+Cohesion: 0.23
+Nodes (13): @supabase/supabase-js, onAfterSave(), getClient(), listeners, push(), signIn(), signOut(), startSync() (+5 more)
+
+### Community 28 - "db.ts"
+Cohesion: 0.44
+Nodes (8): clearPending(), getBackup(), getDb(), listBackups(), loadState(), readLs(), saveState(), snapshot()
+
+### Community 29 - "app/page.tsx"
+Cohesion: 0.05
+Nodes (70): greeting(), HomePage(), STOP_ICON, STOP_LABEL, Hero(), rnd(), SkyTint(), Stars() (+62 more)
+
+### Community 33 - "garden/page.tsx"
 Cohesion: 0.18
-Nodes (18): @supabase/supabase-js, Sync(), todayKey(), sessionToday(), snapshot(), maybeSnapshot(), onAfterSave(), getClient() (+10 more)
-
-### Community 28 - "StageDive.tsx"
-Cohesion: 0.24
-Nodes (15): Hero(), DiveOverlay(), EASE, StageDiveLayer(), StageLink(), useOpenStage(), WORLDS, useAmbience() (+7 more)
-
-### Community 29 - "PathScenery.tsx"
-Cohesion: 0.08
-Nodes (31): rnd(), SkyTint(), Stars(), TINT, Weather(), weatherFor(), WeatherKind, BASE (+23 more)
-
-### Community 30 - "answer.ts"
-Cohesion: 0.33
-Nodes (9): checkAnswer(), CheckResult, CONTRACTIONS, diffWords(), levenshtein(), normalize(), SPELLING_VARIANTS, tolerance() (+1 more)
-
-### Community 31 - "event/page.tsx"
-Cohesion: 0.19
-Nodes (26): Challenge(), EventPage(), EventPageRoute(), Preface(), countdown(), EventBanner(), EventSparkles(), Draft (+18 more)
-
-### Community 32 - "cx"
-Cohesion: 0.26
-Nodes (18): ActionBar(), ExerciseView(), feedbackFx(), Fill(), submit(), fillBlank(), FreeText(), submit() (+10 more)
-
-### Community 33 - "vocabulary/page.tsx"
-Cohesion: 0.08
-Nodes (47): Basket(), GardenPage(), feed(), pull(), Chip(), GROWTH, STATUS, StatusFilter (+39 more)
+Nodes (21): Basket(), GardenPage(), feed(), pull(), Carrot(), WholeCarrot(), getWord(), CARROT_STAGES (+13 more)
 
 ### Community 34 - "useAppState"
-Cohesion: 0.30
-Nodes (17): Hub(), HubCard(), Practice(), PracticePage(), Discover(), DiscoverPage(), Review(), ReviewPage() (+9 more)
+Cohesion: 0.22
+Nodes (14): next, react, Practice(), PracticePage(), Discover(), DiscoverPage(), Review(), ReviewPage() (+6 more)
 
-### Community 35 - "steps.tsx"
-Cohesion: 0.21
-Nodes (20): AudioButton(), play(), SpeakInline(), useDialoguePlayer(), useSpeechOptions(), useTts(), TextView(), WordCard() (+12 more)
+### Community 35 - "groom/page.tsx"
+Cohesion: 0.13
+Nodes (24): cap(), End(), Game(), apply(), next(), onUp(), pickTool(), say() (+16 more)
 
 ### Community 36 - "framer-motion"
-Cohesion: 0.22
-Nodes (21): Ferry(), FerryVoyage(), Glitter(), SUN, Wake(), PlaneVoyage(), SUN, SUN (+13 more)
+Cohesion: 0.20
+Nodes (22): framer-motion, Ferry(), FerryVoyage(), Glitter(), SUN, Wake(), PlaneVoyage(), SUN (+14 more)
 
 ### Community 37 - "gamification.ts"
-Cohesion: 0.10
-Nodes (36): CARD_IN, CollectionPage(), buy(), CollectionPageRoute(), Reveal(), Shop(), action(), SLOT_ICONS (+28 more)
+Cohesion: 0.06
+Nodes (73): CARD_IN, CollectionPage(), buy(), CollectionPageRoute(), Reveal(), Shop(), action(), ShopProps (+65 more)
 
 ### Community 38 - "Companion"
-Cohesion: 0.20
-Nodes (13): BigCelebration(), Celebration, Evolution(), Hero(), Pedestal(), StreakHero(), TONE, Companion() (+5 more)
+Cohesion: 0.31
+Nodes (9): BigCelebration(), Celebration, Evolution(), Hero(), Pedestal(), StreakHero(), TONE, COLORS (+1 more)
 
 ### Community 39 - "profile/page.tsx"
-Cohesion: 0.22
-Nodes (16): Install(), ProfilePage(), Settings(), set(), Stamps(), Stats(), SectionTitle(), Stat() (+8 more)
-
-### Community 40 - "GuidePortrait.tsx"
 Cohesion: 0.18
-Nodes (16): BackHair(), Clothes(), Collar(), FrontHair(), GuidePortrait(), Hair, HAIRS, Hat() (+8 more)
+Nodes (25): Data(), Install(), NameField(), ProfilePage(), Settings(), Stamps(), Stats(), Sync() (+17 more)
 
-### Community 41 - "ScrollFx.tsx"
-Cohesion: 0.80
-Nodes (4): Corrections : défilement, dialogues, personnages, boutons, ParallaxMedia(), ScrollCard(), useTouch()
-
-### Community 42 - "hooks.ts"
-Cohesion: 0.32
-Nodes (7): noopSubscribe(), now, subs, subscribeNow(), subscribeOnline(), useNow(), useOnline()
+### Community 42 - "SessionJournal.tsx"
+Cohesion: 0.14
+Nodes (13): META, SessionPage(), Fig(), LETTERS, MONTHS, SessionJournal(), IconName, PATHS (+5 more)
 
 ### Community 43 - "evening.ts"
 Cohesion: 0.53
 Nodes (4): read(), subscribe(), useEveningPref(), useEveningTheme()
 
-### Community 44 - "RunPlayer.tsx"
-Cohesion: 0.17
-Nodes (23): Exercices vivants, setQuietFeedback(), RunCoach(), RunSceneBand(), TrailProgress(), defaultSkill(), describeExercise(), Explain() (+15 more)
-
-### Community 45 - "update"
-Cohesion: 0.16
-Nodes (19): Bubble(), Said, ScenarioPage(), ScenarioView(), choose(), dictate(), submitFree(), finish() (+11 more)
+### Community 45 - "vocabulary/page.tsx"
+Cohesion: 0.18
+Nodes (20): set(), Chip(), GROWTH, STATUS, StatusFilter, VocabularyPage(), MasteryPlant(), PLANT_ORDER (+12 more)
 
 ### Community 46 - "types.ts"
-Cohesion: 0.17
-Nodes (11): SKILLS, appStateSchema, BossResult, bossResultSchema, chatMessageSchema, counter, DayStats, dayStatsSchema (+3 more)
+Cohesion: 0.18
+Nodes (10): SKILLS, appStateSchema, bossResultSchema, chatMessageSchema, counter, DayStats, dayStatsSchema, runSchema (+2 more)
 
 ### Community 47 - "souvenirImage.ts"
 Cohesion: 0.23
 Nodes (17): AlbumPage(), Detail(), go(), noop(), SouvenirCard, souvenirDate(), SouvenirInfo, shortPlace() (+9 more)
 
-### Community 48 - "next"
-Cohesion: 0.12
-Nodes (5): nextConfig, securityHeaders, next, dynamic, metadata
-
-### Community 49 - "eslint"
-Cohesion: 0.40
-Nodes (4): eslint@^9.39.5, eslint-config-next@^16.5.1, eslint, eslint-config-next
-
-### Community 50 - "Icon"
-Cohesion: 0.15
-Nodes (17): Preface(), NameField(), SessionPage(), Outcome, FeedbackBar(), pickPraise(), Mode, NonePanel() (+9 more)
-
-### Community 53 - "StableDoors.tsx"
-Cohesion: 0.50
-Nodes (3): Mood, DOOR, EASE
+### Community 50 - "scenario/page.tsx"
+Cohesion: 0.13
+Nodes (20): Preface(), Bubble(), Said, ScenarioPage(), ScenarioView(), dictate(), Mode, NonePanel() (+12 more)
 
 ## Knowledge Gaps
-- **5 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **7 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `react` connect `react` to `professor/page.tsx`, `app/page.tsx`, `store.ts`, `TravelMap.tsx`, `Companion.tsx`, `boss/page.tsx`, `package.json`, `WorldScene.tsx`, `AppShell.tsx`, `groom/page.tsx`, `dependencies`, `framer-motion`, `world/page.tsx`, `sync.ts`, `StageDive.tsx`, `PathScenery.tsx`, `event/page.tsx`, `cx`, `vocabulary/page.tsx`, `useAppState`, `steps.tsx`, `framer-motion`, `gamification.ts`, `Companion`, `profile/page.tsx`, `GuidePortrait.tsx`, `ScrollFx.tsx`, `hooks.ts`, `evening.ts`, `RunPlayer.tsx`, `update`, `souvenirImage.ts`, `Icon`, `CoinFlight.tsx`?**
-  _High betweenness centrality (0.114) - this node is a cross-community bridge._
+- **Why does `react` connect `useAppState` to `react`, `RunPlayer.tsx`, `useAppState`, `store.ts`, `TravelMap.tsx`, `Companion.tsx`, `world/page.tsx`, `package.json`, `runs.ts`, `WorldScene.tsx`, `AppShell.tsx`, `GroomHorse.tsx`, `dependencies`, `boss/page.tsx`, `Icon`, `sync.ts`, `app/page.tsx`, `garden/page.tsx`, `groom/page.tsx`, `framer-motion`, `gamification.ts`, `Companion`, `profile/page.tsx`, `SessionJournal.tsx`, `evening.ts`, `vocabulary/page.tsx`, `souvenirImage.ts`, `scenario/page.tsx`?**
+  _High betweenness centrality (0.120) - this node is a cross-community bridge._
 - **Are the 3 inferred relationships involving `useAppState()` (e.g. with `getServerSnapshot()` and `getState()`) actually correct?**
   _`useAppState()` has 3 INFERRED edges - model-reasoned connections that need verification._
-- **Should `professor/page.tsx` be split into smaller, more focused modules?**
-  _Cohesion score 0.1337126600284495 - nodes in this community are weakly interconnected._
-- **Why does `next` connect `next` to `react`, `professor/page.tsx`, `app/page.tsx`, `professor/route.ts`, `boss/page.tsx`, `package.json`, `AppShell.tsx`, `groom/page.tsx`, `dependencies`, `actions.ts`, `world/page.tsx`, `StageDive.tsx`, `event/page.tsx`, `vocabulary/page.tsx`, `useAppState`, `framer-motion`, `gamification.ts`, `RunPlayer.tsx`, `update`?**
-  _High betweenness centrality (0.066) - this node is a cross-community bridge._
-- **Should `app/page.tsx` be split into smaller, more focused modules?**
-  _Cohesion score 0.14717741935483872 - nodes in this community are weakly interconnected._
-- **Why does `Icon()` connect `Icon` to `react`, `professor/page.tsx`, `app/page.tsx`, `TravelMap.tsx`, `boss/page.tsx`, `runs.ts`, `AppShell.tsx`, `groom/page.tsx`, `actions.ts`, `framer-motion`, `world/page.tsx`, `sync.ts`, `event/page.tsx`, `cx`, `vocabulary/page.tsx`, `useAppState`, `steps.tsx`, `gamification.ts`, `Companion`, `profile/page.tsx`, `RunPlayer.tsx`, `update`, `souvenirImage.ts`?**
-  _High betweenness centrality (0.041) - this node is a cross-community bridge._
+- **Should `LookEditor.tsx` be split into smaller, more focused modules?**
+  _Cohesion score 0.14736842105263157 - nodes in this community are weakly interconnected._
+- **Why does `next` connect `useAppState` to `react`, `RunPlayer.tsx`, `useAppState`, `professor/route.ts`, `TravelMap.tsx`, `world/page.tsx`, `package.json`, `AppShell.tsx`, `dependencies`, `boss/page.tsx`, `app/page.tsx`, `health/route.ts`, `offline/page.tsx`, `groom/page.tsx`, `framer-motion`, `gamification.ts`, `SessionJournal.tsx`, `vocabulary/page.tsx`, `next.config.ts`, `scenario/page.tsx`?**
+  _High betweenness centrality (0.064) - this node is a cross-community bridge._
+- **Should `RunPlayer.tsx` be split into smaller, more focused modules?**
+  _Cohesion score 0.05212716222533895 - nodes in this community are weakly interconnected._
+- **Why does `Le voyage de Lisa — système de design` connect `The English Odyssey` to `RunPlayer.tsx`, `WorldScene.tsx`, `TravelMap.tsx`, `AppShell.tsx`?**
+  _High betweenness centrality (0.052) - this node is a cross-community bridge._
 - **Should `store.ts` be split into smaller, more focused modules?**
-  _Cohesion score 0.13793103448275862 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.14624505928853754 - nodes in this community are weakly interconnected._

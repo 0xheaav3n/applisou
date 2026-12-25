@@ -48,9 +48,9 @@
     "semantic_hash": ""
   },
   "public/sw.js": {
-    "mtime": 1798158200.5348725,
-    "seen": 1798158252.189153,
-    "ast_hash": "eec5c6def9d51144d1fef30e577e6545",
+    "mtime": 1798160487.0650277,
+    "seen": 1798160684.396497,
+    "ast_hash": "244d820dc69ce95097087b61ca11cfc5",
     "semantic_hash": ""
   },
   "scripts/generate-icons.mjs": {
@@ -84,9 +84,9 @@
     "semantic_hash": ""
   },
   "src/app/collection/page.tsx": {
-    "mtime": 1797952192.3493412,
-    "seen": 1797953749.9946454,
-    "ast_hash": "2a2e1df1846a1c2293bc1ce9b900b4ce",
+    "mtime": 1798160428.7814028,
+    "seen": 1798160684.396664,
+    "ast_hash": "66ee2976833c3b25d136b5fe9b148c26",
     "semantic_hash": ""
   },
   "src/app/globals.css": {
@@ -120,9 +120,9 @@
     "semantic_hash": ""
   },
   "src/app/page.tsx": {
-    "mtime": 1798137622.3976607,
-    "seen": 1798138998.7540565,
-    "ast_hash": "47258b9fdec754666e382cfd51516ce0",
+    "mtime": 1798160482.3150902,
+    "seen": 1798160684.3967736,
+    "ast_hash": "e11a5ca20630aed63f0a7d2637af24f5",
     "semantic_hash": ""
   },
   "src/app/practice/page.tsx": {
@@ -138,15 +138,15 @@
     "semantic_hash": ""
   },
   "src/app/professor/scenario/page.tsx": {
-    "mtime": 1798151585.1906044,
-    "seen": 1798158252.1895041,
-    "ast_hash": "7298823f0e03604b6e828743c0b053a7",
+    "mtime": 1798160428.7828393,
+    "seen": 1798160684.3968117,
+    "ast_hash": "039a59aa0b30e627b81ea6e0bb684518",
     "semantic_hash": ""
   },
   "src/app/profile/page.tsx": {
-    "mtime": 1798148183.9395778,
-    "seen": 1798151309.2204335,
-    "ast_hash": "8bc77604e0b223780dd5c66c241f861e",
+    "mtime": 1798160436.929411,
+    "seen": 1798160684.3968136,
+    "ast_hash": "16305feaad6d654bc4e8a3bcac205d1a",
     "semantic_hash": ""
   },
   "src/app/robots.ts": {
@@ -156,9 +156,9 @@
     "semantic_hash": ""
   },
   "src/app/session/page.tsx": {
-    "mtime": 1798137622.3976607,
-    "seen": 1798138998.7542138,
-    "ast_hash": "bd9713b6a3ef29a163c31798feb00aec",
+    "mtime": 1798160428.7825816,
+    "seen": 1798160684.3968318,
+    "ast_hash": "d09f7908eaa7010f0a4c48e75c23fc91",
     "semantic_hash": ""
   },
   "src/app/unlock/page.tsx": {
@@ -186,15 +186,15 @@
     "semantic_hash": ""
   },
   "src/app/world/page.tsx": {
-    "mtime": 1798137622.39884,
-    "seen": 1798138998.7542727,
-    "ast_hash": "c745006afc2fc7b3b0ceb50ef3bebc52",
+    "mtime": 1798160428.7820776,
+    "seen": 1798160684.3969254,
+    "ast_hash": "87074025f8fadc29811382f8f9cdfb23",
     "semantic_hash": ""
   },
   "src/components/AppShell.tsx": {
-    "mtime": 1798151585.190931,
-    "seen": 1798158252.1898742,
-    "ast_hash": "e309e7fe8859493b41981781ecef923e",
+    "mtime": 1798160462.9798887,
+    "seen": 1798160684.3969824,
+    "ast_hash": "58d6eb817d2a87d45f9895cb28669645",
     "semantic_hash": ""
   },
   "src/components/Companion.tsx": {
@@ -204,9 +204,9 @@
     "semantic_hash": ""
   },
   "src/components/Quests.tsx": {
-    "mtime": 1797952192.3533413,
-    "seen": 1797953749.994869,
-    "ast_hash": "ad3c6d90c3f3aac437ca6498a3f548f8",
+    "mtime": 1798160428.7784176,
+    "seen": 1798160684.3971798,
+    "ast_hash": "df113d45dac5b193a8c9bc7cf5523deb",
     "semantic_hash": ""
   },
   "src/components/WorldScene.tsx": {
@@ -240,9 +240,9 @@
     "semantic_hash": ""
   },
   "src/components/run/SpeakStep.tsx": {
-    "mtime": 1797077497.6573942,
-    "seen": 1797078585.6396985,
-    "ast_hash": "e0b6ebe0c670ef3b29f4fb43d4691383",
+    "mtime": 1798160428.7804663,
+    "seen": 1798160684.39764,
+    "ast_hash": "6c24470cc854af7d7be01ec05b9e5e55",
     "semantic_hash": ""
   },
   "src/components/run/WriteStep.tsx": {
@@ -258,9 +258,9 @@
     "semantic_hash": ""
   },
   "src/components/run/exercises.tsx": {
-    "mtime": 1797952192.3533413,
-    "seen": 1797953749.995069,
-    "ast_hash": "5f2bdbd0758cfaf9f037b5610f7d2a61",
+    "mtime": 1798160436.9288054,
+    "seen": 1798160684.397677,
+    "ast_hash": "58a779ff20b28006c91d40be1ed1aa37",
     "semantic_hash": ""
   },
   "src/components/run/steps.tsx": {
@@ -371,15 +371,9 @@
     "ast_hash": "40367b746e5104fb594ae01635256598",
     "semantic_hash": ""
   },
-  "src/lib/audio/sfx.ts": {
-    "mtime": 1798158143.2000785,
-    "seen": 1798158252.1914904,
-    "ast_hash": "2c25a816867a71e31b8a56b3714e5233",
-    "semantic_hash": ""
-  },
   "src/lib/audio/speech.ts": {
-    "mtime": 1798158147.022285,
-    "seen": 1798158252.1914928,
+    "mtime": 1798158347.797563,
+    "seen": 1798160684.3986359,
     "ast_hash": "e33d4918454cfa703853f936a4c1ddf1",
     "semantic_hash": ""
   },
@@ -582,9 +576,9 @@
     "semantic_hash": ""
   },
   "DESIGN.md": {
-    "mtime": 1798151585.1738179,
-    "seen": 1798158252.1922045,
-    "ast_hash": "ae0945962036df004714e65b3844f956",
+    "mtime": 1798160487.057937,
+    "seen": 1798160684.3992307,
+    "ast_hash": "0185a9c7011dd0b6252a732a87b6b83c",
     "semantic_hash": ""
   },
   "docs/compagnon/README.md": {
@@ -1212,9 +1206,9 @@
     "semantic_hash": ""
   },
   "src/components/PetCompanion.tsx": {
-    "mtime": 1798137622.39884,
-    "seen": 1798138998.7546065,
-    "ast_hash": "4929299dd04004318d5320f42b1f933c",
+    "mtime": 1798160428.779163,
+    "seen": 1798160684.3971472,
+    "ast_hash": "50b65cfa30ab5580ae307ac2b32b569e",
     "semantic_hash": ""
   },
   "src/components/PortalIn.tsx": {
@@ -1260,9 +1254,9 @@
     "semantic_hash": ""
   },
   "src/components/home/HomeParts.tsx": {
-    "mtime": 1798151585.191863,
-    "seen": 1798158252.190503,
-    "ast_hash": "83b0a5963297eb74581efdcdbbc97da8",
+    "mtime": 1798160482.314439,
+    "seen": 1798160684.3974547,
+    "ast_hash": "b39c8cc01b9265119839f5ae13a3eaa3",
     "semantic_hash": ""
   },
   "src/components/ui/Confetti.tsx": {
@@ -1908,21 +1902,15 @@
     "semantic_hash": ""
   },
   "src/components/JourneyCutscene.tsx": {
-    "mtime": 1798073669.4736156,
-    "seen": 1798074443.0025175,
-    "ast_hash": "735aa082a6caa0b4523bce9cdad32150",
+    "mtime": 1798160436.9284708,
+    "seen": 1798160684.3970807,
+    "ast_hash": "c4a07de732fbf74ae2950d08aa02bc91",
     "semantic_hash": ""
   },
   "src/components/LookEditor.tsx": {
-    "mtime": 1797952192.3533413,
-    "seen": 1797953749.9948516,
-    "ast_hash": "27b8222fc16b24ba125df67f340d5d39",
-    "semantic_hash": ""
-  },
-  "src/lib/audio/ambient.ts": {
-    "mtime": 1798158143.199752,
-    "seen": 1798158252.1914883,
-    "ast_hash": "c2a54b8dca017820862b4095658a10e7",
+    "mtime": 1798160428.7793329,
+    "seen": 1798160684.3970985,
+    "ast_hash": "001b29b2616f06c03dc8f8302e789cd5",
     "semantic_hash": ""
   },
   "src/lib/look.ts": {
@@ -2208,9 +2196,9 @@
     "semantic_hash": ""
   },
   "src/app/yard/groom/page.tsx": {
-    "mtime": 1798110794.5229454,
-    "seen": 1798116110.5539641,
-    "ast_hash": "ae5499b9f6a1e77485937f5d1562a837",
+    "mtime": 1798160428.7823954,
+    "seen": 1798160684.3969269,
+    "ast_hash": "e0f0d6de422a20c14344bc15f190173d",
     "semantic_hash": ""
   },
   "src/components/groom/GroomHorse.tsx": {
@@ -2298,9 +2286,9 @@
     "semantic_hash": ""
   },
   "src/app/garden/page.tsx": {
-    "mtime": 1798137622.3976607,
-    "seen": 1798138998.7539685,
-    "ast_hash": "cc2694b1caeba7e43a65b9dc76957b36",
+    "mtime": 1798160428.781667,
+    "seen": 1798160684.396687,
+    "ast_hash": "d8081ccdcd394dc3cd0a22bcf8e63058",
     "semantic_hash": ""
   },
   "src/components/garden/Carrot.tsx": {

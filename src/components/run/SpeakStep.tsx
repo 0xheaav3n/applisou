@@ -4,7 +4,6 @@ import { useEffect, useRef, useState } from "react";
 import type { SpeakExercise } from "@/content/schema";
 import { wordOverlap } from "@/lib/engine/answer";
 import { recognize, recordClip, recorderSupported, sttSupported, type RecognitionHandle } from "@/lib/audio/speech";
-import { sfx } from "@/lib/audio/sfx";
 import { useClientValue } from "@/lib/hooks";
 import { useAppState } from "@/lib/state/store";
 import { Icon } from "@/components/ui/Icon";
@@ -73,7 +72,6 @@ function SttPanel({ e, onAnswer, onBroken, exam }: { e: SpeakExercise; onAnswer:
       setAttempts((a) => a + 1);
       if (text) setBest((b) => (!b || ratio >= b.ratio ? { ratio, heard: text, missing: ov.missing } : b));
       else setErr("Je n'ai rien entendu. Réessaie en parlant un peu plus fort.");
-      sfx(ratio >= 0.7 ? "correct" : "tap");
     } catch (x) {
       const msg = x instanceof Error ? x.message : "";
       if (msg === "not-allowed" || msg === "service-not-allowed" || msg === "audio-capture") {

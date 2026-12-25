@@ -10,7 +10,6 @@ import { SpeakInline, useSpeechOptions, useTts } from "@/components/run/audio";
 import { Icon } from "@/components/ui/Icon";
 import { Button, Card, Kicker, LinkButton, ProgressBar, cx } from "@/components/ui/primitives";
 import { PARTS, TOOLS, TOOL_ORDER, groomingSession, type Effect, type GroomStep, type PartId, type ToolId } from "@/content/grooming";
-import { sfx } from "@/lib/audio/sfx";
 import { speak } from "@/lib/audio/speech";
 import { haptic } from "@/lib/haptics";
 import { addTime, recordAnswer } from "@/lib/state/actions";
@@ -59,7 +58,6 @@ function Game({ again, name, autoplay }: { again: () => void; name: string; auto
 
   const pickTool = (id: ToolId) => {
     setTool(id);
-    sfx("tap");
     haptic("light");
     say(TOOLS[id].en);
     setMsg({ text: `${cap(TOOLS[id].en)} · ${TOOLS[id].fr}`, tone: "info" });
@@ -74,7 +72,6 @@ function Game({ again, name, autoplay }: { again: () => void; name: string; auto
     }
     if (id !== step.tool) {
       setMistakes((m) => m + 1);
-      sfx("wrong");
       haptic("error");
       say(TOOLS[id].en);
       setMsg({ text: `Ça, c'est « ${TOOLS[id].en} » (${TOOLS[id].fr}). Réécoute la consigne.`, tone: "bad" });
@@ -82,7 +79,6 @@ function Game({ again, name, autoplay }: { again: () => void; name: string; auto
     }
     if (!step.parts.includes(part)) {
       setMistakes((m) => m + 1);
-      sfx("wrong");
       haptic("error");
       say(PARTS[part].en);
       setMsg({ text: `Bon outil ! Mais là, c'est « ${PARTS[part].en} » (${PARTS[part].fr}).`, tone: "bad" });
@@ -90,7 +86,6 @@ function Game({ again, name, autoplay }: { again: () => void; name: string; auto
     }
     // done
     const first = mistakes === 0;
-    sfx("correct");
     haptic("success");
     setDone((d) => new Set(d).add(step.effect));
     setPulse({ part, key: i });
@@ -106,7 +101,6 @@ function Game({ again, name, autoplay }: { again: () => void; name: string; auto
   const next = () => {
     if (i + 1 >= steps.length) {
       setPhase("end");
-      sfx("complete");
       update((st) => addTime(st, Math.min(900, Math.round((Date.now() - started) / 1000))));
       return;
     }

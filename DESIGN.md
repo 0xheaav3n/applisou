@@ -208,3 +208,7 @@ La carte reçoit la même lumière que les paysages, vue d'en haut.
 - **Dialogues verrouillés.** Un dialogue ne s'ouvre qu'une fois son étape atteinte (`isWorldUnlocked`) : liste grisée avec un cadenas et « Se débloque à l'étape N », jeu de rôle IA limité aux dialogues ouverts, et l'adresse directe affiche « Dialogue pas encore ouvert ».
 - **Personnages.** `GuidePortrait` dessine chaque interlocuteur à la main : coiffure, tenue et accessoire liés à son métier (casquette et barbe du skipper, bonnet de randonnée, tablier rayé du fromager, gilet de l'écurie, chignon gris et lunettes de la voisine…). Les noms inconnus gardent un portrait stable tiré du nom.
 - **Boutons.** Les libellés de `Button` peuvent passer à la ligne (hauteur minimale au lieu d'une hauteur fixe, texte équilibré) ; le pied de l'accueil place les points au-dessus et le bouton principal prend toute la largeur. Vérifié à 340, 375 et 390 px sur tous les écrans.
+
+## Pas de son de jeu
+
+La musique, les ambiances d'étape et les bruitages (bonnes réponses, sabots, ferry…) ont été retirés à la demande : l'app est silencieuse. Seule reste la voix anglaise (synthèse vocale du téléphone) des exercices d'écoute, des mots et des dialogues, qui s'arrête aussi quand l'app quitte l'écran. Les réglages `sound` et `music` restent dans la sauvegarde pour compatibilité mais ne servent plus.

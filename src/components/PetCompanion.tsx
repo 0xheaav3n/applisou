@@ -3,7 +3,6 @@
 import { AnimatePresence, motion } from "framer-motion";
 import { useRef, useState } from "react";
 import { haptic } from "@/lib/haptics";
-import { sfx } from "@/lib/audio/sfx";
 import type { CompanionStage } from "@/lib/engine/gamification";
 import { Companion } from "./Companion";
 
@@ -17,7 +16,6 @@ export function PetCompanion({ stage, equipped, name, learner, bubble, celebrate
   const tap = () => {
     setSay(lines[n.current++ % lines.length]);
     setJump((j) => j + 1);
-    sfx("tap");
     haptic("light");
     window.clearTimeout(timer.current);
     timer.current = window.setTimeout(() => setSay(null), 2600);

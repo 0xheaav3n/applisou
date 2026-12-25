@@ -21,7 +21,6 @@ import { normalize } from "@/lib/engine/answer";
 import { hashString, rng, shuffle } from "@/lib/engine/random";
 import { analyzeWriting } from "@/lib/engine/writing";
 import { recognize, sttSupported } from "@/lib/audio/speech";
-import { sfx } from "@/lib/audio/sfx";
 import { recordConversation } from "@/lib/state/actions";
 import { useClientValue } from "@/lib/hooks";
 import { isWorldUnlocked } from "@/lib/engine/progression";
@@ -66,7 +65,6 @@ function ScenarioView() {
     if (done && !rewarded.current) {
       rewarded.current = true;
       update((st) => recordConversation(st));
-      sfx("complete");
     }
   }, [done]);
 
@@ -106,7 +104,6 @@ function ScenarioView() {
   const current = sc.turns[turn];
 
   const choose = (r: ScenarioReply) => {
-    sfx(r.grade === "best" ? "correct" : r.grade === "ok" ? "tap" : "wrong");
     setSaid((x) => [
       ...x,
       { text: r.en, grade: r.grade, notes: r.note ? [r.note] : [] },
@@ -132,7 +129,6 @@ function ScenarioView() {
       );
     if (text.split(/\s+/).length < 3)
       notes.push("Essaie de répondre avec une phrase complète.");
-    sfx(notes.length ? "tap" : "correct");
     setSaid((x) => [...x, { text, grade: "free", notes }]);
     setFree("");
     setAwaitingNext(true);

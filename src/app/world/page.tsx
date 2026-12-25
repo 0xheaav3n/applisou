@@ -47,7 +47,6 @@ import {
   worldProgress,
   worldRequirement,
 } from "@/lib/engine/progression";
-import { sfx } from "@/lib/audio/sfx";
 import { flyCoins } from "@/lib/fx";
 import { haptic } from "@/lib/haptics";
 import { CHEST_COINS, chestState, openChest } from "@/lib/state/actions";
@@ -369,7 +368,6 @@ function World() {
                         update((st) => void openChest(st, c), {
                           skipAchievements: true,
                         });
-                        sfx("complete");
                       }}
                     />
                   </li>

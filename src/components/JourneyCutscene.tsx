@@ -11,7 +11,6 @@ import { PlaneVoyage } from "./journey/PlaneVoyage";
 import { TrainVoyage } from "./journey/TrainVoyage";
 import { WorldScene } from "./WorldScene";
 import { Button } from "./ui/primitives";
-import { cue, playAmbience } from "@/lib/audio/ambient";
 import type { CompanionStage } from "@/lib/engine/gamification";
 
 type Phase = "depart" | "travel" | "arrive";
@@ -49,24 +48,17 @@ export function JourneyCutscene({
 
   useEffect(() => {
     if (phase === "depart") {
-      cue("hooves");
       const t = window.setTimeout(() => setPhase("travel"), 2700);
       return () => window.clearTimeout(t);
     }
     if (phase === "travel") {
-      if (mode === "ferry") {
-        cue("horn");
-        cue("waves");
-        window.setTimeout(() => cue("gull"), 1600);
-      } else cue(mode === "train" ? "train" : "plane");
       const t = window.setTimeout(() => {
         setBright(true);
         setPhase("arrive");
       }, 4300);
       return () => window.clearTimeout(t);
     }
-    playAmbience(to.id);
-  }, [phase, mode, to.id]);
+  }, [phase]);
 
   const place = shortPlace(to.region);
   return (

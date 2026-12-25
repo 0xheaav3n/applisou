@@ -5,7 +5,6 @@ import { Companion, LookCtx } from "./Companion";
 import { Sheet } from "./ui/Sheet";
 import { Button, cx } from "./ui/primitives";
 import { COATS, DEFAULT_LOOK, FACES, MANES, SOCKS, type Look } from "@/lib/look";
-import { sfx } from "@/lib/audio/sfx";
 import { update } from "@/lib/state/store";
 import type { CompanionStage } from "@/lib/engine/gamification";
 
@@ -13,7 +12,6 @@ import type { CompanionStage } from "@/lib/engine/gamification";
 export function LookEditor({ open, onClose, look, stage, name }: { open: boolean; onClose: () => void; look?: Look; stage: CompanionStage; name: string }) {
   const cur = look ?? DEFAULT_LOOK;
   const set = (patch: Partial<Look>) => {
-    sfx("tap");
     update((s) => void (s.profile.look = { ...cur, ...patch }), { skipAchievements: true });
   };
   return (

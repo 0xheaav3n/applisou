@@ -6,8 +6,8 @@
     "semantic_hash": ""
   },
   "e2e/journey.spec.ts": {
-    "mtime": 1798151119.0774415,
-    "seen": 1798151309.220068,
+    "mtime": 1798151585.1795607,
+    "seen": 1798158252.1890316,
     "ast_hash": "9181faac6a9d81431da8061f419e57fc",
     "semantic_hash": ""
   },
@@ -48,9 +48,9 @@
     "semantic_hash": ""
   },
   "public/sw.js": {
-    "mtime": 1798148183.9378142,
-    "seen": 1798151309.220175,
-    "ast_hash": "d4c4f6066971c0fc45daa7d6f815d352",
+    "mtime": 1798158200.5348725,
+    "seen": 1798158252.189153,
+    "ast_hash": "eec5c6def9d51144d1fef30e577e6545",
     "semantic_hash": ""
   },
   "scripts/generate-icons.mjs": {
@@ -90,8 +90,8 @@
     "semantic_hash": ""
   },
   "src/app/globals.css": {
-    "mtime": 1798148937.934893,
-    "seen": 1798151309.2203498,
+    "mtime": 1798151585.1896622,
+    "seen": 1798158252.1893713,
     "ast_hash": "77fb605b06d5b135c4b4ab4f7f09a2f9",
     "semantic_hash": ""
   },
@@ -132,14 +132,14 @@
     "semantic_hash": ""
   },
   "src/app/professor/page.tsx": {
-    "mtime": 1798148747.2866504,
-    "seen": 1798151309.2204301,
+    "mtime": 1798151585.1902502,
+    "seen": 1798158252.1895015,
     "ast_hash": "e1e1fc62df5c11f0bcd0ff5b5bc161f9",
     "semantic_hash": ""
   },
   "src/app/professor/scenario/page.tsx": {
-    "mtime": 1798148751.3899925,
-    "seen": 1798151309.2204318,
+    "mtime": 1798151585.1906044,
+    "seen": 1798158252.1895041,
     "ast_hash": "7298823f0e03604b6e828743c0b053a7",
     "semantic_hash": ""
   },
@@ -192,8 +192,8 @@
     "semantic_hash": ""
   },
   "src/components/AppShell.tsx": {
-    "mtime": 1798149323.0992043,
-    "seen": 1798151309.2207162,
+    "mtime": 1798151585.190931,
+    "seen": 1798158252.1898742,
     "ast_hash": "e309e7fe8859493b41981781ecef923e",
     "semantic_hash": ""
   },
@@ -210,8 +210,8 @@
     "semantic_hash": ""
   },
   "src/components/WorldScene.tsx": {
-    "mtime": 1798148937.9343882,
-    "seen": 1798151309.2211483,
+    "mtime": 1798151585.1916218,
+    "seen": 1798158252.1903892,
     "ast_hash": "7ed2293c57e8fa21e3e70390023002b1",
     "semantic_hash": ""
   },
@@ -282,8 +282,8 @@
     "semantic_hash": ""
   },
   "src/components/ui/primitives.tsx": {
-    "mtime": 1798149322.572686,
-    "seen": 1798151309.2218409,
+    "mtime": 1798151585.195162,
+    "seen": 1798158252.1910734,
     "ast_hash": "b64de57edecb99b8957f975c31f3cc4a",
     "semantic_hash": ""
   },
@@ -372,15 +372,15 @@
     "semantic_hash": ""
   },
   "src/lib/audio/sfx.ts": {
-    "mtime": 1798137622.399475,
-    "seen": 1798138998.75628,
-    "ast_hash": "f3f1e2aa7a1f77db0afc4d49c9117a48",
+    "mtime": 1798158143.2000785,
+    "seen": 1798158252.1914904,
+    "ast_hash": "2c25a816867a71e31b8a56b3714e5233",
     "semantic_hash": ""
   },
   "src/lib/audio/speech.ts": {
-    "mtime": 1797032364.8469698,
-    "seen": 1797076349.7843246,
-    "ast_hash": "d4557c5b3c4a9c94e434f80734dfaf1e",
+    "mtime": 1798158147.022285,
+    "seen": 1798158252.1914928,
+    "ast_hash": "e33d4918454cfa703853f936a4c1ddf1",
     "semantic_hash": ""
   },
   "src/lib/engine/answer.ts": {
@@ -582,8 +582,8 @@
     "semantic_hash": ""
   },
   "DESIGN.md": {
-    "mtime": 1798151307.1872752,
-    "seen": 1798151309.2229173,
+    "mtime": 1798151585.1738179,
+    "seen": 1798158252.1922045,
     "ast_hash": "ae0945962036df004714e65b3844f956",
     "semantic_hash": ""
   },
@@ -1182,8 +1182,8 @@
     "semantic_hash": ""
   },
   "src/components/GuidePortrait.tsx": {
-    "mtime": 1798148864.6711879,
-    "seen": 1798151309.2208083,
+    "mtime": 1798151585.1912057,
+    "seen": 1798158252.1899817,
     "ast_hash": "75f9ac1f5c576b6b40c529eed896cac9",
     "semantic_hash": ""
   },
@@ -1230,8 +1230,8 @@
     "semantic_hash": ""
   },
   "src/components/ScrollFx.tsx": {
-    "mtime": 1798148946.881926,
-    "seen": 1798151309.2209969,
+    "mtime": 1798151585.1913915,
+    "seen": 1798158252.190213,
     "ast_hash": "71de54222a06cee1cb36834a64c338ec",
     "semantic_hash": ""
   },
@@ -1260,8 +1260,8 @@
     "semantic_hash": ""
   },
   "src/components/home/HomeParts.tsx": {
-    "mtime": 1798148959.335207,
-    "seen": 1798151309.2212071,
+    "mtime": 1798151585.191863,
+    "seen": 1798158252.190503,
     "ast_hash": "83b0a5963297eb74581efdcdbbc97da8",
     "semantic_hash": ""
   },
@@ -1920,9 +1920,9 @@
     "semantic_hash": ""
   },
   "src/lib/audio/ambient.ts": {
-    "mtime": 1797952192.3613412,
-    "seen": 1797953749.995287,
-    "ast_hash": "b5ad674927075e62d743eb128e305692",
+    "mtime": 1798158143.199752,
+    "seen": 1798158252.1914883,
+    "ast_hash": "c2a54b8dca017820862b4095658a10e7",
     "semantic_hash": ""
   },
   "src/lib/look.ts": {
@@ -2430,14 +2430,14 @@
     "semantic_hash": ""
   },
   "docs/captures/corrections-personnages-boutons.png": {
-    "mtime": 1798151299.207275,
-    "seen": 1798151309.2230628,
+    "mtime": 1798151585.1742656,
+    "seen": 1798158252.1923192,
     "ast_hash": "2e944287875e9bd4cc22a0ff3a774bb9",
     "semantic_hash": ""
   },
   "docs/captures/corrections-professeur.png": {
-    "mtime": 1798151299.0112748,
-    "seen": 1798151309.223065,
+    "mtime": 1798151585.1765141,
+    "seen": 1798158252.1923208,
     "ast_hash": "357a619413e4fd236d5afb11f6e5730a",
     "semantic_hash": ""
   },

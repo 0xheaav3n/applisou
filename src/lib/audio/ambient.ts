@@ -10,6 +10,33 @@ let sfxOn = true;
 let current: { id: string; stop: () => void } | null = null;
 let noise: AudioBuffer | null = null;
 let gestureHooked = false;
+/** the stop whose music should play when the app comes back to the screen */
+let wanted: string | null = null;
+
+const away = () => typeof document !== "undefined" && document.visibilityState === "hidden";
+
+// Silence when the app leaves the screen (another app opened, phone locked): iPhone keeps
+// a home-screen app alive in the background and its sound would carry on over the other app.
+if (typeof window !== "undefined") {
+  const sleep = () => {
+    const keep = current?.id ?? null;
+    stopAmbience();
+    wanted = keep;
+    void ctx?.suspend().catch(() => {});
+  };
+  const wake = () => {
+    if (away()) return;
+    void ctx?.resume().catch(() => {});
+    if (wanted && musicOn) playAmbience(wanted);
+  };
+  document.addEventListener("visibilitychange", () => (away() ? sleep() : wake()));
+  window.addEventListener("pagehide", sleep);
+  window.addEventListener("blur", () => {
+    // a standalone app losing focus to another app
+    if (away()) sleep();
+  });
+  window.addEventListener("pageshow", wake);
+}
 
 function ac(): AudioContext | null {
   if (typeof window === "undefined") return null;
@@ -19,11 +46,13 @@ function ac(): AudioContext | null {
   if (!gestureHooked) {
     gestureHooked = true;
     // browsers only allow sound after a tap: resume on the first one
-    const resume = () => void ctx?.resume();
+    const resume = () => {
+      if (!away()) void ctx?.resume();
+    };
     window.addEventListener("pointerdown", resume, { passive: true });
     window.addEventListener("keydown", resume);
   }
-  if (ctx.state === "suspended") void ctx.resume().catch(() => {});
+  if (ctx.state === "suspended" && !away()) void ctx.resume().catch(() => {});
   return ctx;
 }
 
@@ -190,7 +219,8 @@ function cricket(c: AudioContext, out: AudioNode, at: number) {
 
 /** Starts (or keeps) the music and soundscape of a stop; fades the previous one out. */
 export function playAmbience(worldId: string) {
-  if (!musicOn) return;
+  wanted = worldId;
+  if (!musicOn || away()) return;
   if (current?.id === worldId) return;
   const c = ac();
   const t = TUNES[worldId];
@@ -222,6 +252,7 @@ export function playAmbience(worldId: string) {
   let bar = 0;
   let next = c.currentTime + 0.4;
   const tick = () => {
+    if (away()) return;
     while (next < c.currentTime + 1.5) {
       const deg = t.chords[bar % t.chords.length];
       // soft pad: root, third, fifth
@@ -261,6 +292,7 @@ export function playAmbience(worldId: string) {
 }
 
 export function stopAmbience() {
+  wanted = null;
   current?.stop();
   current = null;
 }

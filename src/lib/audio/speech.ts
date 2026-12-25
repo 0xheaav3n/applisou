@@ -63,6 +63,13 @@ export function stopSpeaking() {
   if (ttsSupported()) window.speechSynthesis.cancel();
 }
 
+// the voice stops too when the app leaves the screen
+if (typeof document !== "undefined") {
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "hidden") stopSpeaking();
+  });
+}
+
 function speakRaw(text: string, opts: SpeakOptions): Promise<void> {
   return new Promise((resolve) => {
     const u = new SpeechSynthesisUtterance(text);

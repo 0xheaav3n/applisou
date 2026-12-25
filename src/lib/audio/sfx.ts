@@ -11,8 +11,16 @@ function ac(): AudioContext | null {
   const AC = window.AudioContext || (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
   if (!AC) return null;
   if (!ctx) ctx = new AC();
-  if (ctx.state === "suspended") void ctx.resume();
+  if (ctx.state === "suspended" && document.visibilityState !== "hidden") void ctx.resume().catch(() => {});
   return ctx;
+}
+
+// no sound effects from the background: suspend when the app leaves the screen
+if (typeof document !== "undefined") {
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "hidden") void ctx?.suspend().catch(() => {});
+  });
+  window.addEventListener("pagehide", () => void ctx?.suspend().catch(() => {}));
 }
 
 function tone(freq: number, start: number, dur: number, type: OscillatorType = "sine", gain = 0.08) {

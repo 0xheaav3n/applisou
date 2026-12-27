@@ -6,6 +6,8 @@ import { usePauseOffscreen } from "@/lib/hooks";
 import { BACKLIGHT, Bloom, Grade, LightCtx, LightDefs, makeLight, mix, useLight, useLightPhase } from "./SceneLight";
 import { DepthCtx, RG, seeded, type SceneProps } from "./scenes/kit";
 import { Belfast } from "./scenes/Belfast";
+import { PictureLife } from "./scenes/PictureLife";
+import { useAmbience } from "@/lib/ambience";
 import { Brittany } from "./scenes/Brittany";
 import { Gilford } from "./scenes/Gilford";
 import { Ireland } from "./scenes/Ireland";
@@ -92,6 +94,9 @@ function SceneArt({
   useParallax(ref, parallax && !locked);
   usePauseOffscreen(ref);
   const Scene = SCENES[worldId];
+  const picture = SCENE_PICTURES[worldId];
+  const hour = useAmbience().phase;
+  const tint = !picture || locked ? null : hour === "night" ? "night" : clock && hour !== "day" ? hour : null;
   const rich = depth && !locked;
   const cls = [className, animated && !locked ? "scene-live" : "", enter && !locked ? "scene-enter" : "", rich ? "scene-deep" : ""].filter(Boolean).join(" ");
   const haze = WORLD_BY_ID[worldId]?.palette.sky ?? "#E8EBD5";
@@ -148,18 +153,29 @@ function SceneArt({
       )}
       <LightCtx.Provider value={light}>
         <LightDefs />
-        <DepthCtx.Provider value={{ on: rich, cut: `url(#${g("cut")})`, far: rich && light ? `url(#${g("far")})` : undefined, air: light ? `url(#${g("air")})` : undefined, haze }}>
-          {Scene && <Scene g={g} />}
-        </DepthCtx.Provider>
+        {picture ? (
+          <>
+            <image href={picture} x="0" y="0" width="320" height="160" preserveAspectRatio="xMidYMid slice" />
+            {/* the painted picture follows the real hour: night everywhere, dawn and dusk on the home screen */}
+            {/* at night the colours fade first, so the golden sunlight on the water turns to silver moonlight */}
+            {tint === "night" && <rect width="320" height="160" fill="#808080" opacity="0.5" style={{ mixBlendMode: "saturation" }} />}
+            {tint && <rect width="320" height="160" fill={PICTURE_TINT[tint].fill} opacity={PICTURE_TINT[tint].opacity} style={{ mixBlendMode: "multiply" }} />}
+            {!locked && <PictureLife worldId={worldId} g={g} night={tint === "night"} />}
+          </>
+        ) : (
+          <DepthCtx.Provider value={{ on: rich, cut: `url(#${g("cut")})`, far: rich && light ? `url(#${g("far")})` : undefined, air: light ? `url(#${g("air")})` : undefined, haze }}>
+            {Scene && <Scene g={g} />}
+          </DepthCtx.Provider>
+        )}
         {/* Gilford places its own grade and bloom around the river glints */}
-        {worldId !== "gilford" && (
+        {worldId !== "gilford" && !picture && (
           <>
             <Grade />
             <Bloom />
           </>
         )}
         {rich && <Motes worldId={worldId} />}
-        {rich && <Foreground worldId={worldId} />}
+        {rich && !picture && <Foreground worldId={worldId} />}
       </LightCtx.Provider>
       <Grain g={g} />
     </svg>
@@ -298,6 +314,27 @@ function Grain({ g }: SceneProps) {
     </>
   );
 }
+
+/** Stops whose landscape is a painted picture (public/scenes) rather than drawn shapes. */
+const SCENE_PICTURES: Record<string, string> = {
+  bretagne: "/scenes/bretagne.webp",
+  gilford: "/scenes/gilford.webp",
+  belfast: "/scenes/belfast.webp",
+  w1: "/scenes/w1.webp",
+  cork: "/scenes/cork.webp",
+  wales: "/scenes/wales.webp",
+  w2: "/scenes/w2.webp",
+  w3: "/scenes/w3.webp",
+  scotland: "/scenes/scotland.webp",
+  w4: "/scenes/w4.webp",
+  w5: "/scenes/w5.webp",
+};
+
+const PICTURE_TINT: Record<string, { fill: string; opacity: number }> = {
+  dawn: { fill: "#F2B48E", opacity: 0.35 },
+  dusk: { fill: "#B0608A", opacity: 0.4 },
+  night: { fill: "#1B2650", opacity: 0.62 },
+};
 
 const SCENES: Record<string, (p: SceneProps) => React.ReactElement> = {
   bretagne: Brittany,

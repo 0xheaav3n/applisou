@@ -1,5 +1,5 @@
 /* Le voyage de Lisa — service worker (offline-first shell). */
-const VERSION = "eo-v9";
+const VERSION = "eo-v10";
 const PAGES = `${VERSION}-pages`;
 const ASSETS = `${VERSION}-assets`;
 
@@ -28,7 +28,7 @@ const ROUTES = [
   "/profile",
   "/offline",
 ];
-const STATIC = ["/manifest.webmanifest", "/icons/icon-192.png", "/icons/icon-512.png", "/icons/apple-touch-icon.png", "/icons/favicon-32.png"];
+const STATIC = ["/manifest.webmanifest", "/icons/icon-192.png", "/icons/icon-512.png", "/icons/apple-touch-icon.png", "/icons/favicon-32.png", ...["bretagne", "gilford", "belfast", "w1", "cork", "wales", "w2", "w3", "scotland", "w4", "w5"].map((id) => `/scenes/${id}.webp`), ...["belfast", "w3", "w4", "w5"].map((id) => `/scenes/${id}-front.png`)];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
@@ -114,7 +114,7 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
-  const isStatic = url.pathname.startsWith("/_next/static/") || url.pathname.startsWith("/icons/") || url.pathname === "/manifest.webmanifest";
+  const isStatic = url.pathname.startsWith("/_next/static/") || url.pathname.startsWith("/icons/") || url.pathname.startsWith("/scenes/") || url.pathname === "/manifest.webmanifest";
   if (isStatic) {
     event.respondWith(
       (async () => {

@@ -48,8 +48,8 @@
     "semantic_hash": ""
   },
   "public/sw.js": {
-    "mtime": 1798414443.7314975,
-    "seen": 1798414548.4396439,
+    "mtime": 1798414681.1162863,
+    "seen": 1798414867.5945947,
     "ast_hash": "f673d3566661718c216908e041e82228",
     "semantic_hash": ""
   },
@@ -198,9 +198,9 @@
     "semantic_hash": ""
   },
   "src/components/Companion.tsx": {
-    "mtime": 1798412334.587503,
-    "seen": 1798412727.2072747,
-    "ast_hash": "3d3cad1260fd40e5f04727351022650c",
+    "mtime": 1798414681.3049223,
+    "seen": 1798414867.5953526,
+    "ast_hash": "f9610db02e330209da8db012460371e5",
     "semantic_hash": ""
   },
   "src/components/Quests.tsx": {
@@ -210,8 +210,8 @@
     "semantic_hash": ""
   },
   "src/components/WorldScene.tsx": {
-    "mtime": 1798414061.551203,
-    "seen": 1798414123.4505813,
+    "mtime": 1798414681.1183877,
+    "seen": 1798414867.5957196,
     "ast_hash": "6bca874c703968bb6f79046f7f8cae58",
     "semantic_hash": ""
   },
@@ -384,9 +384,9 @@
     "semantic_hash": ""
   },
   "src/lib/engine/gamification.ts": {
-    "mtime": 1798412334.587503,
-    "seen": 1798412727.2085207,
-    "ast_hash": "471ca532d5b38a1b88ccead118fd1f18",
+    "mtime": 1798414681.3049223,
+    "seen": 1798414867.5968173,
+    "ast_hash": "6797bd8854a918c8cf46cd364a570f01",
     "semantic_hash": ""
   },
   "src/lib/engine/progression.ts": {
@@ -2496,99 +2496,105 @@
     "semantic_hash": ""
   },
   "public/scenes/belfast.webp": {
-    "mtime": 1798412662.179515,
-    "seen": 1798412727.2128215,
+    "mtime": 1798414681.114865,
+    "seen": 1798414867.6015804,
     "ast_hash": "5aa7c5f7926b9a58d55915c7b42ed993",
     "semantic_hash": ""
   },
   "public/scenes/bretagne.webp": {
-    "mtime": 1798412334.7755032,
-    "seen": 1798412727.2128227,
+    "mtime": 1798414681.115353,
+    "seen": 1798414867.6015816,
     "ast_hash": "277d1550ab98ef5236403a43029f4cec",
     "semantic_hash": ""
   },
   "public/scenes/cork.webp": {
-    "mtime": 1798412662.399515,
-    "seen": 1798412727.2128239,
+    "mtime": 1798414681.1155767,
+    "seen": 1798414867.6015832,
     "ast_hash": "f6ff49efa8a6741cf83e185678a7eec8",
     "semantic_hash": ""
   },
   "public/scenes/gilford.webp": {
-    "mtime": 1798412662.0755148,
-    "seen": 1798412727.2128248,
+    "mtime": 1798414681.115865,
+    "seen": 1798414867.6015847,
     "ast_hash": "c14980cea90c88938e652c98a111438d",
     "semantic_hash": ""
   },
   "public/scenes/w1.webp": {
-    "mtime": 1798412662.2875147,
-    "seen": 1798412727.2128258,
+    "mtime": 1798414681.1162863,
+    "seen": 1798414867.601588,
     "ast_hash": "edf7664ef88211bd7fe581225d8c4505",
     "semantic_hash": ""
   },
   "public/scenes/scotland.webp": {
-    "mtime": 1798413015.4355273,
-    "seen": 1798413292.457783,
+    "mtime": 1798414681.1162863,
+    "seen": 1798414867.6015866,
     "ast_hash": "b96a2b61855434c1f3229ced8d40b4f1",
     "semantic_hash": ""
   },
   "public/scenes/w2.webp": {
-    "mtime": 1798413015.2155273,
-    "seen": 1798413292.4578,
+    "mtime": 1798414681.1162863,
+    "seen": 1798414867.601589,
     "ast_hash": "d13080973ff2c0e5c04d1223e6b0f0f4",
     "semantic_hash": ""
   },
   "public/scenes/w3.webp": {
-    "mtime": 1798413015.3235273,
-    "seen": 1798413292.4578009,
+    "mtime": 1798414681.1162863,
+    "seen": 1798414867.6015918,
     "ast_hash": "65484f827f9d17643d77702f5dbecce3",
     "semantic_hash": ""
   },
   "public/scenes/w4.webp": {
-    "mtime": 1798413015.5515275,
-    "seen": 1798413292.457802,
+    "mtime": 1798414681.1162863,
+    "seen": 1798414867.6015947,
     "ast_hash": "d92926b1a3bf2d6ac3b599250a5199f7",
     "semantic_hash": ""
   },
   "public/scenes/w5.webp": {
-    "mtime": 1798413015.6555274,
-    "seen": 1798413292.457803,
+    "mtime": 1798414681.1162863,
+    "seen": 1798414867.6015966,
     "ast_hash": "a43b5dea0b06b3cd1097a135de7d3e24",
     "semantic_hash": ""
   },
   "public/scenes/wales.webp": {
-    "mtime": 1798413015.1035273,
-    "seen": 1798413292.4578037,
+    "mtime": 1798414681.1162863,
+    "seen": 1798414867.6015978,
     "ast_hash": "8b462e44a7a84db63028eddabe0dc51c",
     "semantic_hash": ""
   },
   "src/components/scenes/PictureLife.tsx": {
-    "mtime": 1798414497.9112806,
-    "seen": 1798414548.441286,
+    "mtime": 1798414681.118506,
+    "seen": 1798414867.596245,
     "ast_hash": "5665bf4aa2645906e83178b59dfb86e9",
     "semantic_hash": ""
   },
   "public/scenes/belfast-front.png": {
-    "mtime": 1798414443.6595786,
-    "seen": 1798414548.446756,
+    "mtime": 1798414681.114534,
+    "seen": 1798414867.6015782,
     "ast_hash": "a7a468d60538d4bba7168eece597c9f8",
     "semantic_hash": ""
   },
   "public/scenes/w3-front.png": {
-    "mtime": 1798414375.1995761,
-    "seen": 1798414548.4468713,
+    "mtime": 1798414681.1162863,
+    "seen": 1798414867.6015902,
     "ast_hash": "8e14e99d390531188396e068fb09bc14",
     "semantic_hash": ""
   },
   "public/scenes/w4-front.png": {
-    "mtime": 1798414375.2610025,
-    "seen": 1798414548.4468877,
+    "mtime": 1798414681.1162863,
+    "seen": 1798414867.6015935,
     "ast_hash": "360d9c279f6c4009e4b9fe64ca2f4c84",
     "semantic_hash": ""
   },
   "public/scenes/w5-front.png": {
-    "mtime": 1798414428.6376662,
-    "seen": 1798414548.4469032,
+    "mtime": 1798414681.1162863,
+    "seen": 1798414867.6015956,
     "ast_hash": "fdfe4706e4ca5fbe24ba4b42a51886d9",
+    "semantic_hash": ""
+  },
+  "docs/captures/nouvelles-tenues.png": {
+    "mtime": 1798414681.2886825,
+    "seen": 1798414867.597904,
+    "ast_hash": "ca9f68c8c9c919c7810a83c5df1fd10b",
     "semantic_hash": ""
   },
   "package-lock.json": {

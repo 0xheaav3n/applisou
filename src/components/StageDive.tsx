@@ -57,7 +57,7 @@ function DiveOverlay({ dive }: { dive: Dive }) {
           <div className="relative mx-auto h-[340px] max-w-[560px] overflow-hidden md:max-w-[820px]">
             <WorldScene worldId={w.id} depth className="absolute inset-0 h-full w-full" />
             <SkyTint ambience={ambience} worldId={w.id} />
-            <div className="absolute inset-x-0 bottom-0 h-44 bg-gradient-to-t from-[rgba(22,24,30,0.84)] from-15% via-[rgba(22,24,30,0.46)] via-50% to-transparent" />
+            <div className="hero-shade absolute inset-x-0 bottom-0 h-56" />
             <div className="absolute bottom-12 left-5 right-5">
               <p className="text-[14px] font-bold text-paper">
                 Étape {w.index} du voyage · {w.country} · niveau {w.cefr}

@@ -680,3 +680,17 @@ input, textarea {
 .cb-wind .cb-mane-l { animation-delay: -0.2s; }
 .cb-wind .cb-forelock { animation-duration: 0.55s; }
 .cb-wind .it-tail { transform-box: fill-box; transform-origin: 0% 0%; animation: cb-tail 0.8s ease-in-out infinite; }
+
+/* the shade under a stop's title: many stops so it fades without a band */
+.hero-shade {
+  background: linear-gradient(
+    to top,
+    rgba(22, 24, 30, 0.86) 0%,
+    rgba(22, 24, 30, 0.8) 18%,
+    rgba(22, 24, 30, 0.68) 34%,
+    rgba(22, 24, 30, 0.5) 50%,
+    rgba(22, 24, 30, 0.3) 66%,
+    rgba(22, 24, 30, 0.13) 82%,
+    rgba(22, 24, 30, 0) 100%
+  );
+}

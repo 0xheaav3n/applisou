@@ -32,5 +32,34 @@ test("works offline once installed (service worker)", async ({ page, context }) 
   await expect(page.getByText("This Is Come Back")).toBeVisible();
   await page.goto("/");
   await expect(page.getByText("Billet du jour")).toBeVisible();
+
+  // every screen of the app opens without network
+  const errors: string[] = [];
+  page.on("pageerror", (e) => errors.push(e.message));
+  for (const route of [
+    "/adventure",
+    "/world?id=bretagne",
+    "/session",
+    "/practice?mode=mixed",
+    "/vocabulary/review",
+    "/vocabulary/discover",
+    "/professor",
+    "/professor/scenario?id=stable",
+    "/collection",
+    "/album",
+    "/stable",
+    "/yard",
+    "/yard/groom",
+    "/yard/play",
+    "/garden",
+    "/event",
+    "/boss?world=bretagne",
+    "/profile",
+  ]) {
+    await page.goto(route);
+    await expect(page.locator("main")).toBeVisible();
+    await expect(page.getByRole("heading", { name: /Tu es hors ligne/ })).toHaveCount(0);
+  }
+  expect(errors).toEqual([]);
   await context.setOffline(false);
 });

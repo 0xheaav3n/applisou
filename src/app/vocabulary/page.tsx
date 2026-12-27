@@ -119,7 +119,7 @@ export default function VocabularyPage() {
               </li>
             ))}
           </ol>
-          <Link href="/garden" className="mt-3 flex items-center gap-2 rounded-xl bg-[#FFF1DF] px-3 py-2.5 text-[14px] font-bold text-ink">
+          <Link href="/garden" className="mt-3 flex items-center gap-2 rounded-xl bg-orange-soft px-3 py-2.5 text-[14px] font-bold text-ink">
             <WholeCarrot size={16} />
             <span className="flex-1">Les mots maîtrisés deviennent des carottes pour {s.profile.companionName}</span>
             <Icon name="right" size={18} className="text-muted" />

@@ -242,7 +242,7 @@ function Order({ e, tiles, locked, onAnswer }: { e: Extract<Exercise, { type: "o
   return (
     <>
       <Prompt sub="Construis la phrase anglaise en touchant les mots.">{e.translation}</Prompt>
-      <div className="flex min-h-[7.5rem] flex-wrap content-start gap-2 rounded-[var(--radius-card)] border-2 border-dashed border-line bg-paper/50 p-3" aria-label="Ta phrase">
+      <div className="flex min-h-[7.5rem] flex-wrap content-start gap-2 rounded-[var(--radius-card)] border-2 border-dashed border-line bg-paper/50 p-3" role="group" aria-label="Ta phrase">
         {picked.map((ti, k) => (
           <motion.button
             layout

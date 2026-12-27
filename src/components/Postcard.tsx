@@ -24,7 +24,7 @@ export function Postcard({ world, tilt = -2.5, className }: { world: World; tilt
       </div>
       {/* the stamp, with a perforated edge */}
       <div className="absolute right-4 top-4 rotate-6 border-2 border-dashed border-[#e6d8bf] bg-[#fffdf6] p-[3px]">
-        <div className="grid h-[50px] w-[42px] place-items-center bg-orange text-center text-paper">
+        <div className="grid h-[50px] w-[42px] place-items-center bg-[#a24a1c] text-center text-[#fffdf8]">
           <span className="mt-1 text-[7px] font-extrabold uppercase tracking-wider">Étape</span>
           <span className="-mt-1.5 text-[22px] font-black leading-none">{world.index}</span>
         </div>

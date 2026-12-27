@@ -32,7 +32,8 @@ function EventPage() {
   if (!e || !isOpen(e)) {
     return (
       <div className="relative z-10 mx-auto max-w-md px-5 pt-safe">
-        <EmptyState icon="gift" title="Cet événement n'est pas ouvert" action={<LinkButton href="/">Retour à l&apos;accueil</LinkButton>}>
+        <h1 className="sr-only">Événement de saison</h1>
+        <EmptyState level={2} icon="gift" title="Cet événement n'est pas ouvert" action={<LinkButton href="/">Retour à l&apos;accueil</LinkButton>}>
           Les défis de saison s&apos;ouvrent quelques semaines par an : Halloween fin octobre, Noël en décembre, la Saint-Patrick en mars.
         </EmptyState>
       </div>

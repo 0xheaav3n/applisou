@@ -81,7 +81,7 @@ function Stamps() {
   const s = useAppState()!;
   const cur = currentWorld(s);
   return (
-    <div className="scrollbar-none flex gap-2 overflow-x-auto px-4 pb-3.5 pt-1" aria-label="Étapes du voyage">
+    <div className="scrollbar-none flex gap-2 overflow-x-auto px-4 pb-3.5 pt-1" role="region" tabIndex={0} aria-label="Étapes du voyage">
       {WORLDS.map((w, i) => {
         const passed = !!s.bosses[w.id]?.passed;
         const here = w.id === cur.id && !passed;
@@ -191,7 +191,7 @@ function Stats() {
                   <span>{SKILL_LABELS[k]}</span>
                   <span className="text-muted">{acc === null ? "pas assez de données" : `${Math.round(acc * 100)} %, ${n} essais`}</span>
                 </div>
-                <ProgressBar value={acc ?? 0} className="mt-1 h-2" color={acc !== null && acc < 0.6 ? "bg-orange" : "bg-forest"} />
+                <ProgressBar label="Taux de réussite" value={acc ?? 0} className="mt-1 h-2" color={acc !== null && acc < 0.6 ? "bg-orange" : "bg-forest"} />
               </div>
             );
           })}

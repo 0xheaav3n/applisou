@@ -207,18 +207,6 @@ export function Sheep({ x, y, s = 1, flip }: { x: number; y: number; s?: number;
   );
 }
 
-/** A small figure, walking or standing (just enough to give the scale). */
-export function Figure({ x, y, c = "#3A3448", s = 1, hat }: { x: number; y: number; c?: string; s?: number; hat?: string }) {
-  return (
-    <g transform={`translate(${x} ${y}) scale(${s})`}>
-      <path d="M-0.9 0l0.5-3.6M0.9 0l-0.4-3.6" stroke={c} strokeWidth="0.8" strokeLinecap="round" />
-      <path d="M-1.2-3.4l0.3-3.4h1.8l0.3 3.4Z" fill={c} />
-      <circle cx="0" cy="-7.8" r="0.95" fill={c} />
-      {hat && <path d="M-1.2-8.4h2.4l-0.3-0.9h-1.8Z" fill={hat} />}
-    </g>
-  );
-}
-
 /** Rows of a ploughed or planted field, following its slope. */
 export function Furrows({ x, y, w, h, n, c, skew = 0 }: { x: number; y: number; w: number; h: number; n: number; c: string; skew?: number }) {
   let d = "";

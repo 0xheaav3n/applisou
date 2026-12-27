@@ -15,7 +15,7 @@ import { expectedAnswer } from "./exercises";
 
 export function Stars({ n, size = 34 }: { n: number; size?: number }) {
   return (
-    <div className="flex justify-center gap-1.5" aria-label={`${n} étoile${n > 1 ? "s" : ""} sur 3`}>
+    <div className="flex justify-center gap-1.5" role="img" aria-label={`${n} étoile${n > 1 ? "s" : ""} sur 3`}>
       {[0, 1, 2].map((i) => (
         <motion.span key={i} initial={{ scale: 0, rotate: -30 }} animate={{ scale: 1, rotate: 0 }} transition={{ delay: 0.25 + i * 0.15, type: "spring" }}>
           <Icon name="star" size={size} className={i < n ? "text-sun" : "text-line"} fill="currentColor" strokeWidth={1.2} />

@@ -170,6 +170,7 @@ export function RunPlayer({ runKey, exitHref, exam, level, onComplete }: RunPlay
   return (
     <div className="relative z-10 mx-auto flex min-h-dvh max-w-[560px] md:max-w-[680px] flex-col">
       <header className="pt-safe sticky top-0 z-30 overflow-hidden bg-cream/90 px-3 pb-2 backdrop-blur-xl">
+        <h1 className="sr-only">{exam ? "Examen" : "Exercices"}, question {Math.min(index + 1, total)} sur {total}</h1>
         {worldId && <RunSceneBand worldId={worldId} exam={exam} />}
         <div className="relative flex items-center gap-2 pt-1">
           <Link href={exitHref} aria-label="Quitter (la progression est enregistrée)" className="grid h-11 w-11 shrink-0 place-items-center rounded-full text-faint transition-colors hover:bg-ink/5 active:bg-ink/10" onClick={() => stopSpeaking()}>

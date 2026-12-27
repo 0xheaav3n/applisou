@@ -54,7 +54,7 @@ export default function AlbumPage() {
                   </button>
                 ) : (
                   <div className="flex aspect-[4/3.9] flex-col items-center justify-center rounded-[10px] border-2 border-dashed border-line bg-paper/60 p-2 text-center">
-                    <span className="grid h-9 w-9 place-items-center rounded-full bg-cream-2 text-[15px] font-black text-faint">{w.index}</span>
+                    <span className="grid h-9 w-9 place-items-center rounded-full bg-cream-2 text-[15px] font-black text-muted">{w.index}</span>
                     <span className="mt-1.5 text-[13px] font-bold leading-tight text-ink/80">{shortPlace(w.region)}</span>
                     <span className="mt-0.5 flex items-center gap-1 text-[11.5px] text-muted">
                       <Icon name="lock" size={13} /> à gagner

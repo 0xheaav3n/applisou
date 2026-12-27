@@ -307,6 +307,10 @@ function Grain({ g }: SceneProps) {
 /** Stops whose landscape is a painted picture (public/scenes) rather than drawn shapes. */
 const SCENE_PICTURES: Record<string, string> = {
   bretagne: "/scenes/bretagne.webp",
+  gilford: "/scenes/gilford.webp",
+  belfast: "/scenes/belfast.webp",
+  w1: "/scenes/w1.webp",
+  cork: "/scenes/cork.webp",
 };
 
 const SCENES: Record<string, (p: SceneProps) => React.ReactElement> = {

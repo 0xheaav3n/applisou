@@ -48,9 +48,9 @@
     "semantic_hash": ""
   },
   "public/sw.js": {
-    "mtime": 1798413015.6815906,
-    "seen": 1798413292.4510536,
-    "ast_hash": "5a51b340d84b5beafdb8c300a174fd27",
+    "mtime": 1798414019.0067265,
+    "seen": 1798414123.4492188,
+    "ast_hash": "d184f55f092fafb18148609b767e7bbb",
     "semantic_hash": ""
   },
   "scripts/generate-icons.mjs": {
@@ -210,9 +210,9 @@
     "semantic_hash": ""
   },
   "src/components/WorldScene.tsx": {
-    "mtime": 1798413720.6113997,
-    "seen": 1798413830.4583297,
-    "ast_hash": "fccea31cb10103d2a90dafa81967b59a",
+    "mtime": 1798414061.551203,
+    "seen": 1798414123.4505813,
+    "ast_hash": "6bca874c703968bb6f79046f7f8cae58",
     "semantic_hash": ""
   },
   "src/components/run/ResultScreen.tsx": {
@@ -2562,9 +2562,51 @@
     "semantic_hash": ""
   },
   "src/components/scenes/PictureLife.tsx": {
-    "mtime": 1798413778.823239,
-    "seen": 1798413830.45883,
-    "ast_hash": "b46bb3fcee54794ef1a565cad5ff38b6",
+    "mtime": 1798414090.0712276,
+    "seen": 1798414123.4512796,
+    "ast_hash": "f24d83add9c5e0c600752f1e78006d20",
+    "semantic_hash": ""
+  },
+  "public/scenes/belfast-sun.png": {
+    "mtime": 1798414000.9195626,
+    "seen": 1798414123.4587553,
+    "ast_hash": "dadf659b18773ed4426d87ef90256db0",
+    "semantic_hash": ""
+  },
+  "public/scenes/w1-sun.png": {
+    "mtime": 1798414001.0687058,
+    "seen": 1798414123.4588592,
+    "ast_hash": "251b3acbac76d0075413e4cbe807f052",
+    "semantic_hash": ""
+  },
+  "public/scenes/w2-sun.png": {
+    "mtime": 1798414001.3884015,
+    "seen": 1798414123.4588816,
+    "ast_hash": "17fde48cbcf1975286a784f72b11df5c",
+    "semantic_hash": ""
+  },
+  "public/scenes/w3-sun.png": {
+    "mtime": 1798414001.5235627,
+    "seen": 1798414123.4589026,
+    "ast_hash": "6e1d6551381b9e7e52d4ea3d9c90c44a",
+    "semantic_hash": ""
+  },
+  "public/scenes/w4-sun.png": {
+    "mtime": 1798414001.6647034,
+    "seen": 1798414123.458923,
+    "ast_hash": "65e26aa761a8efc6ab6fd87e42b3e52d",
+    "semantic_hash": ""
+  },
+  "public/scenes/w5-sun.png": {
+    "mtime": 1798414001.8015049,
+    "seen": 1798414123.4589446,
+    "ast_hash": "ed12c5732e4ded9fd8c575cb6e011340",
+    "semantic_hash": ""
+  },
+  "public/scenes/wales-sun.png": {
+    "mtime": 1798414001.2416553,
+    "seen": 1798414123.458965,
+    "ast_hash": "adcf26a36900b1703a00966abc1f0e28",
     "semantic_hash": ""
   },
   "package-lock.json": {

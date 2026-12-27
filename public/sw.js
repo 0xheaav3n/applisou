@@ -28,7 +28,7 @@ const ROUTES = [
   "/profile",
   "/offline",
 ];
-const STATIC = ["/manifest.webmanifest", "/icons/icon-192.png", "/icons/icon-512.png", "/icons/apple-touch-icon.png", "/icons/favicon-32.png", ...["bretagne", "gilford", "belfast", "w1", "cork", "wales", "w2", "w3", "scotland", "w4", "w5"].map((id) => `/scenes/${id}.webp`)];
+const STATIC = ["/manifest.webmanifest", "/icons/icon-192.png", "/icons/icon-512.png", "/icons/apple-touch-icon.png", "/icons/favicon-32.png", ...["bretagne", "gilford", "belfast", "w1", "cork", "wales", "w2", "w3", "scotland", "w4", "w5"].map((id) => `/scenes/${id}.webp`), ...["belfast", "w1", "wales", "w2", "w3", "w4", "w5"].map((id) => `/scenes/${id}-sun.png`)];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(

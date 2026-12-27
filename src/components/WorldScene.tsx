@@ -157,6 +157,8 @@ function SceneArt({
           <>
             <image href={picture} x="0" y="0" width="320" height="160" preserveAspectRatio="xMidYMid slice" />
             {/* the painted picture follows the real hour: night everywhere, dawn and dusk on the home screen */}
+            {/* at night the colours fade first, so the golden sunlight on the water turns to silver moonlight */}
+            {tint === "night" && <rect width="320" height="160" fill="#808080" opacity="0.5" style={{ mixBlendMode: "saturation" }} />}
             {tint && <rect width="320" height="160" fill={PICTURE_TINT[tint].fill} opacity={PICTURE_TINT[tint].opacity} style={{ mixBlendMode: "multiply" }} />}
             {!locked && <PictureLife worldId={worldId} g={g} night={tint === "night"} />}
           </>

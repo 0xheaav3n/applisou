@@ -212,3 +212,19 @@ La carte reçoit la même lumière que les paysages, vue d'en haut.
 ## Pas de son de jeu
 
 La musique, les ambiances d'étape et les bruitages (bonnes réponses, sabots, ferry…) ont été retirés à la demande : l'app est silencieuse. Seule reste la voix anglaise (synthèse vocale du téléphone) des exercices d'écoute, des mots et des dialogues, qui s'arrête aussi quand l'app quitte l'écran. Les réglages `sound` et `music` restent dans la sauvegarde pour compatibilité mais ne servent plus.
+
+## Rapidité
+
+Mesures faites sur un iPhone simulé, processeur ralenti 4 fois pour imiter un téléphone moyen. Ce sont des ordres de grandeur, pas des chiffres d'iPhone réel.
+
+| Onglet ouvert | Avant | Après |
+|---|---|---|
+| Aventure | 2,0 s | 0,6 à 1,2 s |
+| Accueil | 1,2 s | 0,4 à 0,9 s |
+| Mots | 1,0 s | 0,6 s |
+| Professeur | 0,5 s | 0,2 s |
+
+- **Paysages à la demande** (`WorldScene lazy`) : dans les listes (Aventure, Professeur, album, cartes postales), un paysage n'est dessiné qu'à l'approche de l'écran ; un ciel uni le remplace jusque-là.
+- **Animations au repos hors écran** (`usePauseOffscreen`, classe `anim-off`) : les paysages, la neige et les étoiles qui ne sont pas visibles ne bougent plus.
+- **Reflets sur l'eau regroupés** : quatre groupes qui scintillent à tour de rôle au lieu de 132 animations séparées (scènes et carte).
+- **Liste des mots** : 40 mots affichés d'abord, et les lignes hors écran ne sont pas mises en page (`content-visibility`).

@@ -28,7 +28,7 @@ export const SouvenirCard = forwardRef<HTMLDivElement, SouvenirInfo & { compact?
     <div ref={ref} className={["relative rounded-[10px] bg-[#fffdf6] shadow-[0_10px_24px_-10px_rgba(60,40,10,0.45),0_2px_0_#e6d8bf]", compact ? "p-1.5" : "p-2.5", className].filter(Boolean).join(" ")}>
       <div className="relative overflow-hidden rounded-[6px]" data-souvenir-photo>
         <div data-souvenir-scene>
-          <WorldScene worldId={world.id} animated={false} className={compact ? "block aspect-[4/3] w-full" : "block aspect-[16/13] w-full"} />
+          <WorldScene lazy worldId={world.id} animated={false} className={compact ? "block aspect-[4/3] w-full" : "block aspect-[16/13] w-full"} />
         </div>
         <div className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-[rgba(20,22,30,0.78)] to-transparent" />
         <div className="absolute bottom-[-2%] right-[2%] w-[42%]" data-souvenir-horse>

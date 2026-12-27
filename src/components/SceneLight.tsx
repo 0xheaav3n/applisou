@@ -271,23 +271,20 @@ export function Glitter({ y, h, spread = 26 }: { y: number; h: number; spread?: 
   return (
     <g pointerEvents="none">
       <path d={`M${x - 6} ${y}L${x + 6} ${y}L${x + spread} ${y + h}L${x - spread} ${y + h}Z`} fill={`url(#${l.g("lt-path")})`} opacity={l.phase === "night" ? 0.5 : 0.8} />
-      {Array.from({ length: rows }, (_, i) => {
-        const t = (i + 0.5) / rows;
-        const half = 6 + (spread - 6) * t;
-        return [-0.6, -0.15, 0.35, 0.75].map((k, j) => (
-          <rect
-            key={`${i}-${j}`}
-            className="sc-glint"
-            x={x + half * k - 1.4}
-            y={y + t * h - 0.35}
-            width={2.4 + ((i + j) % 3)}
-            height="0.7"
-            rx="0.35"
-            fill={l.p.glint}
-            style={{ animationDelay: `${-((i * 7 + j * 3) % 10) * 0.23}s` }}
-          />
-        ));
-      })}
+      {/* four groups twinkle in turn: one animation per group, not one per glint, keeps the phone cool */}
+      {[0, 1, 2, 3].map((grp) => (
+        <g key={grp} className="sc-glint" fill={l.p.glint} style={{ animationDelay: `${-grp * 0.58}s` }}>
+          {Array.from({ length: rows }, (_, i) => {
+            const t = (i + 0.5) / rows;
+            const half = 6 + (spread - 6) * t;
+            return [-0.6, -0.15, 0.35, 0.75].map((k, j) =>
+              (i * 3 + j) % 4 === grp ? (
+                <rect key={`${i}-${j}`} x={x + half * k - 1.4} y={y + t * h - 0.35} width={2.4 + ((i + j) % 3)} height="0.7" rx="0.35" />
+              ) : null,
+            );
+          })}
+        </g>
+      ))}
     </g>
   );
 }

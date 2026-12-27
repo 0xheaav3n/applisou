@@ -145,7 +145,7 @@ export default function AdventurePage() {
                     >
                       <div className="relative">
                         <ParallaxMedia className={cx("relative", current ? "h-52" : unlocked ? "h-40" : "h-32")}>
-                          <WorldScene worldId={w.id} locked={!unlocked} className="block h-full w-full" />
+                          <WorldScene lazy worldId={w.id} locked={!unlocked} className="block h-full w-full" />
                         </ParallaxMedia>
                         <div className={cx("absolute inset-x-0 bottom-0 bg-gradient-to-t to-transparent", unlocked ? "h-28 from-[rgba(22,24,30,0.7)]" : "h-24 from-[rgba(60,58,54,0.55)]")} />
                         <div className="absolute bottom-3 left-4 right-4 text-paper">

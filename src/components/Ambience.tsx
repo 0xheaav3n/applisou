@@ -1,6 +1,7 @@
 "use client";
 
-import type { CSSProperties } from "react";
+import { useRef, type CSSProperties } from "react";
+import { usePauseOffscreen } from "@/lib/hooks";
 import { NO_SNOW, type Ambience, type DayPhase } from "@/lib/ambience";
 import { LIGHT_RIGS } from "@/components/SceneLight";
 
@@ -36,8 +37,10 @@ const rnd = (i: number, k: number) => {
 };
 
 function Stars() {
+  const ref = useRef<HTMLDivElement>(null);
+  usePauseOffscreen(ref);
   return (
-    <div className="absolute inset-x-0 top-0 h-[55%]">
+    <div ref={ref} className="absolute inset-x-0 top-0 h-[55%]">
       {Array.from({ length: 28 }, (_, i) => (
         <span
           key={i}
@@ -62,10 +65,12 @@ export function weatherFor(ambience: Ambience, worldId: string): WeatherKind {
 /** Falling snow, leaves or petals, or drifting fireflies, spread over the parent box. */
 export function Weather({ ambience, worldId, count = 40 }: { ambience: Ambience; worldId: string; count?: number }) {
   const kind = weatherFor(ambience, worldId);
+  const ref = useRef<HTMLDivElement>(null);
+  usePauseOffscreen(ref);
   if (!kind) return null;
   const n = kind === "fireflies" ? Math.round(count * 0.6) : count;
   return (
-    <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden>
+    <div ref={ref} className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden>
       {Array.from({ length: n }, (_, i) => {
         const size = kind === "snow" ? 3 + rnd(i, 5) * 4 : kind === "fireflies" ? 4 : 7 + rnd(i, 5) * 4;
         const style: CSSProperties = {

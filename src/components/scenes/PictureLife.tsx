@@ -21,11 +21,13 @@ type Life = {
   mist?: number[];
   beam?: { x: number; y: number };
   sail?: { x: number; y: number };
+  /** where the moon rises at night when the picture has no sun */
+  moon?: { x: number; y: number };
 };
 
 const LIFE: Record<string, Life> = {
-  bretagne: { birds: 2, smoke: [{ x: 468, y: 252 }] },
-  gilford: { birds: 2, glints: [{ x: 60, y: 580, w: 600, h: 130 }] },
+  bretagne: { moon: { x: 770, y: 205 }, birds: 2, smoke: [{ x: 468, y: 252 }] },
+  gilford: { moon: { x: 860, y: 200 }, birds: 2, glints: [{ x: 60, y: 580, w: 600, h: 130 }] },
   belfast: {
     sun: { x: 850, y: 360, r: 62 },
     glints: [{ x: 760, y: 570, w: 240, h: 180 }, { x: 150, y: 600, w: 480, h: 120 }],
@@ -39,7 +41,7 @@ const LIFE: Record<string, Life> = {
     birds: 2,
     foam: [{ x: 300, y: 625, w: 80 }, { x: 430, y: 600, w: 70 }, { x: 520, y: 680, w: 90 }],
   },
-  cork: { birds: 2, glints: [{ x: 420, y: 600, w: 260, h: 120 }, { x: 900, y: 620, w: 400, h: 90 }] },
+  cork: { moon: { x: 700, y: 190 }, birds: 2, glints: [{ x: 420, y: 600, w: 260, h: 120 }, { x: 900, y: 620, w: 400, h: 90 }] },
   wales: {
     sun: { x: 1046, y: 210, r: 38 },
     glints: [{ x: 900, y: 480, w: 500, h: 140 }],
@@ -60,7 +62,7 @@ const LIFE: Record<string, Life> = {
     birds: 2,
     lamps: [{ x: 178, y: 478 }],
   },
-  scotland: { birds: 2, glints: [{ x: 640, y: 460, w: 240, h: 200 }], mist: [255, 300] },
+  scotland: { moon: { x: 760, y: 185 }, birds: 2, glints: [{ x: 640, y: 460, w: 240, h: 200 }], mist: [255, 300] },
   w4: {
     sun: { x: 262, y: 360, r: 42 },
     glints: [{ x: 210, y: 590, w: 140, h: 140 }],
@@ -84,10 +86,14 @@ function scatter(b: Box, n: number, seed: number) {
   });
 }
 
-export function PictureLife({ worldId, g }: { worldId: string; g: (k: string) => string }) {
+export function PictureLife({ worldId, g, night = false }: { worldId: string; g: (k: string) => string; night?: boolean }) {
   const life = LIFE[worldId];
   if (!life) return null;
-  const { sun, glints, birds, smoke, lamps, lights, foam, mist, beam, sail } = life;
+  const { glints, smoke, lamps, lights, foam, mist, beam, sail } = life;
+  const sun = night ? undefined : life.sun;
+  const birds = night ? 0 : life.birds;
+  // at night the moon sits on the sun, so the painted sun's path on the water becomes moonlight
+  const moon = night ? (life.sun ? { x: life.sun.x, y: life.sun.y, r: Math.max(life.sun.r, 40) * 1.08 } : life.moon ? { ...life.moon, r: 40 } : undefined) : undefined;
   return (
     <g aria-hidden="true">
       <defs>
@@ -95,6 +101,10 @@ export function PictureLife({ worldId, g }: { worldId: string; g: (k: string) =>
           <stop offset="0" stopColor="#FFF6D2" stopOpacity="0.9" />
           <stop offset="0.45" stopColor="#FFE39A" stopOpacity="0.45" />
           <stop offset="1" stopColor="#FFD27A" stopOpacity="0" />
+        </radialGradient>
+        <radialGradient id={g("pl-moon")}>
+          <stop offset="0" stopColor="#F3F0FF" stopOpacity="0.55" />
+          <stop offset="1" stopColor="#C9D2FF" stopOpacity="0" />
         </radialGradient>
         <radialGradient id={g("pl-mist")}>
           <stop offset="0" stopColor="#FFFFFF" stopOpacity="0.5" />
@@ -128,6 +138,22 @@ export function PictureLife({ worldId, g }: { worldId: string; g: (k: string) =>
             })}
           </g>
           <circle className="sc-glow" cx={X(sun.x)} cy={Y(sun.y)} r={S(sun.r) * 2.2} fill={`url(#${g("pl-sun")})`} />
+        </g>
+      )}
+
+      {night && (
+        <g>
+          {scatter({ x: 40, y: 20, w: 1460, h: 260 }, 22, 3).map((p, i) => (
+            <circle key={i} className="sc-twinkle" style={{ animationDelay: `${-(i * 0.37)}s` }} cx={X(p.x)} cy={Math.max(1, Y(p.y))} r={i % 4 ? 0.45 : 0.8} fill="#FFF8E1" />
+          ))}
+        </g>
+      )}
+      {moon && (
+        <g>
+          <circle className="sc-glow" cx={X(moon.x)} cy={Y(moon.y)} r={S(moon.r) * 2.6} fill={`url(#${g("pl-moon")})`} />
+          <circle cx={X(moon.x)} cy={Y(moon.y)} r={S(moon.r)} fill="#F6EFD6" />
+          <circle cx={X(moon.x) + S(moon.r) * 0.32} cy={Y(moon.y) - S(moon.r) * 0.2} r={S(moon.r) * 0.2} fill="#DCD3B6" opacity="0.7" />
+          <circle cx={X(moon.x) - S(moon.r) * 0.35} cy={Y(moon.y) + S(moon.r) * 0.3} r={S(moon.r) * 0.14} fill="#DCD3B6" opacity="0.6" />
         </g>
       )}
 
@@ -191,7 +217,7 @@ export function PictureLife({ worldId, g }: { worldId: string; g: (k: string) =>
 
       {smoke?.map((s, i) =>
         [0, 1.2, 2.4].map((d) => (
-          <circle key={`${i}-${d}`} className="sc-smoke" style={{ animationDelay: `${-d - i * 0.6}s` }} cx={X(s.x)} cy={Y(s.y) - 2} r="2.2" fill="#F4EFE6" opacity="0.8" />
+          <circle key={`${i}-${d}`} className="sc-smoke" style={{ animationDelay: `${-d - i * 0.6}s` }} cx={X(s.x)} cy={Y(s.y) - 2} r="2.2" fill="#F4EFE6" opacity={night ? 0.35 : 0.65} />
         )),
       )}
 

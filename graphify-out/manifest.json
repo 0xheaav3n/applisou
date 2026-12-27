@@ -210,9 +210,9 @@
     "semantic_hash": ""
   },
   "src/components/WorldScene.tsx": {
-    "mtime": 1798413412.34022,
-    "seen": 1798413542.0524263,
-    "ast_hash": "dc591a977b845eff391cff83e6a04d0f",
+    "mtime": 1798413720.6113997,
+    "seen": 1798413830.4583297,
+    "ast_hash": "fccea31cb10103d2a90dafa81967b59a",
     "semantic_hash": ""
   },
   "src/components/run/ResultScreen.tsx": {
@@ -2562,9 +2562,9 @@
     "semantic_hash": ""
   },
   "src/components/scenes/PictureLife.tsx": {
-    "mtime": 1798413462.2567494,
-    "seen": 1798413542.0529053,
-    "ast_hash": "2fffe131acf9d22bac94899a84a98837",
+    "mtime": 1798413778.823239,
+    "seen": 1798413830.45883,
+    "ast_hash": "b46bb3fcee54794ef1a565cad5ff38b6",
     "semantic_hash": ""
   },
   "package-lock.json": {

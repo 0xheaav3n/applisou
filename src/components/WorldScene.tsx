@@ -7,6 +7,7 @@ import { BACKLIGHT, Bloom, Grade, LightCtx, LightDefs, makeLight, mix, useLight,
 import { DepthCtx, RG, seeded, type SceneProps } from "./scenes/kit";
 import { Belfast } from "./scenes/Belfast";
 import { PictureLife } from "./scenes/PictureLife";
+import { useAmbience } from "@/lib/ambience";
 import { Brittany } from "./scenes/Brittany";
 import { Gilford } from "./scenes/Gilford";
 import { Ireland } from "./scenes/Ireland";
@@ -94,6 +95,8 @@ function SceneArt({
   usePauseOffscreen(ref);
   const Scene = SCENES[worldId];
   const picture = SCENE_PICTURES[worldId];
+  const hour = useAmbience().phase;
+  const tint = !picture || locked ? null : hour === "night" ? "night" : clock && hour !== "day" ? hour : null;
   const rich = depth && !locked;
   const cls = [className, animated && !locked ? "scene-live" : "", enter && !locked ? "scene-enter" : "", rich ? "scene-deep" : ""].filter(Boolean).join(" ");
   const haze = WORLD_BY_ID[worldId]?.palette.sky ?? "#E8EBD5";
@@ -153,11 +156,9 @@ function SceneArt({
         {picture ? (
           <>
             <image href={picture} x="0" y="0" width="320" height="160" preserveAspectRatio="xMidYMid slice" />
-            {!locked && <PictureLife worldId={worldId} g={g} />}
-            {/* on the home screen the painted picture follows the real hour, like the drawn scenes */}
-            {clock && light && light.phase !== "day" && (
-              <rect width="320" height="160" fill={PICTURE_TINT[light.phase].fill} opacity={PICTURE_TINT[light.phase].opacity} style={{ mixBlendMode: "multiply" }} />
-            )}
+            {/* the painted picture follows the real hour: night everywhere, dawn and dusk on the home screen */}
+            {tint && <rect width="320" height="160" fill={PICTURE_TINT[tint].fill} opacity={PICTURE_TINT[tint].opacity} style={{ mixBlendMode: "multiply" }} />}
+            {!locked && <PictureLife worldId={worldId} g={g} night={tint === "night"} />}
           </>
         ) : (
           <DepthCtx.Provider value={{ on: rich, cut: `url(#${g("cut")})`, far: rich && light ? `url(#${g("far")})` : undefined, air: light ? `url(#${g("air")})` : undefined, haze }}>

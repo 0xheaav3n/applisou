@@ -47,6 +47,7 @@ test("works offline once installed (service worker)", async ({ page, context }) 
     "/professor/scenario?id=stable",
     "/collection",
     "/album",
+    "/finale",
     "/stable",
     "/yard",
     "/yard/groom",

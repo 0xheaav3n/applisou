@@ -6,6 +6,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { shortPlace, WORLDS } from "@/content";
 import { Companion, ItemThumb } from "@/components/Companion";
 import { WorldScene } from "@/components/WorldScene";
+import { StampPress, useFreshStamps } from "@/components/rewards/StampPress";
 import { Icon, type IconName } from "@/components/ui/Icon";
 import { Button, Card, PageHeader, ProgressBar, Stamp, cx } from "@/components/ui/primitives";
 import { currentWorld, isWorldUnlocked } from "@/lib/engine/progression";
@@ -271,6 +272,20 @@ function CollectionPage() {
         )}
 
         {tab === "trophies" && (
+          <Passport s={s} />
+        )}
+      </div>
+
+      <AnimatePresence>{revealed && <Reveal item={revealed} name={s.profile.companionName} stage={stage} equipped={s.inventory.equipped} onClose={() => setRevealed(null)} />}</AnimatePresence>
+    </div>
+  );
+}
+
+/** The passport: one stamp per exam passed; a stamp never seen before is pressed onto the page. */
+function Passport({ s }: { s: NonNullable<ReturnType<typeof useAppState>> }) {
+  const fresh = useFreshStamps(WORLDS.filter((w) => s.bosses[w.id]?.passed).map((w) => w.id));
+  let n = 0;
+  return (
           <>
             <p className="mt-4 text-[13px] text-muted">Un tampon par examen réussi. Ton passeport se remplit d&apos;étape en étape.</p>
             <motion.div className="mt-3 grid grid-cols-2 gap-3 md:grid-cols-3" initial="hidden" animate="show" variants={{ show: { transition: { staggerChildren: 0.05 } } }}>
@@ -282,7 +297,9 @@ function CollectionPage() {
                     <Card className="flex h-full min-h-[12rem] flex-col items-center p-4 text-center">
                       <div className="grid h-[92px] place-items-center">
                         {b?.passed ? (
-                          <Stamp label={place} sub={`${b.bestScore} %`} size={88} rotate={w.index % 2 ? -10 : 8} tone={w.index % 2 ? "orange" : "forest"} />
+                          <StampPress fresh={fresh.has(w.id)} delay={fresh.has(w.id) ? 0.5 + n++ * 0.7 : 0} color={w.index % 2 ? "#a24a1c" : "#256b41"}>
+                            <Stamp label={place} sub={`${b.bestScore} %`} size={88} rotate={w.index % 2 ? -10 : 8} tone={w.index % 2 ? "orange" : "forest"} />
+                          </StampPress>
                         ) : (
                           <span className="grid h-[84px] w-[84px] place-items-center rounded-full border-2 border-dashed border-line text-faint" aria-hidden>
                             <Icon name={isWorldUnlocked(s, w.id) ? "flag" : "lock"} size={24} />
@@ -300,11 +317,6 @@ function CollectionPage() {
               })}
             </motion.div>
           </>
-        )}
-      </div>
-
-      <AnimatePresence>{revealed && <Reveal item={revealed} name={s.profile.companionName} stage={stage} equipped={s.inventory.equipped} onClose={() => setRevealed(null)} />}</AnimatePresence>
-    </div>
   );
 }
 

@@ -9,6 +9,7 @@ import { LookEditor } from "@/components/LookEditor";
 import { Icon } from "@/components/ui/Icon";
 import { Button, Kicker, LinkButton, PageHeader, ProgressBar, cx } from "@/components/ui/primitives";
 import { useAmbience, type DayPhase } from "@/lib/ambience";
+import { HangingRosette, Rosette, ROSETTES } from "@/components/rewards/Rosette";
 import { ITEM_BY_ID, companionStage, itemAvailability, levelInfo } from "@/lib/engine/gamification";
 import { useAppState } from "@/lib/state/store";
 
@@ -45,6 +46,9 @@ export default function StablePage() {
   });
   const got = items.filter((x) => x.owned).length;
   const sel = open === null ? null : items[open];
+  const night = ambience.phase === "night";
+  const best = Math.max(s.streak.best, s.streak.current);
+  const won = ROSETTES.filter((r) => best >= r.days);
 
   return (
     <div className="pb-8">
@@ -54,8 +58,24 @@ export default function StablePage() {
           <StableArt phase={ambience.phase} />
           {/* the shelf under the window */}
           <div className="absolute left-[27%] right-[27%] top-[47%] h-[2.4%] rounded-sm bg-[#7b4a28] shadow-[0_4px_0_#5e3820]" aria-hidden />
+          {/* flots (rosettes) won with the streak of days, pinned under the shelf */}
+          <div className="pointer-events-none absolute left-1/2 top-[48.6%] flex -translate-x-1/2 gap-[3%]" aria-hidden>
+            {won.map((r, i) => (
+              <HangingRosette key={r.days} r={r} delay={0.5 + i * 0.15} />
+            ))}
+          </div>
+          {night && <NightLantern />}
           <motion.div className="absolute bottom-[3%] left-1/2 -translate-x-1/2" initial={{ y: 20, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ type: "spring", stiffness: 220, damping: 18 }}>
-            <Companion size={176} stage={stage} mood="happy" equipped={s.inventory.equipped} label={s.profile.companionName} />
+            <Companion size={176} stage={stage} mood={night ? "sleepy" : "happy"} equipped={s.inventory.equipped} label={night ? `${s.profile.companionName} dort` : s.profile.companionName} />
+            {night && (
+              <span className="pointer-events-none absolute left-[64%] top-[2%] font-display font-bold text-[#fff3d6] drop-shadow-[0_1px_5px_rgba(0,0,0,0.85)]" aria-hidden>
+                {[0, 1, 2].map((i) => (
+                  <span key={i} className="zzz absolute" style={{ animationDelay: `${i}s`, fontSize: 16 + i * 5, left: i * 9, top: -i * 12 }}>
+                    z
+                  </span>
+                ))}
+              </span>
+            )}
           </motion.div>
           {items.map((x, i) => {
             const p = SLOTS[i];
@@ -91,6 +111,30 @@ export default function StablePage() {
         <LookEditor open={looking} onClose={() => setLooking(false)} look={s.profile.look} stage={stage} name={s.profile.companionName} />
 
         <div className="mt-5 rounded-[var(--radius-card)] border-2 border-line bg-paper p-4 shadow-[0_3px_0_var(--color-line)]">
+          <div className="flex items-baseline justify-between">
+            <p className="text-[16px] font-extrabold">Flots de concours</p>
+            <p className="tabular text-[15px] font-black text-sun-ink">
+              {won.length}/{ROSETTES.length}
+            </p>
+          </div>
+          <ul className="mt-3 grid grid-cols-4 gap-2">
+            {ROSETTES.map((r) => {
+              const ok = best >= r.days;
+              return (
+                <li key={r.days} className="flex flex-col items-center text-center">
+                  <Rosette r={r} won={ok} size={44} label={`${r.name} : ${ok ? "gagné" : "pas encore gagné"}`} />
+                  <span className={cx("mt-1 text-[12px] font-bold leading-tight", ok ? "text-ink" : "text-muted")}>{r.place}</span>
+                  <span className="text-[11.5px] leading-tight text-muted">{r.days} jours</span>
+                </li>
+              );
+            })}
+          </ul>
+          <p className="mt-3 text-[13.5px] leading-snug text-muted">
+            Un flot par série de jours d&apos;affilée où tu as appris quelque chose. Ta meilleure série : {best} {best > 1 ? "jours" : "jour"}. Les flots gagnés sont épinglés dans le box.
+          </p>
+        </div>
+
+        <div className="mt-4 rounded-[var(--radius-card)] border-2 border-line bg-paper p-4 shadow-[0_3px_0_var(--color-line)]">
           <div className="flex items-baseline justify-between">
             <p className="text-[16px] font-extrabold">Souvenirs rapportés</p>
             <p className="tabular text-[15px] font-black text-sun-ink">
@@ -224,5 +268,22 @@ function StableArt({ phase }: { phase: DayPhase }) {
       <path d="M30 420 q10 -34 40 -30 q26 -10 40 14 q10 8 6 16 Z" fill="#e8c467" />
       <path d="M44 404 l6 -10 M62 398 l2 -12 M84 400 l6 -9 M98 408 l8 -7" stroke="#c99a3e" strokeWidth="2" strokeLinecap="round" />
     </svg>
+  );
+}
+
+/** At night the stall goes dark and a lantern glows on its hook while Come Back sleeps. */
+function NightLantern() {
+  return (
+    <>
+      <div className="pointer-events-none absolute inset-0" style={{ background: "radial-gradient(circle at 71% 12%, rgba(255,214,130,0.42), rgba(255,190,100,0.1) 24%, rgba(14,18,38,0.5) 62%, rgba(10,12,28,0.62))" }} aria-hidden />
+      <svg viewBox="0 0 40 70" className="pointer-events-none absolute left-[67%] top-[1.5%] w-[8%]" aria-hidden>
+        <path d="M20 0V10M12 10H28" stroke="#3a3330" strokeWidth="2.4" strokeLinecap="round" />
+        <circle cx="20" cy="36" r="20" fill="#ffd98a" opacity="0.35" className="lantern-glow" />
+        <path d="M11 14H29L27 52H13Z" fill="#2f2a26" />
+        <rect x="14.5" y="18" width="11" height="30" rx="2" fill="#ffd98a" />
+        <path d="M20 26c-2.4 3-2.4 6.4 0 9 2.4-2.6 2.4-6 0-9Z" fill="#fff6d8" />
+        <path d="M9 53H31" stroke="#2f2a26" strokeWidth="3.4" strokeLinecap="round" />
+      </svg>
+    </>
   );
 }

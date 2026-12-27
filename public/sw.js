@@ -1,11 +1,12 @@
 /* Le voyage de Lisa — service worker (offline-first shell). */
-const VERSION = "eo-v8";
+const VERSION = "eo-v9";
 const PAGES = `${VERSION}-pages`;
 const ASSETS = `${VERSION}-assets`;
 
 const ROUTES = [
   "/",
   "/adventure",
+  "/finale",
   "/world",
   "/lesson",
   "/boss",

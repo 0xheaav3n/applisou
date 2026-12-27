@@ -418,6 +418,10 @@ export function TravelMap({
   const [lx, ly] = night ? MOON : SUN;
   const walk = useWalk(here.id, legs, !!reduce);
   const water = night ? "#e6ecff" : "#3f7884";
+  // a land is painted in watercolour once the journey has reached it; until then it stays in grey pencil
+  const reached = (ids: string[]) => ids.some((id) => states[id] === "done" || states[id] === "current");
+  const painted = [reached(["gilford", "belfast", "w1", "cork"]), reached(["wales", "w2", "w3", "scotland"]), true];
+  const usPainted = reached(["w4", "w5"]);
 
   return (
     <div className="relative">
@@ -428,6 +432,10 @@ export function TravelMap({
         aria-label="Carte du voyage, de la Bretagne à la Californie"
       >
         <defs>
+          <pattern id="tm-pencil" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(38)">
+            <rect width="5" height="5" fill="#ebe6d8" />
+            <path d="M0 0V5" stroke="#b9b2a1" strokeWidth="0.7" />
+          </pattern>
           <pattern
             id="tm-waves"
             width="22"
@@ -529,12 +537,16 @@ export function TravelMap({
               strokeWidth="6"
               strokeLinejoin="round"
             />
-            <path
-              d={blob(pts)}
-              fill={["#9fcf8d", "#b4d68f", "#c6dc98"][i]}
-              stroke="#7a9d6a"
-              strokeWidth="1.3"
-            />
+            {painted[i] ? (
+              <>
+                <path d={blob(pts)} fill={["#9fcf8d", "#b4d68f", "#c6dc98"][i]} stroke="#7a9d6a" strokeWidth="1.3" />
+                {/* watercolour: a second, smaller wash that leaves a darker rim, as paint does when it dries */}
+                <path d={blob(pts)} transform={`translate(${[1.2, -1, 0.8][i]} ${[-0.8, 1.1, -0.6][i]})`} fill={["#c3e2a9", "#cfe4a6", "#dae8b0"][i]} opacity="0.55" />
+                <path d={blob(pts)} fill="none" stroke={["#6f9e5c", "#86a95f", "#94ab66"][i]} strokeWidth="2.2" opacity="0.35" />
+              </>
+            ) : (
+              <path d={blob(pts)} fill="url(#tm-pencil)" stroke="#8f8878" strokeWidth="1.1" strokeDasharray="3 1.6" strokeLinejoin="round" />
+            )}
           </g>
         ))}
         {/* hills for texture, each with its shadow and a lit western slope */}
@@ -660,13 +672,14 @@ export function TravelMap({
             strokeWidth="2"
             strokeDasharray="0"
           />
-          <path
-            d={usPath()}
-            fill="#e8cf96"
-            stroke="#c49a5a"
-            strokeWidth="1.2"
-            strokeLinejoin="round"
-          />
+          {usPainted ? (
+            <>
+              <path d={usPath()} fill="#e8cf96" stroke="#c49a5a" strokeWidth="1.2" strokeLinejoin="round" />
+              <path d={usPath()} transform="translate(0.8 -0.6)" fill="#f2deaf" opacity="0.55" />
+            </>
+          ) : (
+            <path d={usPath()} fill="url(#tm-pencil)" stroke="#8f8878" strokeWidth="1" strokeDasharray="3 1.6" strokeLinejoin="round" />
+          )}
           <text
             x={US.x + US.w - 8}
             y={US.y + US.h - 7}

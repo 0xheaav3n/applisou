@@ -182,6 +182,10 @@ function BossResultView({ worldId, result }: { worldId: string; result: BossResu
             >
               Voir l&apos;étape suivante
             </LinkButton>
+          ) : result.passed ? (
+            <LinkButton href="/finale" size="lg" full icon="flag">
+              Voir la fin du voyage
+            </LinkButton>
           ) : null}
           {!result.passed && result.missedWords.length > 0 && (
             <LinkButton href="/vocabulary/review" size="lg" full icon="repeat">

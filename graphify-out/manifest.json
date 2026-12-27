@@ -198,9 +198,9 @@
     "semantic_hash": ""
   },
   "src/components/Companion.tsx": {
-    "mtime": 1798411470.8749962,
-    "seen": 1798411519.259627,
-    "ast_hash": "18649de1478e02ab4dc158fdc080395a",
+    "mtime": 1798411532.938934,
+    "seen": 1798411564.4342132,
+    "ast_hash": "f9610db02e330209da8db012460371e5",
     "semantic_hash": ""
   },
   "src/components/Quests.tsx": {

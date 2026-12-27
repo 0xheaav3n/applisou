@@ -770,6 +770,17 @@ function Hat({ id }: { id: string }) {
           <path d="M66 62q10-10 22-12" stroke={HI} strokeWidth="3" fill="none" opacity="0.25" strokeLinecap="round" />
         </g>
       );
+    default:
+      return <NativeHat id={id} />;
+  }
+}
+
+function Outfit({ id }: { id: string }) {
+  const m = useMat();
+  const p = useContext(IdCtx);
+  const shape = "M58 104c12 10 72 10 84 0l8 52c-22 18-78 18-100 0Z";
+  const fold = <path d="M70 116c-3 14-4 28-2 40M130 116c3 14 4 28 2 40" stroke="#000" strokeWidth="3" fill="none" opacity="0.08" strokeLinecap="round" />;
+  switch (id) {
     case "outfit-traveller":
       return (
         <g>

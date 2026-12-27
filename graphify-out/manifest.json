@@ -198,9 +198,9 @@
     "semantic_hash": ""
   },
   "src/components/Companion.tsx": {
-    "mtime": 1798411030.0694199,
-    "seen": 1798411324.4855628,
-    "ast_hash": "65a658440d11df3752ca056289cae53a",
+    "mtime": 1798411470.8749962,
+    "seen": 1798411519.259627,
+    "ast_hash": "18649de1478e02ab4dc158fdc080395a",
     "semantic_hash": ""
   },
   "src/components/Quests.tsx": {
@@ -2496,9 +2496,9 @@
     "semantic_hash": ""
   },
   "docs/captures/nouvelles-tenues.png": {
-    "mtime": 1798411054.198768,
-    "seen": 1798411324.488024,
-    "ast_hash": "202d530ec614921b67b05d13c1f9fe40",
+    "mtime": 1798411505.5304499,
+    "seen": 1798411519.262098,
+    "ast_hash": "ca9f68c8c9c919c7810a83c5df1fd10b",
     "semantic_hash": ""
   },
   "package-lock.json": {

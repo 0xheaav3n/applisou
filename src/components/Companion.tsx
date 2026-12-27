@@ -266,6 +266,7 @@ const HAT_AT: Record<string, string> = {
   "hat-bandana": "",
   "hat-antenna": "",
   "hat-shells": "",
+  "hat-aviator": "",
   "hat-beanie": "translate(0 -18)",
   "hat-snow": "translate(0 -18)",
   "hat-explorer": "translate(0 -22)",
@@ -749,31 +750,26 @@ function Hat({ id }: { id: string }) {
     case "hat-aviator":
       return (
         <g>
-          <path d="M58 90c-2-34 18-52 42-52s44 18 42 52c0 6-4 10-9 10s-8-4-8-10c0-8-2-14-6-18H81c-4 4-6 10-6 18 0 6-3 10-8 10s-9-4-9-10Z" fill={m("leather")} />
-          <path d="M60 92q7 6 14 0M126 92q7 6 14 0" stroke={m("cream")} strokeWidth="4" fill="none" strokeLinecap="round" />
-          <path d="M100 38v34" stroke="#5A3920" strokeWidth="1.6" strokeDasharray="3 2.5" opacity="0.7" />
-          <rect x="66" y="58" width="68" height="7" rx="3.5" fill={m("ink")} />
-          {[84, 116].map((x) => (
+          <path d="M51 112V94c0-28 20-46 49-46s49 18 49 46v18c0 5-3 8-7 8s-7-3-7-8V92c-6-9-20-14-35-14s-29 5-35 14v20c0 5-3 8-7 8s-7-3-7-8Z" fill={m("leather")} />
+          {[58, 142].map((x) => (
             <g key={x}>
-              <circle cx={x} cy="61" r="11" fill={m("gold")} />
-              <circle cx={x} cy="61" r="8" fill={m("glass")} />
-              <path d={`M${x - 4} 57q3-3 7-2`} stroke="#fff" strokeWidth="2" fill="none" strokeLinecap="round" opacity="0.9" />
+              <path d={`M${x} 104v14`} stroke="#5A3920" strokeWidth="3.2" strokeLinecap="round" />
+              <rect x={x - 3} y="108" width="6" height="5" rx="1" fill="none" stroke={MATS.gold[1]} strokeWidth="1.4" />
             </g>
           ))}
-          <path d="M74 46q12-8 26-8" stroke={HI} strokeWidth="3" fill="none" opacity="0.25" strokeLinecap="round" />
+          <path d="M65 92c6-9 20-14 35-14s29 5 35 14" stroke={m("cream")} strokeWidth="5" fill="none" strokeLinecap="round" />
+          <path d="M100 49v27" stroke="#5A3920" strokeWidth="1.5" strokeDasharray="3 2.5" opacity="0.6" />
+          <path d="M57 70q43-12 86 0" stroke={m("ink")} strokeWidth="5" fill="none" strokeLinecap="round" />
+          {[84, 116].map((x) => (
+            <g key={x}>
+              <circle cx={x} cy="64" r="10" fill={m("gold")} />
+              <circle cx={x} cy="64" r="7.2" fill={m("glass")} />
+              <path d={`M${x - 3.5} 60.5q2.5-2.5 6-2`} stroke="#fff" strokeWidth="1.8" fill="none" strokeLinecap="round" opacity="0.9" />
+            </g>
+          ))}
+          <path d="M66 62q10-10 22-12" stroke={HI} strokeWidth="3" fill="none" opacity="0.25" strokeLinecap="round" />
         </g>
       );
-    default:
-      return <NativeHat id={id} />;
-  }
-}
-
-function Outfit({ id }: { id: string }) {
-  const m = useMat();
-  const p = useContext(IdCtx);
-  const shape = "M58 104c12 10 72 10 84 0l8 52c-22 18-78 18-100 0Z";
-  const fold = <path d="M70 116c-3 14-4 28-2 40M130 116c3 14 4 28 2 40" stroke="#000" strokeWidth="3" fill="none" opacity="0.08" strokeLinecap="round" />;
-  switch (id) {
     case "outfit-traveller":
       return (
         <g>

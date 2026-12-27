@@ -92,6 +92,7 @@ function SceneArt({
   useParallax(ref, parallax && !locked);
   usePauseOffscreen(ref);
   const Scene = SCENES[worldId];
+  const picture = SCENE_PICTURES[worldId];
   const rich = depth && !locked;
   const cls = [className, animated && !locked ? "scene-live" : "", enter && !locked ? "scene-enter" : "", rich ? "scene-deep" : ""].filter(Boolean).join(" ");
   const haze = WORLD_BY_ID[worldId]?.palette.sky ?? "#E8EBD5";
@@ -148,18 +149,22 @@ function SceneArt({
       )}
       <LightCtx.Provider value={light}>
         <LightDefs />
-        <DepthCtx.Provider value={{ on: rich, cut: `url(#${g("cut")})`, far: rich && light ? `url(#${g("far")})` : undefined, air: light ? `url(#${g("air")})` : undefined, haze }}>
-          {Scene && <Scene g={g} />}
-        </DepthCtx.Provider>
+        {picture ? (
+          <image href={picture} x="0" y="0" width="320" height="160" preserveAspectRatio="xMidYMid slice" />
+        ) : (
+          <DepthCtx.Provider value={{ on: rich, cut: `url(#${g("cut")})`, far: rich && light ? `url(#${g("far")})` : undefined, air: light ? `url(#${g("air")})` : undefined, haze }}>
+            {Scene && <Scene g={g} />}
+          </DepthCtx.Provider>
+        )}
         {/* Gilford places its own grade and bloom around the river glints */}
-        {worldId !== "gilford" && (
+        {worldId !== "gilford" && !picture && (
           <>
             <Grade />
             <Bloom />
           </>
         )}
         {rich && <Motes worldId={worldId} />}
-        {rich && <Foreground worldId={worldId} />}
+        {rich && !picture && <Foreground worldId={worldId} />}
       </LightCtx.Provider>
       <Grain g={g} />
     </svg>
@@ -298,6 +303,11 @@ function Grain({ g }: SceneProps) {
     </>
   );
 }
+
+/** Stops whose landscape is a painted picture (public/scenes) rather than drawn shapes. */
+const SCENE_PICTURES: Record<string, string> = {
+  bretagne: "/scenes/bretagne.webp",
+};
 
 const SCENES: Record<string, (p: SceneProps) => React.ReactElement> = {
   bretagne: Brittany,

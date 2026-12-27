@@ -1,7 +1,7 @@
 # Graph Report - english-odyssey  (2026-12-27)
 
 ## Corpus Check
-- 178 files · ~374,147 words
+- 178 files · ~375,310 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 3 file(s) not represented in the graph (top: (none) 2, .example 1)
 
@@ -11,7 +11,7 @@
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `abe30c36`
+- Built from commit: `56d17673`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -86,8 +86,8 @@
   DESIGN.md → src/lib/hooks.ts
 - `Corrections : défilement, dialogues, personnages, boutons` --references--> `isWorldUnlocked()`  [INFERRED]
   DESIGN.md → src/lib/engine/progression.ts
-- `Exercices vivants` --references--> `TrailProgress()`  [INFERRED]
-  DESIGN.md → src/components/run/RunDecor.tsx
+- `Come Back — le compagnon` --references--> `OutfitBack()`  [INFERRED]
+  docs/compagnon/README.md → src/components/Companion.tsx
 
 ## Import Cycles
 - None detected.
@@ -273,16 +273,16 @@ Nodes (23): ActionBar(), ExerciseView(), expectedAnswer(), Fill(), fillBlank(), 
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `react` connect `primitives.tsx` to `lesson/page.tsx`, `scenario/page.tsx`, `professor/page.tsx`, `collection/page.tsx`, `store.ts`, `TravelMap.tsx`, `Companion.tsx`, `SessionJournal.tsx`, `package.json`, `WorldScene.tsx`, `AppShell.tsx`, `GroomHorse.tsx`, `dependencies`, `app/page.tsx`, `boss/page.tsx`, `Icon`, `CompanionStage`, `app/page.tsx`, `GuidePortrait.tsx`, `useAppState`, `garden/page.tsx`, `LinkButton`, `RunPlayer.tsx`, `event/page.tsx`, `audio.tsx`, `stable/page.tsx`, `ScrollFx.tsx`, `vocabulary/page.tsx`, `Button`?**
-  _High betweenness centrality (0.092) - this node is a cross-community bridge._
+  _High betweenness centrality (0.129) - this node is a cross-community bridge._
 - **Are the 3 inferred relationships involving `useAppState()` (e.g. with `getServerSnapshot()` and `getState()`) actually correct?**
   _`useAppState()` has 3 INFERRED edges - model-reasoned connections that need verification._
 - **Should `professor/page.tsx` be split into smaller, more focused modules?**
   _Cohesion score 0.13940256045519203 - nodes in this community are weakly interconnected._
 - **Why does `next` connect `next` to `lesson/page.tsx`, `scenario/page.tsx`, `professor/page.tsx`, `collection/page.tsx`, `professor/route.ts`, `package.json`, `runs.ts`, `AppShell.tsx`, `GroomHorse.tsx`, `dependencies`, `app/page.tsx`, `boss/page.tsx`, `Icon`, `CompanionStage`, `app/page.tsx`, `useAppState`, `LinkButton`, `RunPlayer.tsx`, `event/page.tsx`, `primitives.tsx`, `vocabulary/page.tsx`?**
-  _High betweenness centrality (0.092) - this node is a cross-community bridge._
+  _High betweenness centrality (0.057) - this node is a cross-community bridge._
 - **Should `collection/page.tsx` be split into smaller, more focused modules?**
   _Cohesion score 0.12923076923076923 - nodes in this community are weakly interconnected._
-- **Why does `Le voyage de Lisa — système de design` connect `The English Odyssey` to `RunPlayer.tsx`, `ScrollFx.tsx`, `WorldScene.tsx`?**
-  _High betweenness centrality (0.054) - this node is a cross-community bridge._
+- **Why does `cx()` connect `Button` to `lesson/page.tsx`, `scenario/page.tsx`, `professor/page.tsx`, `collection/page.tsx`, `store.ts`, `SessionJournal.tsx`, `runs.ts`, `AppShell.tsx`, `GroomHorse.tsx`, `app/page.tsx`, `boss/page.tsx`, `Icon`, `useAppState`, `garden/page.tsx`, `LinkButton`, `RunPlayer.tsx`, `primitives.tsx`, `audio.tsx`, `stable/page.tsx`, `vocabulary/page.tsx`?**
+  _High betweenness centrality (0.043) - this node is a cross-community bridge._
 - **Should `store.ts` be split into smaller, more focused modules?**
   _Cohesion score 0.05809979494190021 - nodes in this community are weakly interconnected._

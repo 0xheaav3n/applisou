@@ -48,9 +48,9 @@
     "semantic_hash": ""
   },
   "public/sw.js": {
-    "mtime": 1798412671.574317,
-    "seen": 1798412727.2067657,
-    "ast_hash": "307c8428de1277e0e70400ed9ab0b302",
+    "mtime": 1798413015.6815906,
+    "seen": 1798413292.4510536,
+    "ast_hash": "5a51b340d84b5beafdb8c300a174fd27",
     "semantic_hash": ""
   },
   "scripts/generate-icons.mjs": {
@@ -210,9 +210,9 @@
     "semantic_hash": ""
   },
   "src/components/WorldScene.tsx": {
-    "mtime": 1798412662.4215364,
-    "seen": 1798412727.2075717,
-    "ast_hash": "92e3fae7655c5134fdedb157bda9a56f",
+    "mtime": 1798413088.9181848,
+    "seen": 1798413292.452077,
+    "ast_hash": "1c657647908622ba79eac00760ffe736",
     "semantic_hash": ""
   },
   "src/components/run/ResultScreen.tsx": {
@@ -2523,6 +2523,42 @@
     "mtime": 1798412662.2875147,
     "seen": 1798412727.2128258,
     "ast_hash": "edf7664ef88211bd7fe581225d8c4505",
+    "semantic_hash": ""
+  },
+  "public/scenes/scotland.webp": {
+    "mtime": 1798413015.4355273,
+    "seen": 1798413292.457783,
+    "ast_hash": "b96a2b61855434c1f3229ced8d40b4f1",
+    "semantic_hash": ""
+  },
+  "public/scenes/w2.webp": {
+    "mtime": 1798413015.2155273,
+    "seen": 1798413292.4578,
+    "ast_hash": "d13080973ff2c0e5c04d1223e6b0f0f4",
+    "semantic_hash": ""
+  },
+  "public/scenes/w3.webp": {
+    "mtime": 1798413015.3235273,
+    "seen": 1798413292.4578009,
+    "ast_hash": "65484f827f9d17643d77702f5dbecce3",
+    "semantic_hash": ""
+  },
+  "public/scenes/w4.webp": {
+    "mtime": 1798413015.5515275,
+    "seen": 1798413292.457802,
+    "ast_hash": "d92926b1a3bf2d6ac3b599250a5199f7",
+    "semantic_hash": ""
+  },
+  "public/scenes/w5.webp": {
+    "mtime": 1798413015.6555274,
+    "seen": 1798413292.457803,
+    "ast_hash": "a43b5dea0b06b3cd1097a135de7d3e24",
+    "semantic_hash": ""
+  },
+  "public/scenes/wales.webp": {
+    "mtime": 1798413015.1035273,
+    "seen": 1798413292.4578037,
+    "ast_hash": "8b462e44a7a84db63028eddabe0dc51c",
     "semantic_hash": ""
   },
   "package-lock.json": {

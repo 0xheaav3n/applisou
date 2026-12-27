@@ -150,7 +150,13 @@ function SceneArt({
       <LightCtx.Provider value={light}>
         <LightDefs />
         {picture ? (
-          <image href={picture} x="0" y="0" width="320" height="160" preserveAspectRatio="xMidYMid slice" />
+          <>
+            <image href={picture} x="0" y="0" width="320" height="160" preserveAspectRatio="xMidYMid slice" />
+            {/* on the home screen the painted picture follows the real hour, like the drawn scenes */}
+            {clock && light && light.phase !== "day" && (
+              <rect width="320" height="160" fill={PICTURE_TINT[light.phase].fill} opacity={PICTURE_TINT[light.phase].opacity} style={{ mixBlendMode: "multiply" }} />
+            )}
+          </>
         ) : (
           <DepthCtx.Provider value={{ on: rich, cut: `url(#${g("cut")})`, far: rich && light ? `url(#${g("far")})` : undefined, air: light ? `url(#${g("air")})` : undefined, haze }}>
             {Scene && <Scene g={g} />}
@@ -311,6 +317,18 @@ const SCENE_PICTURES: Record<string, string> = {
   belfast: "/scenes/belfast.webp",
   w1: "/scenes/w1.webp",
   cork: "/scenes/cork.webp",
+  wales: "/scenes/wales.webp",
+  w2: "/scenes/w2.webp",
+  w3: "/scenes/w3.webp",
+  scotland: "/scenes/scotland.webp",
+  w4: "/scenes/w4.webp",
+  w5: "/scenes/w5.webp",
+};
+
+const PICTURE_TINT: Record<string, { fill: string; opacity: number }> = {
+  dawn: { fill: "#F2B48E", opacity: 0.35 },
+  dusk: { fill: "#B0608A", opacity: 0.4 },
+  night: { fill: "#1B2650", opacity: 0.62 },
 };
 
 const SCENES: Record<string, (p: SceneProps) => React.ReactElement> = {

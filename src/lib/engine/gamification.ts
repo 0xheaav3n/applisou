@@ -161,6 +161,19 @@ export const ITEMS: Item[] = [
   { id: "held-redsaber", slot: "held", name: "Sabre lumineux rouge", description: "Le choix des amateurs de capes noires.", unlock: { type: "coins", cost: 200 } },
   { id: "held-wand", slot: "held", name: "Baguette magique", description: "Elle fait des étincelles à chaque bonne réponse.", unlock: { type: "coins", cost: 150 } },
   { id: "held-mic", slot: "held", name: "Micro", description: "Pour 25 exercices d'expression orale.", unlock: { type: "achievement", id: "speaking-25" } },
+  // Three adventure looks: the postwoman of the hills, the keeper of the heath, the aviator
+  { id: "hat-postman", slot: "hat", name: "Casquette de factrice", description: "Pour porter le courrier de colline en colline.", unlock: { type: "coins", cost: 160 } },
+  { id: "outfit-postman", slot: "outfit", name: "Pèlerine de factrice", description: "Une petite cape bleue qui ne craint pas la pluie.", unlock: { type: "coins", cost: 220 } },
+  { id: "bag-mail", slot: "backpack", name: "Sacoche à lettres", description: "Pleine de cartes postales à distribuer.", unlock: { type: "coins", cost: 180 } },
+  { id: "held-letter", slot: "held", name: "Lettre cachetée", description: "Un mot en anglais, scellé à la cire rouge.", unlock: { type: "coins", cost: 90 } },
+  { id: "hat-heath", slot: "hat", name: "Chapeau de la lande", description: "En feutre, avec un brin de bruyère.", unlock: { type: "coins", cost: 170 } },
+  { id: "outfit-heathvest", slot: "outfit", name: "Gilet de mousse", description: "Tricoté vert mousse, boutons en forme de gland.", unlock: { type: "coins", cost: 210 } },
+  { id: "held-compass", slot: "held", name: "Boussole de randonnée", description: "Pour ne jamais perdre le nord.", unlock: { type: "coins", cost: 120 } },
+  { id: "held-syrup", slot: "held", name: "Sirop de carotte", description: "Le remontant préféré de Come Back.", unlock: { type: "coins", cost: 80 } },
+  { id: "hat-aviator", slot: "hat", name: "Bonnet d'aviatrice", description: "Cuir doux et grosses lunettes de vol.", unlock: { type: "coins", cost: 190 } },
+  { id: "outfit-aviator", slot: "outfit", name: "Blouson d'aviatrice", description: "Cuir brun et col en mouton, pour voler au chaud.", unlock: { type: "coins", cost: 260 } },
+  { id: "acc-moustache", slot: "accessory", name: "Moustache en guidon", description: "Bien cirée, pour les grandes occasions.", unlock: { type: "coins", cost: 100 } },
+  { id: "held-kite", slot: "held", name: "Cerf-volant", description: "Il danse au vent des falaises.", unlock: { type: "coins", cost: 140 } },
 ];
 export const ITEM_BY_ID: Record<string, Item> = Object.fromEntries(ITEMS.map((i) => [i.id, i]));
 

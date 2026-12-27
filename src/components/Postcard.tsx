@@ -15,7 +15,7 @@ export function Postcard({ world, tilt = -2.5, className }: { world: World; tilt
       transition={{ type: "spring", stiffness: 200, damping: 16 }}
     >
       <div className="relative overflow-hidden rounded-[6px]">
-        <WorldScene worldId={world.id} className="block h-40 w-full" />
+        <WorldScene lazy worldId={world.id} className="block h-40 w-full" />
         <div className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[rgba(20,22,30,0.65)] to-transparent" />
         <p className="absolute bottom-2 left-3 right-16 text-paper">
           <span className="block font-display text-[15px] italic leading-none text-paper/90">Greetings from</span>

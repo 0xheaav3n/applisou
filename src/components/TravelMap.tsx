@@ -498,18 +498,10 @@ export function TravelMap({
           className={night ? "opacity-70" : undefined}
           transform={`translate(${lx - 30} ${ly - 130})`}
         >
-          {GLINTS.map(([x, y, w], i) => (
-            <rect
-              key={i}
-              className="sc-glint"
-              x={x - w / 2}
-              y={y}
-              width={w}
-              height="1.6"
-              rx="0.8"
-              fill={p.glint}
-              style={{ animationDelay: `${(i * 0.37) % 2.3}s` }}
-            />
+          {[0, 1, 2, 3].map((grp) => (
+            <g key={grp} className="sc-glint" fill={p.glint} style={{ animationDelay: `${grp * 0.58}s` }}>
+              {GLINTS.map(([x, y, w], i) => (i % 4 === grp ? <rect key={i} x={x - w / 2} y={y} width={w} height="1.6" rx="0.8" /> : null))}
+            </g>
           ))}
         </g>
         {/* land: cast shadow, warm rim on the side facing the light, pale shore, then the land itself */}

@@ -86,7 +86,7 @@ function Scenarios() {
           <section className="edge edge-line mt-5 overflow-hidden rounded-[var(--radius-card)] border-2 border-line/80 bg-paper">
             <div className="relative h-[84px] overflow-hidden">
               <ParallaxMedia className="absolute inset-0" amount={12}>
-                <WorldScene worldId={w.id} locked={!open} className="block h-full w-full" />
+                <WorldScene lazy worldId={w.id} locked={!open} className="block h-full w-full" />
               </ParallaxMedia>
               <div className="absolute inset-0 bg-gradient-to-r from-[rgba(20,22,30,0.62)] via-[rgba(20,22,30,0.25)] to-transparent" />
               <p className="absolute bottom-2.5 left-4 right-4 text-paper">

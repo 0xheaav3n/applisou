@@ -1,7 +1,8 @@
 "use client";
 
-import { useEffect, useId, useRef, type ReactNode } from "react";
+import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { WORLD_BY_ID } from "@/content";
+import { usePauseOffscreen } from "@/lib/hooks";
 import { BACKLIGHT, Bloom, Grade, LightCtx, LightDefs, makeLight, mix, useLight, useLightPhase } from "./SceneLight";
 import { DepthCtx, RG, seeded, type SceneProps } from "./scenes/kit";
 import { Belfast } from "./scenes/Belfast";
@@ -27,7 +28,42 @@ import { California } from "./scenes/California";
  * motes of light drift in the sun. With `parallax`, the planes slide at different speeds as the
  * page scrolls (and as the pointer moves on a computer).
  */
-export function WorldScene({
+type ArtProps = Parameters<typeof SceneArt>[0];
+
+/**
+ * With `lazy`, the scene is only drawn when it comes near the screen (a plain sky stands in
+ * until then): long lists of stops open at once instead of drawing eleven landscapes.
+ */
+export function WorldScene({ lazy, ...props }: ArtProps & { lazy?: boolean }) {
+  if (!lazy) return <SceneArt {...props} />;
+  return <LazyScene {...props} />;
+}
+
+function LazyScene(props: ArtProps) {
+  const ref = useRef<SVGSVGElement>(null);
+  const [near, setNear] = useState(false);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || typeof IntersectionObserver === "undefined") return setNear(true);
+    const io = new IntersectionObserver(([e]) => {
+      if (e.isIntersecting) {
+        setNear(true);
+        io.disconnect();
+      }
+    }, { rootMargin: "400px 0px" });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+  if (near) return <SceneArt {...props} />;
+  const sky = WORLD_BY_ID[props.worldId]?.palette.sky ?? "#E8EBD5";
+  return (
+    <svg ref={ref} viewBox="0 0 320 160" className={props.className} preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <rect width="320" height="160" fill={sky} opacity={props.locked ? 0.5 : 1} />
+    </svg>
+  );
+}
+
+function SceneArt({
   worldId,
   className,
   locked,
@@ -54,6 +90,7 @@ export function WorldScene({
   const g = (k: string) => `${k}-${raw}`;
   const ref = useRef<SVGSVGElement>(null);
   useParallax(ref, parallax && !locked);
+  usePauseOffscreen(ref);
   const Scene = SCENES[worldId];
   const rich = depth && !locked;
   const cls = [className, animated && !locked ? "scene-live" : "", enter && !locked ? "scene-enter" : "", rich ? "scene-deep" : ""].filter(Boolean).join(" ");

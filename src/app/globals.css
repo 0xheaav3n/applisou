@@ -355,6 +355,9 @@ input, textarea {
 .scene-live .sc-streak { animation: sc-streak 6s ease-in-out infinite; }
 .sc-nessie-rest { transform: translateY(13px); }
 
+/* Decorative animations rest while their scene is off screen (usePauseOffscreen). */
+.anim-off, .anim-off * { animation-play-state: paused !important; }
+
 /* Paper diorama (WorldScene depth + parallax): each plane slides at its own speed.
    Uses the `translate` property so it never fights the entrance or loop animations. */
 .scene-deep { filter: saturate(1.12) contrast(1.04); }

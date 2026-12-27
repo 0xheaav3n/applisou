@@ -41,7 +41,7 @@ export default function VocabularyPage() {
   const [level, setLevel] = useState<Cefr | "all">("all");
   const [topic, setTopic] = useState<Topic | "all">("all");
   const [status, setStatus] = useState<StatusFilter>("all");
-  const [limit, setLimit] = useState(60);
+  const [limit, setLimit] = useState(40);
   const [open, setOpen] = useState<string | null>(null);
   const now = useNow();
 
@@ -184,7 +184,7 @@ export default function VocabularyPage() {
           {list.slice(0, limit).map((v) => {
             const m = masteryOf(s.srs[v.id]);
             return (
-              <li key={v.id} className="flex items-center">
+              <li key={v.id} className="flex items-center [contain-intrinsic-size:auto_61px] [content-visibility:auto]">
                 <button type="button" onClick={() => setOpen(v.id)} className="flex min-h-[60px] min-w-0 flex-1 items-center gap-3 px-4 py-2.5 text-left transition-colors active:bg-cream-2/60">
                   <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-[#eef5e6]" title={MASTERY_LABELS[m]}>
                     <MasteryPlant state={m} size={36} />

@@ -6,6 +6,7 @@ import { usePauseOffscreen } from "@/lib/hooks";
 import { BACKLIGHT, Bloom, Grade, LightCtx, LightDefs, makeLight, mix, useLight, useLightPhase } from "./SceneLight";
 import { DepthCtx, RG, seeded, type SceneProps } from "./scenes/kit";
 import { Belfast } from "./scenes/Belfast";
+import { PictureLife } from "./scenes/PictureLife";
 import { Brittany } from "./scenes/Brittany";
 import { Gilford } from "./scenes/Gilford";
 import { Ireland } from "./scenes/Ireland";
@@ -152,6 +153,7 @@ function SceneArt({
         {picture ? (
           <>
             <image href={picture} x="0" y="0" width="320" height="160" preserveAspectRatio="xMidYMid slice" />
+            {!locked && <PictureLife worldId={worldId} g={g} />}
             {/* on the home screen the painted picture follows the real hour, like the drawn scenes */}
             {clock && light && light.phase !== "day" && (
               <rect width="320" height="160" fill={PICTURE_TINT[light.phase].fill} opacity={PICTURE_TINT[light.phase].opacity} style={{ mixBlendMode: "multiply" }} />

@@ -167,6 +167,7 @@ function ScenarioView() {
         </div>
       )}
       <header className="pt-safe sticky top-0 z-20 border-b border-line/60 bg-cream/90 px-3 pb-2.5 backdrop-blur-xl">
+        <h1 className="sr-only">Dialogue : {sc.titleFr}</h1>
         <div className="flex items-center gap-2 pt-1">
           <Link
             href="/professor"
@@ -393,7 +394,7 @@ function Bubble({
               ? "rounded-bl-md border-2 bg-paper"
               : "rounded-br-md bg-forest text-paper",
           )}
-          style={side === "npc" && accent ? { background: `color-mix(in srgb, ${accent} 9%, #fffdf8)`, borderColor: `color-mix(in srgb, ${accent} 32%, transparent)` } : undefined}
+          style={side === "npc" && accent ? { background: `color-mix(in srgb, ${accent} 9%, var(--color-paper))`, borderColor: `color-mix(in srgb, ${accent} 32%, transparent)` } : undefined}
         >
           <span className="flex items-start gap-1">
             <span className="flex-1">{text}</span>

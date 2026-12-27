@@ -852,12 +852,12 @@ export function TravelMap({
                 className={
                   "absolute -bottom-1 -right-1.5 grid h-[15px] min-w-[15px] place-items-center rounded-full border-[1.5px] border-paper px-0.5 text-[9px] font-black leading-none " +
                   (st === "done"
-                    ? "bg-[#e2a93b] text-paper"
+                    ? "bg-[#e2a93b] text-[#3d2a08]"
                     : st === "current"
-                      ? "bg-orange text-paper"
+                      ? "bg-[#b8572a] text-[#fffdf8]"
                       : st === "open"
-                        ? "bg-forest text-paper"
-                        : "bg-[#d7cfbd] text-[#6b6455]")
+                        ? "bg-forest text-[#fffdf8]"
+                        : "bg-[#d7cfbd] text-[#4a453c]")
                 }
               >
                 {st === "done" ? (

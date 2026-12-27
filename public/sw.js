@@ -1,5 +1,5 @@
 /* Le voyage de Lisa — service worker (offline-first shell). */
-const VERSION = "eo-v7";
+const VERSION = "eo-v8";
 const PAGES = `${VERSION}-pages`;
 const ASSETS = `${VERSION}-assets`;
 
@@ -17,6 +17,13 @@ const ROUTES = [
   "/professor",
   "/professor/scenario",
   "/collection",
+  "/album",
+  "/stable",
+  "/yard",
+  "/yard/groom",
+  "/yard/play",
+  "/garden",
+  "/event",
   "/profile",
   "/offline",
 ];

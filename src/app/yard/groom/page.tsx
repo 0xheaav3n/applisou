@@ -144,6 +144,7 @@ function Game({ again, name, autoplay }: { again: () => void; name: string; auto
 
   return (
     <div className="pt-safe flex min-h-dvh flex-col bg-cream pb-6">
+      <h1 className="sr-only">Préparer {name}</h1>
       <div className="flex items-center gap-3 px-5 pt-3">
         <Link href="/yard" aria-label="Quitter le pansage" className="grid h-10 w-10 place-items-center rounded-full bg-paper text-ink shadow-sm">
           <Icon name="x" size={20} />

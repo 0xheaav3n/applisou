@@ -44,7 +44,7 @@ function QuestRow({ q, scope }: { q: QuestDef; scope: "daily" | "weekly" }) {
       <div className="min-w-0 flex-1">
         <p className={cx("text-[15px] font-extrabold", claimed && "text-muted line-through decoration-line")}>{q.title}</p>
         <div className="mt-1.5 flex items-center gap-2">
-          <ProgressBar value={progress / q.target} color={claimed ? "bg-good" : "bg-sun"} className="h-3.5" />
+          <ProgressBar label={`Avancement : ${q.title}`} value={progress / q.target} color={claimed ? "bg-good" : "bg-sun"} className="h-3.5" />
           <span className="shrink-0 text-[12.5px] font-extrabold tabular-nums text-muted">
             {progress}/{q.target}
           </span>

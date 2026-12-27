@@ -6,7 +6,7 @@
   --color-paper: #fffdf8;
   --color-line: #e6d8bf;
   --color-line-edge: #d9c7a6;
-  --color-forest: #2b7a4b;
+  --color-forest: #256b41;
   --color-forest-2: #33905a;
   --color-forest-dark: #1d5434;
   --color-forest-edge: #1e5c37;
@@ -27,13 +27,13 @@
   --color-violet-soft: #e5e3f8;
   --color-violet-edge: #4c45a0;
   --color-ink: #2a2925;
-  --color-muted: #6a655a;
+  --color-muted: #58534a;
   --color-faint: #8d8779;
   --color-line-soft: #efe5d2;
   --color-good: #2e8a4c;
   --color-good-soft: #dcf1de;
   --color-good-edge: #226b3a;
-  --color-bad: #b8413a;
+  --color-bad: #a8372f;
   --color-bad-soft: #fbe0dc;
   --color-bad-edge: #8e2f29;
   --color-locked: #e4dccd;
@@ -141,7 +141,7 @@ html[data-theme="dark"] {
   --color-ink: #f1eadc;
   --color-muted: #b8ae9c;
   --color-faint: #8c8476;
-  --color-forest: #3b9a63;
+  --color-forest: #2c784b;
   --color-forest-2: #44a86e;
   --color-forest-dark: #9fd9b5;
   --color-forest-edge: #23623d;
@@ -157,7 +157,7 @@ html[data-theme="dark"] {
   --color-violet-soft: #2a2843;
   --color-good: #4cb36c;
   --color-good-soft: #1d3323;
-  --color-bad: #d55e55;
+  --color-bad: #e77b72;
   --color-bad-soft: #3d1f1c;
   --color-locked: #34302a;
   --color-locked-edge: #4a443b;
@@ -169,6 +169,8 @@ html[data-theme="dark"] body {
 html[data-theme="dark"] body::before { opacity: 0.12; }
 /* light text on colour stays light */
 html[data-theme="dark"] .text-paper { color: #fffdf8; }
+/* green and red read as text on dark surfaces: a lighter shade than the button colour */
+html[data-theme="dark"] .text-forest { color: #5cbf84; }
 html[data-theme="dark"] .text-paper\/45 { color: rgb(255 253 248 / 0.45); }
 html[data-theme="dark"] .text-paper\/70 { color: rgb(255 253 248 / 0.7); }
 html[data-theme="dark"] .text-paper\/75 { color: rgb(255 253 248 / 0.75); }

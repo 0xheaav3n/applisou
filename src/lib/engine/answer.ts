@@ -121,9 +121,3 @@ export function wordOverlap(said: string, target: string): { matched: number; to
   return { matched, total: t.length, missing };
 }
 
-/** Diff helper for showing corrections: marks words in `input` that differ from `target`. */
-export function diffWords(input: string, target: string): { word: string; ok: boolean }[] {
-  const a = input.trim().split(/\s+/);
-  const b = normalize(target).split(" ");
-  return a.map((w, i) => ({ word: w, ok: normalize(w) === b[i] }));
-}

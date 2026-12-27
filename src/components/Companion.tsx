@@ -232,7 +232,7 @@ export function ItemThumb({ slot, id, size = 96, className, animated = true, lab
   }, [slot, id]);
   return (
     <IdCtx.Provider value={p}>
-      <svg viewBox={box} width={size} height={size} className={[className, animated && !reduce ? "it-live" : ""].filter(Boolean).join(" ")} role="img" aria-label={label}>
+      <svg viewBox={box} width={size} height={size} className={[className, animated && !reduce ? "it-live" : ""].filter(Boolean).join(" ")} role={label ? "img" : undefined} aria-label={label} aria-hidden={label ? undefined : true}>
         <ItemDefs p={p} />
         <g ref={ref}>
           <ItemShape slot={slot} id={id} />

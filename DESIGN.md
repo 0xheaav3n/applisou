@@ -228,3 +228,11 @@ Mesures faites sur un iPhone simulé, processeur ralenti 4 fois pour imiter un t
 - **Animations au repos hors écran** (`usePauseOffscreen`, classe `anim-off`) : les paysages, la neige et les étoiles qui ne sont pas visibles ne bougent plus.
 - **Reflets sur l'eau regroupés** : quatre groupes qui scintillent à tour de rôle au lieu de 132 animations séparées (scènes et carte).
 - **Liste des mots** : 40 mots affichés d'abord, et les lignes hors écran ne sont pas mises en page (`content-visibility`).
+
+## Finitions : hors ligne, lisibilité, mode sombre
+
+- **Hors ligne** : le service worker garde aussi l'album, le box, la cour, le pansage, le jeu, le potager et la page d'événement. Le test `e2e/offline.spec.ts` ouvre maintenant chaque écran sans réseau.
+- **Contraste** : audit axe-core sur 20 écrans, en clair et en sombre ; plus aucune alerte. Texte secondaire plus foncé (`--color-muted` #58534a), vert #256b41 et rouge #a8372f plus soutenus. En sombre, le vert des boutons est plus profond et le vert du texte plus clair (#5cbf84).
+- **Mode sombre** : les bulles de dialogue et le bandeau du potager suivaient un fond clair codé en dur ; ils suivent maintenant le thème. Le timbre des cartes postales et les numéros d'étape de la carte gardent des couleurs fixes lisibles dans les deux thèmes.
+- **Lecteurs d'écran** : chaque écran a un titre principal (masqué visuellement quand l'écran n'en montre pas), les barres de progression sont nommées, et les dessins purement décoratifs sont ignorés.
+- **Nettoyage** : deux fonctions inutilisées et deux paquets inutiles retirés.

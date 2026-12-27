@@ -103,7 +103,7 @@ export function Card({ children, className, lifted, as: As = "div", ...rest }: {
 export function ProgressBar({ value, className, color = "bg-forest", track = "bg-cream-2", label }: { value: number; className?: string; color?: string; track?: string; label?: string }) {
   const v = Math.max(0, Math.min(1, value));
   return (
-    <div className={cx("h-3 w-full overflow-hidden rounded-full", track, className)} role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(v * 100)} aria-label={label}>
+    <div className={cx("h-3 w-full overflow-hidden rounded-full", track, className)} role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(v * 100)} aria-label={label ?? "Progression"}>
       <motion.div className={cx("gloss h-full rounded-full", color)} initial={{ width: 0 }} animate={{ width: `${v * 100}%` }} transition={{ duration: 0.9, ease: [0.22, 0.9, 0.3, 1], delay: 0.15 }} />
     </div>
   );
@@ -178,13 +178,14 @@ export function SectionTitle({ children, action }: { children: ReactNode; action
   );
 }
 
-export function EmptyState({ icon = "leaf", title, children, action }: { icon?: IconName; title: string; children?: ReactNode; action?: ReactNode }) {
+export function EmptyState({ icon = "leaf", title, children, action, level = 3 }: { icon?: IconName; title: string; children?: ReactNode; action?: ReactNode; level?: 2 | 3 }) {
+  const H = level === 2 ? "h2" : "h3";
   return (
     <div className="flex flex-col items-center px-6 py-10 text-center">
       <div className="mb-4 grid h-16 w-16 place-items-center rounded-full bg-cream-2 text-forest">
         <Icon name={icon} size={30} />
       </div>
-      <h3 className="text-lg font-semibold">{title}</h3>
+      <H className="text-lg font-semibold">{title}</H>
       {children && <div className="mt-1.5 max-w-xs text-sm text-muted">{children}</div>}
       {action && <div className="mt-5">{action}</div>}
     </div>

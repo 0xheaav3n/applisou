@@ -1,7 +1,7 @@
 # Graph Report - english-odyssey  (2026-12-27)
 
 ## Corpus Check
-- 179 files · ~375,878 words
+- 179 files · ~375,871 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 3 file(s) not represented in the graph (top: (none) 2, .example 1)
 
@@ -11,7 +11,7 @@
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `a3724da7`
+- Built from commit: `994e8fe2`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -326,7 +326,7 @@ Nodes (3): Mood, DOOR, EASE
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `react` connect `react` to `lesson/page.tsx`, `album/page.tsx`, `professor/page.tsx`, `levelInfo`, `sync.ts`, `TravelMap.tsx`, `Companion.tsx`, `package.json`, `WorldScene.tsx`, `AppShell.tsx`, `GroomHorse.tsx`, `dependencies`, `answer.ts`, `store.ts`, `react`, `CompanionStage`, `Ambience.tsx`, `world/page.tsx`, `GuidePortrait.tsx`, `vocabulary/page.tsx`, `RunPlayer.tsx`, `gamification.ts`, `primitives.tsx`, `WorldScene`, `audio.tsx`, `app/page.tsx`, `evening.ts`, `stable/page.tsx`, `boss/page.tsx`, `Icon`, `PathScenery.tsx`, `profile/page.tsx`, `scenario/page.tsx`, `hooks.ts`, `ScrollFx.tsx`, `ambience.ts`?**
-  _High betweenness centrality (0.097) - this node is a cross-community bridge._
+  _High betweenness centrality (0.106) - this node is a cross-community bridge._
 - **Are the 3 inferred relationships involving `useAppState()` (e.g. with `getServerSnapshot()` and `getState()`) actually correct?**
   _`useAppState()` has 3 INFERRED edges - model-reasoned connections that need verification._
 - **Should `professor/page.tsx` be split into smaller, more focused modules?**
@@ -336,6 +336,6 @@ _Questions this graph is uniquely positioned to answer:_
 - **Should `TravelMap.tsx` be split into smaller, more focused modules?**
   _Cohesion score 0.0784313725490196 - nodes in this community are weakly interconnected._
 - **Why does `Icon()` connect `Icon` to `lesson/page.tsx`, `album/page.tsx`, `professor/page.tsx`, `levelInfo`, `TravelMap.tsx`, `AppShell.tsx`, `GroomHorse.tsx`, `answer.ts`, `react`, `world/page.tsx`, `vocabulary/page.tsx`, `RunPlayer.tsx`, `gamification.ts`, `primitives.tsx`, `audio.tsx`, `app/page.tsx`, `stable/page.tsx`, `boss/page.tsx`, `profile/page.tsx`, `react`, `scenario/page.tsx`, `session/page.tsx`, `WeekStrip.tsx`?**
-  _High betweenness centrality (0.042) - this node is a cross-community bridge._
+  _High betweenness centrality (0.037) - this node is a cross-community bridge._
 - **Should `Companion.tsx` be split into smaller, more focused modules?**
   _Cohesion score 0.06078316773816481 - nodes in this community are weakly interconnected._

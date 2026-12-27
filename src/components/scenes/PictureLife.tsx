@@ -11,8 +11,8 @@ const S = (p: number) => p / 4.8;
 
 type Box = { x: number; y: number; w: number; h: number };
 type Life = {
-  /** the painted sun; `mask` is where it shows (public/scenes/<id>-sun.png), so the moon stays behind what covers it */
-  sun?: { x: number; y: number; r: number; mask?: Box; hidden?: boolean };
+  /** the painted sun; `front` frames public/scenes/<id>-front.png, what stands in front of it, so the moon passes behind */
+  sun?: { x: number; y: number; r: number; front?: Box };
   glints?: Box[];
   birds?: number;
   smoke?: { x: number; y: number }[];
@@ -30,48 +30,48 @@ const LIFE: Record<string, Life> = {
   bretagne: { moon: { x: 770, y: 205 }, birds: 2, smoke: [{ x: 468, y: 252 }] },
   gilford: { moon: { x: 860, y: 200 }, birds: 2, glints: [{ x: 60, y: 580, w: 600, h: 130 }] },
   belfast: {
-    sun: { x: 849, y: 391, r: 60, mask: { x: 786, y: 327, w: 128, h: 62 }, hidden: true },
+    sun: { x: 849, y: 391, r: 60, front: { x: 779, y: 321, w: 140, h: 140 } },
     glints: [{ x: 760, y: 570, w: 240, h: 180 }, { x: 620, y: 600, w: 560, h: 120 }],
     birds: 2,
     lamps: [{ x: 88, y: 485 }],
     lights: { x: 190, y: 500, w: 1150, h: 20 },
   },
   w1: {
-    sun: { x: 892, y: 343, r: 52, mask: { x: 832, y: 283, w: 121, h: 121 } },
+    sun: { x: 892, y: 343, r: 52 },
     glints: [{ x: 800, y: 410, w: 160, h: 160 }],
     birds: 2,
     foam: [{ x: 300, y: 625, w: 80 }, { x: 430, y: 600, w: 70 }, { x: 520, y: 680, w: 90 }],
   },
   cork: { moon: { x: 700, y: 190 }, birds: 2, glints: [{ x: 420, y: 600, w: 260, h: 120 }, { x: 900, y: 620, w: 400, h: 90 }] },
   wales: {
-    sun: { x: 1045, y: 213, r: 37, mask: { x: 1005, y: 172, w: 82, h: 81 } },
+    sun: { x: 1045, y: 213, r: 37 },
     glints: [{ x: 900, y: 480, w: 500, h: 140 }],
     birds: 2,
     smoke: [{ x: 1273, y: 390 }],
     foam: [{ x: 840, y: 605, w: 60 }, { x: 1150, y: 510, w: 60 }],
   },
   w2: {
-    sun: { x: 1023, y: 331, r: 63, mask: { x: 957, y: 264, w: 134, h: 133 } },
+    sun: { x: 1023, y: 331, r: 63 },
     glints: [{ x: 960, y: 430, w: 140, h: 140 }, { x: 1150, y: 560, w: 300, h: 120 }],
     birds: 2,
     foam: [{ x: 780, y: 580, w: 120 }, { x: 900, y: 640, w: 140 }],
     beam: { x: 1279, y: 358 },
   },
   w3: {
-    sun: { x: 1124, y: 325, r: 56, mask: { x: 1061, y: 286, w: 127, h: 104 }, hidden: true },
+    sun: { x: 1124, y: 325, r: 56, front: { x: 1058, y: 259, w: 132, h: 132 } },
     glints: [{ x: 1050, y: 560, w: 160, h: 170 }, { x: 150, y: 600, w: 650, h: 100 }],
     birds: 2,
     lamps: [{ x: 178, y: 478 }],
   },
   scotland: { moon: { x: 760, y: 185 }, birds: 2, glints: [{ x: 640, y: 460, w: 240, h: 200 }], mist: [255, 300] },
   w4: {
-    sun: { x: 271, y: 368, r: 48, mask: { x: 221, y: 319, w: 101, h: 101 }, hidden: true },
+    sun: { x: 271, y: 368, r: 48, front: { x: 213, y: 310, w: 116, h: 116 } },
     glints: [{ x: 210, y: 590, w: 140, h: 140 }],
     smoke: [{ x: 470, y: 440 }, { x: 503, y: 440 }],
     lamps: [{ x: 100, y: 268, r: 70 }],
   },
   w5: {
-    sun: { x: 874, y: 381, r: 56, mask: { x: 815, y: 321, w: 122, h: 66 }, hidden: true },
+    sun: { x: 874, y: 381, r: 56, front: { x: 808, y: 315, w: 132, h: 132 } },
     glints: [{ x: 780, y: 520, w: 170, h: 200 }, { x: 300, y: 600, w: 400, h: 120 }],
     birds: 2,
     sail: { x: 650, y: 560 },
@@ -94,7 +94,7 @@ export function PictureLife({ worldId, g, night = false }: { worldId: string; g:
   const sun = night ? undefined : life.sun;
   const birds = night ? 0 : life.birds;
   // at night the moon sits on the sun, so the painted sun's path on the water becomes moonlight
-  const moon = night ? (life.sun ? { x: life.sun.x, y: life.sun.y, r: life.sun.r * 1.02, mask: life.sun.mask, hidden: life.sun.hidden } : life.moon ? { ...life.moon, r: 40, mask: undefined, hidden: false } : undefined) : undefined;
+  const moon = night ? (life.sun ? { x: life.sun.x, y: life.sun.y, r: life.sun.r + 2, front: life.sun.front } : life.moon ? { ...life.moon, r: 40, front: undefined } : undefined) : undefined;
   return (
     <g aria-hidden="true">
       <defs>
@@ -151,14 +151,15 @@ export function PictureLife({ worldId, g, night = false }: { worldId: string; g:
       )}
       {moon && (
         <g>
-          {moon.mask && (
+          {moon.front && (
             <mask id={g("pl-moonmask")} maskUnits="userSpaceOnUse" x="0" y="0" width="320" height="160">
-              <image href={`/scenes/${worldId}-sun.png`} x={X(moon.mask.x)} y={Y(moon.mask.y)} width={S(moon.mask.w)} height={S(moon.mask.h)} preserveAspectRatio="none" />
+              <rect width="320" height="160" fill="#fff" />
+              <image href={`/scenes/${worldId}-front.png`} x={X(moon.front.x)} y={Y(moon.front.y)} width={S(moon.front.w)} height={S(moon.front.h)} preserveAspectRatio="none" />
             </mask>
           )}
           {/* a halo only in open sky: where something stands in front of the moon, a halo would light it up */}
-          {!moon.hidden && <circle className="sc-glow" cx={X(moon.x)} cy={Y(moon.y)} r={S(moon.r) * 2.2} fill={`url(#${g("pl-moon")})`} />}
-          <g mask={moon.mask ? `url(#${g("pl-moonmask")})` : undefined}>
+          {!moon.front && <circle className="sc-glow" cx={X(moon.x)} cy={Y(moon.y)} r={S(moon.r) * 2.2} fill={`url(#${g("pl-moon")})`} />}
+          <g mask={moon.front ? `url(#${g("pl-moonmask")})` : undefined}>
             <circle cx={X(moon.x)} cy={Y(moon.y)} r={S(moon.r)} fill="#F6EFD6" />
             <circle cx={X(moon.x) + S(moon.r) * 0.32} cy={Y(moon.y) - S(moon.r) * 0.2} r={S(moon.r) * 0.2} fill="#DCD3B6" opacity="0.7" />
             <circle cx={X(moon.x) - S(moon.r) * 0.35} cy={Y(moon.y) + S(moon.r) * 0.3} r={S(moon.r) * 0.14} fill="#DCD3B6" opacity="0.6" />
@@ -226,7 +227,7 @@ export function PictureLife({ worldId, g, night = false }: { worldId: string; g:
 
       {smoke?.map((s, i) =>
         [0, 1.2, 2.4].map((d) => (
-          <circle key={`${i}-${d}`} className="sc-smoke" style={{ animationDelay: `${-d - i * 0.6}s` }} cx={X(s.x)} cy={Y(s.y) - 2} r="2.2" fill="#F4EFE6" opacity={night ? 0.35 : 0.65} />
+          <circle key={`${i}-${d}`} className="sc-smoke" style={{ animationDelay: `${-d - i * 0.6}s` }} cx={X(s.x)} cy={Y(s.y) - 2} r="1.6" fill="#F4EFE6" opacity={night ? 0.18 : 0.4} />
         )),
       )}
 

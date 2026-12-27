@@ -1,6 +1,6 @@
 "use client";
 
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { LESSON_BY_ID, LESSONS } from "@/content";
@@ -16,7 +16,7 @@ import { update, useAppState } from "@/lib/state/store";
 import type { Run } from "@/lib/state/types";
 import { Companion } from "@/components/Companion";
 import { Icon } from "@/components/ui/Icon";
-import { companionStage, levelInfo } from "@/lib/engine/gamification";
+import { companionStage, levelInfo, type CompanionStage } from "@/lib/engine/gamification";
 import { Button, cx, Spinner } from "@/components/ui/primitives";
 import { Sheet } from "@/components/ui/Sheet";
 import { SpeakInline } from "./audio";
@@ -227,7 +227,7 @@ export function RunPlayer({ runKey, exitHref, exam, level, onComplete }: RunPlay
         </ActionBar>
       )}
 
-      <RunCoach stage={stage} equipped={equipped} show={!exam && !pending && step.kind === "exercise"} />
+      <RunCoach key={step.id} stage={stage} equipped={equipped} show={!exam && !pending && step.kind === "exercise"} />
 
       {pending && <FeedbackBar outcome={pending.outcome} step={pending.step} combo={combo} onExplain={() => setExplain(pending.step)} onContinue={() => setPending(null)} />}
 
@@ -297,7 +297,7 @@ function FeedbackBar({ outcome, step, combo, onExplain, onContinue }: { outcome:
           <Icon name={good ? "check" : "x"} size={24} strokeWidth={3} />
         </motion.span>
         <p className={cx("min-w-0 flex-1 text-[22px] font-black leading-tight", good ? "text-good" : "text-bad")}>{title}</p>
-        {s && <Companion size={64} stage={companionStage(levelInfo(s.xp).level)} equipped={s.inventory.equipped} mood={good ? "cheer" : "sad"} float={false} className="-my-3 shrink-0" label={good ? "Come Back est content" : "Come Back t'encourage"} />}
+        {s && <ReactingPony good={good} combo={combo} stage={companionStage(levelInfo(s.xp).level)} equipped={s.inventory.equipped} />}
       </div>
       {showExpected && (
         <p className="mt-3 flex items-start gap-1 rounded-xl bg-paper/70 px-3 py-2.5 text-[15px]">
@@ -324,6 +324,34 @@ function FeedbackBar({ outcome, step, combo, onExplain, onContinue }: { outcome:
         </Button>
       </div>
     </motion.div>
+  );
+}
+
+/**
+ * Come Back reacts to the answer: a nod when it is right, a jump with sparkles on a streak,
+ * a little shake of the head (never a scolding) when it is wrong.
+ */
+function ReactingPony({ good, combo, stage, equipped }: { good: boolean; combo: number; stage: CompanionStage; equipped: Record<string, string> }) {
+  const reduce = useReducedMotion();
+  const streak = good && combo >= 3;
+  const move = reduce ? undefined : streak ? { y: [0, -18, 0, -7, 0], rotate: [0, -5, 4, 0, 0] } : good ? { rotate: [0, 7, -1, 7, 0], y: [0, 2, 0, 2, 0] } : { x: [0, -4, 4, -3, 2, 0] };
+  return (
+    <span className="relative -my-3 shrink-0">
+      <motion.span className="block" animate={move} transition={{ duration: streak ? 0.9 : 0.75, ease: "easeOut", delay: 0.15 }} style={{ transformOrigin: "50% 90%" }}>
+        <Companion size={64} stage={stage} equipped={equipped} mood={streak ? "cheer" : good ? "happy" : "sad"} float={false} label={good ? "Come Back est content" : "Come Back t'encourage"} />
+      </motion.span>
+      {streak && !reduce &&
+        [0, 1, 2, 3].map((i) => (
+          <motion.span
+            key={i}
+            aria-hidden
+            className="absolute left-1/2 top-1/3 h-2 w-2 rotate-45 rounded-[2px] bg-sun"
+            initial={{ x: 0, y: 0, opacity: 0, scale: 0.4 }}
+            animate={{ x: [-26, 26, -14, 18][i], y: [-30, -26, -40, -38][i], opacity: [0, 1, 0], scale: [0.4, 1, 0.6] }}
+            transition={{ duration: 0.9, delay: 0.25 + i * 0.07, ease: "easeOut" }}
+          />
+        ))}
+    </span>
   );
 }
 

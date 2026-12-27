@@ -236,3 +236,13 @@ Mesures faites sur un iPhone simulé, processeur ralenti 4 fois pour imiter un t
 - **Mode sombre** : les bulles de dialogue et le bandeau du potager suivaient un fond clair codé en dur ; ils suivent maintenant le thème. Le timbre des cartes postales et les numéros d'étape de la carte gardent des couleurs fixes lisibles dans les deux thèmes.
 - **Lecteurs d'écran** : chaque écran a un titre principal (masqué visuellement quand l'écran n'en montre pas), les barres de progression sont nommées, et les dessins purement décoratifs sont ignorés.
 - **Nettoyage** : deux fonctions inutilisées et deux paquets inutiles retirés.
+
+## Ajouts graphiques : Come Back, décors, récompenses, fin du voyage
+
+- **Come Back vivant** : pendant les exercices, il hoche la tête sur une bonne réponse, saute avec des étincelles sur une série, secoue doucement la tête sur une erreur, et s'assoupit si une question attend plus de 25 secondes. Sur l'accueil, le toucher fait monter des cœurs ; une fois sur trois il secoue sa crinière. La nuit, il dort dans le box sous une lanterne.
+- **Décors** : un arc-en-ciel se lève sur le paysage de l'étape le jour où son examen est réussi ; la nuit, la Grande Ourse et des étoiles filantes. Sur la carte, les pays atteints sont peints à l'aquarelle, les autres restent au crayon gris.
+- **Animaux des étapes** : un animal typique et réel caché dans chaque paysage (hérisson, cygne, phoque, mouton, vache, macareux, crave à bec rouge, écureuil, cerf, pélican, otarie). Touché, il saute et la voix anglaise dit son nom.
+- **Récompenses** : un nouveau tampon du passeport est imprimé d'un coup de tampon (une seule fois par appareil). Les flots de concours (jaune 3 jours, bleu 7, rouge 14, tricolore 30, couleurs des concours britanniques et irlandais) se gagnent avec la série et sont épinglés dans le box. L'album devient un carnet dont on tourne les pages (glisser ou boutons).
+- **Leçons** : mouettes, moutons, ferry, bus rouge, train à vapeur, bateau à aubes ou cable car traversent lentement le haut de l'écran, selon l'étape. Rien en examen, rien avec « Réduire les animations ».
+- **Fin du voyage** (`/finale`) : après l'examen de Californie, le Pacifique au couchant, Come Back et les onze cartes en éventail, avec les vrais chiffres (étapes, mots rencontrés, temps d'anglais). Accessible aussi depuis l'album.
+- Tout reste en SVG, transform et opacité, hors ligne (cache `eo-v9`) ; audit axe : 0 alerte en clair et en sombre sur 22 écrans.

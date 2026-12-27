@@ -133,6 +133,11 @@ export function JourneyCutscene({
                   </motion.p>
                 )}
                 <motion.div className="mx-auto mt-6 flex max-w-sm flex-col gap-3" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.7 }}>
+                  {home && (
+                    <Link href="/finale" className="edge flex h-14 items-center justify-center rounded-[var(--radius-control)] bg-sun text-[17px] font-extrabold text-ink [--edge-c:var(--color-sun-edge)]">
+                      Voir la fin du voyage
+                    </Link>
+                  )}
                   {!home && (
                     <Link href={`/world?id=${to.id}`} className="edge flex h-14 items-center justify-center rounded-[var(--radius-control)] bg-sun text-[17px] font-extrabold text-ink [--edge-c:var(--color-sun-edge)]">
                       Découvrir l&apos;étape

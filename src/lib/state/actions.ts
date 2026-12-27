@@ -1,4 +1,5 @@
 import { LESSON_BY_ID, WORLD_BY_ID } from "@/content";
+import { ROSETTES } from "@/lib/engine/rosettes";
 import type { Skill } from "@/content/schema";
 import { ACHIEVEMENTS, ITEM_BY_ID, STAGE_NAMES, companionStage, itemAvailability, levelInfo, type QuestDef, questKey, questProgress, shopPrice } from "@/lib/engine/gamification";
 import { BOSS_EARLY_PASS, BOSS_PASS, BOSS_SKILL_MIN, LESSON_PASS, starsFor, worldProgress } from "@/lib/engine/progression";
@@ -57,6 +58,8 @@ export function touchStreak(s: AppState, now = new Date()) {
     st.shields += 1;
     celebrate(s, "shield", "Nouveau bouclier de série", "Il protégera ta série si tu manques un jour.");
   }
+  const rosette = ROSETTES.find((r) => r.days === st.current && st.best < r.days);
+  if (rosette) celebrate(s, "rosette", `${rosette.name} gagné`, `${st.current} jours d'affilée : il est épinglé dans le box.`);
   st.best = Math.max(st.best, st.current);
   if (STREAK_MILESTONES.includes(st.current)) celebrate(s, "streak", `${st.current} jours de série !`, "Chaque jour compte. Continue comme ça.");
 }

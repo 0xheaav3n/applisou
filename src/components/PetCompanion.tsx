@@ -32,9 +32,36 @@ export function PetCompanion({ stage, equipped, name, learner, bubble, celebrate
         animate={{ opacity: 1, y: 0, scale: 1 }}
         transition={{ type: "spring", stiffness: 260, damping: 18, delay: 0.75 }}
       >
-        <motion.span key={jump} className="block" animate={jump ? { y: [0, -22, 0, -8, 0], rotate: [0, -4, 3, 0] } : undefined} transition={{ duration: 0.7, ease: "easeOut" }}>
-          <Companion size={138} stage={stage} mood={say || celebrate ? "cheer" : asleep ? "sleepy" : "happy"} equipped={equipped} className="drop-shadow-[0_10px_12px_rgba(0,0,0,0.3)]" label={name} />
+        <motion.span
+          key={jump}
+          className="block"
+          style={{ transformOrigin: "50% 90%" }}
+          // a cuddle: he leans into the hand; every third one he shakes his mane with joy
+          animate={jump ? (jump % 3 === 0 ? { rotate: [0, -7, 7, -6, 6, -3, 0], y: [0, -6, 0] } : { y: [0, -4, 0], rotate: [0, 5, 5, 0], scale: [1, 1.04, 1.04, 1] }) : undefined}
+          transition={{ duration: jump % 3 === 0 ? 0.8 : 1.1, ease: "easeOut" }}
+        >
+          <Companion size={138} stage={stage} mood={celebrate ? "cheer" : say ? "happy" : asleep ? "sleepy" : "happy"} equipped={equipped} className="drop-shadow-[0_10px_12px_rgba(0,0,0,0.3)]" label={name} />
         </motion.span>
+        <AnimatePresence>
+          {jump > 0 &&
+            [0, 1, 2].map((i) => (
+              <motion.svg
+                key={`${jump}-${i}`}
+                viewBox="0 0 24 24"
+                width={16 + i * 4}
+                height={16 + i * 4}
+                aria-hidden
+                className="pointer-events-none absolute"
+                style={{ left: `${34 + i * 16}%`, top: "18%" }}
+                initial={{ y: 0, opacity: 0, scale: 0.4 }}
+                animate={{ y: -60 - i * 14, x: [0, i % 2 ? 8 : -8, 0], opacity: [0, 1, 0], scale: 1 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 1.5, delay: i * 0.15, ease: "easeOut" }}
+              >
+                <path d="M12 21s-7.5-4.6-9.6-9.1C.9 8.6 2.9 5 6.4 5c2.1 0 3.6 1.2 4.6 2.7C12 6.2 13.5 5 15.6 5c3.5 0 5.5 3.6 4 6.9C19.5 16.4 12 21 12 21z" fill="#e8607a" stroke="#fffdf8" strokeWidth="1.5" />
+              </motion.svg>
+            ))}
+        </AnimatePresence>
         {asleep && !say && !celebrate && (
           <span className="pointer-events-none absolute left-[58%] top-2 font-display font-bold text-paper drop-shadow-[0_1px_4px_rgba(0,0,0,0.6)]" aria-hidden>
             {[0, 1, 2].map((i) => (

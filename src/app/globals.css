@@ -268,6 +268,17 @@ input, textarea {
 .pb-safe { padding-bottom: var(--safe-bottom); }
 .pb-nav { padding-bottom: calc(var(--nav-h) + max(var(--safe-bottom), 10px) + 2rem); }
 
+/* lesson backdrop: things of the place crossing the view, very slowly */
+@keyframes drift-across { from { transform: translateX(-120px); } to { transform: translateX(min(100vw, 680px)); } }
+.drift-across { animation: drift-across 60s linear infinite; }
+
+/* a shooting star crosses the night sky now and then */
+@keyframes shooting-star { 0%, 86% { transform: translateX(-30px); opacity: 0; } 88% { opacity: 1; } 96% { transform: translateX(110px); opacity: 0; } 100% { transform: translateX(110px); opacity: 0; } }
+.shooting-star { opacity: 0; animation: shooting-star 14s linear infinite; }
+@keyframes rainbow-in { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+.rainbow-in { animation: rainbow-in 2.4s ease-out both; }
+.lantern-glow { transform-box: fill-box; transform-origin: center; animation: sc-glow 3.4s ease-in-out infinite; }
+
 .companion-eye { transform-box: fill-box; transform-origin: center; animation: blink 5s infinite; }
 
 [data-reduced-motion="true"] *,

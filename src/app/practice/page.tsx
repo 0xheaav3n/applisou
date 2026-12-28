@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { Suspense, useCallback } from "react";
-import { LESSONS, TAG_LABELS } from "@/content";
+import { ALL_LESSONS, TAG_LABELS } from "@/content";
 import { SimpleRunPage } from "@/components/run/SimpleRunPage";
 import { Icon } from "@/components/ui/Icon";
 import { Card, EmptyState, LinkButton, PageHeader, cx } from "@/components/ui/primitives";
@@ -57,7 +57,7 @@ function Practice() {
 function Hub() {
   const s = useAppState()!;
   const weak = weakTags(s, 5);
-  const doneLessons = LESSONS.filter((l) => s.lessons[l.lesson.id]?.completed);
+  const doneLessons = ALL_LESSONS.filter((l) => s.lessons[l.lesson.id]?.completed);
   return (
     <div className="pb-nav">
       <PageHeader title="Entraînement" subtitle="Pratique libre, adaptée à tes difficultés" back="/" />

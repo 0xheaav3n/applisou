@@ -36,7 +36,7 @@ const NAV: {
   also?: string[];
 }[] = [
   { href: "/", label: "Accueil", icon: "home" },
-  { href: "/adventure", label: "Aventure", icon: "map", also: ["/world"] },
+  { href: "/adventure", label: "Aventure", icon: "map", also: ["/world", "/everyday"] },
   {
     href: "/vocabulary",
     label: "Mots",

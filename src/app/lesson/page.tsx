@@ -2,7 +2,8 @@
 
 import { useSearchParams } from "next/navigation";
 import { Suspense, useCallback } from "react";
-import { LESSON_BY_ID } from "@/content";
+import { isBonusLesson, LESSON_BY_ID } from "@/content";
+import { EVERYDAY_SCENE } from "@/content/everyday";
 import { RunHost } from "@/components/run/RunHost";
 import { LessonBackdrop } from "@/components/LessonBackdrop";
 import { PortalIn } from "@/components/PortalIn";
@@ -28,7 +29,8 @@ function Lesson() {
   const fromSession = params.get("from") === "session";
   const s = useAppState();
   const ref = LESSON_BY_ID[id];
-  const exitHref = fromSession ? "/session" : ref ? `/world?id=${ref.world.id}` : "/adventure";
+  const bonus = isBonusLesson(ref);
+  const exitHref = fromSession ? "/session" : bonus ? "/everyday" : ref ? `/world?id=${ref.world.id}` : "/adventure";
 
   const build = useCallback(() => buildLessonRun(id), [id]);
   const complete = useCallback(
@@ -60,7 +62,7 @@ function Lesson() {
 
   return (
     <PortalIn>
-    <LessonBackdrop worldId={ref.world.id} />
+    <LessonBackdrop worldId={bonus ? EVERYDAY_SCENE : ref.world.id} />
     <RunHost
       key={id}
       runKey={`lesson:${id}`}

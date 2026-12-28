@@ -86,6 +86,15 @@ export default function AdventurePage() {
           </div>
         </div>
 
+        <Link href="/everyday" className="edge press mt-4 flex items-center gap-3 rounded-[var(--radius-card)] border-2 border-line bg-paper p-4">
+          <IconBadge icon="chat" tone="orange" size={36} />
+          <span className="min-w-0 flex-1">
+            <span className="block text-[15px] font-semibold text-ink">L&apos;anglais de tous les jours</span>
+            <span className="mt-0.5 block text-[13px] leading-snug text-muted">Chapitre bonus : 6 leçons à faire quand tu veux, dans l&apos;ordre que tu veux</span>
+          </span>
+          <Icon name="right" size={18} className="shrink-0 text-faint" />
+        </Link>
+
         <ol className="mt-7" aria-label="Itinéraire">
           {COUNTRIES.map((country, ci) => (
             <CountryBlock

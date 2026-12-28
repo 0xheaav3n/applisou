@@ -6,7 +6,7 @@ import { levelInfo, xpForLevel, dailyQuests, questProgress } from "@/lib/engine/
 import { buildBossRun, buildLessonRun, buildReviewRun, isGraded, runScore } from "@/lib/engine/runs";
 import { makeVocabExercise, findInExample } from "@/lib/engine/vocabExercises";
 import { VOCAB } from "@/content/vocab";
-import { LESSONS, WORLDS } from "@/content";
+import { BONUS_LESSONS, LESSONS, WORLDS } from "@/content";
 import { initialState, migrate } from "@/lib/state/types";
 import { completeBoss, completeLesson, recordAnswer, touchStreak, claimQuest, evaluateAchievements } from "@/lib/state/actions";
 import { isLessonUnlocked, isWorldUnlocked, bossAccess, currentWorld, nextLesson, weakTags } from "@/lib/engine/progression";
@@ -318,3 +318,19 @@ describe("route changes", () => {
     expect(isWorldUnlocked(s, "wales")).toBe(false);
   });
 });
+
+describe("bonus chapter", () => {
+  it("is open from the start, in any order, and never moves the journey", () => {
+    const s = initialState();
+    for (const { lesson } of BONUS_LESSONS) expect(isLessonUnlocked(s, lesson.id)).toBe(true);
+    const before = { world: currentWorld(s).id, next: nextLesson(s)?.lesson.id };
+    const last = BONUS_LESSONS[BONUS_LESSONS.length - 1].lesson.id;
+    const run = buildLessonRun(last, 1);
+    for (const st of run.steps.filter(isGraded)) run.results.push({ stepId: st.id, correct: true });
+    completeLesson(s, run);
+    expect(s.lessons[last]?.completed).toBe(true);
+    expect(currentWorld(s).id).toBe(before.world);
+    expect(nextLesson(s)?.lesson.id).toBe(before.next);
+  });
+});
+

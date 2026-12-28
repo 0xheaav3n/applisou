@@ -9,6 +9,7 @@ import { world2 } from "./worlds/world2";
 import { world3 } from "./worlds/world3";
 import { world4 } from "./worlds/world4";
 import { world5 } from "./worlds/world5";
+import { EVERYDAY } from "./everyday";
 import type { Chapter, Exercise, Lesson, World } from "./schema";
 
 export const WORLDS: World[] = [bretagne, gilford, belfast, world1, cork, wales, world2, world3, scotland, world4, world5];
@@ -38,10 +39,13 @@ for (const w of WORLDS) {
 
 export const TRANSPORT_LABELS: Record<World["arrival"]["mode"], string> = { start: "Départ", ferry: "Ferry", train: "Train", plane: "Avion" };
 
+/** What a lesson needs to know about where it belongs: a stop of the journey, or the bonus chapter. */
+export type LessonHome = Pick<World, "id" | "index" | "name" | "country" | "region" | "cefr" | "level" | "chapters">;
+
 export interface LessonRef {
   lesson: Lesson;
   chapter: Chapter;
-  world: World;
+  world: LessonHome;
   /** global order index, 0-based */
   order: number;
   /** index within the world */
@@ -58,7 +62,18 @@ for (const world of WORLDS) {
   }
 }
 
-export const LESSON_BY_ID: Record<string, LessonRef> = Object.fromEntries(LESSONS.map((l) => [l.lesson.id, l]));
+/** The bonus chapter "L'anglais de tous les jours": open at any time, outside the journey and its counts. */
+export const BONUS_LESSONS: LessonRef[] = EVERYDAY.chapters.flatMap((chapter) => chapter.lessons.map((lesson) => ({ lesson, chapter, world: EVERYDAY })))
+  .map((l, i) => ({ ...l, order: LESSONS.length + i, indexInWorld: i }));
+export const BONUS_ID = EVERYDAY.id;
+export function isBonusLesson(ref: LessonRef | undefined): boolean {
+  return ref?.world.id === BONUS_ID;
+}
+
+/** Journey and bonus lessons together: what has been learnt, whichever path it came from. */
+export const ALL_LESSONS: LessonRef[] = [...LESSONS, ...BONUS_LESSONS];
+
+export const LESSON_BY_ID: Record<string, LessonRef> = Object.fromEntries(ALL_LESSONS.map((l) => [l.lesson.id, l]));
 export const WORLD_BY_ID: Record<string, World> = Object.fromEntries(WORLDS.map((w) => [w.id, w]));
 
 export function worldLessons(worldId: string): LessonRef[] {
@@ -67,18 +82,21 @@ export function worldLessons(worldId: string): LessonRef[] {
 
 /** All authored grammar/practice exercises keyed by id, for adaptive practice and boss exams. */
 export const EXERCISE_BY_ID: Record<string, Exercise> = {};
-for (const { lesson } of LESSONS) {
+for (const { lesson } of ALL_LESSONS) {
   for (const e of lesson.exercises) EXERCISE_BY_ID[e.id] = e;
   for (const e of lesson.text.questions) EXERCISE_BY_ID[e.id] = e;
 }
 
 /** Human labels for grammar tags (used in stats and recommendations). */
 export const TAG_LABELS: Record<string, string> = {};
-for (const { lesson } of LESSONS) TAG_LABELS[lesson.tag] = lesson.grammar.title;
+for (const { lesson } of ALL_LESSONS) TAG_LABELS[lesson.tag] = lesson.grammar.title;
 Object.assign(TAG_LABELS, {
   "frequency-expressions": "Expressions de fréquence",
   "look-like": "Look like",
   "irregular-verbs": "Verbes irréguliers",
+  quantifiers: "A few, a little, much, many",
+  "time-prepositions": "For, during, by, until",
+  "can-could": "Could, be able to",
   invitations: "Inviter / refuser",
   politeness: "Politesse",
   "stative-verbs": "Verbes d'état",

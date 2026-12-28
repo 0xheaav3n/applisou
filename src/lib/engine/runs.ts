@@ -1,4 +1,4 @@
-import { EXERCISE_BY_ID, LESSON_BY_ID, LESSONS, WORLD_BY_ID, wordIdsForWorld, worldLessons } from "@/content";
+import { ALL_LESSONS, EXERCISE_BY_ID, LESSON_BY_ID, WORLD_BY_ID, wordIdsForWorld, worldLessons } from "@/content";
 import type { Cefr, Exercise, LessonText, McqExercise, SpeakExercise, Topic, WriteExercise } from "@/content/schema";
 import { VOCAB } from "@/content/vocab";
 import type { AppState, Run } from "@/lib/state/types";
@@ -126,7 +126,7 @@ export function buildDiscoverRun(state: AppState, opts: { level?: Cefr; topic?: 
 
 /** Lessons the learner has opened access to (completed, or the next unlocked one). */
 function practisedLessons(state: AppState) {
-  return LESSONS.filter((l) => state.lessons[l.lesson.id]?.completed);
+  return ALL_LESSONS.filter((l) => state.lessons[l.lesson.id]?.completed);
 }
 
 export function buildPracticeRun(state: AppState, opts: { tag?: string; mode?: "listening" | "mixed" } = {}): Run | null {

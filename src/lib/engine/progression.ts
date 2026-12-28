@@ -1,4 +1,4 @@
-import { LESSONS, LESSON_BY_ID, TAG_LABELS, WORLDS, WORLD_BY_ID, worldLessons, type LessonRef } from "@/content";
+import { isBonusLesson, LESSONS, LESSON_BY_ID, TAG_LABELS, WORLDS, WORLD_BY_ID, worldLessons, type LessonRef } from "@/content";
 import type { Skill, World } from "@/content/schema";
 import type { AppState } from "@/lib/state/types";
 
@@ -34,6 +34,8 @@ export function worldRequirement(state: AppState, worldId: string): string | nul
 
 export function isLessonUnlocked(state: AppState, lessonId: string): boolean {
   const ref = LESSON_BY_ID[lessonId];
+  // the bonus chapter is open from the start, in any order
+  if (isBonusLesson(ref)) return true;
   if (!ref || !isWorldUnlocked(state, ref.world.id)) return false;
   if (ref.indexInWorld === 0) return true;
   const prev = worldLessons(ref.world.id)[ref.indexInWorld - 1];

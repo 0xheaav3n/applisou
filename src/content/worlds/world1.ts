@@ -184,6 +184,7 @@ export const world1: World = {
             "Distinguer noms dénombrables et indénombrables",
             "Utiliser some / any, how much / how many, a lot of",
             "Acheter quelque chose poliment au marché",
+            "Utiliser a few / a little pour « quelques » et « un peu de »",
           ],
           grammar: {
             title: "Countable & uncountable nouns",
@@ -194,6 +195,7 @@ export const world1: World = {
               { rule: "How much + indénombrable", example: "How much flour is there?", fr: "Combien de farine y a-t-il ?" },
               { rule: "Some (affirmatif, offre polie)", example: "Would you like some tea?", fr: "Veux-tu du thé ?" },
               { rule: "Unité de mesure + of", example: "a loaf of bread, a jar of honey", fr: "un pain, un pot de miel" },
+              { rule: "A few + pluriel · a little + indénombrable", example: "There are a few apples and a little milk.", fr: "Il y a quelques pommes et un peu de lait." },
             ],
             pitfall: "Faux amis grammaticaux : « an information », « advices », « breads » ❌. On dit some information, some advice, some bread.",
           },
@@ -235,6 +237,9 @@ export const world1: World = {
             tr("Combien coûte ce fromage ?", ["How much is this cheese", "How much does this cheese cost", "How much is the cheese"], "Pour un prix : How much is…? ou How much does… cost?"),
             fix("I need some informations about the trains.", ["I need some information about the trains."], "Information est indénombrable : jamais de -s."),
             dict("Here's your change and your receipt.", "Voici votre monnaie et votre ticket.", ["Here is your change and your receipt."]),
+            mc("There's ___ milk left, just enough for one cup of tea.", ["a little", "a few", "many"], "Milk est indénombrable : a little (un peu de). A few va avec un pluriel.", { tag: "quantifiers" }),
+            fill("We've got ___ carrots for the ponies.", ["a few"], "Carrots est un pluriel dénombrable : a few (quelques).", { bank: ["a few", "a little", "much", "a lot"], tag: "quantifiers" }),
+            fix("I've got a few money for the market.", ["I've got a little money for the market.", "I have got a little money for the market.", "I have a little money for the market.", "I've got some money for the market."], "Money est indénombrable : a little money (pas a few).", "quantifiers"),
           ],
           speaking: [
             say("Could I have a loaf of bread, please?", "Je pourrais avoir un pain, s'il vous plaît ?"),

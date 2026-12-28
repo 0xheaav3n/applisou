@@ -94,7 +94,7 @@ export const appStateSchema = z.object({
   }),
   settings: z.object({
     voiceURI: z.string().optional(),
-    accent: z.enum(["en-GB", "en-US", "any"]).default("en-GB"),
+    accent: z.enum(["en-GB", "en-US", "en-IE", "any"]).default("en-GB"),
     rate: z.number().default(0.95),
     sound: z.boolean().default(true),
     haptics: z.boolean().default(true),
@@ -104,6 +104,9 @@ export const appStateSchema = z.object({
     /** Soft background music and nature sounds of the current stop. */
     music: z.boolean().default(true),
     theme: z.enum(["system", "light", "dark"]).default("system"),
+    /** When a backup file was last exported, and until when the monthly reminder is snoozed. */
+    lastExportAt: z.number().optional(),
+    backupSnoozeUntil: z.number().optional(),
   }),
   xp: z.number().default(0),
   coins: z.number().default(0),

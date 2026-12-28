@@ -363,10 +363,10 @@ export const WEEKLY_POOL: QuestDef[] = [
   { id: "w-speaking", title: "Prononcer 25 phrases", metric: "speaking", target: 25, xp: 80, coins: 50 },
 ];
 
-export function dailyQuests(date = new Date()): QuestDef[] {
+export function dailyQuests(date = new Date(), goalMin = 30): QuestDef[] {
   const r = rng(hashString(todayKey(date)));
   const review: QuestDef = { id: "d-review", title: "Réviser 20 mots", metric: "reviews", target: 20, xp: 20, coins: 15 };
-  const time: QuestDef = { id: "d-time", title: "Atteindre ton objectif de 30 minutes", metric: "minutes", target: 30, xp: 30, coins: 20 };
+  const time: QuestDef = { id: "d-time", title: `Atteindre ton objectif de ${goalMin} minutes`, metric: "minutes", target: goalMin, xp: goalMin, coins: Math.round((goalMin * 2) / 3) };
   return [review, ...shuffle(DAILY_POOL, r).slice(0, 2), time];
 }
 
@@ -392,6 +392,15 @@ export function questProgress(q: QuestDef, state: AppState, scope: "daily" | "we
   const sum = sumDays(state, keys);
   if (q.metric === "minutes") return Math.floor(sum.seconds / 60);
   return sum[q.metric];
+}
+
+/** Minutes suggested for each stop of the daily session, scaled to the learner's daily goal (30 min by default). */
+const BLOCK_SHARE = { review: 5, lesson: 8, practice: 10, listening: 5, recap: 2 } as const;
+export function sessionBlockMinutes(goalMin: number): Record<keyof typeof BLOCK_SHARE, number> {
+  const k = goalMin / 30;
+  const out = {} as Record<keyof typeof BLOCK_SHARE, number>;
+  for (const [b, m] of Object.entries(BLOCK_SHARE) as [keyof typeof BLOCK_SHARE, number][]) out[b] = Math.max(b === "recap" ? 1 : 2, Math.round(m * k));
+  return out;
 }
 
 export function questKey(q: QuestDef, scope: "daily" | "weekly", date = new Date()): string {

@@ -3,7 +3,7 @@
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { LESSON_BY_ID, LESSONS } from "@/content";
+import { ALL_LESSONS, LESSON_BY_ID } from "@/content";
 import { currentWorld } from "@/lib/engine/progression";
 import { RunCoach, RunSceneBand, TrailProgress } from "./RunDecor";
 import type { Exercise, Skill } from "@/content/schema";
@@ -368,7 +368,7 @@ function Explain({ step, outcome, level }: { step: Step; outcome: Outcome | null
   const [res, setRes] = useState<{ reply?: string; error?: string } | null>(null);
   if (step.kind !== "exercise") return null;
   const ex = step.exercise;
-  const lesson = ex.tag ? LESSONS.find((l) => l.lesson.tag === ex.tag) : undefined;
+  const lesson = ex.tag ? ALL_LESSONS.find((l) => l.lesson.tag === ex.tag) : undefined;
   return (
     <div>
       {ex.explanation && (

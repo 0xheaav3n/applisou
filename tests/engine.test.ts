@@ -2,11 +2,12 @@ import { describe, expect, it } from "vitest";
 import { checkAnswer, normalize, wordOverlap } from "@/lib/engine/answer";
 import { masteryOf, newCard, review, dueCards } from "@/lib/engine/srs";
 import { analyzeWriting } from "@/lib/engine/writing";
-import { levelInfo, xpForLevel, dailyQuests, questProgress } from "@/lib/engine/gamification";
+import { levelInfo, xpForLevel, dailyQuests, questProgress, sessionBlockMinutes } from "@/lib/engine/gamification";
+import { backupDue } from "@/lib/backup";
 import { buildBossRun, buildLessonRun, buildReviewRun, isGraded, runScore } from "@/lib/engine/runs";
 import { makeVocabExercise, findInExample } from "@/lib/engine/vocabExercises";
 import { VOCAB } from "@/content/vocab";
-import { LESSONS, WORLDS } from "@/content";
+import { BONUS_LESSONS, LESSONS, WORLDS } from "@/content";
 import { initialState, migrate } from "@/lib/state/types";
 import { completeBoss, completeLesson, recordAnswer, touchStreak, claimQuest, evaluateAchievements } from "@/lib/state/actions";
 import { isLessonUnlocked, isWorldUnlocked, bossAccess, currentWorld, nextLesson, weakTags } from "@/lib/engine/progression";
@@ -316,5 +317,48 @@ describe("route changes", () => {
     s.lessons["w1-l1"] = { completed: true, bestScore: 90, stars: 3, attempts: 1 };
     expect(isWorldUnlocked(s, "w1")).toBe(true);
     expect(isWorldUnlocked(s, "wales")).toBe(false);
+  });
+});
+
+describe("bonus chapter", () => {
+  it("is open from the start, in any order, and never moves the journey", () => {
+    const s = initialState();
+    for (const { lesson } of BONUS_LESSONS) expect(isLessonUnlocked(s, lesson.id)).toBe(true);
+    const before = { world: currentWorld(s).id, next: nextLesson(s)?.lesson.id };
+    const last = BONUS_LESSONS[BONUS_LESSONS.length - 1].lesson.id;
+    const run = buildLessonRun(last, 1);
+    for (const st of run.steps.filter(isGraded)) run.results.push({ stepId: st.id, correct: true });
+    completeLesson(s, run);
+    expect(s.lessons[last]?.completed).toBe(true);
+    expect(currentWorld(s).id).toBe(before.world);
+    expect(nextLesson(s)?.lesson.id).toBe(before.next);
+  });
+});
+
+
+describe("daily goal and backup reminder", () => {
+  it("scales the daily quest and the session stops to the chosen goal", () => {
+    expect(dailyQuests(new Date(), 15).find((q) => q.id === "d-time")?.target).toBe(15);
+    expect(dailyQuests().find((q) => q.id === "d-time")?.target).toBe(30);
+    const thirty = sessionBlockMinutes(30);
+    expect(Object.values(thirty).reduce((a, b) => a + b, 0)).toBe(30);
+    const fifteen = Object.values(sessionBlockMinutes(15)).reduce((a, b) => a + b, 0);
+    expect(fifteen).toBeGreaterThanOrEqual(14);
+    expect(fifteen).toBeLessThanOrEqual(17);
+  });
+
+  it("asks for a backup file once a month, only without a cloud copy", () => {
+    const day = 86_400_000;
+    const s = initialState();
+    s.profile.onboarded = true;
+    s.createdAt = 0;
+    s.stats.days = { "2026-01-01": { seconds: 60 }, "2026-01-02": { seconds: 60 }, "2026-01-03": { seconds: 60 } } as unknown as typeof s.stats.days;
+    expect(backupDue(s, false, 31 * day)).toBe(true);
+    expect(backupDue(s, true, 31 * day)).toBe(false);
+    s.settings.lastExportAt = 20 * day;
+    expect(backupDue(s, false, 31 * day)).toBe(false);
+    expect(backupDue(s, false, 51 * day)).toBe(true);
+    s.settings.backupSnoozeUntil = 55 * day;
+    expect(backupDue(s, false, 52 * day)).toBe(false);
   });
 });

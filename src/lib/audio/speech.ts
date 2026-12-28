@@ -6,11 +6,14 @@
  * Nothing here measures pronunciation accuracy: recognition only returns what the browser understood.
  */
 
+/** en-IE (Irish English, e.g. the iPhone voice "Moira") falls back to British voices when the device has none. */
+export type Accent = "en-GB" | "en-US" | "en-IE" | "any";
+
 export interface SpeakOptions {
   rate?: number;
   slow?: boolean;
   voiceURI?: string;
-  accent?: "en-GB" | "en-US" | "any";
+  accent?: Accent;
   /** alternative voice index for dialogues */
   voiceIndex?: number;
 }
@@ -38,7 +41,9 @@ export function onVoicesChanged(cb: () => void): () => void {
 
 function score(v: SpeechSynthesisVoice, accent: string): number {
   let s = 0;
-  if (accent !== "any" && v.lang.replace("_", "-").toLowerCase() === accent.toLowerCase()) s += 10;
+  const lang = v.lang.replace("_", "-").toLowerCase();
+  if (accent !== "any" && lang === accent.toLowerCase()) s += 10;
+  else if (accent === "en-IE" && lang === "en-gb") s += 6;
   PREFERRED.forEach((re, i) => {
     if (re.test(v.name)) s += 8 - i * 0.3;
   });
@@ -46,7 +51,7 @@ function score(v: SpeechSynthesisVoice, accent: string): number {
   return s;
 }
 
-export function pickVoices(accent: "en-GB" | "en-US" | "any" = "en-GB", voiceURI?: string): SpeechSynthesisVoice[] {
+export function pickVoices(accent: Accent = "en-GB", voiceURI?: string): SpeechSynthesisVoice[] {
   const voices = englishVoices();
   const sorted = [...voices].sort((a, b) => score(b, accent) - score(a, accent));
   if (voiceURI) {

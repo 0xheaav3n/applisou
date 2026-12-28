@@ -36,7 +36,7 @@ const NAV: {
   also?: string[];
 }[] = [
   { href: "/", label: "Accueil", icon: "home" },
-  { href: "/adventure", label: "Aventure", icon: "map", also: ["/world"] },
+  { href: "/adventure", label: "Aventure", icon: "map", also: ["/world", "/everyday"] },
   {
     href: "/vocabulary",
     label: "Mots",
@@ -493,8 +493,8 @@ function Onboarding() {
                     [
                       "clock",
                       "forest",
-                      "Une séance de 30 minutes",
-                      "Révision, leçon, pratique, écoute ou oral, puis bilan. Tu peux t'arrêter et reprendre à tout moment.",
+                      "Une séance par jour",
+                      "Révision, leçon, pratique, écoute ou oral, puis bilan : 30 minutes, ou la durée que tu choisis dans ton profil. Tu peux t'arrêter et reprendre à tout moment.",
                     ],
                     [
                       "repeat",

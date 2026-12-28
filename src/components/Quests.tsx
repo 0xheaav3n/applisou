@@ -10,7 +10,7 @@ import { Button, Card, cx, ProgressBar } from "./ui/primitives";
 export function QuestList({ scope }: { scope: "daily" | "weekly" }) {
   const s = useAppState();
   if (!s) return null;
-  const quests = scope === "daily" ? dailyQuests() : weeklyQuests();
+  const quests = scope === "daily" ? dailyQuests(new Date(), s.profile.dailyGoalMin) : weeklyQuests();
   return (
     <Card className="divide-y divide-line-soft px-4">
       {quests.map((q) => (

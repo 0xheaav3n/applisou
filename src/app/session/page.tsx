@@ -6,18 +6,19 @@ import { SessionJournal } from "@/components/SessionJournal";
 import { Icon } from "@/components/ui/Icon";
 import { Button, LinkButton, cx } from "@/components/ui/primitives";
 import { nextLesson, currentWorld, bossAccess } from "@/lib/engine/progression";
+import { sessionBlockMinutes } from "@/lib/engine/gamification";
 import { todayKey } from "@/lib/engine/random";
 import { dueCards } from "@/lib/engine/srs";
 import { addXp, markSessionBlock, SESSION_BLOCKS, type SessionBlock } from "@/lib/state/actions";
 import { useNow } from "@/lib/hooks";
 import { update, useAppState } from "@/lib/state/store";
 
-const META: Record<SessionBlock, { title: string; min: number; icon: string; detail: string }> = {
-  review: { title: "Révision", min: 5, icon: "repeat", detail: "Les mots qui arrivent à échéance" },
-  lesson: { title: "Leçon", min: 8, icon: "book", detail: "Avancer dans l'aventure" },
-  practice: { title: "Pratique", min: 10, icon: "bolt", detail: "Exercices adaptés à tes difficultés" },
-  listening: { title: "Écoute & oral", min: 5, icon: "ear", detail: "Dialogue, dictée, prononciation" },
-  recap: { title: "Bilan & récompenses", min: 2, icon: "gift", detail: "Ce que tu as accompli aujourd'hui" },
+const META: Record<SessionBlock, { title: string; icon: string; detail: string }> = {
+  review: { title: "Révision", icon: "repeat", detail: "Les mots qui arrivent à échéance" },
+  lesson: { title: "Leçon", icon: "book", detail: "Avancer dans l'aventure" },
+  practice: { title: "Pratique", icon: "bolt", detail: "Exercices adaptés à tes difficultés" },
+  listening: { title: "Écoute & oral", icon: "ear", detail: "Dialogue, dictée, prononciation" },
+  recap: { title: "Bilan & récompenses", icon: "gift", detail: "Ce que tu as accompli aujourd'hui" },
 };
 
 export default function SessionPage() {
@@ -34,6 +35,7 @@ export default function SessionPage() {
   const anyLessonDone = Object.values(s.lessons).some((l) => l.completed);
   const today = s.stats.days[k];
   const minutes = Math.floor((today?.seconds ?? 0) / 60);
+  const mins = sessionBlockMinutes(s.profile.dailyGoalMin);
 
   const hrefFor = (b: SessionBlock): string | null => {
     switch (b) {
@@ -106,7 +108,7 @@ export default function SessionPage() {
               <div className={cx("min-w-0 flex-1 rounded-[var(--radius-card)]", isCurrent ? "border border-forest/25 bg-paper p-4 shadow-[var(--shadow-soft)]" : "px-1 py-3.5")}>
                 <p className="flex items-baseline justify-between gap-3">
                   <span className={cx("text-[16px] font-semibold leading-snug", st !== "todo" && "text-muted")}>{META[b].title}</span>
-                  <span className="tabular shrink-0 text-[12px] font-semibold text-muted">{META[b].min} min</span>
+                  <span className="tabular shrink-0 text-[12px] font-semibold text-muted">{mins[b]} min</span>
                 </p>
                 <p className="mt-0.5 text-[13.5px] leading-snug text-muted">{st === "skipped" ? "Passé pour aujourd'hui" : st === "done" ? "Fait" : detailFor(b)}</p>
                 {isCurrent && b !== "recap" && (

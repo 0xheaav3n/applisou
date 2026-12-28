@@ -3,6 +3,7 @@ import { B1 } from "./b1";
 import { B2 } from "./b2";
 import { C1 } from "./c1";
 import { YARD_A2, YARD_B1 } from "./yard";
+import { EVERYDAY_A2, EVERYDAY_B1 } from "./everyday";
 import type { Cefr, Pos, Topic, VocabEntry } from "../schema";
 
 export function slugify(s: string): string {
@@ -62,6 +63,9 @@ export const VOCAB: VocabEntry[] = [
   // the English of a working yard (see src/content/yard.ts)
   ...parseVocab(YARD_A2, "A2"),
   ...parseVocab(YARD_B1, "B1"),
+  // the bonus chapter "L'anglais de tous les jours" (see src/content/everyday.ts)
+  ...parseVocab(EVERYDAY_A2, "A2"),
+  ...parseVocab(EVERYDAY_B1, "B1"),
 ];
 
 export const VOCAB_BY_ID: Record<string, VocabEntry> = Object.fromEntries(VOCAB.map((v) => [v.id, v]));

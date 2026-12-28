@@ -186,6 +186,7 @@ export const world2: World = {
             "Exprimer une durée qui continue jusqu'à maintenant (for / since)",
             "Utiliser just, already et yet",
             "Choisir entre present perfect et prétérit",
+            "Choisir entre for et during, entre by et until",
           ],
           grammar: {
             title: "Present perfect: for, since, just, already, yet",
@@ -196,6 +197,8 @@ export const world2: World = {
               { rule: "since + point de départ", example: "She's worked here since March.", fr: "Elle travaille ici depuis mars." },
               { rule: "just = venir de", example: "I've just met my new flatmate.", fr: "Je viens de rencontrer mon nouveau colocataire." },
               { rule: "already / yet", example: "Have you finished yet? — Yes, I've already finished.", fr: "Tu as déjà fini ? — Oui, j'ai déjà fini." },
+              { rule: "for + durée · during + événement", example: "I slept for two hours during the journey.", fr: "J'ai dormi deux heures pendant le trajet." },
+              { rule: "by = au plus tard · until = jusqu'à (sans interruption)", example: "Send it by Friday. The yard is closed until Monday.", fr: "Envoie-le d'ici vendredi. L'écurie est fermée jusqu'à lundi." },
             ],
             pitfall: "« I live here since 2020 » ❌ (calque du français) → « I've lived here since 2020 » ✅. Et « since three years » ❌ → « for three years » ✅.",
           },
@@ -238,6 +241,10 @@ export const world2: World = {
             fix("I live in St Ives since 2023.", ["I've lived in St Ives since 2023.", "I have lived in St Ives since 2023.", "I've been living in St Ives since 2023."], "Action commencée dans le passé qui continue → present perfect, pas présent simple."),
             mc("Which is correct?", ["I met Rosa two years ago.", "I've met Rosa two years ago.", "I meet Rosa since two years."], "« two years ago » = moment précis → prétérit."),
             dict("We've known each other since school.", "Nous nous connaissons depuis l'école."),
+            mc("It rained ___ the whole race.", ["during", "for", "since"], "During + un événement (the race). For + une durée chiffrée (for two hours).", { tag: "time-prepositions" }),
+            fill("Please send me the photos ___ Friday: that's the deadline.", ["by"], "Une date limite : by (au plus tard).", { bank: ["by", "until", "since", "during"], tag: "time-prepositions" }),
+            fill("The yard is closed ___ Monday, then it opens again.", ["until"], "Une situation qui dure jusqu'à un moment : until.", { bank: ["until", "by", "for", "during"], tag: "time-prepositions" }),
+            fix("I slept during two hours on the ferry.", ["I slept for two hours on the ferry."], "Une durée chiffrée : for two hours (during va avec un événement : during the crossing).", "time-prepositions"),
           ],
           speaking: [
             say("I've lived here for two years.", "J'habite ici depuis deux ans."),

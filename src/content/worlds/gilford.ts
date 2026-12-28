@@ -196,6 +196,7 @@ export const gilford: World = {
             "Exprimer la capacité et la permission avec can / can't",
             "Donner des consignes avec l'impératif",
             "Interdire poliment avec Don't…",
+            "Parler de ce que tu savais faire (could) et de ce que tu pourras faire (be able to)",
           ],
           grammar: {
             title: "Can / can't · imperatives",
@@ -206,6 +207,7 @@ export const gilford: World = {
               { rule: "Can't = impossibilité ou interdiction", example: "You can't feed the horses bread.", fr: "On ne peut pas donner de pain aux chevaux." },
               { rule: "Impératif : base verbale", example: "Close the gate, please.", fr: "Ferme la barrière, s'il te plaît." },
               { rule: "Interdiction : Don't + base verbale", example: "Don't walk behind a horse.", fr: "Ne passe pas derrière un cheval." },
+              { rule: "Passé : could / couldn't · futur : will be able to", example: "I couldn't ride last year, but soon I'll be able to jump.", fr: "Je ne savais pas monter l'an dernier, mais bientôt je pourrai sauter." },
             ],
             pitfall: "« She cans ride » ❌ et « I can to ride » ❌ → « She can ride » ✅. Et « Not walk behind the horse » ❌ → « Don't walk behind the horse » ✅.",
           },
@@ -243,6 +245,9 @@ export const gilford: World = {
             fix("I can to ride a horse.", ["I can ride a horse."], "Après can, pas de to."),
             mc("'Can I take a photo?' — 'Yes, of course you ___.'", ["can", "do", "are"], "Réponse courte : Yes, you can. / No, you can't.", { tag: "short-answers" }),
             dict("You can't give the ponies bread.", "On ne peut pas donner de pain aux poneys.", ["You cannot give the ponies bread."]),
+            mc("When I was ten, I ___ ride a bike, but I couldn't ride a horse.", ["could", "can", "was can"], "Can au passé : could.", { tag: "can-could" }),
+            fill("Next year, you'll be ___ to ride Come Back on your own.", ["able"], "Can n'a pas de futur : will be able to.", { bank: ["able", "can", "could", "possible"], tag: "can-could" }),
+            fix("I will can ride next week.", ["I will be able to ride next week.", "I'll be able to ride next week."], "Can n'a pas de futur : will be able to + base verbale.", "can-could"),
           ],
           speaking: [
             say("Can you help me with the saddle, please?", "Peux-tu m'aider avec la selle, s'il te plaît ?"),

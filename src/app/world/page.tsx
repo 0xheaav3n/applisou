@@ -35,6 +35,9 @@ import { WorldScene } from "@/components/WorldScene";
 import { Meadow, ScenicPath } from "@/components/PathScenery";
 import { SkyTint } from "@/components/Ambience";
 import { StopAnimal } from "@/components/StopAnimal";
+
+/** Where the stop's animal sits when the default corner would crowd the moon (London: under Tower Bridge's moon). */
+const ANIMAL_SPOT: Record<string, string> = { w3: "right-[46%] top-[132px]" };
 import { TrotIn } from "@/components/TrotIn";
 import { ArrivalPostcard } from "@/components/ArrivalPostcard";
 import { useAmbience } from "@/lib/ambience";
@@ -142,7 +145,7 @@ function Hero({
       >
         {children}
       </motion.div>
-      {!locked && <StopAnimal worldId={worldId} className="absolute right-4 top-[118px] z-10" />}
+      {!locked && <StopAnimal worldId={worldId} className={cx("absolute z-10", ANIMAL_SPOT[worldId] ?? "right-4 top-[118px]")} />}
     </div>
   );
 }

@@ -1,5 +1,6 @@
 "use client";
 
+import { BackupNudge } from "@/components/BackupNudge";
 import { EventBanner } from "@/components/EventBanner";
 import { motion } from "framer-motion";
 import Link from "next/link";
@@ -126,7 +127,7 @@ export default function HomePage() {
           <div className="min-w-0 flex-1 p-5 pr-4">
             <Kicker tone="paper">Billet du jour</Kicker>
             <h2 id="ticket-title" className="mt-1 text-[26px] font-bold leading-tight text-paper">
-              {sessionDone ? "Séance terminée, bravo" : blocksDone ? "On reprend la route" : "Ta séance de 30 minutes"}
+              {sessionDone ? "Séance terminée, bravo" : blocksDone ? "On reprend la route" : `Ta séance de ${goal} minutes`}
             </h2>
             <ol className="mt-5 flex items-center" aria-label="Étapes de la séance">
               {SESSION_BLOCKS.map((b, i) => {
@@ -185,6 +186,7 @@ export default function HomePage() {
         </div>
       </motion.section>
 
+      <BackupNudge s={s} now={now} />
       <EventBanner s={s} />
 
       {/* Two quick doors */}

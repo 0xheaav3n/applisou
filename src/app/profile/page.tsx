@@ -7,6 +7,7 @@ import { LESSONS, WORLDS } from "@/content";
 import { Companion } from "@/components/Companion";
 import { Icon } from "@/components/ui/Icon";
 import { Button, Card, ListRow, PageHeader, ProgressBar, SectionTitle, Spinner, Stat, Toggle, cx } from "@/components/ui/primitives";
+import { exportBackup } from "@/lib/backup";
 import { englishVoices, isStandalonePwa, onVoicesChanged, speak, ttsSupported } from "@/lib/audio/speech";
 import { companionStage, levelInfo, sumDays, vocabCounts } from "@/lib/engine/gamification";
 import { currentWorld, provisionalLevel, skillAccuracy } from "@/lib/engine/progression";
@@ -14,7 +15,7 @@ import { todayKey } from "@/lib/engine/random";
 import { useClientValue } from "@/lib/hooks";
 import { useEveningPref } from "@/lib/evening";
 import { getBackup, listBackups } from "@/lib/state/db";
-import { getState, replaceState, update, useAppState } from "@/lib/state/store";
+import { replaceState, update, useAppState } from "@/lib/state/store";
 import { migrate } from "@/lib/state/types";
 import { signIn, signOut, syncConfigured, syncNow, useSyncStatus } from "@/lib/sync";
 
@@ -207,6 +208,7 @@ function Settings() {
   const s = useAppState()!;
   const set = (fn: (st: typeof s) => void) => update(fn, { skipAchievements: true });
   const [voices, setVoices] = useState<SpeechSynthesisVoice[]>(() => (typeof window === "undefined" ? [] : englishVoices()));
+  const irish = voices.some((v) => v.lang.replace("_", "-").toLowerCase() === "en-ie") || s.settings.accent === "en-IE";
   const tts = useClientValue(ttsSupported, true);
   useEffect(() => {
     const off = onVoicesChanged(() => setVoices(englishVoices()));
@@ -228,10 +230,11 @@ function Settings() {
         </div>
         <div className="py-3">
           <p className="text-[15px] font-medium">Accent</p>
-          <div className="mt-2 grid grid-cols-3 gap-2">
+          <div className={cx("mt-2 grid gap-2", irish ? "grid-cols-2" : "grid-cols-3")}>
             {(
               [
                 ["en-GB", "Britannique"],
+                ...(irish ? ([["en-IE", "Irlandais"]] as const) : []),
                 ["en-US", "Américain"],
                 ["any", "Peu importe"],
               ] as const
@@ -378,18 +381,7 @@ function Data() {
   const [msg, setMsg] = useState<string | null>(null);
 
   const exportJson = () => {
-    const st = getState();
-    if (!st) return;
-    const blob = new Blob([JSON.stringify(st, null, 2)], { type: "application/json" });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = `english-odyssey-${todayKey()}.json`;
-    document.body.appendChild(a);
-    a.click();
-    a.remove();
-    setTimeout(() => URL.revokeObjectURL(url), 2000);
-    setMsg("Sauvegarde exportée. Garde ce fichier en lieu sûr (Fichiers, iCloud Drive…).");
+    if (exportBackup()) setMsg("Sauvegarde exportée. Garde ce fichier en lieu sûr (Fichiers, iCloud Drive…).");
   };
 
   const importJson = async (f: File) => {
@@ -408,6 +400,7 @@ function Data() {
       <SectionTitle>Sauvegarde</SectionTitle>
       <Card className="space-y-3 p-4">
         <p className="text-sm text-muted">Une copie automatique est faite chaque jour sur l&apos;appareil (14 jours conservés). Exporte régulièrement un fichier pour ne jamais rien perdre.</p>
+        <LastExport />
         <div className="flex flex-wrap gap-2">
           <Button size="sm" icon="download" onClick={exportJson}>
             Exporter
@@ -469,5 +462,15 @@ function Install() {
         <p className="mt-2 text-muted">L&apos;application s&apos;ouvrira alors en plein écran et fonctionnera hors ligne.</p>
       </Card>
     </>
+  );
+}
+
+function LastExport() {
+  const s = useAppState()!;
+  const at = s.settings.lastExportAt;
+  return (
+    <p className="text-sm text-ink">
+      {at ? `Dernier fichier exporté le ${new Date(at).toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" })}.` : "Aucun fichier exporté pour l'instant."}
+    </p>
   );
 }

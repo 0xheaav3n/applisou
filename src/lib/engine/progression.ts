@@ -59,6 +59,19 @@ function worldStarted(state: AppState, worldId: string): boolean {
   return !!state.bosses[worldId] || worldLessons(worldId).some((l) => state.lessons[l.lesson.id]?.completed);
 }
 
+/** Stops 1–5 (A2 to A2+) are the ones a learner who starts at B1 can validate by exam alone. */
+export const FAST_TRACK_LAST_INDEX = 5;
+
+/**
+ * "Passage" exam: with a declared B1 start, an A2 stop that is open and untouched is validated by its exam
+ * (at the early-exam bar, BOSS_EARLY_PASS). After a failed attempt, or once a lesson is started there, the stop goes back to its lessons.
+ */
+export function fastTrack(state: AppState, worldId: string): boolean {
+  const w = WORLD_BY_ID[worldId];
+  if (!w || state.profile.startLevel !== "B1" || w.index > FAST_TRACK_LAST_INDEX) return false;
+  return isWorldUnlocked(state, worldId) && !worldStarted(state, worldId);
+}
+
 /**
  * Where the traveller is: the first unfinished stop from the furthest one already started.
  * A stop inserted earlier in the route later on (Brittany, Cork) stays open but does not pull a save back.
@@ -88,8 +101,16 @@ export function nextLesson(state: AppState): LessonRef | null {
 /** Provisional CEFR estimate based on passed boss exams — never presented as a certification. */
 export function provisionalLevel(state: AppState): { label: string; detail: string } {
   const passed = WORLDS.filter((w) => state.bosses[w.id]?.passed);
-  if (!passed.length) return { label: "A2 (point de départ)", detail: "Basé sur ton niveau déclaré. Réussis le premier examen pour une estimation." };
+  if (!passed.length)
+    return state.profile.startLevel === "B1"
+      ? { label: "B1 (déclaré)", detail: "Basé sur ton niveau déclaré. Réussis un examen de passage pour une estimation." }
+      : { label: "A2 (point de départ)", detail: "Basé sur ton niveau déclaré. Réussis le premier examen pour une estimation." };
   const last = passed[passed.length - 1];
+  if (state.profile.startLevel === "B1" && last.index <= FAST_TRACK_LAST_INDEX)
+    return {
+      label: "B1 (déclaré)",
+      detail: `${passed.filter((w) => w.index <= FAST_TRACK_LAST_INDEX).length}/${FAST_TRACK_LAST_INDEX} étapes A2 validées par examen. Estimation provisoire, pas une certification officielle.`,
+    };
   const labels: Record<string, string> = { bretagne: "A2 (départ)", gilford: "A2 en cours", belfast: "A2", w1: "A2 consolidé", cork: "A2+", wales: "A2+ / B1", w2: "B1 en cours", w3: "B1", scotland: "B1+", w4: "B2", w5: "C1 (visé)" };
   return {
     label: labels[last.id] ?? last.cefr,
@@ -153,7 +174,10 @@ export function recommendations(state: AppState, dueCount: number): Recommendati
   if (listening !== null && listening < 0.6)
     recs.push({ id: "listening", title: "Entraîne ton oreille", detail: "Ton score d'écoute est plus faible : fais une séance d'écoute.", href: "/practice?mode=listening" });
   const next = nextLesson(state);
-  if (next) recs.push({ id: "lesson", title: `Leçon : ${next.lesson.title}`, detail: next.lesson.titleFr, href: `/lesson?id=${next.lesson.id}` });
+  const here = currentWorld(state);
+  if (fastTrack(state, here.id))
+    recs.push({ id: "passage", title: `Examen de passage : ${here.boss.name}`, detail: "Ton niveau B1 déclaré te permet de valider cette étape A2 par son examen.", href: `/boss?world=${here.id}` });
+  else if (next) recs.push({ id: "lesson", title: `Leçon : ${next.lesson.title}`, detail: next.lesson.titleFr, href: `/lesson?id=${next.lesson.id}` });
   const strong = strongTags(state, 1)[0];
   if (strong && next)
     recs.push({

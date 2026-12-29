@@ -82,6 +82,8 @@ export const appStateSchema = z.object({
     companionName: z.string().default("Come Back"),
     onboarded: z.boolean().default(false),
     dailyGoalMin: z.number().default(30),
+    /** Level the learner declares at the start. B1: the A2 stops are validated by a "passage" exam instead of their lessons. */
+    startLevel: z.enum(["A2", "B1"]).default("A2"),
     /** How the companion looks, to match the real horse. */
     look: z
       .object({
@@ -170,7 +172,7 @@ export function initialState(now = Date.now()): AppState {
     version: STATE_VERSION,
     createdAt: now,
     updatedAt: now,
-    profile: { name: "", companionName: "Come Back", onboarded: false, dailyGoalMin: 30 },
+    profile: { name: "", companionName: "Come Back", onboarded: false, dailyGoalMin: 30, startLevel: "A2" },
     settings: {
       accent: "en-GB",
       rate: 0.95,

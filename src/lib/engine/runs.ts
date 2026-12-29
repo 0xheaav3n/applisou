@@ -126,7 +126,8 @@ export function buildDiscoverRun(state: AppState, opts: { level?: Cefr; topic?: 
 
 /** Lessons the learner has opened access to (completed, or the next unlocked one). */
 function practisedLessons(state: AppState) {
-  return ALL_LESSONS.filter((l) => state.lessons[l.lesson.id]?.completed);
+  // a stop validated by its exam counts as practised, even if its lessons were skipped (B1 start)
+  return ALL_LESSONS.filter((l) => state.lessons[l.lesson.id]?.completed || state.bosses[l.world.id]?.passed);
 }
 
 export function buildPracticeRun(state: AppState, opts: { tag?: string; mode?: "listening" | "mixed" } = {}): Run | null {

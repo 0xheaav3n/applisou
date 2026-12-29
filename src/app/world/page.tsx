@@ -46,6 +46,7 @@ import {
   BOSS_EARLY_PASS,
   BOSS_PASS,
   bossAccess,
+  fastTrack,
   isLessonUnlocked,
   isWorldUnlocked,
   worldProgress,
@@ -238,6 +239,20 @@ function World() {
               <Icon name="lock" className="shrink-0 text-muted" />
               <p className="text-sm">{worldRequirement(s, w.id)}</p>
             </Card>
+          )}
+          {fastTrack(s, w.id) && (
+            <section aria-labelledby="passage-title" className="mt-4 rounded-[var(--radius-card)] border-2 border-forest/30 bg-forest-soft p-4">
+              <p id="passage-title" className="flex items-center gap-2 text-[15px] font-extrabold text-forest">
+                <Icon name="flag" size={18} className="shrink-0" /> Niveau B1 : examen de passage
+              </p>
+              <p className="mt-1 text-[13.5px] leading-snug text-ink">
+                Cette étape est de niveau {w.cefr}. Réussis son examen avec {BOSS_EARLY_PASS} % et la route continue, avec la carte postale et le tampon.
+                Sinon, ses leçons t&apos;attendent pour revoir ce qui manque.
+              </p>
+              <LinkButton href={`/boss?world=${w.id}`} size="sm" icon="flag" className="mt-3">
+                {s.runs[`boss:${w.id}`] ? "Reprendre l'examen" : "Passer l'examen"}
+              </LinkButton>
+            </section>
           )}
           <button
             type="button"
@@ -443,7 +458,12 @@ function World() {
                   Débloque d&apos;abord ce monde.
                 </p>
               )}
-              {access === "early" && (
+              {access === "early" && fastTrack(s, w.id) && (
+                <p className="mt-4 text-sm text-paper/80">
+                  Examen de passage : avec ton niveau B1, tu peux valider cette étape directement, à {BOSS_EARLY_PASS} %.
+                </p>
+              )}
+              {access === "early" && !fastTrack(s, w.id) && (
                 <p className="mt-4 text-sm text-paper/80">
                   Tu as terminé {p.done}/{p.total} leçons. Tu peux tenter
                   l&apos;examen dès maintenant, mais il faudra {BOSS_EARLY_PASS}{" "}

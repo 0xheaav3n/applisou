@@ -3,6 +3,15 @@
 // Words already in the main lists (actually, eventually, sensible, catch, accent, afraid, polite…) are not repeated here.
 export const EVERYDAY_A2 = `
 # everyday
+until | jusqu'à ; jusqu'à ce que | conj | We waited until the rain stopped. | Nous avons attendu que la pluie s'arrête. | till | | wait until
+before | avant ; avant que | conj | Check the hooves before you ride. | Vérifie les sabots avant de monter. | | after |
+after | après ; après que | conj | After the lesson, we cleaned the tack. | Après la leçon, nous avons nettoyé le matériel. | | before | after that
+once | une fois | adv | I've been to Cornwall once. | Je suis allée une fois en Cornouailles. | | | once a week
+information | informations, renseignements | n | Could you give me some information about the boat trip? | Pourriez-vous me donner des renseignements sur la sortie en bateau ? | details | | a piece of information
+surf | surfer, faire du surf | v | I tried to surf in Newquay, but I kept falling. | J'ai essayé de surfer à Newquay, mais je tombais sans arrêt. | | | go surfing
+gallery | galerie (d'art), musée | n | There is a famous art gallery in St Ives. | Il y a une célèbre galerie d'art à St Ives. | museum | | an art gallery
+signal | réseau, signal | n | There's no phone signal on the cliffs. | Il n'y a pas de réseau sur les falaises. | reception | | a good signal
+# everyday
 make a mistake | faire une erreur | phr | Don't worry, everybody makes mistakes. | Ne t'inquiète pas, tout le monde fait des erreurs. | | |
 make a decision | prendre une décision | phr | We need to make a decision about the new saddle. | Il faut qu'on prenne une décision pour la nouvelle selle. | decide | |
 make a phone call | passer un coup de fil | phr | I have to make a phone call to the vet. | Je dois passer un coup de fil au vétérinaire. | call, ring | |
@@ -42,6 +51,13 @@ think | penser, croire | v | I thought the farrier was coming today. | Je croyai
 `;
 
 export const EVERYDAY_B1 = `
+# everyday
+wonder | se demander | v | I wonder why the path is closed. | Je me demande pourquoi le sentier est fermé. | | | I wonder if
+whether | si (oui ou non) | conj | I'm not sure whether the boat is running today. | Je ne suis pas sûre que le bateau circule aujourd'hui. | if | | whether or not
+rough | agité (mer) ; rude | adj | The sea is too rough for the boat today. | La mer est trop agitée pour le bateau aujourd'hui. | stormy | calm | a rough sea
+as soon as | dès que | conj | I'll call you as soon as I get home. | Je t'appelle dès que je rentre. | the moment | |
+reach | atteindre, arriver à | v | As soon as we reached the cliffs, it started to rain. | Dès que nous avons atteint les falaises, il s'est mis à pleuvoir. | get to, arrive at | | reach the top
+disappear | disparaître | v | We watched the dolphins until they disappeared. | Nous avons regardé les dauphins jusqu'à ce qu'ils disparaissent. | vanish | appear |
 # everyday
 make progress | faire des progrès | phr | Your English is making good progress! | Ton anglais fait de beaux progrès ! | improve | |
 attend | assister à, suivre (un cours) | v | I attend an English class on Tuesdays. | Je suis un cours d'anglais le mardi. | go to | | attend a meeting

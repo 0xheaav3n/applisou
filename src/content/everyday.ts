@@ -6,6 +6,7 @@
  * The people are the game's own characters (Niamh, the guide at Gilford): nothing describes a real yard.
  */
 import { dict, fill, fix, lesson, mc, order, q, say, tr, write } from "./builders";
+import { BRIDGE_CHAPTER } from "./bridge";
 import type { Chapter, World } from "./schema";
 
 const chapter: Chapter = {
@@ -489,7 +490,7 @@ export const EVERYDAY: Pick<World, "id" | "index" | "name" | "country" | "region
   region: "Chapitre bonus",
   cefr: "A2 – B1",
   level: "A2",
-  chapters: [chapter],
+  chapters: [chapter, BRIDGE_CHAPTER],
 };
 
 /** The scene shown faintly behind a bonus lesson: Gilford, where the daily life of the game happens. */

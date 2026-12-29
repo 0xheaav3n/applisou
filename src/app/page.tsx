@@ -13,7 +13,7 @@ import { QuestList } from "@/components/Quests";
 import { Icon, type IconName } from "@/components/ui/Icon";
 import { Kicker, LinkButton, ListGroup, ListRow, ProgressBar, SectionTitle, cx } from "@/components/ui/primitives";
 import { companionStage, levelInfo, STAGE_NAMES } from "@/lib/engine/gamification";
-import { currentWorld, nextLesson, recommendations, worldProgress, worldRequirement } from "@/lib/engine/progression";
+import { currentWorld, fastTrack, nextLesson, recommendations, worldProgress, worldRequirement } from "@/lib/engine/progression";
 import { HomeHero, HeroTitle, HudPill, LessonTrail, MinuteRing, NextStop, Reveal, TicketTexture, Wordmark } from "@/components/home/HomeParts";
 import { todayKey } from "@/lib/engine/random";
 import { WeekStrip } from "@/components/WeekStrip";
@@ -201,7 +201,7 @@ export default function HomePage() {
           <span className="mt-2 block text-[15px] font-extrabold">Mot{due > 1 ? "s" : ""} à revoir</span>
           <span className="mt-0.5 block text-[13px] text-muted">{due ? "Révision espacée" : "Tout est à jour"}</span>
         </Link>
-        {next ? (
+        {next && !fastTrack(s, world.id) ? (
           <Link href={`/lesson?id=${next.lesson.id}`} className="edge edge-orange rounded-[var(--radius-card)] border-2 border-orange/30 bg-paper p-4">
             <span className="flex items-center justify-between">
               <span className="edge edge-sm edge-orange grid h-10 w-10 place-items-center rounded-xl bg-orange text-paper">
@@ -217,7 +217,7 @@ export default function HomePage() {
             <span className="edge edge-sm edge-orange grid h-10 w-10 place-items-center rounded-xl bg-orange text-paper">
               <Icon name="flag" size={19} strokeWidth={2.4} />
             </span>
-            <span className="mt-2 block text-[15px] font-extrabold">Examen final</span>
+            <span className="mt-2 block text-[15px] font-extrabold">{fastTrack(s, world.id) ? "Examen de passage" : "Examen final"}</span>
             <span className="mt-0.5 line-clamp-1 block text-[13px] text-muted">{world.boss.name}</span>
           </Link>
         )}

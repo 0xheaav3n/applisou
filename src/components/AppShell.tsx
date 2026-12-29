@@ -397,6 +397,7 @@ function Onboarding() {
   const [step, setStep] = useState(0);
   const [name, setName] = useState("");
   const [companion, setCompanion] = useState("Come Back");
+  const [level, setLevel] = useState<"A2" | "B1">("A2");
   const enter = {
     initial: { opacity: 0, y: 12 },
     animate: { opacity: 1, y: 0 },
@@ -477,6 +478,31 @@ function Onboarding() {
                   maxLength={24}
                 />
               </label>
+              <fieldset className="mt-5">
+                <legend className="mb-1.5 block text-[13px] font-semibold text-ink">Ton niveau d&apos;anglais aujourd&apos;hui</legend>
+                <div className="grid grid-cols-2 gap-2">
+                  {(
+                    [
+                      ["A2", "A2", "Je commence par les leçons"],
+                      ["B1", "B1", "Je valide les étapes A2 par examen"],
+                    ] as const
+                  ).map(([v, l, d]) => (
+                    <button
+                      key={v}
+                      type="button"
+                      aria-pressed={level === v}
+                      onClick={() => setLevel(v)}
+                      className={cx(
+                        "rounded-[var(--radius-control)] border px-3 py-2.5 text-left transition-colors",
+                        level === v ? "border-forest bg-forest/10 ring-4 ring-forest/10" : "border-line bg-paper",
+                      )}
+                    >
+                      <span className={cx("block text-lg font-extrabold", level === v ? "text-forest" : "text-ink")}>{l}</span>
+                      <span className="block text-[12.5px] leading-snug text-muted">{d}</span>
+                    </button>
+                  ))}
+                </div>
+              </fieldset>
             </motion.div>
           )}
           {step === 2 && (
@@ -577,6 +603,7 @@ function Onboarding() {
                 update((s) => {
                   s.profile.name = name.trim();
                   s.profile.companionName = companion.trim() || "Come Back";
+                  s.profile.startLevel = level;
                   s.profile.onboarded = true;
                 });
             }}

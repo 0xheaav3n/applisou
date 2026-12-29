@@ -4,13 +4,13 @@ import { masteryOf, newCard, review, dueCards } from "@/lib/engine/srs";
 import { analyzeWriting } from "@/lib/engine/writing";
 import { levelInfo, xpForLevel, dailyQuests, questProgress, sessionBlockMinutes } from "@/lib/engine/gamification";
 import { backupDue } from "@/lib/backup";
-import { buildBossRun, buildLessonRun, buildReviewRun, isGraded, runScore } from "@/lib/engine/runs";
+import { buildBossRun, buildLessonRun, buildPracticeRun, buildReviewRun, isGraded, runScore } from "@/lib/engine/runs";
 import { makeVocabExercise, findInExample } from "@/lib/engine/vocabExercises";
 import { VOCAB } from "@/content/vocab";
 import { BONUS_LESSONS, LESSONS, WORLDS } from "@/content";
 import { initialState, migrate } from "@/lib/state/types";
 import { completeBoss, completeLesson, recordAnswer, touchStreak, claimQuest, evaluateAchievements } from "@/lib/state/actions";
-import { isLessonUnlocked, isWorldUnlocked, bossAccess, currentWorld, nextLesson, weakTags } from "@/lib/engine/progression";
+import { isLessonUnlocked, isWorldUnlocked, bossAccess, currentWorld, nextLesson, weakTags, fastTrack, provisionalLevel, recommendations } from "@/lib/engine/progression";
 
 const DAY = 86_400_000;
 
@@ -360,5 +360,38 @@ describe("daily goal and backup reminder", () => {
     expect(backupDue(s, false, 51 * day)).toBe(true);
     s.settings.backupSnoozeUntil = 55 * day;
     expect(backupDue(s, false, 52 * day)).toBe(false);
+  });
+});
+
+describe("B1 start: passage exams for the A2 stops", () => {
+  it("offers the exam instead of the lessons only for untouched A2 stops", () => {
+    const s = initialState();
+    expect(fastTrack(s, WORLDS[0].id)).toBe(false);
+    s.profile.startLevel = "B1";
+    expect(fastTrack(s, WORLDS[0].id)).toBe(true);
+    expect(provisionalLevel(s).label).toBe("B1 (déclaré)");
+    expect(recommendations(s, 0).some((r) => r.id === "passage")).toBe(true);
+    // a stop not yet open is not offered
+    expect(fastTrack(s, WORLDS[1].id)).toBe(false);
+    // passing the first stop opens the second one as a passage exam
+    s.bosses[WORLDS[0].id] = { passed: true, bestScore: 85, attempts: 1 };
+    expect(currentWorld(s).id).toBe(WORLDS[1].id);
+    expect(fastTrack(s, WORLDS[1].id)).toBe(true);
+    expect(provisionalLevel(s).label).toBe("B1 (déclaré)");
+    // a failed attempt sends the stop back to its lessons
+    s.bosses[WORLDS[1].id] = { passed: false, bestScore: 60, attempts: 1 };
+    expect(fastTrack(s, WORLDS[1].id)).toBe(false);
+    expect(nextLesson(s)?.world.id).toBe(WORLDS[1].id);
+    // B1 stops and beyond always go through their lessons
+    for (const w of WORLDS.slice(0, 5)) s.bosses[w.id] = { passed: true, bestScore: 85, attempts: 1 };
+    expect(currentWorld(s).index).toBe(6);
+    expect(fastTrack(s, currentWorld(s).id)).toBe(false);
+  });
+
+  it("lets practice draw from stops validated by exam", () => {
+    const s = initialState();
+    s.profile.startLevel = "B1";
+    s.bosses[WORLDS[0].id] = { passed: true, bestScore: 85, attempts: 1 };
+    expect(buildPracticeRun(s, { mode: "mixed" })?.steps.length ?? 0).toBeGreaterThan(0);
   });
 });

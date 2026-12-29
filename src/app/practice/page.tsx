@@ -57,7 +57,7 @@ function Practice() {
 function Hub() {
   const s = useAppState()!;
   const weak = weakTags(s, 5);
-  const doneLessons = ALL_LESSONS.filter((l) => s.lessons[l.lesson.id]?.completed);
+  const doneLessons = ALL_LESSONS.filter((l) => s.lessons[l.lesson.id]?.completed || s.bosses[l.world.id]?.passed);
   return (
     <div className="pb-nav">
       <PageHeader title="Entraînement" subtitle="Pratique libre, adaptée à tes difficultés" back="/" />

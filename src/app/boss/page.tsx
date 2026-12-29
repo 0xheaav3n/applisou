@@ -18,9 +18,9 @@ import { Icon } from "@/components/ui/Icon";
 import { Button, Card, EmptyState, LinkButton, ProgressBar, cx } from "@/components/ui/primitives";
 import { sttSupported } from "@/lib/audio/speech";
 import { companionStage, levelInfo } from "@/lib/engine/gamification";
-import { BOSS_EARLY_PASS, BOSS_PASS, BOSS_SKILL_MIN, bossAccess, provisionalLevel, worldProgress } from "@/lib/engine/progression";
+import { BOSS_EARLY_PASS, BOSS_PASS, BOSS_SKILL_MIN, bossAccess, fastTrack, provisionalLevel, worldProgress } from "@/lib/engine/progression";
 import { buildBossRun } from "@/lib/engine/runs";
-import { completeBoss } from "@/lib/state/actions";
+import { completeBoss, markSessionBlock } from "@/lib/state/actions";
 import { getState, useAppState } from "@/lib/state/store";
 import type { AppState, BossResult, Run } from "@/lib/state/types";
 
@@ -33,11 +33,21 @@ export default function BossPage() {
 }
 
 function Boss() {
-  const id = useSearchParams().get("world") ?? WORLDS[0].id;
+  const params = useSearchParams();
+  const id = params.get("world") ?? WORLDS[0].id;
+  const fromSession = params.get("from") === "session";
   const s = useAppState();
   const w = WORLD_BY_ID[id];
   const build = useCallback(() => buildBossRun(id), [id]);
-  const complete = useCallback((st: AppState, run: Run) => completeBoss(st, run, sttSupported()), []);
+  const complete = useCallback(
+    (st: AppState, run: Run) => {
+      const r = completeBoss(st, run, sttSupported());
+      // a passage exam taken from the daily session fills its lesson stop, pass or fail: the time was spent learning
+      if (fromSession) markSessionBlock(st, "lesson");
+      return r;
+    },
+    [fromSession],
+  );
   if (!s) return null;
   if (!w)
     return (
@@ -63,7 +73,7 @@ function Boss() {
       build={build}
       exam
       level={w.cefr}
-      exitHref={`/world?id=${id}`}
+      exitHref={fromSession ? "/session" : `/world?id=${id}`}
       complete={complete}
       preface={(start) => <Preface worldId={id} onStart={start} />}
       renderResult={(r) => <BossResultView worldId={id} result={r} />}
@@ -77,6 +87,7 @@ function Preface({ worldId, onStart }: { worldId: string; onStart: () => void })
   const w = WORLD_BY_ID[worldId];
   const p = worldProgress(s, worldId);
   const early = !p.allDone;
+  const passage = fastTrack(s, worldId);
   const stt = sttSupported();
   return (
     <div className="relative z-10 mx-auto min-h-dvh max-w-md md:max-w-xl px-5 pt-safe pb-safe">
@@ -85,7 +96,7 @@ function Preface({ worldId, onStart }: { worldId: string; onStart: () => void })
       </Link>
       <div className="text-center">
         <Companion size={110} mood="think" stage={1} equipped={s.inventory.equipped} className="mx-auto" />
-        <p className="mt-3 text-[13px] font-semibold text-orange-ink">Examen final de l&apos;étape {w.index}</p>
+        <p className="mt-3 text-[13px] font-semibold text-orange-ink">{passage ? "Examen de passage" : "Examen final"} de l&apos;étape {w.index}</p>
         <h1 className="mt-1 text-[32px] font-semibold leading-tight">{w.boss.name}</h1>
         <p className="mt-2 text-[15px] text-muted">{w.boss.intro}</p>
       </div>
@@ -115,7 +126,7 @@ function Preface({ worldId, onStart }: { worldId: string; onStart: () => void })
           <li>
             <span>
               Score global d&apos;au moins <strong className="text-ink">{early ? BOSS_EARLY_PASS : BOSS_PASS} %</strong>
-              {early && ` (examen anticipé : ${p.done}/${p.total} leçons terminées)`}
+              {early && (passage ? " (examen de passage : ton niveau B1 déclaré te dispense des leçons)" : ` (examen anticipé : ${p.done}/${p.total} leçons terminées)`)}
             </span>
           </li>
           <li>Au moins {BOSS_SKILL_MIN} % dans chaque compétence évaluée</li>

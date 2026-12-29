@@ -5,7 +5,7 @@ import { QuestList } from "@/components/Quests";
 import { SessionJournal } from "@/components/SessionJournal";
 import { Icon } from "@/components/ui/Icon";
 import { Button, LinkButton, cx } from "@/components/ui/primitives";
-import { nextLesson, currentWorld, bossAccess } from "@/lib/engine/progression";
+import { nextLesson, currentWorld, bossAccess, fastTrack } from "@/lib/engine/progression";
 import { sessionBlockMinutes } from "@/lib/engine/gamification";
 import { todayKey } from "@/lib/engine/random";
 import { dueCards } from "@/lib/engine/srs";
@@ -32,7 +32,8 @@ export default function SessionPage() {
   const due = dueCards(s.srs, now, s.wordFlags, 100).length;
   const next = nextLesson(s);
   const world = currentWorld(s);
-  const anyLessonDone = Object.values(s.lessons).some((l) => l.completed);
+  const passage = fastTrack(s, world.id);
+  const anyLessonDone = Object.values(s.lessons).some((l) => l.completed) || Object.values(s.bosses).some((b) => b.passed);
   const today = s.stats.days[k];
   const minutes = Math.floor((today?.seconds ?? 0) / 60);
   const mins = sessionBlockMinutes(s.profile.dailyGoalMin);
@@ -42,6 +43,7 @@ export default function SessionPage() {
       case "review":
         return due > 0 ? "/vocabulary/review?from=session" : "/vocabulary/discover?from=session";
       case "lesson":
+        if (passage) return `/boss?world=${world.id}&from=session`;
         if (next) return `/lesson?id=${next.lesson.id}&from=session`;
         return bossAccess(s, world.id) !== "passed" ? `/boss?world=${world.id}` : "/practice?mode=mixed&from=session";
       case "practice":
@@ -55,6 +57,7 @@ export default function SessionPage() {
 
   const detailFor = (b: SessionBlock) => {
     if (b === "review") return due > 0 ? `${due} mot${due > 1 ? "s" : ""} à réviser` : "Aucun mot à réviser : découvre de nouveaux mots";
+    if (b === "lesson" && passage) return `Examen de passage : ${world.boss.name}${s.runs[`boss:${world.id}`] ? " (en cours)" : ""}`;
     if (b === "lesson") return next ? `${next.lesson.title}${s.runs[`lesson:${next.lesson.id}`] ? " (en cours)" : ""}` : "Toutes les leçons du monde sont faites : place à l'examen";
     if (b === "listening" && !anyLessonDone) return "Disponible après ta première leçon (tu peux passer)";
     return META[b].detail;
@@ -107,8 +110,8 @@ export default function SessionPage() {
               </div>
               <div className={cx("min-w-0 flex-1 rounded-[var(--radius-card)]", isCurrent ? "border border-forest/25 bg-paper p-4 shadow-[var(--shadow-soft)]" : "px-1 py-3.5")}>
                 <p className="flex items-baseline justify-between gap-3">
-                  <span className={cx("text-[16px] font-semibold leading-snug", st !== "todo" && "text-muted")}>{META[b].title}</span>
-                  <span className="tabular shrink-0 text-[12px] font-semibold text-muted">{mins[b]} min</span>
+                  <span className={cx("text-[16px] font-semibold leading-snug", st !== "todo" && "text-muted")}>{b === "lesson" && passage ? "Examen de passage" : META[b].title}</span>
+                  <span className="tabular shrink-0 text-[12px] font-semibold text-muted">{b === "lesson" && passage ? 25 : mins[b]} min</span>
                 </p>
                 <p className="mt-0.5 text-[13.5px] leading-snug text-muted">{st === "skipped" ? "Passé pour aujourd'hui" : st === "done" ? "Fait" : detailFor(b)}</p>
                 {isCurrent && b !== "recap" && (

@@ -1,5 +1,5 @@
 /* Le voyage de Lisa — service worker (offline-first shell). */
-const VERSION = "eo-v14";
+const VERSION = "eo-v15";
 const PAGES = `${VERSION}-pages`;
 const ASSETS = `${VERSION}-assets`;
 

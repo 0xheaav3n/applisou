@@ -70,7 +70,7 @@ describe("curriculum", () => {
 
   it("the bonus chapter has six valid lessons outside the journey", () => {
     expect(BONUS_LESSONS).toHaveLength(6);
-    expect(LESSONS).toHaveLength(69);
+    expect(LESSONS).toHaveLength(74);
     for (const { lesson } of BONUS_LESSONS) {
       const r = lessonSchema.safeParse(lesson);
       if (!r.success) throw new Error(`${lesson.id}: ${JSON.stringify(r.error.issues.slice(0, 3), null, 2)}`);

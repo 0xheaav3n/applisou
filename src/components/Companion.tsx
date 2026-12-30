@@ -20,7 +20,6 @@ export type Mood = "idle" | "happy" | "cheer" | "think" | "sad" | "sleepy";
  * and a few of them move (lantern flame, steam, tassel, scarf tail, twinkling stars) unless motion is reduced.
  */
 const WHITE = "#FFFAF2";
-const HOOF = "#3E3631";
 const INK = "#2A2925";
 const MOUTH = "#F3D9C2";
 
@@ -129,8 +128,9 @@ export function Companion({
         transition={{ duration: mood === "cheer" ? 0.6 : 4, repeat: mood === "cheer" ? 2 : Infinity, ease: "easeInOut" }}
       >
         {hasItems && <ItemDefs p={p} />}
-        {base && stage === 5 && <circle cx="100" cy="118" r="88" fill="#F2C66D" opacity="0.18" />}
-        {base && <ellipse cx="100" cy="186" rx="50" ry="7" fill={INK} opacity="0.1" />}
+        {base && <CoatDefs p={p} c={c} />}
+        {base && stage === 5 && <circle cx="100" cy="112" r="94" fill={`url(#${p}-cb-halo)`} />}
+        {base && <ellipse cx="100" cy="185" rx="56" ry="9" fill={`url(#${p}-cb-ground)`} />}
 
         {equipped.backpack && <ItemShape slot="backpack" id={equipped.backpack} />}
         {base && equipped.outfit && <OutfitBack id={equipped.outfit} />}
@@ -294,59 +294,162 @@ const ACCESSORY_AT: Record<string, string> = {
 
 type Coat = ReturnType<typeof paints>;
 
+/** Mix two #rrggbb colours (t = share of b). */
+function mix(a: string, b: string, t: number) {
+  const pa = parseInt(a.slice(1), 16);
+  const pb = parseInt(b.slice(1), 16);
+  const ch = (s: number) => Math.round(((pa >> s) & 255) * (1 - t) + ((pb >> s) & 255) * t);
+  return `#${[16, 8, 0].map((s) => ch(s).toString(16).padStart(2, "0")).join("")}`;
+}
+const LIT = "#FFF4E6";
+const DEEP = "#2A1408";
+
+/** `url(#…)` of one of the pony's own gradients (soft, rounded "plush" shading). */
+function useCb() {
+  const p = useContext(IdCtx);
+  return (k: string) => `url(#${p}-cb-${k})`;
+}
+
+/** Gradients for the coat, mane, eyes and glow, built from the look's flat paints so every coat keeps its colour. */
+function CoatDefs({ p, c }: { p: string; c: Coat }) {
+  const id = (k: string) => `${p}-cb-${k}`;
+  const ball = (k: string, base: string, hi = 0.22, lo = 0.28, cx = "38%", cy = "30%") => (
+    <radialGradient id={id(k)} cx={cx} cy={cy} r="78%" fx={cx} fy={cy}>
+      <stop offset="0" stopColor={mix(base, LIT, hi)} />
+      <stop offset="0.55" stopColor={base} />
+      <stop offset="1" stopColor={mix(base, DEEP, lo)} />
+    </radialGradient>
+  );
+  return (
+    <defs>
+      {ball("head", c.coat)}
+      {ball("body", c.coat, 0.16, 0.32, "42%", "24%")}
+      {ball("muzzle", c.muzzle, 0.2, 0.3, "45%", "25%")}
+      {ball("band", c.light, 0.22, 0.12, "45%", "20%")}
+      {ball("ear", c.ear, 0.25, 0.25, "50%", "35%")}
+      <linearGradient id={id("leg")} x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0" stopColor={mix(c.coat, DEEP, 0.3)} />
+        <stop offset="0.45" stopColor={mix(c.coat, LIT, 0.1)} />
+        <stop offset="1" stopColor={mix(c.coat, DEEP, 0.35)} />
+      </linearGradient>
+      <linearGradient id={id("legback")} x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0" stopColor={mix(c.shade, DEEP, 0.35)} />
+        <stop offset="0.5" stopColor={c.shade} />
+        <stop offset="1" stopColor={mix(c.shade, DEEP, 0.4)} />
+      </linearGradient>
+      <linearGradient id={id("hoof")} x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stopColor="#5A4F48" />
+        <stop offset="1" stopColor="#1E1916" />
+      </linearGradient>
+      <linearGradient id={id("mane")} x1="0" y1="0" x2="0.3" y2="1">
+        <stop offset="0" stopColor={mix(c.mane, LIT, 0.22)} />
+        <stop offset="0.45" stopColor={c.mane} />
+        <stop offset="1" stopColor={mix(c.mane, "#000000", 0.3)} />
+      </linearGradient>
+      <radialGradient id={id("eye")} cx="50%" cy="62%" r="62%">
+        <stop offset="0" stopColor="#6B4633" />
+        <stop offset="0.5" stopColor="#2E1E17" />
+        <stop offset="1" stopColor="#120C0A" />
+      </radialGradient>
+      <radialGradient id={id("blush")}>
+        <stop offset="0" stopColor="#F08C7C" stopOpacity="0.6" />
+        <stop offset="1" stopColor="#F08C7C" stopOpacity="0" />
+      </radialGradient>
+      <radialGradient id={id("ao")}>
+        <stop offset="0" stopColor={DEEP} stopOpacity="0.38" />
+        <stop offset="1" stopColor={DEEP} stopOpacity="0" />
+      </radialGradient>
+      <radialGradient id={id("ground")}>
+        <stop offset="0" stopColor={INK} stopOpacity="0.22" />
+        <stop offset="1" stopColor={INK} stopOpacity="0" />
+      </radialGradient>
+      <radialGradient id={id("halo")}>
+        <stop offset="0" stopColor="#FFF1C2" stopOpacity="0.85" />
+        <stop offset="0.6" stopColor="#F6D27A" stopOpacity="0.35" />
+        <stop offset="1" stopColor="#F6D27A" stopOpacity="0" />
+      </radialGradient>
+      <radialGradient id={id("tear")} cx="40%" cy="35%">
+        <stop offset="0" stopColor="#E6F4FB" />
+        <stop offset="1" stopColor="#6FAFD2" />
+      </radialGradient>
+    </defs>
+  );
+}
+
+function Leg({ x, y, w, h, fill, sock, wear }: { x: number; y: number; w: number; h: number; fill: string; sock: string | null; wear?: LegWear }) {
+  const u = useCb();
+  return (
+    <g>
+      <rect x={x} y={y} width={w} height={h} rx={w / 2} fill={fill} />
+      {sock && <rect x={x} y={y + h - 18} width={w} height="16" rx="5" fill={sock} />}
+      <rect x={x - 0.5} y={y + h - 9} width={w + 1} height="10" rx="4.5" fill={u("hoof")} />
+      <path d={`M${x + 3} ${y + h - 6.5}h${w - 6}`} stroke="#FFFFFF" strokeOpacity="0.22" strokeWidth="1.6" strokeLinecap="round" />
+      <path d={`M${x + w * 0.3} ${y + 6}v${h - 22}`} stroke={LIT} strokeOpacity="0.14" strokeWidth={w * 0.22} strokeLinecap="round" />
+      {wear && <LegPiece wear={wear} x={x} w={w} top={y} />}
+    </g>
+  );
+}
+
 function Body({ c, mood, stage, wear, socks }: { c: Coat; mood: Mood; stage: CompanionStage; wear?: LegWear; socks: Look["socks"] }) {
+  const u = useCb();
   const lift = mood === "cheer";
-  const front = socks === "front" || socks === "four" ? WHITE : c.points;
-  const hind = socks === "hind" || socks === "four" ? WHITE : c.points;
+  const front = socks === "front" || socks === "four" ? WHITE : null;
+  const hind = socks === "hind" || socks === "four" ? WHITE : null;
   return (
     <g>
       {/* tail */}
       <g className="it-tail">
-        <path d="M134 146c18-6 32 4 34 20 1 10-4 17-11 18 3-10-1-20-11-25-5-3-9-6-12-13Z" fill={c.mane} />
-        <path d="M150 156c6 4 9 10 8 18" stroke={c.maneDark} strokeWidth="3" fill="none" strokeLinecap="round" />
+        <path d="M134 146c18-6 32 4 34 20 1 10-4 17-11 18 3-10-1-20-11-25-5-3-9-6-12-13Z" fill={u("mane")} />
+        <path d="M146 150c8 2 15 8 16 18" stroke={LIT} strokeOpacity="0.22" strokeWidth="2.4" fill="none" strokeLinecap="round" />
+        <path d="M150 158c5 4 8 10 7 17" stroke={mix(c.mane, "#000000", 0.35)} strokeWidth="2.6" fill="none" strokeLinecap="round" opacity="0.7" />
       </g>
       {/* rear legs */}
       {[66, 118].map((x) => (
-        <g key={x}>
-          <rect x={x} y="150" width="16" height="31" rx="7" fill={c.shade} />
-          <rect x={x} y="163" width="16" height="16" rx="5" fill={hind} />
-          <rect x={x} y="173" width="16" height="9" rx="4" fill={HOOF} />
-          {wear && <LegPiece wear={wear} x={x} w={16} top={150} />}
-        </g>
+        <Leg key={x} x={x} y={150} w={16} h={32} fill={u("legback")} sock={hind} wear={wear} />
       ))}
       {/* body */}
-      <ellipse cx="100" cy="150" rx="40" ry="25" fill={c.coat} />
-      <ellipse cx="100" cy="160" rx="25" ry="11" fill={c.light} opacity="0.7" />
+      <ellipse cx="100" cy="150" rx="40" ry="25" fill={u("body")} />
+      <ellipse cx="100" cy="161" rx="24" ry="10" fill={c.light} opacity="0.45" />
+      <path d="M70 140c6-8 16-12 26-13" stroke={LIT} strokeOpacity="0.28" strokeWidth="4" fill="none" strokeLinecap="round" />
       {/* front legs */}
       <g transform={lift ? "rotate(28 91 156)" : undefined}>
-        <rect x="84" y="152" width="14" height="31" rx="7" fill={c.coat} />
-        <rect x="84" y="165" width="14" height="15" rx="5" fill={front} />
-        <rect x="84" y="175" width="14" height="9" rx="4" fill={HOOF} />
-        {wear && <LegPiece wear={wear} x={84} w={14} top={152} />}
+        <Leg x={84} y={152} w={14} h={32} fill={u("leg")} sock={front} wear={wear} />
       </g>
       <g transform={lift ? "rotate(-28 109 156)" : undefined}>
-        <rect x="102" y="152" width="14" height="31" rx="7" fill={c.coat} />
-        <rect x="102" y="165" width="14" height="15" rx="5" fill={front} />
-        <rect x="102" y="175" width="14" height="9" rx="4" fill={HOOF} />
-        {wear && <LegPiece wear={wear} x={102} w={14} top={152} />}
+        <Leg x={102} y={152} w={14} h={32} fill={u("leg")} sock={front} wear={wear} />
       </g>
+      {/* soft shadow the big head casts on the chest */}
+      <ellipse cx="100" cy="140" rx="38" ry="9" fill={u("ao")} />
       {stage >= 4 && <path d="M152 150l7-3-1 7Z" fill="#C4574A" />}
     </g>
   );
 }
 
 function Head({ c, face }: { c: Coat; face: Look["face"] }) {
+  const u = useCb();
+  const dark = mix(c.mane, "#000000", 0.3);
   return (
     <g>
       {/* mane falling on both sides, behind the head */}
-      <path className="cb-mane" d="M126 62c24 6 34 28 30 52-2 14-8 24-16 30 3-14 1-26-6-36Z" fill={c.mane} />
-      <path className="cb-mane cb-mane-l" d="M74 62c-22 8-30 28-26 50 2 10 6 17 11 21-2-13 0-26 7-36Z" fill={c.mane} />
-      <path d="M100 58c28 0 46 18 46 44 0 26-18 42-46 42s-46-16-46-42c0-26 18-44 46-44Z" fill={c.coat} />
+      <g className="cb-mane">
+        <path d="M126 62c24 6 34 28 30 52-2 14-8 24-16 30 3-14 1-26-6-36Z" fill={u("mane")} />
+        <path d="M136 72c10 8 14 22 12 38" stroke={LIT} strokeOpacity="0.2" strokeWidth="2.6" fill="none" strokeLinecap="round" />
+        <path d="M140 96c0 12-3 22-8 30" stroke={dark} strokeWidth="2.4" fill="none" strokeLinecap="round" opacity="0.6" />
+      </g>
+      <g className="cb-mane cb-mane-l">
+        <path d="M74 62c-22 8-30 28-26 50 2 10 6 17 11 21-2-13 0-26 7-36Z" fill={u("mane")} />
+        <path d="M64 74c-9 8-12 20-10 34" stroke={LIT} strokeOpacity="0.2" strokeWidth="2.6" fill="none" strokeLinecap="round" />
+      </g>
+      <path d="M100 58c28 0 46 18 46 44 0 26-18 42-46 42s-46-16-46-42c0-26 18-44 46-44Z" fill={u("head")} />
+      {/* rim light on the top-left, the plush look */}
+      <path d="M64 88c4-14 16-24 30-27" stroke={LIT} strokeOpacity="0.26" strokeWidth="5" fill="none" strokeLinecap="round" />
+      <path d="M62 120c6 12 20 20 38 21" stroke={DEEP} strokeOpacity="0.12" strokeWidth="5" fill="none" strokeLinecap="round" />
       {/* muzzle: lighter band then dark nose, as on a bay */}
-      <ellipse cx="100" cy="122" rx="30" ry="19" fill={c.light} />
-      <ellipse cx="100" cy="127" rx="25" ry="14" fill={face === "bald" ? "#E8C9B8" : c.muzzle} />
-      <ellipse cx="91" cy="123" rx="2.8" ry="3.6" fill="#1E1613" />
-      <ellipse cx="109" cy="123" rx="2.8" ry="3.6" fill="#1E1613" />
+      <ellipse cx="100" cy="122" rx="30" ry="19" fill={u("band")} />
+      <ellipse cx="100" cy="127" rx="25" ry="14" fill={face === "bald" ? "#E8C9B8" : u("muzzle")} />
+      <ellipse cx="96" cy="119" rx="10" ry="3.2" fill="#FFFFFF" opacity="0.16" />
+      <path d="M88.5 121.5q2.5-3 5 0q-.5 3.5-2.5 3.8q-2-.3-2.5-3.8Z" fill="#1A110E" />
+      <path d="M106.5 121.5q2.5-3 5 0q-.5 3.5-2.5 3.8q-2-.3-2.5-3.8Z" fill="#1A110E" />
       <FaceMark face={face} />
     </g>
   );
@@ -355,18 +458,30 @@ function Head({ c, face }: { c: Coat; face: Look["face"] }) {
 /** White marking on the face: star, star and stripe, blaze, or bald face. */
 function FaceMark({ face }: { face: Look["face"] }) {
   if (face === "none") return null;
-  if (face === "star") return <path d="M100 74l4 6 6 2-5 4 1 7-6-3-6 3 1-7-5-4 6-2Z" fill={WHITE} />;
-  if (face === "star-stripe") return <path d="M95 76c3-3 9-3 11 1 1 3-1 6-3 8-1 1-2 3-2 5l-1 14c0 2-1 3-2 3s-1-1-1-3l0-13c0-2-1-4-2-6-2-2-2-6 0-9Z" fill={WHITE} />;
-  if (face === "blaze") return <path d="M92 72c5-4 12-4 16 0l-2 12c-1 6-1 12 0 18l3 10c1 4-2 7-9 7s-10-3-9-7l3-10c1-6 1-12 0-18Z" fill={WHITE} />;
-  return <path d="M86 70c8-6 20-6 28 0 3 10 2 22 6 34 4 12-6 22-20 22s-24-10-20-22c4-12 3-24 6-34Z" fill={WHITE} />;
+  const d =
+    face === "star"
+      ? "M100 74l4 6 6 2-5 4 1 7-6-3-6 3 1-7-5-4 6-2Z"
+      : face === "star-stripe"
+        ? "M95 76c3-3 9-3 11 1 1 3-1 6-3 8-1 1-2 3-2 5l-1 14c0 2-1 3-2 3s-1-1-1-3l0-13c0-2-1-4-2-6-2-2-2-6 0-9Z"
+        : face === "blaze"
+          ? "M92 72c5-4 12-4 16 0l-2 12c-1 6-1 12 0 18l3 10c1 4-2 7-9 7s-10-3-9-7l3-10c1-6 1-12 0-18Z"
+          : "M86 70c8-6 20-6 28 0 3 10 2 22 6 34 4 12-6 22-20 22s-24-10-20-22c4-12 3-24 6-34Z";
+  return (
+    <g>
+      <path d={d} fill={WHITE} />
+      <path d={d} fill="none" stroke="#E9D9C6" strokeWidth="1" opacity="0.7" />
+    </g>
+  );
 }
 
 function Ears({ c, mood }: { c: Coat; mood: Mood }) {
+  const u = useCb();
   const droop = mood === "sad" || mood === "sleepy";
   const ear = (
     <g transform={droop ? "rotate(-28 76 68)" : undefined}>
-      <path d="M68 76C60 60 59 46 63 34c11 6 20 17 22 31Z" fill={c.coat} />
-      <path d="M70 68c-4-9-5-18-3-26 6 5 10 11 12 19Z" fill={c.ear} />
+      <path d="M68 76C60 60 59 46 63 34c11 6 20 17 22 31Z" fill={u("head")} />
+      <path d="M70 68c-4-9-5-18-3-26 6 5 10 11 12 19Z" fill={u("ear")} />
+      <path d="M70 66c-2-6-3-12-2-18" stroke="#FFFFFF" strokeOpacity="0.3" strokeWidth="1.6" fill="none" strokeLinecap="round" />
       <path d="M63 34c4 2 7 4 10 7l-9 3c-1-3-1-7-1-10Z" fill={c.points} />
     </g>
   );
@@ -381,27 +496,30 @@ function Ears({ c, mood }: { c: Coat; mood: Mood }) {
 }
 
 function Forelock({ c, stage, hidden }: { c: Coat; stage: CompanionStage; hidden: boolean }) {
+  const u = useCb();
   return (
     <g>
       {!hidden && (
-        <>
-          <path className="cb-forelock" d="M80 70c4-14 18-20 30-16 10 3 16 11 16 22-6-6-12-8-17-6 3 6 1 12-5 17 0-8-4-12-10-13-4 3-9 5-15 5 2-4 2-7 1-9Z" fill={c.mane} />
-          <path d="M98 60c8 0 14 4 18 10" stroke={c.maneDark} strokeWidth="2.5" fill="none" strokeLinecap="round" opacity="0.6" />
-        </>
+        <g className="cb-forelock">
+          <path d="M80 70c4-14 18-20 30-16 10 3 16 11 16 22-6-6-12-8-17-6 3 6 1 12-5 17 0-8-4-12-10-13-4 3-9 5-15 5 2-4 2-7 1-9Z" fill={u("mane")} />
+          <path d="M90 62c6-5 14-6 21-3" stroke={LIT} strokeOpacity="0.32" strokeWidth="2.6" fill="none" strokeLinecap="round" />
+          <path d="M98 64c8 0 14 4 18 10" stroke={mix(c.mane, LIT, 0.35)} strokeWidth="1.8" fill="none" strokeLinecap="round" opacity="0.5" />
+        </g>
       )}
       {stage >= 3 && (
         <g transform="translate(134 70)">
           {[0, 72, 144, 216, 288].map((r) => (
-            <ellipse key={r} cx="0" cy="-5.5" rx="3.6" ry="5.5" fill="#F4B6A6" transform={`rotate(${r})`} />
+            <ellipse key={r} cx="0" cy="-5.5" rx="3.8" ry="5.6" fill="#F6B9AA" stroke="#E7988A" strokeWidth="0.8" transform={`rotate(${r})`} />
           ))}
-          <circle r="3.2" fill="#E3B54A" />
+          <circle r="3.2" fill="#E8BC52" />
+          <circle cx="-1" cy="-1" r="1.1" fill="#FFF3C4" />
         </g>
       )}
       {stage >= 5 && (
         <g fill="#F2C66D">
-          <circle cx="56" cy="50" r="3" />
-          <circle cx="146" cy="40" r="3" />
-          <circle cx="100" cy="28" r="2.5" />
+          <Sparkle x={56} y={50} r={4} />
+          <Sparkle x={148} y={40} r={4.5} delay={0.7} />
+          <Sparkle x={100} y={26} r={3.4} delay={1.4} />
         </g>
       )}
     </g>
@@ -409,33 +527,49 @@ function Forelock({ c, stage, hidden }: { c: Coat; stage: CompanionStage; hidden
 }
 
 function Face({ mood }: { mood: Mood }) {
+  const u = useCb();
+  const arc = (d: string) => <path d={d} stroke={INK} strokeWidth="4.4" fill="none" strokeLinecap="round" />;
   const eyes =
     mood === "happy" || mood === "cheer" ? (
       <>
-        <path d="M72 101q8-9 16 0" stroke={INK} strokeWidth="4" fill="none" strokeLinecap="round" />
-        <path d="M112 101q8-9 16 0" stroke={INK} strokeWidth="4" fill="none" strokeLinecap="round" />
+        {arc("M71 102q9-10 18 0")}
+        {arc("M111 102q9-10 18 0")}
       </>
     ) : mood === "sleepy" ? (
       <>
-        <path d="M72 100q8 6 16 0" stroke={INK} strokeWidth="4" fill="none" strokeLinecap="round" />
-        <path d="M112 100q8 6 16 0" stroke={INK} strokeWidth="4" fill="none" strokeLinecap="round" />
+        {arc("M71 100q9 7 18 0")}
+        {arc("M111 100q9 7 18 0")}
+        <path d="M72 101l-3 3M128 101l3 3" stroke={INK} strokeWidth="2" strokeLinecap="round" />
       </>
     ) : (
       <>
-        {[80, 120].map((x) => (
-          <g key={x} className="companion-eye">
-            <ellipse cx={x} cy={mood === "think" ? 96 : 100} rx="8" ry="10" fill={INK} />
-            <circle cx={x + 3} cy={mood === "think" ? 92 : 96} r="3" fill="#fff" />
-          </g>
-        ))}
-        <path d="M71 94l-4-3M129 94l4-3" stroke={INK} strokeWidth="2.5" strokeLinecap="round" />
+        {[80, 120].map((x) => {
+          const y = mood === "think" ? 96 : 100;
+          return (
+            <g key={x} className="companion-eye">
+              <ellipse cx={x} cy={y} rx="9" ry="11" fill={u("eye")} />
+              <ellipse cx={x} cy={y} rx="9" ry="11" fill="none" stroke="#0E0907" strokeWidth="1.2" />
+              <circle cx={x + 3.2} cy={y - 4.4} r="3.6" fill="#fff" />
+              <circle cx={x - 3.2} cy={y + 4.4} r="1.6" fill="#fff" opacity="0.8" />
+            </g>
+          );
+        })}
+        <path d="M70.5 94l-4-3.4M129.5 94l4-3.4" stroke={INK} strokeWidth="2.5" strokeLinecap="round" />
       </>
     );
   const mouth =
     mood === "sad" ? (
       <path d="M93 137q7-5 14 0" stroke={MOUTH} strokeWidth="3" fill="none" strokeLinecap="round" />
     ) : mood === "cheer" ? (
-      <path d="M91 131q9 12 18 0Z" fill="#C4574A" stroke={MOUTH} strokeWidth="2" strokeLinejoin="round" />
+      <g>
+        <path d="M90 130q10 14 20 0Z" fill="#6E2A24" stroke={MOUTH} strokeWidth="2" strokeLinejoin="round" />
+        <ellipse cx="100" cy="136.5" rx="5.5" ry="3" fill="#E8857A" />
+      </g>
+    ) : mood === "happy" ? (
+      <g>
+        <path d="M92.5 131q7.5 9 15 0Z" fill="#6E2A24" stroke={MOUTH} strokeWidth="1.8" strokeLinejoin="round" />
+        <ellipse cx="100" cy="135" rx="4" ry="2" fill="#E8857A" />
+      </g>
     ) : mood === "think" ? (
       <path d="M95 135h10" stroke={MOUTH} strokeWidth="3" strokeLinecap="round" />
     ) : (
@@ -445,10 +579,10 @@ function Face({ mood }: { mood: Mood }) {
     <g>
       {mood === "sad" && <path d="M70 88l14 4M130 88l-14 4" stroke={INK} strokeWidth="3" strokeLinecap="round" />}
       {eyes}
-      <ellipse cx="64" cy="112" rx="8" ry="5" fill="#F09A8A" opacity="0.45" />
-      <ellipse cx="136" cy="112" rx="8" ry="5" fill="#F09A8A" opacity="0.45" />
+      <ellipse cx="65" cy="113" rx="11" ry="7" fill={u("blush")} />
+      <ellipse cx="135" cy="113" rx="11" ry="7" fill={u("blush")} />
       {mouth}
-      {mood === "sad" && <path d="M146 92c3 5 5 8 5 10a5 5 0 0 1-10 0c0-2 2-5 5-10Z" fill="#9CC9E0" />}
+      {mood === "sad" && <path d="M146 92c3 5 5 8 5 10a5 5 0 0 1-10 0c0-2 2-5 5-10Z" fill={u("tear")} />}
     </g>
   );
 }

@@ -180,7 +180,7 @@ export function NextStop({ world, requirement }: { world: World; requirement: st
       <span className="min-w-0 flex-1 p-3.5 pl-2">
         <span className="block text-[11px] font-extrabold uppercase tracking-[0.12em] text-orange-ink">Prochaine escale</span>
         <span className="mt-0.5 block truncate font-display text-[19px] font-bold leading-tight">{world.region}</span>
-        <span className="mt-1 line-clamp-2 block text-[12.5px] leading-snug text-muted">{requirement ?? `${world.country}, niveau ${world.cefr} : c'est ouvert, en route !`}</span>
+        <span className="mt-1 line-clamp-2 block text-[12.5px] leading-snug text-muted">{requirement ?? `${world.country} : c'est ouvert, en route !`}</span>
       </span>
       <span className="grid w-9 shrink-0 place-items-center text-faint">
         <Icon name="right" size={18} />

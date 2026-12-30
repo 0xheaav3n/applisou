@@ -880,7 +880,7 @@ export const SCENARIOS: Scenario[] = [
         ],
       },
     ],
-    closing: "Great, I'll add it to my list! — Avis nuancé, comparaison et recommandation : niveau B2 en vue.",
+    closing: "Great, I'll add it to my list! — Avis nuancé, comparaison et recommandation : bravo !",
   },
   {
     id: "debate",
@@ -921,7 +921,7 @@ export const SCENARIOS: Scenario[] = [
         replies: [
           { en: "It's not so much the cars themselves as the fact that our cities were built around them.", grade: "best" },
           { en: "Arguably both — but redesigning cities would take decades, whereas restrictions can be introduced now.", grade: "best" },
-          { en: "The problem is not the cars, it's more the design of the cities.", grade: "ok", note: "Clair ! Pour un registre C1 : « It's not so much the cars as the way cities are designed »." },
+          { en: "The problem is not the cars, it's more the design of the cities.", grade: "ok", note: "Clair ! Pour un registre plus soutenu : « It's not so much the cars as the way cities are designed »." },
         ],
       },
       {
@@ -945,7 +945,7 @@ export const SCENARIOS: Scenario[] = [
         ],
       },
     ],
-    closing: "Thank you — a very well-argued case. — Concession, nuance, conditionnel mixte : c'est du C1 !",
+    closing: "Thank you — a very well-argued case. — Concession, nuance, conditionnel mixte : un vrai plaidoyer !",
   },
 ];
 

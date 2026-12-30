@@ -109,7 +109,7 @@ export function provisionalLevel(state: AppState): { label: string; detail: stri
   if (state.profile.startLevel === "B1" && last.index <= FAST_TRACK_LAST_INDEX)
     return {
       label: "B1 (déclaré)",
-      detail: `${passed.filter((w) => w.index <= FAST_TRACK_LAST_INDEX).length}/${FAST_TRACK_LAST_INDEX} étapes A2 validées par examen. Estimation provisoire, pas une certification officielle.`,
+      detail: `${passed.filter((w) => w.index <= FAST_TRACK_LAST_INDEX).length}/${FAST_TRACK_LAST_INDEX} premières étapes validées par examen. Estimation provisoire, pas une certification officielle.`,
     };
   const labels: Record<string, string> = { bretagne: "A2 (départ)", gilford: "A2 en cours", belfast: "A2", w1: "A2 consolidé", cork: "A2+", wales: "A2+ / B1", w2: "B1 en cours", w3: "B1", scotland: "B1+", w4: "B2", w5: "C1 (visé)" };
   return {
@@ -176,7 +176,7 @@ export function recommendations(state: AppState, dueCount: number): Recommendati
   const next = nextLesson(state);
   const here = currentWorld(state);
   if (fastTrack(state, here.id))
-    recs.push({ id: "passage", title: `Examen de passage : ${here.boss.name}`, detail: "Ton niveau B1 déclaré te permet de valider cette étape A2 par son examen.", href: `/boss?world=${here.id}` });
+    recs.push({ id: "passage", title: `Examen de passage : ${here.boss.name}`, detail: "Tu te débrouilles déjà : valide cette étape directement par son examen.", href: `/boss?world=${here.id}` });
   else if (next) recs.push({ id: "lesson", title: `Leçon : ${next.lesson.title}`, detail: next.lesson.titleFr, href: `/lesson?id=${next.lesson.id}` });
   const strong = strongTags(state, 1)[0];
   if (strong && next)

@@ -6,7 +6,7 @@ import { AppShell } from "@/components/AppShell";
 
 export const metadata: Metadata = {
   title: { default: "Le voyage de Lisa", template: "%s · Le voyage de Lisa" },
-  description: "Ton aventure privée pour passer de l'anglais A2 au C1, trente minutes par jour.",
+  description: "Ton voyage privé en anglais, de la Bretagne à la Californie, trente minutes par jour.",
   applicationName: "Le voyage de Lisa",
   manifest: "/manifest.webmanifest",
   robots: { index: false, follow: false },

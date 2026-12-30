@@ -125,7 +125,7 @@ test("boss exam: no feedback during the exam, detailed results at the end", asyn
   await unlock(page);
   await onboard(page);
   await page.goto("/boss?world=bretagne");
-  await expect(page.getByText("Ce n'est pas une certification officielle du CECRL.")).toBeVisible();
+  await expect(page.getByText("Ce n'est pas un diplôme ni une certification officielle.")).toBeVisible();
   await page.getByRole("button", { name: "Commencer l'examen" }).click();
   await walkRun(page);
   await expect(page.getByRole("heading", { name: /Examen réussi|Pas encore/ })).toBeVisible();

@@ -55,7 +55,7 @@ export const SouvenirCard = forwardRef<HTMLDivElement, SouvenirInfo & { compact?
           <p className="min-w-0 font-display text-[14px] italic leading-snug text-ink/80">
             {name} et toi{when ? `, le ${when}` : ""}
           </p>
-          <p className="shrink-0 text-[11px] font-extrabold uppercase tracking-wider text-muted">Niveau {world.cefr}</p>
+          <p className="shrink-0 text-[11px] font-extrabold uppercase tracking-wider text-muted">Étape {world.index}</p>
         </div>
       )}
     </div>

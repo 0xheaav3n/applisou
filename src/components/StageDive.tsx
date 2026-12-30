@@ -60,7 +60,7 @@ function DiveOverlay({ dive }: { dive: Dive }) {
             <div className="hero-shade absolute inset-x-0 bottom-0 h-56" />
             <div className="absolute bottom-12 left-5 right-5">
               <p className="text-[14px] font-bold text-paper">
-                Étape {w.index} du voyage · {w.country} · niveau {w.cefr}
+                Étape {w.index} du voyage · {w.country}
               </p>
               <p className="font-display mt-1 text-[44px] font-bold leading-[1] text-paper">{w.region}</p>
             </div>

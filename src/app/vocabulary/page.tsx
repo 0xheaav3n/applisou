@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { useDeferredValue, useMemo, useState } from "react";
-import { CEFR_LEVELS, TOPICS, TOPIC_LABELS, type Cefr, type Topic } from "@/content/schema";
+import { CEFR_LEVELS, LEVEL_NAMES, TOPICS, TOPIC_LABELS, type Cefr, type Topic } from "@/content/schema";
 import { VOCAB } from "@/content/vocab";
 import { WordCard } from "@/components/run/steps";
 import { SpeakInline } from "@/components/run/audio";
@@ -156,7 +156,7 @@ export default function VocabularyPage() {
           <div className="scrollbar-none -mx-5 mt-2.5 flex gap-2 overflow-x-auto px-5">
             {(["all", ...CEFR_LEVELS] as const).map((l) => (
               <Chip key={l} active={level === l} onClick={() => setLevel(l)}>
-                {l === "all" ? "Tous niveaux" : l}
+                {l === "all" ? "Tous les mots" : LEVEL_NAMES[l]}
               </Chip>
             ))}
             <select value={topic} onChange={(e) => setTopic(e.target.value as Topic | "all")} aria-label="Thème" className="h-10 shrink-0 rounded-full border border-line bg-paper px-3.5 text-sm font-medium">
@@ -194,7 +194,6 @@ export default function VocabularyPage() {
                     <span className="block truncate text-[13px] text-muted">{v.fr}</span>
                   </span>
                   {s.wordFlags[v.id]?.fav && <Icon name="heart" size={16} className="text-orange-ink" fill="currentColor" />}
-                  <span className="rounded-md bg-cream-2 px-1.5 py-0.5 text-[11px] font-bold text-muted">{v.level}</span>
                 </button>
                 <SpeakInline text={v.en} className="mr-2" />
               </li>

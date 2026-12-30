@@ -229,18 +229,23 @@ function Settings() {
           </div>
         </div>
         <div className="py-3">
-          <p className="text-[15px] font-medium">Niveau de départ</p>
+          <p className="text-[15px] font-medium">Point de départ</p>
           <div className="mt-2 grid grid-cols-2 gap-2">
-            {(["A2", "B1"] as const).map((v) => (
+            {(
+              [
+                ["A2", "Pas à pas"],
+                ["B1", "Je me débrouille"],
+              ] as const
+            ).map(([v, label]) => (
               <button key={v} type="button" aria-pressed={s.profile.startLevel === v} onClick={() => set((st) => void (st.profile.startLevel = v))} className={cx("h-11 rounded-xl border text-sm font-semibold transition-colors", s.profile.startLevel === v ? "border-forest/40 bg-forest/10 text-forest" : "border-line bg-paper text-ink")}>
-                {v}
+                {label}
               </button>
             ))}
           </div>
           <p className="mt-2 text-[13px] text-muted">
             {s.profile.startLevel === "B1"
-              ? "Les étapes A2 (1 à 5) que tu n'as pas commencées se valident par leur examen de passage. Après un échec, l'étape repasse en leçons."
-              : "Tu suis toutes les leçons depuis la Bretagne. Choisis B1 pour valider les étapes A2 par examen."}
+              ? "Les cinq premières étapes que tu n'as pas commencées se valident par leur examen de passage. Après un échec, l'étape repasse en leçons."
+              : "Tu suis toutes les leçons depuis la Bretagne. Choisis « Je me débrouille » pour valider les cinq premières étapes par un examen."}
           </p>
         </div>
         <div className="py-3">

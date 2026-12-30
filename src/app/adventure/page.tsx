@@ -14,7 +14,7 @@ import { StageLink, useOpenStage } from "@/components/StageDive";
 import { WorldScene } from "@/components/WorldScene";
 import { ParallaxMedia, ScrollCard } from "@/components/ScrollFx";
 import { companionStage, levelInfo } from "@/lib/engine/gamification";
-import { currentWorld, isWorldUnlocked, provisionalLevel, worldProgress, worldRequirement } from "@/lib/engine/progression";
+import { currentWorld, isWorldUnlocked, worldProgress, worldRequirement } from "@/lib/engine/progression";
 import { useAppState } from "@/lib/state/store";
 
 /** One row of the itinerary: a marker on the route line, and its content. */
@@ -43,7 +43,6 @@ export default function AdventurePage() {
   const [card, setCard] = useState<string | null>(null);
   const openStage = useOpenStage();
   if (!s) return null;
-  const lvl = provisionalLevel(s);
   const stage = companionStage(levelInfo(s.xp).level);
   const allDone = WORLDS.every((w) => s.bosses[w.id]?.passed);
   const cards = WORLDS.filter((w) => s.bosses[w.id]?.passed).length;
@@ -54,7 +53,7 @@ export default function AdventurePage() {
   const cardWorld = card ? WORLDS.find((w) => w.id === card) : undefined;
   return (
     <div>
-      <PageHeader title="Aventure" subtitle="Sept pays, onze étapes, de A2 à C1" />
+      <PageHeader title="Aventure" subtitle="Sept pays, onze étapes, de la Bretagne à la Californie" />
       <div className="px-5">
         <section className="edge overflow-hidden rounded-[var(--radius-sheet)] border-2 border-line bg-paper" aria-label="Le voyage">
           <TravelMap states={states} stage={stage} equipped={s.inventory.equipped} onStop={setCard} />
@@ -78,19 +77,11 @@ export default function AdventurePage() {
           </Link>
         </section>
 
-        <div className="edge mt-4 flex items-start gap-3 rounded-[var(--radius-card)] border-2 border-line bg-paper p-4">
-          <IconBadge icon="target" tone="forest" size={36} />
-          <div className="min-w-0">
-            <p className="text-[15px] font-semibold">Niveau estimé : {lvl.label}</p>
-            <p className="mt-0.5 text-[13px] leading-snug text-muted">{lvl.detail}</p>
-          </div>
-        </div>
-
         <Link href="/everyday" className="edge press mt-4 flex items-center gap-3 rounded-[var(--radius-card)] border-2 border-line bg-paper p-4">
           <IconBadge icon="chat" tone="orange" size={36} />
           <span className="min-w-0 flex-1">
-            <span className="block text-[15px] font-semibold text-ink">Leçons bonus</span>
-            <span className="mt-0.5 block text-[13px] leading-snug text-muted">L&apos;anglais de tous les jours et la passerelle vers le B1 : 9 leçons à faire quand tu veux</span>
+            <span className="block text-[15px] font-semibold text-ink">L&apos;anglais de tous les jours</span>
+            <span className="mt-0.5 block text-[13px] leading-snug text-muted">Chapitre bonus : 6 leçons à faire quand tu veux, dans l&apos;ordre que tu veux</span>
           </span>
           <Icon name="right" size={18} className="shrink-0 text-faint" />
         </Link>
@@ -159,7 +150,7 @@ export default function AdventurePage() {
                         <div className={cx("absolute inset-x-0 bottom-0 bg-gradient-to-t to-transparent", unlocked ? "h-28 from-[rgba(22,24,30,0.7)]" : "h-24 from-[rgba(60,58,54,0.55)]")} />
                         <div className="absolute bottom-3 left-4 right-4 text-paper">
                           <p className="text-[12.5px] font-semibold text-paper/85">
-                            Étape {w.index}, niveau {w.cefr}
+                            Étape {w.index}
                           </p>
                           <h3 className={cx("font-semibold leading-none text-paper", current ? "mt-1 text-[32px]" : "mt-0.5 text-[26px]")}>{w.region}</h3>
                         </div>

@@ -68,9 +68,9 @@ describe("curriculum", () => {
     }
   });
 
-  it("the bonus chapters have nine valid lessons outside the journey", () => {
-    expect(BONUS_LESSONS).toHaveLength(9);
-    expect(LESSONS).toHaveLength(66);
+  it("the bonus chapter has six valid lessons outside the journey", () => {
+    expect(BONUS_LESSONS).toHaveLength(6);
+    expect(LESSONS).toHaveLength(69);
     for (const { lesson } of BONUS_LESSONS) {
       const r = lessonSchema.safeParse(lesson);
       if (!r.success) throw new Error(`${lesson.id}: ${JSON.stringify(r.error.issues.slice(0, 3), null, 2)}`);
@@ -79,9 +79,9 @@ describe("curriculum", () => {
     }
   });
 
-  it("each world has 6 lessons and a complete boss", () => {
+  it("each world has at least 6 lessons and a complete boss", () => {
     for (const w of WORLDS) {
-      expect(w.chapters.flatMap((c) => c.lessons)).toHaveLength(6);
+      expect(w.chapters.flatMap((c) => c.lessons).length).toBeGreaterThanOrEqual(6);
       expect(w.boss.reading.questions.length).toBeGreaterThanOrEqual(4);
       expect(w.boss.listening.questions.length).toBeGreaterThanOrEqual(4);
     }

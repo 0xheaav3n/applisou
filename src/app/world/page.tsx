@@ -9,7 +9,7 @@ import {
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { Suspense, useRef, useState } from "react";
-import { LESSON_BY_ID, TRANSPORT_LABELS, WORLD_BY_ID, WORLDS, worldLessons } from "@/content";
+import { TRANSPORT_LABELS, WORLD_BY_ID, WORLDS, worldLessons } from "@/content";
 import type { Chapter } from "@/content/schema";
 import { Companion } from "@/components/Companion";
 import { Stars } from "@/components/run/ResultScreen";
@@ -35,7 +35,6 @@ import { WorldScene } from "@/components/WorldScene";
 import { Meadow, ScenicPath } from "@/components/PathScenery";
 import { SkyTint } from "@/components/Ambience";
 import { StopAnimal } from "@/components/StopAnimal";
-import { BRIDGE_FOR } from "@/content/bridge";
 
 /** Where the stop's animal sits when the default corner would crowd the moon (London: under Tower Bridge's moon). */
 const ANIMAL_SPOT: Record<string, string> = { w3: "right-[46%] top-[132px]" };
@@ -189,7 +188,7 @@ function World() {
       <div className="relative">
         <Hero worldId={w.id} locked={!unlocked}>
           <p className="text-[14px] font-bold text-paper [text-shadow:0_1px_6px_rgba(22,24,30,0.7)]">
-            Étape {w.index} du voyage · {w.country} · niveau {w.cefr}
+            Étape {w.index} du voyage · {w.country}
           </p>
           <h1 className="mt-1 text-[44px] font-bold leading-[1] text-paper [text-shadow:0_2px_12px_rgba(22,24,30,0.5)]">
             {w.region}
@@ -244,10 +243,10 @@ function World() {
           {fastTrack(s, w.id) && (
             <section aria-labelledby="passage-title" className="mt-4 rounded-[var(--radius-card)] border-2 border-forest/30 bg-forest-soft p-4">
               <p id="passage-title" className="flex items-center gap-2 text-[15px] font-extrabold text-forest">
-                <Icon name="flag" size={18} className="shrink-0" /> Niveau B1 : examen de passage
+                <Icon name="flag" size={18} className="shrink-0" /> Examen de passage
               </p>
               <p className="mt-1 text-[13.5px] leading-snug text-ink">
-                Cette étape est de niveau {w.cefr}. Réussis son examen avec {BOSS_EARLY_PASS} % et la route continue, avec la carte postale et le tampon.
+                Tu te débrouilles déjà : réussis l&apos;examen de cette étape avec {BOSS_EARLY_PASS} % et la route continue, avec la carte postale et le tampon.
                 Sinon, ses leçons t&apos;attendent pour revoir ce qui manque.
               </p>
               <LinkButton href={`/boss?world=${w.id}`} size="sm" icon="flag" className="mt-3">
@@ -273,35 +272,6 @@ function World() {
           </button>
         </motion.div>
 
-        {unlocked && BRIDGE_FOR[w.id] && (
-          <section aria-label="Passerelle vers le B1" className="mt-4 rounded-[var(--radius-card)] border-2 border-line bg-paper p-4">
-            <p className="flex items-center gap-2 text-[15px] font-extrabold text-ink">
-              <Icon name="sparkle" size={18} className="shrink-0 text-orange-ink" /> Passerelle vers le B1
-            </p>
-            <p className="mt-1 text-[13px] leading-snug text-muted">
-              Leçon{BRIDGE_FOR[w.id].length > 1 ? "s" : ""} bonus conseillée{BRIDGE_FOR[w.id].length > 1 ? "s" : ""} à cette étape. Elles ne changent rien à ta progression ici.
-            </p>
-            <ul className="mt-2 divide-y divide-line-soft">
-              {BRIDGE_FOR[w.id].map((id) => {
-                const L = LESSON_BY_ID[id]?.lesson;
-                if (!L) return null;
-                const done = !!s.lessons[id]?.completed;
-                return (
-                  <li key={id}>
-                    <Link href={`/lesson?id=${id}`} className="flex items-center gap-3 py-2.5">
-                      <Icon name={done ? "check" : "book"} size={18} className={cx("shrink-0", done ? "text-good" : "text-forest")} />
-                      <span className="min-w-0 flex-1">
-                        <span className="block text-[14.5px] font-semibold text-ink">{L.titleFr}</span>
-                        <span className="block text-[12.5px] text-muted">{L.title}{done ? " · faite" : ""}</span>
-                      </span>
-                      <Icon name="right" size={16} className="shrink-0 text-faint" />
-                    </Link>
-                  </li>
-                );
-              })}
-            </ul>
-          </section>
-        )}
         {unlocked && <ArrivalPostcard world={w} />}
         <Meadow ground={w.palette.ground} worldId={w.id} className="mt-10 pb-10 pt-1">
           {w.chapters.map((c, ci) => {
@@ -490,7 +460,7 @@ function World() {
               )}
               {access === "early" && fastTrack(s, w.id) && (
                 <p className="mt-4 text-sm text-paper/80">
-                  Examen de passage : avec ton niveau B1, tu peux valider cette étape directement, à {BOSS_EARLY_PASS} %.
+                  Examen de passage : tu peux valider cette étape directement, à {BOSS_EARLY_PASS} %.
                 </p>
               )}
               {access === "early" && !fastTrack(s, w.id) && (

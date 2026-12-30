@@ -397,7 +397,7 @@ function Onboarding() {
   const [step, setStep] = useState(0);
   const [name, setName] = useState("");
   const [companion, setCompanion] = useState("Come Back");
-  const [level, setLevel] = useState<"A2" | "B1">("A2");
+  const [level, setLevel] = useState<"A2" | "B1">("A2"); // stored as a code, never shown
   const enter = {
     initial: { opacity: 0, y: 12 },
     animate: { opacity: 1, y: 0 },
@@ -416,7 +416,7 @@ function Onboarding() {
             >
               <Companion size={156} mood="happy" float />
               <Kicker tone="orange" className="mt-6">
-                De A2 à C1, trente minutes par jour
+                Sept pays, trente minutes par jour
               </Kicker>
               <h1 className="mt-2 text-[38px] font-semibold leading-[1.05]">
                 Le voyage de Lisa
@@ -479,12 +479,12 @@ function Onboarding() {
                 />
               </label>
               <fieldset className="mt-5">
-                <legend className="mb-1.5 block text-[13px] font-semibold text-ink">Ton niveau d&apos;anglais aujourd&apos;hui</legend>
+                <legend className="mb-1.5 block text-[13px] font-semibold text-ink">Ton anglais aujourd&apos;hui</legend>
                 <div className="grid grid-cols-2 gap-2">
                   {(
                     [
-                      ["A2", "A2", "Je commence par les leçons"],
-                      ["B1", "B1", "Je valide les étapes A2 par examen"],
+                      ["A2", "Pas à pas", "Je suis toutes les leçons depuis le début"],
+                      ["B1", "Je me débrouille", "Je valide les premières étapes par un examen"],
                     ] as const
                   ).map(([v, l, d]) => (
                     <button
@@ -497,7 +497,7 @@ function Onboarding() {
                         level === v ? "border-forest bg-forest/10 ring-4 ring-forest/10" : "border-line bg-paper",
                       )}
                     >
-                      <span className={cx("block text-lg font-extrabold", level === v ? "text-forest" : "text-ink")}>{l}</span>
+                      <span className={cx("block text-[16px] font-extrabold", level === v ? "text-forest" : "text-ink")}>{l}</span>
                       <span className="block text-[12.5px] leading-snug text-muted">{d}</span>
                     </button>
                   ))}

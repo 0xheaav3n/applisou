@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { LESSON_BY_ID } from "@/content";
-import { POS_LABELS, TOPIC_LABELS, type LessonText } from "@/content/schema";
+import { LEVEL_NAMES, POS_LABELS, TOPIC_LABELS, type LessonText } from "@/content/schema";
 import { getWord } from "@/content/vocab";
 import { stripSpeaker } from "@/lib/audio/speech";
 import { masteryOf, MASTERY_LABELS } from "@/lib/engine/srs";
@@ -87,7 +87,7 @@ export function WordCard({ wordId, compact }: { wordId: string; compact?: boolea
           <div className="mt-2 flex flex-wrap gap-1.5">
             <Pill tone="teal">{POS_LABELS[w.pos]}</Pill>
             <Pill>{TOPIC_LABELS[w.topic]}</Pill>
-            <Pill>{w.level}</Pill>
+            <Pill>{LEVEL_NAMES[w.level]}</Pill>
           </div>
         </div>
         <button

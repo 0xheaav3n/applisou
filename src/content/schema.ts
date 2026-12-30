@@ -3,6 +3,8 @@ import { z } from "zod";
 export const CEFR_LEVELS = ["A2", "B1", "B2", "C1"] as const;
 export const cefrSchema = z.enum(CEFR_LEVELS);
 export type Cefr = z.infer<typeof cefrSchema>;
+/** How the game names a level on screen: journey words, never the CEFR codes (immersion). */
+export const LEVEL_NAMES: Record<Cefr, string> = { A2: "Premières étapes", B1: "En chemin", B2: "Grand large", C1: "Sommet" };
 
 export const TOPICS = [
   "everyday",

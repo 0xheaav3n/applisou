@@ -18,7 +18,7 @@ import { Icon } from "@/components/ui/Icon";
 import { Button, Card, EmptyState, LinkButton, ProgressBar, cx } from "@/components/ui/primitives";
 import { sttSupported } from "@/lib/audio/speech";
 import { companionStage, levelInfo } from "@/lib/engine/gamification";
-import { BOSS_EARLY_PASS, BOSS_PASS, BOSS_SKILL_MIN, bossAccess, fastTrack, provisionalLevel, worldProgress } from "@/lib/engine/progression";
+import { BOSS_EARLY_PASS, BOSS_PASS, BOSS_SKILL_MIN, bossAccess, fastTrack, worldProgress } from "@/lib/engine/progression";
 import { buildBossRun } from "@/lib/engine/runs";
 import { completeBoss, markSessionBlock } from "@/lib/state/actions";
 import { getState, useAppState } from "@/lib/state/store";
@@ -126,14 +126,14 @@ function Preface({ worldId, onStart }: { worldId: string; onStart: () => void })
           <li>
             <span>
               Score global d&apos;au moins <strong className="text-ink">{early ? BOSS_EARLY_PASS : BOSS_PASS} %</strong>
-              {early && (passage ? " (examen de passage : ton niveau B1 déclaré te dispense des leçons)" : ` (examen anticipé : ${p.done}/${p.total} leçons terminées)`)}
+              {early && (passage ? " (examen de passage : les leçons de cette étape sont facultatives pour toi)" : ` (examen anticipé : ${p.done}/${p.total} leçons terminées)`)}
             </span>
           </li>
           <li>Au moins {BOSS_SKILL_MIN} % dans chaque compétence évaluée</li>
           <li>Pas de correction pendant l&apos;examen : tout le détail s&apos;affiche à la fin</li>
           <li>Tu peux quitter et reprendre plus tard ; les tentatives sont illimitées</li>
         </ul>
-        <p className="mt-4 border-t border-line-soft pt-3 text-[12.5px] text-muted">Cet examen mesure ta progression dans l&apos;application. Ce n&apos;est pas une certification officielle du CECRL.</p>
+        <p className="mt-4 border-t border-line-soft pt-3 text-[12.5px] text-muted">Cet examen mesure ta progression dans le jeu. Ce n&apos;est pas un diplôme ni une certification officielle.</p>
       </Card>
       <div className="mt-6 pb-8">
         <Button size="lg" full onClick={onStart}>
@@ -153,7 +153,6 @@ function BossResultView({ worldId, result }: { worldId: string; result: BossResu
   const strengths = skills.filter(([, v]) => v.c / v.n >= 0.75).map(([k]) => SKILL_LABELS[k as Skill] ?? k);
   const weaknesses = skills.filter(([, v]) => v.c / v.n < 0.6).map(([k]) => SKILL_LABELS[k as Skill] ?? k);
   const threshold = result.early ? BOSS_EARLY_PASS : BOSS_PASS;
-  const lvl = provisionalLevel(s);
   // the travel film plays once, right after a pass
   const [film, setFilm] = useState(() => result.passed && Date.now() - result.date < 10 * 60_000);
   return (
@@ -272,9 +271,6 @@ function BossResultView({ worldId, result }: { worldId: string; result: BossResu
           </ul>
         </Card>
       )}
-      <p className="mt-4 rounded-[var(--radius-card)] bg-cream-2/70 p-4 text-[13px] text-muted">
-        Niveau estimé : <strong className="text-ink">{lvl.label}</strong>. {lvl.detail}
-      </p>
     </ResultScreen>
     </>
   );

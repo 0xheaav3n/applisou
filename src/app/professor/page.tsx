@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useRef, useState } from "react";
 import { LESSONS, TAG_LABELS, WORLDS } from "@/content";
+import { LEVEL_NAMES, type Cefr } from "@/content/schema";
 import { SCENARIOS } from "@/content/scenarios";
 import { Companion } from "@/components/Companion";
 import { GuidePortrait } from "@/components/GuidePortrait";
@@ -123,7 +124,7 @@ function Scenarios() {
                           {role ? `, ${role}` : ""}
                         </span>
                       </span>
-                      <Pill tone={sc.level === lvl ? "forest" : "neutral"}>{sc.level}</Pill>
+                      <Pill tone={sc.level === lvl ? "forest" : "neutral"}>{LEVEL_NAMES[sc.level]}</Pill>
                       <Icon name="right" size={18} className="shrink-0 text-faint" />
                     </Link>
                   </li>
@@ -159,7 +160,7 @@ function Writing() {
       <div className="scrollbar-none -mx-5 mt-3 flex gap-2 overflow-x-auto px-5">
         {PROMPTS.map((p) => (
           <button key={p.en} type="button" onClick={() => setPrompt(p)} className={cx("min-h-14 shrink-0 rounded-[var(--radius-control)] border px-3.5 py-2 text-left text-sm transition-colors", prompt === p ? "border-forest bg-[#f1f5ef]" : "border-line bg-paper")}>
-            <span className={cx("text-[11px] font-bold", prompt === p ? "text-forest" : "text-muted")}>{p.level}</span>
+            <span className={cx("text-[11px] font-bold", prompt === p ? "text-forest" : "text-muted")}>{LEVEL_NAMES[p.level as Cefr]}</span>
             <span className="block max-w-[14rem] truncate">{p.fr}</span>
           </button>
         ))}
@@ -229,7 +230,7 @@ function Grammar() {
       {WORLDS.map((w) => (
         <div key={w.id}>
           <SectionTitle>
-            {w.region} <span className="font-sans text-[13px] font-semibold text-muted">{w.cefr}</span>
+            {w.region} <span className="font-sans text-[13px] font-semibold text-muted">Étape {w.index}</span>
           </SectionTitle>
           <Card className="divide-y divide-line-soft overflow-hidden">
             {LESSONS.filter((l) => l.world.id === w.id).map((l) => (

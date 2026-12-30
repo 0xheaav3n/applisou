@@ -31,7 +31,7 @@ export function Postcard({ world, tilt = -2.5, className }: { world: World; tilt
       </div>
       <div className="flex items-end justify-between gap-3 px-1 pb-0.5 pt-2.5">
         <p className="min-w-0 font-display text-[14px] italic leading-snug text-ink/80">{world.name}</p>
-        <p className="shrink-0 text-[11px] font-extrabold uppercase tracking-wider text-muted">Niveau {world.cefr}</p>
+        <p className="shrink-0 text-[11px] font-extrabold uppercase tracking-wider text-muted">{world.country}</p>
       </div>
     </motion.div>
   );

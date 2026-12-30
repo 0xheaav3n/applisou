@@ -473,6 +473,93 @@ export const world2: World = {
         }),
       ],
     },
+    {
+      id: "w2c4",
+      place: "St Ives, le dernier soir",
+      title: "The Last Evening",
+      titleFr: "Le dernier soir",
+      story: "Dernier soir à St Ives, à la terrasse du port. Ilsa fait la connaissance de Jack, un voyageur arrivé la veille : chacun raconte ce qu'il a déjà vu… et quand.",
+      lessons: [
+        lesson({
+          id: "w2-l7",
+          title: "I Went or I've Been?",
+          titleFr: "Prétérit ou present perfect ?",
+          tag: "past-vs-present-perfect",
+          objectives: [
+            "Choisir le prétérit pour un moment passé précis (yesterday, last week, ago, when…)",
+            "Choisir le present perfect pour une expérience, un résultat ou une période pas finie",
+            "Ne plus traduire automatiquement le passé composé par le present perfect",
+          ],
+          grammar: {
+            title: "Past simple or present perfect?",
+            explanation:
+              "C'est le grand piège des francophones : le passé composé (« j'ai vu ») se traduit le plus souvent par le prétérit, pas par le present perfect. La question à se poser : est-ce qu'on parle d'un moment passé précis et terminé ? Si oui (yesterday, last week, in 2022, two days ago, when I was a child, ou toute question en When…?), c'est le prétérit : I saw him yesterday. Si le moment ne compte pas (une expérience de vie, un résultat visible maintenant) ou si la période n'est pas finie (today, this week, this year), c'est le present perfect : I've seen this film three times. I've ridden five horses today. Une conversation commence souvent au present perfect, puis passe au prétérit dès qu'on donne les détails : Have you ever been to Cornwall? — Yes, I went there in 2022.",
+            rules: [
+              { rule: "Moment précis et terminé → prétérit", example: "I visited St Ives last summer.", fr: "J'ai visité St Ives l'été dernier." },
+              { rule: "Expérience, sans moment → present perfect", example: "I've visited St Ives twice.", fr: "J'ai visité St Ives deux fois." },
+              { rule: "Période pas finie (today, this week) → present perfect", example: "I've ridden three horses today.", fr: "J'ai monté trois chevaux aujourd'hui." },
+              { rule: "When…? → toujours le prétérit", example: "When did you arrive?", fr: "Quand es-tu arrivée ?" },
+              { rule: "Question générale, puis détails au prétérit", example: "Have you ever been to Cornwall? — Yes, I went there in 2022.", fr: "Es-tu déjà allée en Cornouailles ? — Oui, j'y suis allée en 2022." },
+            ],
+            pitfall:
+              "« I have seen him yesterday » ❌ → « I saw him yesterday » ✅. « When have you arrived? » ❌ → « When did you arrive? » ✅. Avec yesterday, ago, last… ou when, jamais de present perfect.",
+          },
+          vocab: ["ago", "already", "yet", "ever", "never", "since", "harbour", "surf", "gallery", "experience", "recently", "once"],
+          text: {
+            kind: "listening",
+            title: "Jack meets Ilsa",
+            lines: [
+              "Ilsa: Have you ever been to St Ives before?",
+              "Jack: No, never. But I went to Cornwall once, when I was a child.",
+              "Ilsa: Oh really? Where did you go?",
+              "Jack: To Newquay. We stayed there for a week and I learnt to surf. Well, I tried!",
+              "Ilsa: Ha! I've lived here all my life and I've never surfed. When did you arrive this time?",
+              "Jack: Yesterday afternoon. I've already seen the harbour, but I haven't visited the gallery yet.",
+            ],
+            translation: [
+              "Ilsa : Tu es déjà venu à St Ives ?",
+              "Jack : Non, jamais. Mais je suis allée une fois en Cornouailles, quand j'étais petit.",
+              "Ilsa : Ah bon ? Tu étais allée où ?",
+              "Jack : À Newquay. On y est restés une semaine et j'ai appris à surfer. Enfin, j'ai essayé !",
+              "Ilsa : Ha ! J'ai vécu ici toute ma vie et je n'ai jamais surfé. Tu es arrivé quand, cette fois ?",
+              "Jack : Hier après-midi. J'ai déjà vu le port, mais je n'ai pas encore visité la galerie.",
+            ],
+            questions: [
+              q("Has Jack been to St Ives before?", ["No, never", "Yes, once", "Yes, when he was a child"], "« Have you ever been to St Ives before? — No, never. »"),
+              q("What did Jack try to do in Newquay?", ["Learn to surf", "Learn to sail", "Visit a gallery"], "« I learnt to surf. Well, I tried! »"),
+              q("What hasn't Jack done yet?", ["Visit the gallery", "See the harbour", "Have dinner"], "« I haven't visited the gallery yet. »"),
+            ],
+          },
+          exercises: [
+            mc("I ___ Come Back to the beach last Sunday.", ["took", "have taken", "have took", "take"], "last Sunday = moment précis → prétérit."),
+            mc("___ you ever ___ a horse on the beach?", ["Have / ridden", "Did / ride", "Have / rode", "Did / ridden"], "ever, expérience de vie → present perfect : have + participe passé (ridden)."),
+            fill("We ___ (arrive) in Cornwall two days ago.", ["arrived"], "ago → prétérit."),
+            fill("I ___ (not / finish) the mucking out yet.", ["haven't finished", "have not finished"], "yet → present perfect."),
+            mc("When ___ to Northern Ireland?", ["did you move", "have you moved", "you moved", "have you move"], "Question en When…? → prétérit."),
+            fill("This week I ___ (ride) five different horses.", ["have ridden", "'ve ridden"], "this week n'est pas finie → present perfect."),
+            order("I have never seen the sea so calm.", "Je n'ai jamais vu la mer aussi calme.", "never + present perfect : expérience de vie."),
+            tr(
+              "Je l'ai vue hier au marché.",
+              ["I saw her yesterday at the market", "I saw her at the market yesterday", "I saw it yesterday at the market", "I saw it at the market yesterday"],
+              "hier = moment précis → prétérit, même si le français dit « j'ai vu ».",
+            ),
+            fix("I have bought new boots last week.", ["I bought new boots last week."], "last week = moment précis → prétérit (bought)."),
+            dict("Have you ever been to Cornwall?", "Es-tu déjà allée en Cornouailles ?"),
+          ],
+          speaking: [
+            say("I've been to Belfast, but I haven't been to Cork yet.", "Je suis allée à Belfast, mais pas encore à Cork."),
+            say("My friend moved to Cork last year.", "Mon amie a déménagé à Cork l'année dernière."),
+            say("When did you start working with horses?", "Quand as-tu commencé à travailler avec les chevaux ?"),
+          ],
+          writing: write(
+            "Write about your life with horses: some experiences you have had, and when exactly some of them happened.",
+            "Écris sur ta vie avec les chevaux : des expériences que tu as vécues, et quand exactement certaines se sont passées.",
+            "I've ridden horses since I was a child, and I've worked with a lot of different horses. I've never fallen off badly, but I've had a few surprises! I had my first riding lesson when I was eight, and I rode in my first competition three years later. This week I've already ridden five horses, but I haven't jumped yet.",
+            { minWords: 50, target: ["\\b(ago|yesterday|last (week|year|month|summer|winter)|in (19|20)\\d\\d)\\b", "\\b(i've|i have) (never |already |just |ever |not )?\\w+"], targetLabel: "prétérit et present perfect" },
+          ),
+        }),
+      ],
+    },
   ],
   boss: {
     name: "The Lighthouse Keeper",

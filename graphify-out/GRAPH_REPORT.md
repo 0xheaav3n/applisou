@@ -1,17 +1,17 @@
 # Graph Report - english-odyssey  (2026-12-30)
 
 ## Corpus Check
-- 184 files · ~398,559 words
+- 184 files · ~398,741 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 3 file(s) not represented in the graph (top: (none) 2, .example 1)
 
 ## Summary
-- 1398 nodes · 5391 edges · 54 communities (48 shown, 6 thin omitted)
+- 1398 nodes · 5392 edges · 54 communities (48 shown, 6 thin omitted)
 - Extraction: 99% EXTRACTED · 1% INFERRED · 0% AMBIGUOUS · INFERRED: 55 edges (avg confidence: 0.88)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `565fd0d0`
+- Built from commit: `13ed85d3`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -84,10 +84,10 @@
 10. `LinkButton()` - 46 edges
 
 ## Surprising Connections (you probably didn't know these)
-- `Mini-jeu « Préparer Come Back » (`/yard/groom`)` --references--> `recordAnswer()`  [INFERRED]
-  DESIGN.md → src/lib/state/actions.ts
 - `Rapidité` --references--> `usePauseOffscreen()`  [INFERRED]
   DESIGN.md → src/lib/hooks.ts
+- `Mini-jeu « Préparer Come Back » (`/yard/groom`)` --references--> `recordAnswer()`  [INFERRED]
+  DESIGN.md → src/lib/state/actions.ts
 - `L'ouverture du box` --references--> `StableDoors()`  [INFERRED]
   DESIGN.md → src/components/StableDoors.tsx
 - `Finitions vivantes` --references--> `ripple()`  [INFERRED]
@@ -209,7 +209,7 @@ Cohesion: 0.23
 Nodes (21): Companion(), Ferry(), FerryVoyage(), Glitter(), SUN, Wake(), PlaneVoyage(), SUN (+13 more)
 
 ### Community 29 - "useMat"
-Cohesion: 0.28
+Cohesion: 0.29
 Nodes (14): Come Back — le compagnon, Accessory(), Backpack(), Buttons(), Garment(), Hat(), Held(), ItemShape() (+6 more)
 
 ### Community 30 - "BigCelebration.tsx"
@@ -299,16 +299,16 @@ Nodes (4): read(), subscribe(), useEveningPref(), useEveningTheme()
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `react` connect `album/page.tsx` to `vocabulary/page.tsx`, `professor/page.tsx`, `world/page.tsx`, `TravelMap.tsx`, `Companion.tsx`, `SessionJournal.tsx`, `package.json`, `runs.ts`, `WorldScene.tsx`, `AppShell.tsx`, `garden/page.tsx`, `dependencies`, `Button`, `store.ts`, `event/page.tsx`, `cx`, `CompanionStage`, `BigCelebration.tsx`, `hooks.ts`, `RunPlayer.tsx`, `gamification.ts`, `useAppState`, `Icon`, `engine.test.ts`, `app/page.tsx`, `stable/page.tsx`, `StageDive.tsx`, `groom/page.tsx`, `PathScenery.tsx`, `profile/page.tsx`, `scenario/page.tsx`, `sync.ts`, `types.ts`, `evening.ts`?**
-  _High betweenness centrality (0.117) - this node is a cross-community bridge._
+  _High betweenness centrality (0.107) - this node is a cross-community bridge._
 - **Are the 3 inferred relationships involving `useAppState()` (e.g. with `getServerSnapshot()` and `getState()`) actually correct?**
   _`useAppState()` has 3 INFERRED edges - model-reasoned connections that need verification._
 - **Should `album/page.tsx` be split into smaller, more focused modules?**
   _Cohesion score 0.11746031746031746 - nodes in this community are weakly interconnected._
 - **Why does `next` connect `useAppState` to `vocabulary/page.tsx`, `professor/page.tsx`, `world/page.tsx`, `professor/route.ts`, `package.json`, `AppShell.tsx`, `dependencies`, `event/page.tsx`, `CompanionStage`, `next.config.ts`, `health/route.ts`, `offline/page.tsx`, `RunPlayer.tsx`, `gamification.ts`, `Icon`, `engine.test.ts`, `app/page.tsx`, `StageDive.tsx`, `groom/page.tsx`, `scenario/page.tsx`, `session/page.tsx`?**
-  _High betweenness centrality (0.055) - this node is a cross-community bridge._
+  _High betweenness centrality (0.051) - this node is a cross-community bridge._
 - **Should `professor/page.tsx` be split into smaller, more focused modules?**
   _Cohesion score 0.12280701754385964 - nodes in this community are weakly interconnected._
-- **Why does `Companion()` connect `CompanionStage` to `album/page.tsx`, `professor/page.tsx`, `StableDoors.tsx`, `world/page.tsx`, `TravelMap.tsx`, `Companion.tsx`, `SessionJournal.tsx`, `AppShell.tsx`, `garden/page.tsx`, `event/page.tsx`, `cx`, `useMat`, `BigCelebration.tsx`, `RunPlayer.tsx`, `gamification.ts`, `useAppState`, `app/page.tsx`, `stable/page.tsx`, `groom/page.tsx`, `profile/page.tsx`, `LookEditor.tsx`?**
-  _High betweenness centrality (0.044) - this node is a cross-community bridge._
+- **Why does `Le voyage de Lisa — système de design` connect `The English Odyssey` to `RunPlayer.tsx`, `world/page.tsx`, `WorldScene.tsx`, `AppShell.tsx`?**
+  _High betweenness centrality (0.042) - this node is a cross-community bridge._
 - **Should `world/page.tsx` be split into smaller, more focused modules?**
   _Cohesion score 0.14285714285714285 - nodes in this community are weakly interconnected._
